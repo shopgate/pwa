@@ -1,5 +1,7 @@
 import { setIconOverrides } from '@shopgate/engage/icons/helpers/overrides';
-import { getActionIcon, NoIcon, resolveActionIcon } from './actionIcons';
+import {
+  getActionIcon, NoIcon, resolveActionIcon, resolveActionIconName,
+} from './actionIcons';
 
 jest.mock('@shopgate/engage/icons/helpers/themeIcons', () => ({
   ...jest.requireActual('@shopgate/engage/icons/helpers/themeIcons'),
@@ -37,6 +39,17 @@ describe('getActionIcon', () => {
 
   it.each(['', 'unknown', 'pin', 'empty', 'constructor', 'toString', '__proto__'])('has no icon for %j', (name) => {
     expect(getActionIcon(name)).toBeNull();
+  });
+});
+
+describe('resolveActionIconName', () => {
+  it('finds the first name that has an icon', () => {
+    expect(resolveActionIconName('unknown', '', undefined, 'empty', 'magnifier', 'custom'))
+      .toBe('magnifier');
+  });
+
+  it('finds no name while none has an icon', () => {
+    expect(resolveActionIconName('unknown', '')).toBeUndefined();
   });
 });
 

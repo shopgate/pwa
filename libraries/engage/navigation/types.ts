@@ -15,13 +15,13 @@ export interface ResolvedNavigationAction {
   /** Whether the action can run on the current page. Unavailable actions are not rendered. */
   available: boolean;
   /**
-   * Name of an icon, shown in the header button when the merchant picked none.
+   * Name of an icon, shown in the header button while neither the merchant nor `appBar` gives one.
    * Tabs use `tabBar.icon` instead.
    */
   icon: string;
   /**
    * I18n key or plain text, the accessible name of the header button, which shows only an icon.
-   * Tabs prefer `tabBar.label`. Extension buttons fall back to it, `adminLabel`, then the name.
+   * Tabs prefer `tabBar.label`. Extension buttons fall back as `getExtensionButtonLabel` says.
    */
   label: string;
   onClick: () => void;
@@ -54,38 +54,50 @@ export interface ResolvedNavigationAction {
 export type NavigationActionHook = (settings: NavigationActionSettings) => ResolvedNavigationAction;
 
 /**
- * Details of a registered action beyond the hook.
+ * Details of an action for one placement, e.g. the tab bar.
  */
-export interface NavigationActionMeta {
+export interface NavigationPlacementMeta {
   /**
-   * Makes the action a tab bar item; its `label` and `icon` serve the tab and the admin. The hook's
-   * `label` names the header button and tabs without a label; both fall back to these details.
+   * I18n key or plain text; names the tab, and the admin entry while no `adminLabel` fits. Header
+   * buttons only fall back to it.
    */
-  tabBar?: {
-    /**
-     * I18n key or plain text of the tab and its accessible name; keep it short. While it's empty,
-     * the tab shows the hook's `label`, else `adminLabel` (shop language, `en-us`), else the name.
-     */
-    label: string;
-    /**
-     * Name of an icon, shown in the tab and the admin when the merchant picked none.
-     */
-    icon: string;
-    /**
-     * Labels by admin locale (`en-us`, `de-de`; always set `en-us`), untranslated. The admin uses
-     * its locale, `en-us`, `label`. Tabs and header buttons use them while both labels are empty.
-     */
-    adminLabel?: Partial<Record<AdminLocale, string>>;
-  };
+  label?: string;
+  /**
+   * Name of an icon, the default of the tab or header button in the app and the admin.
+   */
+  icon: string;
+  /**
+   * Labels by admin locale (`en-us`, `de-de`; always set `en-us`), untranslated. The admin uses
+   * its locale, `en-us`, `label`. The app uses them while the hook's and this `label` are empty.
+   */
+  adminLabel?: Partial<Record<AdminLocale, string>>;
 }
 
 /**
- * A place in the navigation that merchants can add extension actions to, e.g. the tab bar.
+ * Details of a registered action beyond the hook. Each placement offers the action to merchants
+ * for that place in the navigation; without it, the admin doesn't list the action there.
+ */
+export interface NavigationActionMeta {
+  /**
+   * Makes the action a tab bar item. While its `label` is empty, the tab shows the hook's `label`,
+   * else `adminLabel` (shop language, `en-us`), else the name.
+   */
+  tabBar?: NavigationPlacementMeta & { label: string };
+  /**
+   * Offers the action for the header buttons, which show only an icon. The button is named by the
+   * hook's `label`, else this `label` or `adminLabel`, else those of `tabBar`, else the name.
+   */
+  appBar?: NavigationPlacementMeta;
+}
+
+/**
+ * A place in the navigation that merchants can add extension actions to, e.g. the tab bar or the
+ * header buttons.
  */
 export type NavigationPlacement = keyof NavigationActionMeta;
 
 /**
- * An extension action that merchants can add to the tab bar.
+ * An extension action that merchants can add to a placement.
  */
 export interface NavigationCatalogItem {
   /**
@@ -98,7 +110,7 @@ export interface NavigationCatalogItem {
    */
   label: string;
   /**
-   * The `tabBar.icon`, the default icon of the item.
+   * The `icon` of the placement, the default icon of the item.
    */
   icon: string;
   /**
@@ -109,20 +121,23 @@ export interface NavigationCatalogItem {
 }
 
 /**
- * What the admin needs to configure the navigation, reported by the preview.
+ * What the admin needs to configure one placement.
  */
-export interface NavigationCatalog {
+export interface NavigationCatalogSection {
   /**
-   * What the admin needs to configure the tab bar.
+   * The items the app renders while the merchant configured none. Only the tab bar has them.
    */
-  tabBar: {
-    /**
-     * The items the app renders while the merchant configured none.
-     */
-    defaultItems: NavigationActionSettings[];
-    /**
-     * Registered extension actions that can be added to the tab bar.
-     */
-    extensionItems: NavigationCatalogItem[];
-  };
+  defaultItems?: NavigationActionSettings[];
+  /**
+   * Registered extension actions that can be added to the placement, in registration order.
+   */
+  extensionItems: NavigationCatalogItem[];
 }
+
+/**
+ * What the admin needs to configure the navigation, reported by the preview: a section per
+ * placement.
+ */
+export type NavigationCatalog = Record<NavigationPlacement, NavigationCatalogSection> & {
+  tabBar: Required<NavigationCatalogSection>;
+};
