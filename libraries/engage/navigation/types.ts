@@ -58,8 +58,8 @@ export type NavigationActionHook = (settings: NavigationActionSettings) => Resol
  */
 export interface NavigationPlacementMeta {
   /**
-   * I18n key or plain text; names the tab, and the admin entry while no `adminLabel` fits. Header
-   * buttons only fall back to it.
+   * I18n key or plain text; names the item of the placement (the tab, or the header button while
+   * the hook's `label` is empty) and the admin entry while no `adminLabel` fits.
    */
   label?: string;
   /**
