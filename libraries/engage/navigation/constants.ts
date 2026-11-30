@@ -1,4 +1,4 @@
-import type { NavigationActionSettings } from './types';
+import type { NavigationActionSettings, NavigationPlacement } from './types';
 
 /**
  * UI event that opens the search overlay.
@@ -19,6 +19,15 @@ export const BROWSE_PATH = '/browse';
  * The more page with the merchant's menu entries.
  */
 export const MORE_PATH = '/more';
+
+/**
+ * The places in the navigation that merchants can add extension actions to. The navigation catalog
+ * has a section for each.
+ */
+export const NAVIGATION_PLACEMENTS: readonly NavigationPlacement[] = Object.freeze([
+  'tabBar',
+  'appBar',
+]);
 
 /**
  * The most items the tab bar renders.

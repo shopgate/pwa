@@ -87,6 +87,12 @@ release pushes to) and develop extensions in `extensions/*/frontend`.
   extension; it lists what to declare, what to remove and how to verify the result.
 - **Housekeeping is opt-in:** when you work on an extension for another reason and its setup looks
   outdated, ask the developer whether they want the housekeeping. Don't do it unasked.
+- **Navigation actions of extensions:** `registerNavigationAction(name, useAction, meta)` from
+  `@shopgate/engage/navigation`. Each placement in `meta` offers the action to merchants there,
+  independently: `tabBar` (`{ label, icon, adminLabel? }`) for the tab bar, `appBar`
+  (`{ icon, adminLabel?, label? }`) for the header buttons. Set `adminLabel['en-us']` or `label`;
+  without either, the admin shows the action name. The admin reads the placements through the preview's
+  navigation catalog (`getNavigationCatalog`). Variants are separate registrations.
 - **TypeScript in extensions:** an extension's `tsconfig.json` only needs
   `{ "extends": "@shopgate/engage/tsconfig.extension.json" }`. It's the one tsconfig the release
   build publishes. Most library files are still JavaScript without declarations; the config loads

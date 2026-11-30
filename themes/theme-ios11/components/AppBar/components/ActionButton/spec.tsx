@@ -102,6 +102,43 @@ registerNavigationAction('@shopgate/test/admin-card', useTestAction, {
     },
   },
 });
+registerNavigationAction('@shopgate/test/header-card', useTestAction, {
+  appBar: {
+    icon: 'gift',
+    adminLabel: {
+      'en-us': 'Rewards',
+      'de-de': 'Prämien',
+    },
+  },
+});
+registerNavigationAction('@shopgate/test/both-card', useTestAction, {
+  appBar: {
+    label: 'Header card',
+    icon: '',
+  },
+  tabBar: {
+    label: 'Tab card',
+    icon: '',
+  },
+});
+registerNavigationAction('@shopgate/test/icon-only-card', useTestAction, {
+  appBar: { icon: 'gift' },
+  tabBar: {
+    label: 'Loyalty tab',
+    icon: '',
+    adminLabel: { 'en-us': 'Loyalty' },
+  },
+});
+registerNavigationAction('@shopgate/test/admin-header-card', useTestAction, {
+  appBar: {
+    icon: '',
+    adminLabel: { 'en-us': 'Rewards' },
+  },
+  tabBar: {
+    label: 'Loyalty tab',
+    icon: '',
+  },
+});
 
 /**
  * Renders the header button of an action.
@@ -166,6 +203,30 @@ describe('<ActionButton />', () => {
       expect(button.querySelector('svg')).toHaveAttribute('data-icon', 'magnifier');
       expect(button).toHaveAttribute('data-test-id', 'AppBarAction-magnifier');
     });
+
+    it('uses the appBar icon of an extension action while the merchant picked none', () => {
+      mockIconNames = ['gift', 'action-icon'];
+      const button = renderExtensionButton({ icon: 'action-icon' }, '@shopgate/test/header-card');
+
+      expect(button.querySelector('svg')).toHaveAttribute('data-icon', 'gift');
+      expect(button).toHaveAttribute('data-test-id', 'AppBarAction-gift');
+    });
+
+    it('prefers the merchant icon to the appBar icon', () => {
+      mockIconNames = ['merchant-icon', 'gift'];
+      mockAction = {};
+      const button = renderButton('@shopgate/test/header-card', 'merchant-icon');
+
+      expect(button.querySelector('svg')).toHaveAttribute('data-icon', 'merchant-icon');
+    });
+
+    it('uses the icon of the extension action while the appBar icon has none', () => {
+      mockIconNames = ['action-icon'];
+      const button = renderExtensionButton({ icon: 'action-icon' }, '@shopgate/test/header-card');
+
+      expect(button.querySelector('svg')).toHaveAttribute('data-icon', 'action-icon');
+      expect(button).toHaveAttribute('data-test-id', 'AppBarAction-action-icon');
+    });
   });
 
   describe('extension action', () => {
@@ -198,6 +259,30 @@ describe('<ActionButton />', () => {
     it('is named by the admin label of the shop language while the tab label is empty as well', () => {
       expect(renderExtensionButton({ label: '' }, '@shopgate/test/admin-card'))
         .toHaveAccessibleName('Kundenkarte');
+    });
+
+    it('is named by the appBar admin label of the shop language while its label is empty', () => {
+      expect(renderExtensionButton({ label: '' }, '@shopgate/test/header-card'))
+        .toHaveAccessibleName('Prämien');
+    });
+
+    it('prefers the appBar label to the tab label while its label is empty', () => {
+      expect(renderExtensionButton({ label: '' }, '@shopgate/test/both-card'))
+        .toHaveAccessibleName('Header card');
+    });
+
+    it('is named by the tab label while the appBar details have no text', () => {
+      expect(renderExtensionButton({ label: '' }, '@shopgate/test/icon-only-card'))
+        .toHaveAccessibleName('Loyalty tab');
+    });
+
+    it('prefers the appBar admin label to the tab label while its label is empty', () => {
+      expect(renderExtensionButton({ label: '' }, '@shopgate/test/admin-header-card'))
+        .toHaveAccessibleName('Rewards');
+    });
+
+    it('prefers its label to the appBar label', () => {
+      expect(renderExtensionButton({}, '@shopgate/test/both-card')).toHaveAccessibleName('Card');
     });
 
     it('is named by the action name while its label is empty and it has no tab details', () => {

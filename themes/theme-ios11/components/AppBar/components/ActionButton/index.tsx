@@ -16,7 +16,7 @@ import type {
 } from '@shopgate/engage/settings/types/appSettings';
 import { makeStyles } from '@shopgate/engage/styles';
 import { useShowFavoritesCounter } from '../../../TabBar/components/FavoritesIconBadge/hooks';
-import { getActionIcon, resolveActionIcon } from '../../../../helpers/actionIcons';
+import { resolveActionIcon, resolveActionIconName } from '../../../../helpers/actionIcons';
 import { getCountAriaLabel } from '../../../../helpers/countAriaLabel';
 
 const AppBarIcon = AppBar.Icon as unknown as ComponentType<Record<string, unknown>>;
@@ -41,7 +41,9 @@ interface ResolvedButtonProps {
 
 /**
  * The button of a resolved action. Core actions are named by their label, extension actions by
- * `getExtensionButtonLabel`, so they keep a name while their label is empty.
+ * `getExtensionButtonLabel` with their `appBar` details before their `tabBar` details, so they
+ * keep a name while their label is empty. The icon is the merchant's, else the one
+ * of `appBar`, else the action's.
  * @param props The component props.
  * @param props.action The resolved action.
  * @param props.settings The configured action.
@@ -56,17 +58,22 @@ const ResolvedButton = ({ action, settings, slot }: ResolvedButtonProps) => {
   const hasCoreCounter = CORE_COUNTER_ACTIONS.includes(settings.action);
   const showFavoritesCounter = useShowFavoritesCounter();
   const showFavoritesBadge = useSelector(getShowWishlistItemsCountBadge) as boolean;
+  const appBarMeta = getExtensionActionMeta(settings.action, 'appBar');
   const text = CORE_NAVIGATION_ACTIONS[settings.action]
     ? i18n.text(label)
-    : getExtensionButtonLabel(settings.action, label, getExtensionActionMeta(settings.action, 'tabBar'));
+    : getExtensionButtonLabel(
+      settings.action,
+      label,
+      appBarMeta,
+      getExtensionActionMeta(settings.action, 'tabBar')
+    );
   const badge = getNavigationActionBadge(action, text);
   const { count, max } = badge;
   const showBadge = count > 0 && (!isFavorites || showFavoritesBadge);
   const showCount = isFavorites ? showFavoritesCounter : badge.showCount;
   const coreAriaLabel = showBadge && showCount ? getCountAriaLabel(text, count) : text;
-  const configuredIcon = getActionIcon(settings.icon);
-  const iconName = configuredIcon ? settings.icon : action.icon;
-  const IconComponent = resolveActionIcon(settings.icon, action.icon);
+  const iconName = resolveActionIconName(settings.icon, appBarMeta?.icon ?? '', action.icon);
+  const IconComponent = resolveActionIcon(iconName ?? '');
 
   const renderBadge = useCallback(() => (
     <Badge
@@ -83,7 +90,7 @@ const ResolvedButton = ({ action, settings, slot }: ResolvedButtonProps) => {
       onClick={onClick}
       badge={showBadge ? renderBadge : null}
       aria-label={hasCoreCounter ? coreAriaLabel : badge.ariaLabel ?? text}
-      testId={`AppBarAction-${iconName}`}
+      testId={`AppBarAction-${iconName ?? action.icon}`}
       className="theme__app-bar__action"
       data-action={settings.action}
       data-slot={slot}

@@ -1,16 +1,8 @@
 import { i18n } from '@shopgate/engage/core/helpers/i18n';
+import { hasText } from './hasText';
 import { isObjectRecord } from './isObjectRecord';
 
 const FALLBACK_ADMIN_LOCALE = 'en-us';
-
-/**
- * Checks whether a value is a string with visible text.
- * @param value The value to check.
- * @returns Whether the value is a string that is not empty or whitespace only.
- */
-const hasText = (value: unknown): value is string => (
-  typeof value === 'string' && value.trim() !== ''
-);
 
 /**
  * Picks the admin label of a locale, comparing the keys case-insensitively.
@@ -18,7 +10,7 @@ const hasText = (value: unknown): value is string => (
  * @param locale The locale in lower case.
  * @returns The admin label, if one with text exists.
  */
-const pickAdminLabel = (
+export const pickAdminLabel = (
   adminLabel: Record<string, unknown>,
   locale: string
 ): string | undefined => {
@@ -30,22 +22,19 @@ const pickAdminLabel = (
 };
 
 /**
- * Resolves the text when no label has text: the `adminLabel` of the shop language or `en-us`,
- * else the name of the action.
- * @param action The name the action is registered under.
+ * Picks the `adminLabel` of the shop language, else of `en-us`.
  * @param adminLabel The labels by admin locale.
- * @returns The text to show.
+ * @returns The admin label, if one with text fits.
  */
-const getAdminLabelOrName = (action: string, adminLabel: unknown): string => {
+const getAdminLabel = (adminLabel: unknown): string | undefined => {
   if (!isObjectRecord(adminLabel)) {
-    return action;
+    return undefined;
   }
 
   const lang: unknown = i18n.getLang();
 
   return (hasText(lang) ? pickAdminLabel(adminLabel, lang.toLowerCase()) : undefined)
-    ?? pickAdminLabel(adminLabel, FALLBACK_ADMIN_LOCALE)
-    ?? action;
+    ?? pickAdminLabel(adminLabel, FALLBACK_ADMIN_LOCALE);
 };
 
 /**
@@ -58,7 +47,7 @@ const getAdminLabelOrName = (action: string, adminLabel: unknown): string => {
 const resolveLabel = (action: string, labels: unknown[], adminLabel: unknown): string => {
   const label = labels.find(hasText);
 
-  return label ? i18n.text(label) : getAdminLabelOrName(action, adminLabel);
+  return label ? i18n.text(label) : getAdminLabel(adminLabel) ?? action;
 };
 
 /**
@@ -78,17 +67,23 @@ export const getExtensionActionLabel = (
 ): string => resolveLabel(action, [label, actionLabel], adminLabel);
 
 /**
- * Resolves the text of an extension action's header button: the hook's `label`, the `tabBar`
- * `label`, the `adminLabel` of the shop language or `en-us`, else the action name.
+ * Resolves the text of an extension action's header button: the hook's `label`, else placement by
+ * placement its `label` or fitting `adminLabel` (shop language or `en-us`), else the action name.
  * @param action The name the action is registered under.
  * @param actionLabel The label of the resolved action.
- * @param tabBarMeta The tab details of the action, if it has any.
- * @param tabBarMeta.label The label of the tab, an i18n key or plain text.
- * @param tabBarMeta.adminLabel The labels by admin locale.
+ * @param placementMetas The placement details of the action in order, e.g. `appBar`, `tabBar`.
  * @returns The text to show.
  */
 export const getExtensionButtonLabel = (
   action: string,
   actionLabel: unknown,
-  { label, adminLabel }: { label?: unknown; adminLabel?: unknown } = {}
-): string => resolveLabel(action, [actionLabel, label], adminLabel);
+  ...placementMetas: Array<{ label?: unknown; adminLabel?: unknown } | undefined>
+): string => {
+  if (hasText(actionLabel)) {
+    return i18n.text(actionLabel);
+  }
+
+  return placementMetas
+    .map(meta => (hasText(meta?.label) ? i18n.text(meta.label) : getAdminLabel(meta?.adminLabel)))
+    .find(hasText) ?? action;
+};
