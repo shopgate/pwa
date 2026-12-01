@@ -1,5 +1,11 @@
 # Changelog
 
+## [v7.34.2](https://github.com/shopgate/pwa/compare/v7.34.1...v7.34.2) (2026-12-01)
+
+#### :rocket: Enhancement
+* [#1569](https://github.com/shopgate/pwa/pull/1569) Add externalNavigationIntercepted event ([@pvomhoff](https://github.com/pvomhoff))
+
+
 ## [v7.34.0](https://github.com/shopgate/pwa/compare/v7.33.5...v7.34.0) (2026-11-12)
 
 #### :rocket: Enhancement
