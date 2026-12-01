@@ -896,10 +896,10 @@
   "formats": {
     "date": {
       "DD": {
-        "day": "2místné číslo"
+        "day": "2-digit"
       },
       "MMM": {
-        "month": "krátký"
+        "month": "short"
       },
       "pattern": "dd.mm.rrrr"
     },

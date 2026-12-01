@@ -896,10 +896,10 @@
   "formats": {
     "date": {
       "DD": {
-        "day": "2ψήφιο"
+        "day": "2-digit"
       },
       "MMM": {
-        "month": "σύντομο"
+        "month": "short"
       },
       "pattern": "ηη.μμ.εεεε"
     },
