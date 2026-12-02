@@ -33,10 +33,21 @@ export const getActionIcon = (name: string): ComponentType | null => {
 export const NoIcon = () => null;
 
 /**
+ * Finds the first name that has an icon, e.g. the merchant's icon before the default.
+ * @param names The icon names, in order of preference.
+ * @returns The name, or `undefined` when no name has an icon.
+ */
+export const resolveActionIconName = (...names: string[]): string | undefined => (
+  names.find(name => getActionIcon(name))
+);
+
+/**
  * Resolves the icon of the first name that has one, e.g. the merchant's icon before the default.
  * @param names The icon names, in order of preference.
  * @returns The icon component, or `NoIcon` when no name has an icon.
  */
-export const resolveActionIcon = (...names: string[]): ComponentType => (
-  names.reduce<ComponentType | null>((icon, name) => icon ?? getActionIcon(name), null) ?? NoIcon
-);
+export const resolveActionIcon = (...names: string[]): ComponentType => {
+  const name = resolveActionIconName(...names);
+
+  return (name && getActionIcon(name)) || NoIcon;
+};

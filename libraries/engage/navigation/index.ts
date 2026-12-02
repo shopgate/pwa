@@ -6,5 +6,6 @@ export type {
   NavigationActionHook,
   NavigationActionMeta,
   NavigationActionSettings,
+  NavigationPlacementMeta,
   ResolvedNavigationAction,
 } from './types';
