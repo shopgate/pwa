@@ -33,6 +33,10 @@ const useStyles = makeStyles()(theme => ({
   look: {
     height: '100%',
   },
+  selected: {
+    outline: `2px solid ${theme.palette.primary.main}`,
+    outlineOffset: -2,
+  },
   content: {
     padding: theme.spacing(2, 2, 0),
   },
@@ -81,6 +85,7 @@ const Lookbook = () => {
   });
 
   const active = Math.min(activeIndex, looks.length - 1);
+  const isSelectable = showProductStrip && looks.length > 1;
   const sheetLook = sheetIndex !== null ? looks[sheetIndex] : null;
 
   const openSheet = (index: number) => {
@@ -113,7 +118,13 @@ const Lookbook = () => {
         {looks.map((look, index) => (
           // eslint-disable-next-line react/no-array-index-key
           <Swiper.Item key={index}>
-            <div className={cx(classes.look, 'widget__lookbook__look')}>
+            {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
+            <div
+              className={cx(classes.look, 'widget__lookbook__look', {
+                [classes.selected]: isSelectable && index === active,
+              })}
+              onClick={isSelectable ? () => setActiveIndex(index) : undefined}
+            >
               <LookMedia look={look} borderRadius={borderRadius} />
               <div className={cx(classes.content, 'widget__lookbook__content')}>
                 {look.title ? (

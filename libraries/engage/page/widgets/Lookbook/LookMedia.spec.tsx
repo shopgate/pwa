@@ -93,6 +93,26 @@ describe('<LookMedia />', () => {
     expect(pause).toHaveBeenCalledTimes(1);
 
     fireEvent.click(screen.getByRole('button', { name: 'page.lookbook.play_video' }));
+    expect(play).toHaveBeenCalledTimes(3);
+  });
+
+  it('offers to play the video when the browser blocks autoplay', async () => {
+    play.mockRejectedValueOnce(Object.assign(new Error('blocked'), { name: 'NotAllowedError' }));
+    render(<LookMedia look={videoLook} borderRadius="0" />);
+    setIntersecting(true);
+
+    expect(await screen.findByRole('button', { name: 'page.lookbook.play_video' })).toBeInTheDocument();
+  });
+
+  it('plays the new video when the video url changes', () => {
+    const { rerender } = render(<LookMedia look={videoLook} borderRadius="0" />);
+    setIntersecting(true);
+
+    const beachLook = {
+      image,
+      videoUrl: 'https://example.com/beach.mp4',
+    };
+    rerender(<LookMedia look={beachLook} borderRadius="0" />);
     expect(play).toHaveBeenCalledTimes(2);
   });
 });

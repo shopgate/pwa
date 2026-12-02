@@ -131,6 +131,14 @@ describe('<Lookbook />', () => {
     expect(screen.getByText('strip w1-look-1 outdoor 30 true')).toBeInTheDocument();
   });
 
+  it('shows the products of a tapped look below the slider', () => {
+    renderLookbook({});
+
+    fireEvent.click(screen.getByRole('img', { name: 'Outdoor look' }));
+
+    expect(screen.getByText('strip w1-look-1 outdoor 30 true')).toBeInTheDocument();
+  });
+
   it('applies the card settings to the strip', () => {
     renderLookbook({ showName: false });
 

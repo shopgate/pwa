@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import noop from 'lodash/noop';
 import { makeStyles } from '@shopgate/engage/styles';
 import { useReduceMotion } from '@shopgate/engage/a11y/hooks';
 import { VisuallyHidden } from '@shopgate/engage/a11y/components';
@@ -42,6 +41,12 @@ const useStyles = makeStyles()(theme => ({
   },
 }));
 
+const playVideo = (video: HTMLVideoElement | null, onBlocked: () => void) => {
+  video?.play()?.catch((error: Error) => {
+    if (error?.name === 'NotAllowedError') onBlocked();
+  });
+};
+
 const PLAY_ICON = 'M8 5v14l11-7z';
 const PAUSE_ICON = 'M6 19h4V5H6v14zm8-14v14h4V5h-4z';
 
@@ -82,19 +87,24 @@ const LookMedia = ({ look, borderRadius }: LookMediaProps) => {
     if (!video) return;
 
     if (isVisible && !isPaused) {
-      video.play()?.catch(noop);
+      playVideo(video, () => setIsPaused(true));
     } else {
       video.pause();
     }
-  }, [isVisible, isPaused, hasVideo]);
+  }, [isVisible, isPaused, look.videoUrl]);
 
   useEffect(() => {
     if (reduceMotion) setIsPaused(true);
   }, [reduceMotion]);
 
   useAppEventOnReturnFromBackground(() => {
-    if (isVisible && !isPaused) videoRef.current?.play()?.catch(noop);
+    if (isVisible && !isPaused) playVideo(videoRef.current, () => setIsPaused(true));
   });
+
+  const togglePlayback = () => {
+    if (isPaused) playVideo(videoRef.current, () => setIsPaused(true));
+    setIsPaused(!isPaused);
+  };
 
   if (!hasVideo) {
     return (
@@ -128,7 +138,7 @@ const LookMedia = ({ look, borderRadius }: LookMediaProps) => {
         type="button"
         className={cx(classes.toggle, 'widget__lookbook__video-toggle')}
         aria-label={i18n.text(isPaused ? 'page.lookbook.play_video' : 'page.lookbook.pause_video')}
-        onClick={() => setIsPaused(!isPaused)}
+        onClick={togglePlayback}
       >
         <svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden focusable="false">
           <path fill="currentColor" d={isPaused ? PLAY_ICON : PAUSE_ICON} />
