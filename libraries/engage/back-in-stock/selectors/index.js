@@ -3,6 +3,7 @@ import { makeGetProductByCharacteristics } from '@shopgate/engage/product';
 import { appConfig } from '@shopgate/engage';
 import { hasNewServices, hasSGJavaScriptBridge, hasWebBridge } from '@shopgate/engage/core/helpers';
 import { getClientInformation } from '@shopgate/engage/core/selectors';
+import { isFrontendSettingsAdminPreviewActive } from '@shopgate/engage/admin-preview/helpers';
 import {
   PERMISSION_STATUS_GRANTED,
   PERMISSION_STATUS_NOT_SUPPORTED,
@@ -111,7 +112,15 @@ export const getIsBackInStockEnabled = createSelector(
   (clientInformation, pushPermissionStatus) => {
     // Feature is not supported with the new services right now, since non ROPE inventory is
     // not fully supported.
-    if (hasNewServices() || hasWebBridge()) {
+    if (hasNewServices()) {
+      return false;
+    }
+
+    if (isFrontendSettingsAdminPreviewActive()) {
+      return appConfig?.showBackInStock || false;
+    }
+
+    if (hasWebBridge()) {
       return false;
     }
 
