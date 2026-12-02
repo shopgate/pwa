@@ -872,6 +872,12 @@
       "minutes": "Min.",
       "seconds": "Sek.",
       "remaining": "Zbývá {days, plural, =0 {} one {# den, } few {# dny, } many {# dne, } other {# dní, }}{hours, plural, one {# hodina} few {# hodiny} many {# hodiny} other {# hodin}}, {minutes, plural, one {# minuta} few {# minuty} many {# minuty} other {# minut}} a {seconds, plural, one {# sekunda} few {# sekundy} many {# sekundy} other {# sekund}}"
+    },
+    "lookbook": {
+      "shop_the_look": "Nakupte tento look",
+      "shop_the_look_label": "Nakupte tento look: {title}",
+      "play_video": "Přehrát video",
+      "pause_video": "Pozastavit video"
     }
   },
   "registration": {

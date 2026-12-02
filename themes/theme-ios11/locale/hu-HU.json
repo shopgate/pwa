@@ -872,6 +872,12 @@
       "minutes": "Perc",
       "seconds": "Mp.",
       "remaining": "Még {days, plural, =0 {} other {# nap, }}{hours, plural, other {# óra}}, {minutes, plural, other {# perc}} és {seconds, plural, other {# másodperc}}"
+    },
+    "lookbook": {
+      "shop_the_look": "Vásárold meg a szettet",
+      "shop_the_look_label": "Vásárold meg a szettet: {title}",
+      "play_video": "Videó lejátszása",
+      "pause_video": "Videó szüneteltetése"
     }
   },
   "registration": {
