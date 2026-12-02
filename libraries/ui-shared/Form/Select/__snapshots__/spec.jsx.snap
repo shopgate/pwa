@@ -25,6 +25,7 @@ exports[`<Select /> should render select with 1 selected option 1`] = `
       </option>
     </select>
     <svg
+      aria-hidden="true"
       class="common__icon sg-lk7or6-root-chevron"
       viewBox="0 0 24 24"
       xmlns="http://www.w3.org/2000/svg"
@@ -74,6 +75,7 @@ exports[`<Select /> should render select with 2 options 1`] = `
       </option>
     </select>
     <svg
+      aria-hidden="true"
       class="common__icon sg-lk7or6-root-chevron"
       viewBox="0 0 24 24"
       xmlns="http://www.w3.org/2000/svg"
@@ -110,6 +112,7 @@ exports[`<Select /> should render select with no options 1`] = `
       name="test-name"
     />
     <svg
+      aria-hidden="true"
       class="common__icon sg-lk7or6-root-chevron"
       viewBox="0 0 24 24"
       xmlns="http://www.w3.org/2000/svg"
