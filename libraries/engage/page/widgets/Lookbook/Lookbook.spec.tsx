@@ -134,9 +134,12 @@ describe('<Lookbook />', () => {
   it('shows the products of a tapped look below the slider', () => {
     renderLookbook({});
 
-    fireEvent.click(screen.getByRole('img', { name: 'Outdoor look' }));
+    const outdoorLook = screen.getByRole('img', { name: 'Outdoor look' });
+    fireEvent.click(outdoorLook);
 
     expect(screen.getByText('strip w1-look-1 outdoor 30 true')).toBeInTheDocument();
+    expect(outdoorLook.closest('.widget__lookbook__look')).toHaveAttribute('data-selected');
+    expect(screen.getByRole('img', { name: 'City look' }).closest('.widget__lookbook__look')).not.toHaveAttribute('data-selected');
   });
 
   it('applies the card settings to the strip', () => {
