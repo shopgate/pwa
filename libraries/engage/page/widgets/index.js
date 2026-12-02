@@ -16,4 +16,5 @@ export { default as TextBandWidget } from './TextBand';
 export { default as CountdownWidget } from './Countdown';
 export { default as AccordionWidget } from './Accordion';
 export { default as ProductTabsWidget } from './ProductTabs';
+export { default as ImageWithTextWidget } from './ImageWithText';
 export { default as LookbookWidget } from './Lookbook';
