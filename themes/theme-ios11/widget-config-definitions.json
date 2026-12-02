@@ -2608,6 +2608,411 @@
     ]
   },
   {
+    "id": "lookbookWidget",
+    "name": {
+      "en-us": "Lookbook",
+      "de-de": "Lookbook"
+    },
+    "description": {
+      "en-us": "Large looks with the products shown on them, to swipe or to scroll.",
+      "de-de": "Große Looks mit den gezeigten Produkten, zum Wischen oder Scrollen."
+    },
+    "widgetConfigInputs": [
+      {
+        "code": "showHeadline",
+        "label": {
+          "en-us": "Show headline",
+          "de-de": "Überschrift anzeigen"
+        },
+        "required": true,
+        "type": "boolean",
+        "localizable": false,
+        "description": {
+          "en-us": "",
+          "de-de": ""
+        },
+        "visibilityConditions": null,
+        "typeSpecificSettings": null,
+        "defaultValue": false
+      },
+      {
+        "code": "headline",
+        "label": {
+          "en-us": "Headline",
+          "de-de": "Überschrift"
+        },
+        "required": true,
+        "type": "textWithFormatting",
+        "localizable": true,
+        "typeSpecificSettings": {
+          "validationMaxLength": 256,
+          "useTypographySelection": true
+        },
+        "defaultValue": {
+          "typography": "h2"
+        },
+        "description": {
+          "en-us": "",
+          "de-de": ""
+        },
+        "visibilityConditions": {
+          "showHeadline": true
+        }
+      },
+      {
+        "code": "looks",
+        "label": {
+          "en-us": "Looks",
+          "de-de": "Looks"
+        },
+        "type": "arrayOf",
+        "required": true,
+        "typeSpecificSettings": {
+          "validationMinEntries": 1,
+          "validationMaxEntries": 10,
+          "arrayOfWidgetConfigInputGroup": [
+            {
+              "code": "image",
+              "label": {
+                "en-us": "Image",
+                "de-de": "Bild"
+              },
+              "required": true,
+              "type": "image",
+              "localizable": true,
+              "description": {
+                "en-us": "",
+                "de-de": ""
+              }
+            },
+            {
+              "code": "videoUrl",
+              "label": {
+                "en-us": "Video URL (optional)",
+                "de-de": "Video-URL (optional)"
+              },
+              "required": false,
+              "type": "text",
+              "localizable": true,
+              "description": {
+                "en-us": "Plays muted in a loop instead of the image. The image shows while the video loads.",
+                "de-de": "Läuft stumm in Schleife statt des Bildes. Bis das Video lädt, ist das Bild zu sehen."
+              },
+              "typeSpecificSettings": {
+                "validationIsHttpsUrl": true
+              }
+            },
+            {
+              "code": "title",
+              "label": {
+                "en-us": "Title",
+                "de-de": "Titel"
+              },
+              "required": false,
+              "type": "text",
+              "localizable": true,
+              "description": {
+                "en-us": "Shown below the image of the look and as title of the product sheet.",
+                "de-de": "Steht unter dem Bild des Looks und als Titel über den Produkten."
+              },
+              "typeSpecificSettings": {
+                "validationMaxLength": 80
+              }
+            },
+            {
+              "code": "text",
+              "label": {
+                "en-us": "Text",
+                "de-de": "Text"
+              },
+              "required": false,
+              "type": "richText",
+              "localizable": true,
+              "typeSpecificSettings": null,
+              "description": {
+                "en-us": "Shown below the title.",
+                "de-de": "Steht unter dem Titel."
+              }
+            },
+            {
+              "code": "products",
+              "label": {
+                "en-us": "",
+                "de-de": ""
+              },
+              "required": true,
+              "type": "products",
+              "localizable": true,
+              "typeSpecificSettings": null,
+              "description": {
+                "en-us": "The products shown on the look, in the strip and in the sheet.",
+                "de-de": "Die Produkte des Looks, in der Leiste und im Sheet."
+              }
+            }
+          ]
+        },
+        "defaultValue": [
+          {}
+        ]
+      },
+      {
+        "code": "imageSpacing",
+        "label": {
+          "en-us": "Spacing between looks (px)",
+          "de-de": "Abstand zwischen den Looks (px)"
+        },
+        "required": true,
+        "type": "number",
+        "localizable": false,
+        "defaultValue": 16,
+        "description": {
+          "en-us": "",
+          "de-de": ""
+        },
+        "typeSpecificSettings": {
+          "validationMinValue": 0,
+          "validationMaxValue": 99
+        }
+      },
+      {
+        "code": "borderRadius",
+        "label": {
+          "en-us": "Image corner radius",
+          "de-de": "Abrundung der Bildecken"
+        },
+        "required": true,
+        "type": "select",
+        "localizable": false,
+        "defaultValue": "default",
+        "description": {
+          "en-us": "",
+          "de-de": ""
+        },
+        "typeSpecificSettings": {
+          "options": [
+            {
+              "value": "default",
+              "label": {
+                "en-us": "Default",
+                "de-de": "Standard"
+              }
+            },
+            {
+              "value": "none",
+              "label": {
+                "en-us": "None",
+                "de-de": "Kein"
+              }
+            },
+            {
+              "value": "rounded",
+              "label": {
+                "en-us": "Rounded",
+                "de-de": "Abgerundet"
+              }
+            },
+            {
+              "value": "custom",
+              "label": {
+                "en-us": "Custom",
+                "de-de": "Benutzerdefiniert"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "code": "borderRadiusCustom",
+        "label": {
+          "en-us": "Custom Border Radius",
+          "de-de": "Benutzerdefinierte Abrundung"
+        },
+        "required": true,
+        "type": "number",
+        "localizable": false,
+        "description": {
+          "en-us": "",
+          "de-de": ""
+        },
+        "visibilityConditions": {
+          "borderRadius": "custom"
+        },
+        "typeSpecificSettings": {
+          "validationMinValue": 1,
+          "validationMaxValue": 50,
+          "maxNumberOfDecimals": 0
+        },
+        "defaultValue": 16
+      },
+      {
+        "code": "showProductStrip",
+        "label": {
+          "en-us": "Show products below the look",
+          "de-de": "Produkte unter dem Look anzeigen"
+        },
+        "required": true,
+        "type": "boolean",
+        "localizable": false,
+        "typeSpecificSettings": null,
+        "defaultValue": true,
+        "description": {
+          "en-us": "",
+          "de-de": ""
+        }
+      },
+      {
+        "code": "showShopTheLook",
+        "label": {
+          "en-us": "Show \"Shop the look\" button",
+          "de-de": "„Shop the Look“-Button anzeigen"
+        },
+        "required": true,
+        "type": "boolean",
+        "localizable": false,
+        "typeSpecificSettings": null,
+        "defaultValue": false,
+        "description": {
+          "en-us": "",
+          "de-de": ""
+        }
+      },
+      {
+        "code": "buttonAlignment",
+        "label": {
+          "en-us": "Button alignment",
+          "de-de": "Ausrichtung des Buttons"
+        },
+        "required": false,
+        "type": "select",
+        "localizable": false,
+        "typeSpecificSettings": {
+          "options": [
+            {
+              "value": "left",
+              "label": {
+                "en-us": "Left",
+                "de-de": "Links"
+              }
+            },
+            {
+              "value": "center",
+              "label": {
+                "en-us": "Centered",
+                "de-de": "Zentriert"
+              }
+            },
+            {
+              "value": "right",
+              "label": {
+                "en-us": "Right",
+                "de-de": "Rechts"
+              }
+            },
+            {
+              "value": "fullWidth",
+              "label": {
+                "en-us": "Full width",
+                "de-de": "Volle Breite"
+              }
+            }
+          ]
+        },
+        "defaultValue": "center",
+        "visibilityConditions": {
+          "showShopTheLook": true
+        }
+      },
+      {
+        "code": "sort",
+        "label": {
+          "en-us": "Sorting",
+          "de-de": "Sortierung"
+        },
+        "required": true,
+        "type": "select",
+        "localizable": false,
+        "typeSpecificSettings": {
+          "options": [
+            {
+              "value": "relevance",
+              "label": {
+                "en-us": "Relevance",
+                "de-de": "Relevanz"
+              }
+            },
+            {
+              "value": "priceDesc",
+              "label": {
+                "en-us": "Price high to low",
+                "de-de": "Preis hoch zu niedrig"
+              }
+            },
+            {
+              "value": "priceAsc",
+              "label": {
+                "en-us": "Price low to high",
+                "de-de": "Preis niedrig zu hoch"
+              }
+            }
+          ]
+        },
+        "defaultValue": "relevance",
+        "description": {
+          "en-us": "",
+          "de-de": ""
+        }
+      },
+      {
+        "code": "showName",
+        "label": {
+          "en-us": "Show product name",
+          "de-de": "Produktnamen anzeigen"
+        },
+        "required": true,
+        "type": "boolean",
+        "localizable": false,
+        "typeSpecificSettings": null,
+        "defaultValue": true,
+        "description": {
+          "en-us": "",
+          "de-de": ""
+        }
+      },
+      {
+        "code": "showPrice",
+        "label": {
+          "en-us": "Show price",
+          "de-de": "Preis anzeigen"
+        },
+        "required": true,
+        "type": "boolean",
+        "localizable": false,
+        "typeSpecificSettings": null,
+        "defaultValue": true,
+        "description": {
+          "en-us": "",
+          "de-de": ""
+        }
+      },
+      {
+        "code": "showRating",
+        "label": {
+          "en-us": "Show rating",
+          "de-de": "Bewertung anzeigen"
+        },
+        "required": true,
+        "type": "boolean",
+        "localizable": false,
+        "typeSpecificSettings": null,
+        "defaultValue": true,
+        "description": {
+          "en-us": "",
+          "de-de": ""
+        }
+      }
+    ]
+  },
+  {
     "id": "categoryListWidget",
     "name": {
       "en-us": "Category list",

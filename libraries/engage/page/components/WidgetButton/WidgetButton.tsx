@@ -19,7 +19,7 @@ export interface WidgetButtonProps {
   className?: string;
 }
 
-const JUSTIFY_CONTENT: Record<WidgetButtonAlignment, string> = {
+export const JUSTIFY_CONTENT: Record<WidgetButtonAlignment, string> = {
   left: 'flex-start',
   center: 'center',
   right: 'flex-end',

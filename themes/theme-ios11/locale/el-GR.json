@@ -872,6 +872,12 @@
       "minutes": "Λεπτά",
       "seconds": "Δευτ.",
       "remaining": "Απομένουν {days, plural, =0 {} one {# ημέρα, } other {# ημέρες, }}{hours, plural, one {# ώρα} other {# ώρες}}, {minutes, plural, one {# λεπτό} other {# λεπτά}} και {seconds, plural, one {# δευτερόλεπτο} other {# δευτερόλεπτα}}"
+    },
+    "lookbook": {
+      "shop_the_look": "Αγοράστε το look",
+      "shop_the_look_label": "Αγοράστε το look: {title}",
+      "play_video": "Αναπαραγωγή βίντεο",
+      "pause_video": "Παύση βίντεο"
     }
   },
   "registration": {

@@ -871,6 +871,12 @@
       "minutes": "Min.",
       "seconds": "Sek.",
       "remaining": "Pozostało: {days, plural, =0 {} one {# dzień, } few {# dni, } many {# dni, } other {# dnia, }}{hours, plural, one {# godzina} few {# godziny} many {# godzin} other {# godziny}}, {minutes, plural, one {# minuta} few {# minuty} many {# minut} other {# minuty}} i {seconds, plural, one {# sekunda} few {# sekundy} many {# sekund} other {# sekundy}}"
+    },
+    "lookbook": {
+      "shop_the_look": "Kup ten look",
+      "shop_the_look_label": "Kup ten look: {title}",
+      "play_video": "Odtwórz film",
+      "pause_video": "Wstrzymaj film"
     }
   },
   "registration": {

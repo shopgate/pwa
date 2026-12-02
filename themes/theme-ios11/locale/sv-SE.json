@@ -871,6 +871,12 @@
       "minutes": "Min.",
       "seconds": "Sek.",
       "remaining": "{days, plural, =0 {} one {# dag, } other {# dagar, }}{hours, plural, one {# timme} other {# timmar}}, {minutes, plural, one {# minut} other {# minuter}} och {seconds, plural, one {# sekund} other {# sekunder}} kvar"
+    },
+    "lookbook": {
+      "shop_the_look": "Shoppa looken",
+      "shop_the_look_label": "Shoppa looken: {title}",
+      "play_video": "Spela upp video",
+      "pause_video": "Pausa video"
     }
   },
   "registration": {

@@ -872,6 +872,12 @@
       "minutes": "Min.",
       "seconds": "Sek.",
       "remaining": "Aikaa jäljellä: {days, plural, =0 {} one {# päivä, } other {# päivää, }}{hours, plural, one {# tunti} other {# tuntia}}, {minutes, plural, one {# minuutti} other {# minuuttia}} ja {seconds, plural, one {# sekunti} other {# sekuntia}}"
+    },
+    "lookbook": {
+      "shop_the_look": "Osta asukokonaisuus",
+      "shop_the_look_label": "Osta asukokonaisuus: {title}",
+      "play_video": "Toista video",
+      "pause_video": "Keskeytä video"
     }
   },
   "registration": {

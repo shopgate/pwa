@@ -53,6 +53,9 @@
   "@shopgate/widgets/imageWithTextWidget": {
     "path": "@shopgate/engage/page/widgets/ImageWithText"
   },
+  "@shopgate/widgets/lookbookWidget": {
+    "path": "@shopgate/engage/page/widgets/Lookbook"
+  },
   "@shopgate/widgetsInternal/Placeholder": {
     "path": "@shopgate/engage/page/widgets/Placeholder"
   }

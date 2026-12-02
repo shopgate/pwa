@@ -872,6 +872,12 @@
       "minutes": "Min.",
       "seconds": "Sec.",
       "remaining": "Tempo rimanente: {days, plural, =0 {} one {# giorno, } other {# giorni, }}{hours, plural, one {# ora} other {# ore}}, {minutes, plural, one {# minuto} other {# minuti}} e {seconds, plural, one {# secondo} other {# secondi}}"
+    },
+    "lookbook": {
+      "shop_the_look": "Acquista il look",
+      "shop_the_look_label": "Acquista il look: {title}",
+      "play_video": "Riproduci video",
+      "pause_video": "Metti in pausa il video"
     }
   },
   "registration": {
