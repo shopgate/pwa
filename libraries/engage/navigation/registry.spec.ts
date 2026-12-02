@@ -111,7 +111,7 @@ describe('navigation action registry', () => {
       });
 
       expect(warn).toHaveBeenCalledTimes(2);
-      expect(warn).toHaveBeenCalledWith('registerNavigationAction: "@shopgate/warn/untyped" has no string tabBar.label, so its tab and its admin item show a fallback text');
+      expect(warn).toHaveBeenCalledWith('registerNavigationAction: "@shopgate/warn/untyped" has no string tabBar.label, so the app and the admin show a fallback text');
       expect(warn).toHaveBeenCalledWith(expect.stringContaining('"@shopgate/warn/untyped" has no string tabBar.icon'));
     });
 
@@ -147,11 +147,83 @@ describe('navigation action registry', () => {
       });
 
       expect(warn).toHaveBeenCalledTimes(1);
-      expect(warn).toHaveBeenCalledWith('registerNavigationAction: "@shopgate/warn/no-object" has a tabBar that is no plain object, so it is no tab bar item');
+      expect(warn).toHaveBeenCalledWith('registerNavigationAction: "@shopgate/warn/no-object" has tabBar details that are no plain object, so merchants can\'t add it there');
+    });
+
+    it('warns about header details without a string icon or any admin text', () => {
+      registerNavigationAction('@shopgate/warn/header', extension, {
+        appBar: {} as unknown as NavigationActionMeta['appBar'],
+      });
+
+      expect(warn).toHaveBeenCalledTimes(2);
+      expect(warn).toHaveBeenCalledWith('registerNavigationAction: "@shopgate/warn/header" has no string appBar.icon, so the app falls back to the icon of the action');
+      expect(warn).toHaveBeenCalledWith('registerNavigationAction: "@shopgate/warn/header" has neither appBar.label nor appBar.adminLabel[\'en-us\'], so the admin shows the action name');
+    });
+
+    it('warns about a header label that is set but no string', () => {
+      registerNavigationAction('@shopgate/warn/header-label', extension, {
+        appBar: {
+          label: 1,
+          icon: '',
+          adminLabel: { 'en-us': 'Label' },
+        } as unknown as NavigationActionMeta['appBar'],
+      });
+
+      expect(warn).toHaveBeenCalledTimes(1);
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining('"@shopgate/warn/header-label" has no string appBar.label'));
+    });
+
+    it.each([
+      ['an empty label and no admin labels', { label: ' ' }],
+      ['admin labels without en-us', { adminLabel: { 'de-de': 'Prämien' } }],
+      ['an empty en-us admin label', { adminLabel: { 'en-us': '' } }],
+    ])('warns about header details with %s', (_, details) => {
+      registerNavigationAction('@shopgate/warn/header-text', extension, {
+        appBar: {
+          icon: '',
+          ...details,
+        },
+      });
+
+      expect(warn).toHaveBeenCalledTimes(1);
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining('has neither appBar.label nor appBar.adminLabel'));
+    });
+
+    it.each([
+      ['a label', { label: 'rewards.label' }],
+      ['an en-us admin label', { adminLabel: { 'en-us': 'Rewards' } }],
+      ['an en-US admin label', { adminLabel: { 'en-US': 'Rewards' } }],
+    ])('does not warn about header details with %s', (_, details) => {
+      registerNavigationAction('@shopgate/warn/header-valid', extension, {
+        appBar: {
+          icon: '',
+          ...details,
+        },
+      });
+
+      expect(warn).not.toHaveBeenCalled();
+    });
+
+    it.each(NON_PLAIN_TAB_DETAILS)('warns once about header details that are %s', (_, appBar) => {
+      registerNavigationAction('@shopgate/warn/header-object', extension, {
+        appBar: appBar as unknown as NavigationActionMeta['appBar'],
+      });
+
+      expect(warn).toHaveBeenCalledTimes(1);
+      expect(warn).toHaveBeenCalledWith('registerNavigationAction: "@shopgate/warn/header-object" has appBar details that are no plain object, so merchants can\'t add it there');
     });
   });
 
   describe('isExtensionActionFor', () => {
+    it('accepts an action for each placement it was registered with, independently', () => {
+      registerNavigationAction('@shopgate/placement/header', extension, {
+        appBar: { icon: '' },
+      });
+
+      expect(isExtensionActionFor('@shopgate/placement/header', 'appBar')).toBe(true);
+      expect(isExtensionActionFor('@shopgate/placement/header', 'tabBar')).toBe(false);
+    });
+
     it('accepts an extension action registered with tab details', () => {
       registerNavigationAction('@shopgate/tab/item', extension, {
         tabBar: {
@@ -293,6 +365,63 @@ describe('navigation action registry', () => {
       }));
     });
 
+    it('lists header actions in their own section, without default items', () => {
+      const adminLabel = {
+        'en-us': 'Rewards',
+        'de-de': 'Prämien',
+      };
+      registerNavigationAction('@shopgate/header/rewards', extension, {
+        appBar: {
+          icon: 'gift',
+          adminLabel,
+        },
+      });
+      registerNavigationAction('@shopgate/header/tab-only', extension, {
+        tabBar: {
+          label: 'Tab only',
+          icon: '',
+        },
+      });
+      registerNavigationAction('@shopgate/header/both', extension, {
+        appBar: {
+          label: 'both.header',
+          icon: 'star',
+        },
+        tabBar: {
+          label: 'both.tab',
+          icon: 'tab-star',
+        },
+      });
+
+      const { appBar, tabBar } = getNavigationCatalog();
+
+      expect(appBar).not.toHaveProperty('defaultItems');
+      expect(appBar.extensionItems).toEqual(expect.arrayContaining([
+        {
+          action: '@shopgate/header/rewards',
+          label: 'Prämien',
+          icon: 'gift',
+          adminLabel,
+        },
+        {
+          action: '@shopgate/header/both',
+          label: 'translated both.header',
+          icon: 'star',
+        },
+      ]));
+      expect(appBar.extensionItems).not.toContainEqual(expect.objectContaining({
+        action: '@shopgate/header/tab-only',
+      }));
+      expect(tabBar.extensionItems).toContainEqual({
+        action: '@shopgate/header/both',
+        label: 'translated both.tab',
+        icon: 'tab-star',
+      });
+      expect(tabBar.extensionItems).not.toContainEqual(expect.objectContaining({
+        action: '@shopgate/header/rewards',
+      }));
+    });
+
     it('never lists a core action, even when an extension replaces it', () => {
       registerNavigationAction('cart', extension, {
         tabBar: {
@@ -301,8 +430,14 @@ describe('navigation action registry', () => {
         },
       });
 
-      expect(getNavigationCatalog().tabBar.extensionItems)
-        .not.toContainEqual(expect.objectContaining({ action: 'cart' }));
+      registerNavigationAction('favorites', extension, {
+        appBar: { icon: 'heart' },
+      });
+      const { appBar, tabBar } = getNavigationCatalog();
+
+      expect(tabBar.extensionItems).not.toContainEqual(expect.objectContaining({ action: 'cart' }));
+      expect(appBar.extensionItems)
+        .not.toContainEqual(expect.objectContaining({ action: 'favorites' }));
     });
 
     it('reports an empty icon when the tab details have no string icon', () => {

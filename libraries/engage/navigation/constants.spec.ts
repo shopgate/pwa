@@ -1,4 +1,4 @@
-import { DEFAULT_TAB_BAR_ITEMS } from './constants';
+import { DEFAULT_TAB_BAR_ITEMS, NAVIGATION_PLACEMENTS } from './constants';
 
 describe('DEFAULT_TAB_BAR_ITEMS', () => {
   it('is frozen', () => {
@@ -9,5 +9,12 @@ describe('DEFAULT_TAB_BAR_ITEMS', () => {
     DEFAULT_TAB_BAR_ITEMS.forEach((item) => {
       expect(Object.isFrozen(item)).toBe(true);
     });
+  });
+});
+
+describe('NAVIGATION_PLACEMENTS', () => {
+  it('lists the tab bar and the header buttons and is frozen', () => {
+    expect(NAVIGATION_PLACEMENTS).toEqual(['tabBar', 'appBar']);
+    expect(Object.isFrozen(NAVIGATION_PLACEMENTS)).toBe(true);
   });
 });

@@ -407,6 +407,14 @@ describe('engage > admin-preview > FrontendSettingsPreviewBridge', () => {
             icon: '',
           }],
         },
+        appBar: {
+          extensionItems: [{
+            action: '@shopgate/loyalty/rewards',
+            label: 'Rewards',
+            icon: 'gift',
+            adminLabel: { 'en-us': 'Rewards' },
+          }],
+        },
       };
       mockedGetNavigationCatalog.mockReturnValue(catalog);
       render(<FrontendSettingsPreviewBridge />);

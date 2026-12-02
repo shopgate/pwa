@@ -145,6 +145,37 @@ describe('getExtensionButtonLabel', () => {
     })).toBe('@shopgate/test/card');
   });
 
+  it('takes the label of a later placement while the earlier one has no text', () => {
+    expect(getExtensionButtonLabel('@shopgate/test/card', '', {
+      label: ' ',
+      adminLabel: { 'fr-fr': 'Carte client' },
+    }, { label: 'card.tab' })).toBe('translated card.tab');
+  });
+
+  it('prefers the admin label of an earlier placement to the label of a later one', () => {
+    expect(getExtensionButtonLabel('@shopgate/test/card', '', { adminLabel: ADMIN_LABEL }, {
+      label: 'card.tab',
+    })).toBe('Kundenkarte');
+  });
+
+  it('takes the admin label of a later placement while the earlier one has no fitting one', () => {
+    expect(getExtensionButtonLabel('@shopgate/test/card', '', {
+      label: '',
+      adminLabel: { 'fr-fr': 'Carte client' },
+    }, { adminLabel: ADMIN_LABEL })).toBe('Kundenkarte');
+  });
+
+  it('prefers the admin label of the earlier placement', () => {
+    expect(getExtensionButtonLabel('@shopgate/test/card', '', {
+      adminLabel: { 'en-us': 'Rewards' },
+    }, { adminLabel: ADMIN_LABEL })).toBe('Rewards');
+  });
+
+  it('skips missing placement details', () => {
+    expect(getExtensionButtonLabel('@shopgate/test/card', '', undefined, { label: 'card.tab' }))
+      .toBe('translated card.tab');
+  });
+
   it('falls back to the name of the action without tab details', () => {
     expect(getExtensionButtonLabel('@shopgate/test/card', '')).toBe('@shopgate/test/card');
   });

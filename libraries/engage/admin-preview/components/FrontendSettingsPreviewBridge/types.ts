@@ -63,14 +63,14 @@ export type FrontendSettingsPreviewBridgeMessage =
   }
   | {
     /**
-     * Inbound. Asks for the tab bar defaults and extension items, answered with `navigationCatalog`.
+     * Inbound. Asks for the navigation catalog, answered with `navigationCatalog`.
      */
     type: 'requestNavigationCatalog';
     payload?: never;
   }
   | {
     /**
-     * Outbound. The default tab bar items and the extension items a merchant can add.
+     * Outbound. Per placement the extension items a merchant can add, and the default tab bar items.
      */
     type: 'navigationCatalog';
     payload: NavigationCatalog;
