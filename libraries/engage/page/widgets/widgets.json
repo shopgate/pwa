@@ -50,6 +50,9 @@
   "@shopgate/widgets/productTabsWidget": {
     "path": "@shopgate/engage/page/widgets/ProductTabs"
   },
+  "@shopgate/widgets/imageWithTextWidget": {
+    "path": "@shopgate/engage/page/widgets/ImageWithText"
+  },
   "@shopgate/widgetsInternal/Placeholder": {
     "path": "@shopgate/engage/page/widgets/Placeholder"
   }
