@@ -5,7 +5,7 @@ import { makeStyles, useTheme } from '@shopgate/engage/styles';
 import connect from './connector';
 
 /**
- * Styles a heading of the widget content with the merchant's font and weight for that heading level.
+ * Styles a heading of the widget content with the merchant's font and weight for its level.
  * @param {Object} theme The theme.
  * @param {string} variant The heading level, e.g. `h3`.
  * @returns {Object} The styles.

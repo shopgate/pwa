@@ -1,12 +1,12 @@
 import SurroundPortals from '@shopgate/pwa-common/components/SurroundPortals';
 import showReturnPolicy from '@shopgate/pwa-common-commerce/market/helpers/showReturnPolicy';
-import { hasNewServices, appSupportsCookieConsent } from '@shopgate/engage/core/helpers';
+import { hasNewServices } from '@shopgate/engage/core/helpers';
+import { isPrivacySettingsEntryVisible } from '@shopgate/engage/tracking/helpers';
 import {
   NAV_MENU_STORE_INFORMATION,
   NAV_MENU_STORE_INFORMATION_MORE,
   NAV_MENU_STORE_INFORMATION_ABOUT,
 } from '@shopgate/engage/core';
-import appConfig from '@shopgate/pwa-common/helpers/config';
 import Section from './Section';
 import ShippingButton from './buttons/ShippingButton';
 import PaymentButton from './buttons/PaymentButton';
@@ -17,9 +17,6 @@ import PrivacySettingsButton from './buttons/PrivacySettingsButton';
 import ReturnsButton from './buttons/ReturnsButton';
 import ImprintButton from './buttons/ImprintButton';
 import portalProps from '../portalProps';
-
-const { cookieConsent: { isCookieConsentActivated = false } = {} } =
-  appConfig as { cookieConsent?: { isCookieConsentActivated?: boolean } };
 
 /**
  * Renders the store information sections of the navigation drawer.
@@ -43,7 +40,7 @@ const StoreInfo = () => (
           <>
             <TermsButton />
             <PrivacyButton />
-            {appSupportsCookieConsent() && isCookieConsentActivated && <PrivacySettingsButton />}
+            {isPrivacySettingsEntryVisible() && <PrivacySettingsButton />}
             {showReturnPolicy && <ReturnsButton />}
             <ImprintButton />
           </>
