@@ -1,4 +1,6 @@
 import get from 'lodash/get';
+import set from 'lodash/set';
+import cloneDeep from 'lodash/cloneDeep';
 import {
   getTranslator,
   getPriceFormatter,
@@ -6,7 +8,9 @@ import {
   getTimeFormatter,
   getNumberFormatter,
 } from '@shopgate/pwa-common/helpers/i18n';
+import { clearMessageCache } from '@shopgate/pwa-common/helpers/i18n/messageCache';
 import { logger } from '@shopgate/pwa-core/helpers';
+import { isProtectedTextKey, isValidTextOverride } from '@shopgate/engage/i18n/helpers/validation';
 
 /**
  * @typedef {Object} I18nHelpers
@@ -21,6 +25,9 @@ import { logger } from '@shopgate/pwa-core/helpers';
  * @property {Function} getPath - Get locale data by path
  * @property {Function} has - Check whether a translation key resolves to a value
  * @property {Function} getLang - Get locale lang code, eg de-DE
+ * @property {Function} setOverrides - Replaces the text overrides, returns the rejected keys
+ * @property {Function} subscribe - Registers a listener for new overrides, returns the unsubscribe
+ * @property {number} revision - Increases with every setOverrides call
  */
 
 /**
@@ -29,6 +36,7 @@ import { logger } from '@shopgate/pwa-core/helpers';
  */
 const I18n = () => {
   let didInit = false;
+  const listeners = new Set();
   /**
    * Function that throws when called. Used in a default instance of i18n to notify developer
    * when the module is used without initialization.
@@ -44,6 +52,7 @@ const I18n = () => {
       }
       didInit = true;
 
+      this.baseLocales = locales;
       this.text = getTranslator(locales, lang);
       this.textWithDefault = (key, defaultText) => {
         const text = this.text(key);
@@ -60,6 +69,49 @@ const I18n = () => {
       // If component decides to act accordingly this information should be exposed.
       this.ready = true;
     },
+    /**
+     * Replaces the overrides of the built-in texts. Every call starts from the built-in texts, so
+     * a key that is left out shows its default again.
+     * @param {Object<string, string>} overrides Texts by key, e.g. { 'cart.title': 'Basket' }.
+     * @returns {string[]} The keys that were rejected and keep their default.
+     */
+    setOverrides(overrides = {}) {
+      const locales = cloneDeep(this.baseLocales);
+      const invalidKeys = [];
+
+      Object.entries(overrides).forEach(([key, text]) => {
+        if (
+          isProtectedTextKey(key)
+          || !isValidTextOverride(key, text, get(this.baseLocales, key))
+        ) {
+          invalidKeys.push(key);
+          return;
+        }
+
+        set(locales, key, text);
+      });
+
+      clearMessageCache();
+      this.text = getTranslator(locales, this.getLang());
+      this.getPath = path => get(locales, path);
+      this.revision += 1;
+      Array.from(listeners).forEach(listener => listener());
+
+      return invalidKeys;
+    },
+    /**
+     * Registers a listener that is called after every setOverrides call.
+     * @param {Function} listener The listener.
+     * @returns {Function} Removes the listener again.
+     */
+    subscribe(listener) {
+      listeners.add(listener);
+
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+    revision: 0,
     text: notReadyCb,
     textWithDefault: notReadyCb,
     price: notReadyCb,

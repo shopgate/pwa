@@ -11,6 +11,7 @@ import { Footer } from '@shopgate/engage/components';
 import { LiveMessenger } from '@shopgate/engage/a11y';
 import { applyScrollContainer, hasWebBridge } from '@shopgate/engage/core/helpers';
 import { isAdminPreviewActive } from '@shopgate/engage/admin-preview/helpers';
+import AppTextsRemount from '@shopgate/engage/admin-preview/components/AppTextsRemount';
 import TabBar from 'Components/TabBar';
 import SearchOverlay from '../Search/SearchOverlay';
 import CategoryDrawer from '../CategoryDrawer';
@@ -86,7 +87,9 @@ const Viewport = (props) => {
         {props.children}
       </section>
       <Footer>
-        <TabBar />
+        <AppTextsRemount>
+          <TabBar />
+        </AppTextsRemount>
       </Footer>
       <SearchOverlay />
       <CategoryDrawer />

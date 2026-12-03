@@ -1,11 +1,11 @@
 const chalk = require('chalk');
 const fs = require('fs');
+const { findThemeFile } = require('./themeFile.cjs');
 const logger = require('./logger');
 const i18n = require('./i18n');
 const convertLanguageToISO = require('./convertLanguageToISO');
 
 const t = i18n(__filename);
-const DEFAULT_LANGUAGE = 'en-US';
 
 /**
  * Find all language files of a single theme.
@@ -41,28 +41,8 @@ function findThemeLanguages(themePath) {
  * @return {string}
  */
 module.exports = function getThemeLanguage(themePath, locale) {
-  const availableLanguages = findThemeLanguages(themePath);
-  let language;
-
   const needle = convertLanguageToISO(locale);
-  // Decode the language from the locale string.
-  const [localeLang] = needle.split('-');
-  // Get the first language from the list which matches the language section of the locale.
-  const languageMatch = availableLanguages.find(entry => entry.startsWith(localeLang));
-
-  if (availableLanguages.includes(needle)) {
-    // An exact match was found.
-    language = needle;
-  } else if (languageMatch) {
-    // An equal language to the desired locale was found.
-    language = languageMatch;
-  } else if (availableLanguages.includes(DEFAULT_LANGUAGE)) {
-    // Nothing was found, so the default language will be used.
-    language = DEFAULT_LANGUAGE;
-  } else {
-    // Add the first language if the previous checks where not successful.
-    [language] = availableLanguages;
-  }
+  const { file: language } = findThemeFile(needle, findThemeLanguages(themePath));
 
   logger.log(`  ${t('THEME_LANGUAGE_SET_TO', {
     fileLocale: chalk.bold.green(language),

@@ -1,8 +1,12 @@
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { useSelector } from 'react-redux';
 import useLocalStorage from '@shopgate/engage/core/hooks/useLocalStorage';
 import { logger } from '@shopgate/engage/core/helpers';
-import { isFrontendSettingsAdminPreviewActive } from '@shopgate/engage/admin-preview/helpers';
+import {
+  isAppTextsAdminPreviewActive,
+  isFrontendSettingsAdminPreviewActive,
+  isPageAdminPreviewActive,
+} from '@shopgate/engage/admin-preview/helpers';
 import { getCanSelectColorScheme } from '@shopgate/engage/settings/selectors/appSettings';
 import { getIsColorSchemeSelectionEnabled } from '@shopgate/engage/development/selectors';
 import ThemeProvider from './ThemeProvider';
@@ -65,11 +69,18 @@ jest.mock('@shopgate/engage/styles', () => ({
 
 jest.mock('@shopgate/engage/admin-preview/helpers', () => ({
   isFrontendSettingsAdminPreviewActive: jest.fn(() => false),
+  isAppTextsAdminPreviewActive: jest.fn(() => false),
+  isPageAdminPreviewActive: jest.fn(() => false),
 }));
 
 jest.mock('@shopgate/engage/admin-preview/components/FrontendSettingsPreviewBridge', () => ({
   __esModule: true,
-  default: () => null,
+  default: () => <div data-testid="frontend-settings-bridge" />,
+}));
+
+jest.mock('@shopgate/engage/admin-preview/components/AppTextsPreviewBridge', () => ({
+  __esModule: true,
+  default: () => <div data-testid="app-texts-bridge" />,
 }));
 
 jest.mock('./ActiveBreakpointProvider', () => ({
@@ -156,6 +167,42 @@ describe('engage > styles > theme > providers > ThemeProvider', () => {
     jest.clearAllMocks();
     // clearAllMocks keeps return values, so the preview flag is restored for every test.
     (isFrontendSettingsAdminPreviewActive as jest.Mock).mockReturnValue(false);
+    (isAppTextsAdminPreviewActive as jest.Mock).mockReturnValue(false);
+    (isPageAdminPreviewActive as jest.Mock).mockReturnValue(false);
+  });
+
+  describe('admin preview bridges', () => {
+    it('should mount the app texts bridge within the texts preview', async () => {
+      (isAppTextsAdminPreviewActive as jest.Mock).mockReturnValue(true);
+
+      renderProvider(null);
+
+      expect(await screen.findAllByTestId('app-texts-bridge')).toHaveLength(1);
+    });
+
+    it('should mount the app texts bridge once within the page preview', async () => {
+      (isPageAdminPreviewActive as jest.Mock).mockReturnValue(true);
+
+      renderProvider(null);
+
+      expect(await screen.findAllByTestId('app-texts-bridge')).toHaveLength(1);
+    });
+
+    it('should mount only the frontend settings bridge within the frontend settings preview', async () => {
+      (isFrontendSettingsAdminPreviewActive as jest.Mock).mockReturnValue(true);
+
+      renderProvider(null);
+
+      expect(await screen.findByTestId('frontend-settings-bridge')).toBeTruthy();
+      expect(screen.queryByTestId('app-texts-bridge')).toBeNull();
+    });
+
+    it('should mount no bridge outside the previews', () => {
+      renderProvider(null);
+
+      expect(screen.queryByTestId('app-texts-bridge')).toBeNull();
+      expect(screen.queryByTestId('frontend-settings-bridge')).toBeNull();
+    });
   });
 
   describe('applying the color scheme', () => {

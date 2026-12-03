@@ -1,12 +1,15 @@
 import {
   detectAdminPreview,
+  detectAppTextsAdminPreview,
   detectFrontendSettingsAdminPreview,
   detectPageAdminPreview,
 } from './_internal/detection';
 import { matchesAllowedOrigin, readReferrerOrigin } from './_internal/origins';
 
+export { applyAppTexts, createAppTextsPreviewReadyMessage } from './appTexts';
+
 /**
- * Checks if the app is currently in admin preview mode (pages or frontend settings).
+ * Checks if the app is currently in admin preview mode (pages, frontend settings or texts).
  * @returns True if the app is in admin preview mode, false otherwise.
  */
 export const isAdminPreviewActive = (): boolean =>
@@ -25,6 +28,13 @@ export const isPageAdminPreviewActive = (): boolean =>
  */
 export const isFrontendSettingsAdminPreviewActive = (): boolean =>
   detectFrontendSettingsAdminPreview();
+
+/**
+ * Checks if the app is currently in texts admin preview mode, the preview of the Texts page.
+ * @returns True if the app is in texts admin preview mode, false otherwise.
+ */
+export const isAppTextsAdminPreviewActive = (): boolean =>
+  detectAppTextsAdminPreview();
 
 /**
  * Checks if navigation is blocked. Page admin preview renders a single page in an iframe, so

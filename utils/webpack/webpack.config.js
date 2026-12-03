@@ -230,6 +230,7 @@ const config = {
         swDest: 'sw.js',
         clientsClaim: true,
         skipWaiting: true,
+        exclude: [/\.map$/, /^manifest.*\.js$/, /^locale-/],
       }),
       // Extract CSS into separate minified files on production builds
       new MiniCssExtractPlugin({

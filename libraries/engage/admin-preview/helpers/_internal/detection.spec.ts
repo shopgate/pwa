@@ -97,6 +97,33 @@ describe('admin-preview detection', () => {
     });
   });
 
+  describe('detectAppTextsAdminPreview', () => {
+    it('detects preview mode from the query param', () => {
+      mockLocation({ search: '?appTextsPreview=true' });
+
+      expect(loadDetection().detectAppTextsAdminPreview()).toBe(true);
+    });
+
+    it('returns false without the query param', () => {
+      mockLocation({ search: '?frontendSettingsPreview=true' });
+
+      expect(loadDetection().detectAppTextsAdminPreview()).toBe(false);
+    });
+
+    it('stays true once the app navigated away from the url carrying the param', () => {
+      mockLocation({ search: '?appTextsPreview=true' });
+      const detection = loadDetection();
+      expect(detection.detectAppTextsAdminPreview()).toBe(true);
+
+      mockLocation({
+        pathname: '/category/123',
+        search: '',
+      });
+
+      expect(detection.detectAppTextsAdminPreview()).toBe(true);
+    });
+  });
+
   describe('detectPageAdminPreview', () => {
     it('detects preview mode from the pathname', () => {
       mockLocation({ pathname: '/shopgate-internal-page-preview/123' });
@@ -162,6 +189,12 @@ describe('admin-preview detection', () => {
       expect(loadDetection().detectAdminPreview()).toBe(true);
     });
 
+    it('returns true in texts preview mode', () => {
+      mockLocation({ search: '?appTextsPreview=true' });
+
+      expect(loadDetection().detectAdminPreview()).toBe(true);
+    });
+
     it('returns false outside of preview mode', () => {
       mockLocation({
         pathname: '/',
@@ -181,6 +214,7 @@ describe('admin-preview detection', () => {
       expect(info.detected).toEqual({
         page: false,
         frontendSettings: true,
+        appTexts: false,
         any: true,
       });
       expect(info.search).toBe('?frontendSettingsPreview=true');

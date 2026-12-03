@@ -18,7 +18,10 @@ import { getTypographyFontCssUrls } from '@shopgate/engage/settings/selectors/ap
 import type { AppSettingsState } from '@shopgate/engage/settings/types/appSettings';
 // Imported via its module path rather than the admin-preview helpers barrel, which ThemeProvider
 // and loadThemeCss already import - this module reaches into the settings action creators.
-import { awaitInitialFrontendSettings } from '@shopgate/engage/admin-preview/initialization/awaitInitialFrontendSettings';
+import {
+  awaitInitialAppTexts,
+  awaitInitialFrontendSettings,
+} from '@shopgate/engage/admin-preview/initialization';
 import { initializeIcons } from '@shopgate/engage/icons/initialization';
 import { fetchSettings } from './fetchSettings';
 
@@ -130,6 +133,8 @@ export const initialize = async (
   // jsonp settings carried, so they are synced again before anything renders. Outside the preview
   // the urls are unchanged, and loadFontCss leaves the existing tags alone and resolves at once.
   await loadFontCss(getTypographyFontCssUrls(store.getState() as AppSettingsState));
+
+  await awaitInitialAppTexts();
 
   // Execute all registered handlers from the AppInitialization collection
   await appInitialization.initialize({

@@ -1,6 +1,7 @@
 import { withScope, captureMessage } from '@sentry/browser';
 import { receiveAppSettings } from '@shopgate/engage/settings/action-creators/appSettings';
 import {
+  applyAppTexts,
   getReferrerOrigin,
   isAllowedOrigin,
   isFrontendSettingsAdminPreviewActive,
@@ -87,6 +88,10 @@ export const awaitInitialFrontendSettings = (store: PreviewStore): Promise<void>
 
       if (data.payload?.appSettings) {
         store.dispatch(receiveAppSettings(data.payload.appSettings));
+      }
+
+      if (data.payload?.texts) {
+        window.parent.postMessage(applyAppTexts(data.payload.texts), event.origin);
       }
 
       setInitialFrontendSettings(styling, customCss);

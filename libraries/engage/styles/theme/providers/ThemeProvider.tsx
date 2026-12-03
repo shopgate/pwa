@@ -5,7 +5,11 @@ import { useSelector } from 'react-redux';
 import useLocalStorage from '@shopgate/engage/core/hooks/useLocalStorage';
 import { logger } from '@shopgate/engage/core/helpers';
 import { GlobalStyles } from '@shopgate/engage/styles';
-import { isFrontendSettingsAdminPreviewActive } from '@shopgate/engage/admin-preview/helpers';
+import {
+  isAppTextsAdminPreviewActive,
+  isFrontendSettingsAdminPreviewActive,
+  isPageAdminPreviewActive,
+} from '@shopgate/engage/admin-preview/helpers';
 // Imported via its module path rather than a settings barrel, to keep this module out of an import
 // cycle - the settings types reach back into the "styles/theme" barrel, which exports this file.
 import { getCanSelectColorScheme, getDefaultColorSchemeMode } from '@shopgate/engage/settings/selectors/appSettings';
@@ -23,6 +27,10 @@ export { ThemeContext } from './ThemeContext';
 
 const FrontendSettingsPreviewBridge = lazy(
   () => import('@shopgate/engage/admin-preview/components/FrontendSettingsPreviewBridge')
+);
+
+const AppTextsPreviewBridge = lazy(
+  () => import('@shopgate/engage/admin-preview/components/AppTextsPreviewBridge')
 );
 
 /**
@@ -139,6 +147,11 @@ const ThemeProvider = ({
       {isFrontendSettingsAdminPreviewActive() && (
         <Suspense fallback={null}>
           <FrontendSettingsPreviewBridge />
+        </Suspense>
+      )}
+      {(isAppTextsAdminPreviewActive() || isPageAdminPreviewActive()) && (
+        <Suspense fallback={null}>
+          <AppTextsPreviewBridge />
         </Suspense>
       )}
       <ThemeContext.Provider value={theme}>

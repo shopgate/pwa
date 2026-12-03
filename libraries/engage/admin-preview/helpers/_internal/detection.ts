@@ -1,12 +1,14 @@
 /**
  * Internal to the admin-preview package - do not import this module from anywhere else. Consume
- * the isAdminPreviewActive / isPageAdminPreviewActive / isFrontendSettingsAdminPreviewActive
- * helpers from @shopgate/engage/admin-preview/helpers instead.
+ * the isAdminPreviewActive / isPageAdminPreviewActive / isFrontendSettingsAdminPreviewActive /
+ * isAppTextsAdminPreviewActive helpers from @shopgate/engage/admin-preview/helpers instead.
  */
 
 import { PAGE_PREVIEW_PATTERN } from '../../constants';
 
 export const FRONTEND_SETTINGS_PREVIEW_PARAM = 'frontendSettingsPreview=true';
+
+export const APP_TEXTS_PREVIEW_PARAM = 'appTextsPreview=true';
 
 /**
  * The url as it was when this module was first evaluated. Captured here because detection can run
@@ -27,6 +29,8 @@ const INITIAL_HREF = window.location.href;
 let pageAdminPreviewLatched = false;
 
 let frontendSettingsAdminPreviewLatched = false;
+
+let appTextsAdminPreviewLatched = false;
 
 /**
  * Detects whether the app is in page admin preview mode. Once detected, the result is latched for
@@ -63,11 +67,26 @@ export const detectFrontendSettingsAdminPreview = (): boolean => {
 };
 
 /**
- * Detects whether the app is in admin preview mode (pages or frontend settings).
+ * Detects whether the app is in the texts admin preview mode. Latched like the frontend settings
+ * preview, since the merchant can browse the app to find a text.
+ * @returns True if the app is in texts admin preview mode, false otherwise.
+ */
+export const detectAppTextsAdminPreview = (): boolean => {
+  if (appTextsAdminPreviewLatched) {
+    return true;
+  }
+
+  appTextsAdminPreviewLatched = window.location.search.includes(APP_TEXTS_PREVIEW_PARAM);
+
+  return appTextsAdminPreviewLatched;
+};
+
+/**
+ * Detects whether the app is in admin preview mode (pages, frontend settings or texts).
  * @returns True if the app is in admin preview mode, false otherwise.
  */
 export const detectAdminPreview = (): boolean =>
-  detectPageAdminPreview() || detectFrontendSettingsAdminPreview();
+  detectPageAdminPreview() || detectFrontendSettingsAdminPreview() || detectAppTextsAdminPreview();
 
 /**
  * Returns the current detection state. Exposed on window as SGAdminPreviewDebug so the values can
@@ -90,10 +109,12 @@ export const getAdminPreviewDebugInfo = () => ({
   latched: {
     page: pageAdminPreviewLatched,
     frontendSettings: frontendSettingsAdminPreviewLatched,
+    appTexts: appTextsAdminPreviewLatched,
   },
   detected: {
     page: detectPageAdminPreview(),
     frontendSettings: detectFrontendSettingsAdminPreview(),
+    appTexts: detectAppTextsAdminPreview(),
     any: detectAdminPreview(),
   },
 });
