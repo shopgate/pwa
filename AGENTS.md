@@ -21,7 +21,7 @@ behavior here drifts from the code, update this document in the same PR.
 ## Project Overview
 
 Shopgate's ENGAGE PWA — an npm-workspaces monorepo holding the shared
-`@shopgate/*` libraries and the app theme (`theme-ios11`) that powers Shopgate's
+`@shopgate/*` libraries and the app theme (`theme-nova`) that powers Shopgate's
 mobile-commerce apps. Libraries are published to npm; the theme and most
 extensions are consumed, not published from here.
 
@@ -40,7 +40,7 @@ and went with that theme.
 - **Human-readable CSS classes:** components also emit stable, unhashed classes alongside the generated
   ones — see below. Do not remove or rename them.
 - **Monorepo:** npm workspaces (npm ≥ 11, Node ≥ 24, `.nvmrc`), lockfile `package-lock.json`. Dependency install scripts need an entry in `allowScripts` in the root `package.json` (`npm approve-scripts <pkg>` / `npm deny-scripts <pkg>`).
-- **Build:** Babel 7 (canonical config is `themes/theme-ios11/babel.config.js`; root `babel.config.js` just extends it), Webpack 5 via `@shopgate/webpack`. Actual dev/build entry is the external **`sgconnect`** (Shopgate Connect) CLI, not a direct webpack script.
+- **Build:** Babel 7 (canonical config is `themes/theme-nova/babel.config.js`; root `babel.config.js` just extends it), Webpack 5 via `@shopgate/webpack`. Actual dev/build entry is the external **`sgconnect`** (Shopgate Connect) CLI, not a direct webpack script.
 - **Test:** Jest 29 + jsdom, enzyme 3 (`enzyme-adapter-react-17`) and `@testing-library/react` 12 both present.
 - **Targets:** `.browserslistrc` — iOS ≥ 13.4, Chrome ≥ 80.
 
@@ -59,8 +59,8 @@ Requires the external `sgconnect` CLI (not installed by `npm install`).
 - **Workspaces are only:** `libraries/*`, `themes/*`, `utils/*`, and the single extension `extensions/@shopgate-theme-config/frontend` (`package.json` `workspaces`). Everything else under `extensions/`, plus `pipelines/`, `trustedPipelines/`, `scripts/`, is **not** a workspace.
 - **Folder name ≠ package name** in `libraries/*`: e.g. `libraries/engage` → `@shopgate/engage`, `common` → `@shopgate/pwa-common`, `core` → `@shopgate/pwa-core`, `commerce` → `@shopgate/pwa-common-commerce`, `webcheckout` → `@shopgate/pwa-webcheckout-shopify`.
 - **`libraries/engage`** is the umbrella library themes consume. It has **no `main`/`exports`** — imports like `@shopgate/engage/core` resolve to `libraries/engage/core/index.js` (directory-as-subpath, via workspace symlinks in `node_modules/@shopgate/`). API lives in per-domain `index.js` or `index.ts` barrels (`cart/`, `product/`, `checkout/`, `styles/`, …).
-- **App entry point:** `themes/theme-ios11/index.jsx` — imports `initialize` from `@shopgate/engage/core`, builds the store from `pages/reducers` + `pages/subscribers`, renders `<Pages/>` into `#root`.
-- **The theme is a git subtree** (`theme-ios11`, repository in `repos.json`); the code lives here and the release pushes it to the theme repository.
+- **App entry point:** `themes/theme-nova/index.jsx` — imports `initialize` from `@shopgate/engage/core`, builds the store from `pages/reducers` + `pages/subscribers`, renders `<Pages/>` into `#root`.
+- **The theme is a git subtree** (`theme-nova`, repository in `repos.json`); the code lives here and the release pushes it to the theme repository. Its platform ID stays `@shopgate/theme-ios11` (`id` in `extension-config.json`): app configs, CDN paths and the local storage keys of shoppers depend on it, so don't rename it.
 - **`utils/*`** are tooling packages: `unit-tests` → `@shopgate/pwa-unit-test` (root `jest.config.js` extends it), `webpack`, `eslint-config`.
 - **`pipelines/` / `trustedPipelines/`** are backend pipeline JSON definitions, not JS.
 - **Naming conventions:** tests `*.spec.js(x)` colocated; `index.js` barrels, or `index.ts` once converted; colocated `*.types.js`, or `*.types.ts` for new and converted ones. Existing redux wiring lives in `connector.js` (not `connect.js`) — these are legacy; do not add new `connector.js` files (see Editing Guidelines).
@@ -185,7 +185,7 @@ release pushes to) and develop extensions in `extensions/*/frontend`.
   off otherwise. The theme reports every file it reaches, an extension only its own files, so an
   error in a library shows up once. It runs the binary and parses its plain output instead of
   using `fork-ts-checker-webpack-plugin`, because TypeScript 7 has no JavaScript API anymore.
-  `theme-ios11` extends `tsconfig.extension.json` as well, since `engage/tsconfig.json` isn't
+  `theme-nova` extends `tsconfig.extension.json` as well, since `engage/tsconfig.json` isn't
   published. A watcher that stops is reported with its last output. Each watcher runs through
   `lib/typeCheckWatcher.js`, which ends the compiler's process group when the dev server goes away;
   TypeScript 7 otherwise leaves its native compiler running on Node below 22.15.
@@ -307,7 +307,7 @@ Do not copy Knowledge Base content into this file. Keep AGENTS.md focused on thi
 ## Editing Guidelines for AI Agents
 
 - Do not hand-edit generated/local files: `CHANGELOG.md`, `dist/`, `coverage/`, `.sgcloud/`, `node_modules/`.
-- `themes/theme-ios11` may be edited here.
+- `themes/theme-nova` may be edited here.
 - When adding a library/extension, add it to `package.json` `workspaces`, and to `PUBLISHABLE_PACKAGES` in `scripts/release/config.ts` if it is published to npm.
 - New typed code should use TypeScript (`.ts/.tsx`).
 - Don't import `React` just for JSX — the Babel automatic JSX runtime (React 17) handles it.

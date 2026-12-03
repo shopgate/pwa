@@ -95,7 +95,7 @@ the store, and so on. See [Dependencies](#dependencies).
   `dummy` script.
 - **TypeScript:** an extension with TypeScript files has a `typecheck` script that runs `tsc`,
   and declares `typescript` and `@types/react` under `devDependencies`, in the ranges of
-  `themes/theme-ios11/package.json` (currently `^5.9.3` and `^17.0.93`).
+  `themes/theme-nova/package.json` (currently `^5.9.3` and `^17.0.93`).
 - **Pre-commit hooks stay.** When an extension uses `husky` and `lint-staged`, keep the packages,
   their keys in `package.json` and their scripts; the developer set them up on purpose. The hook
   only runs with a commit, so it can't be tested during the cleanup: say in the report that it

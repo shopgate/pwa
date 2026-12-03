@@ -1,6 +1,6 @@
 # Release process
 
-This folder contains the scripts for releasing the PWA npm packages and `theme-ios11`. Releases
+This folder contains the scripts for releasing the PWA npm packages and `theme-nova`. Releases
 start in the GitLab pipeline of `pwa-liveupdate`, which prepares the release branches. The
 packages are published by the GitHub workflow "Publish packages" of this repository, after a
 developer approved the run. npm trusts that workflow directly (trusted publishing), so no npm
@@ -60,7 +60,7 @@ these variables.
    `release:prepare` and waits for up to 30 minutes until the workflow has published the
    packages. When that isn't enough, it fails without having changed anything and can simply be
    retried.
-5. After finalize, `theme-ios11` is uploaded: `release:themes` for every version,
+5. After finalize, `theme-nova` is uploaded: `release:themes` for every version,
    `release:tablet-themes` automatically for stable versions and as a manual job that can be
    skipped for prereleases.
 
@@ -116,7 +116,7 @@ Only reads, changes nothing.
 3. Warns when the version is not higher than the current version of its npm dist-tag.
 4. Looks for the version in every place a release leaves behind: published versions of all
    packages on npm, the tag `vX`, the branches `releases/vX` and `vX` and GitHub releases
-   (including drafts) in pwa and `theme-ios11`. When something is found, it lists it and
+   (including drafts) in pwa and `theme-nova`. When something is found, it lists it and
    aborts, unless `releases/vX` contains the "Released X" commit and either this pipeline created
    it (a retried job) or `RESUME=true` is set.
 
@@ -131,7 +131,7 @@ before the release starts instead of in the tablet job.
    Then it runs the type check (`npm run typecheck`) on the branch. A type error stops the release
    here, before anything is changed or pushed.
 3. Sets the version in all `package.json` files of the workspace (internal `@shopgate` dependencies
-   exactly pinned) and `themes/theme-ios11/extension-config.json`.
+   exactly pinned) and `themes/theme-nova/extension-config.json`.
 4. Builds the packages into `dist`: babel, type declarations with tsc for packages with a
    `tsconfig.build.json`, then removes tests, snapshots, specs and tsconfig files. When all packages
    are built, star exports in the declaration files that point to a module without declarations
@@ -144,8 +144,8 @@ before the release starts instead of in the tablet job.
    the line `Pipeline: <ID>`, so a retried job recognizes the release as its own. `dist` is not
    committed.
 6. Adds the entries of all labeled pull requests since the previous stable tag to `CHANGELOG.md`,
-   copies it to `themes/theme-ios11` and commits it as "Created changelog for version 'vX'.".
-7. Pushes `releases/vX` to pwa and, with `git subtree push`, to `releases/vX` of `theme-ios11`.
+   copies it to `themes/theme-nova` and commits it as "Created changelog for version 'vX'.".
+7. Pushes `releases/vX` to pwa and, with `git subtree push`, to `releases/vX` of `theme-nova`.
    The push to pwa starts the workflow "Publish packages".
 
 Steps 3, 5 and 6 are skipped when they are already done. The build in step 4 isn't published; it
@@ -198,25 +198,25 @@ master; changes to the workflow on other branches can only be tested with a rele
 1. Aborts when a package is not published yet. With `WAIT_FOR_PUBLISH=true`, it waits for them
    instead, for up to 30 minutes, and fails after that without having changed anything. When all
    are published, it waits for up to 10 minutes until every package can be installed, so the
-   uploads of `theme-ios11` that follow don't start too early.
+   uploads of `theme-nova` that follow don't start too early.
 2. Checks out `releases/vX`.
 3. Only when the version becomes `latest` and `SKIP_MASTER_UPDATE` isn't set:
-   1. Checks whether `releases/vX` of `theme-ios11` already contains its master, which is the
-      case unless someone committed directly in `theme-ios11`. Only otherwise, it merges that
+   1. Checks whether `releases/vX` of `theme-nova` already contains its master, which is the
+      case unless someone committed directly in `theme-nova`. Only otherwise, it merges that
       master into `releases/vX` (`git subtree pull`). Then pushes the result to master of
-      `theme-ios11` (`git subtree push`).
+      `theme-nova` (`git subtree push`).
    2. Merges master of pwa into `releases/vX` and pushes it to `releases/vX` and master.
-4. Stable versions: creates the GitHub release `vX` in pwa and `theme-ios11`. The target
+4. Stable versions: creates the GitHub release `vX` in pwa and `theme-nova`. The target
    in pwa is `releases/vX`, which holds exactly the commit that was pushed to master, so a merge
-   into master in the meantime can't end up in the tag. In `theme-ios11` it is master
+   into master in the meantime can't end up in the tag. In `theme-nova` it is master
    when master was updated, otherwise `releases/vX`. The release notes are the changelog
    entry of the version plus a compare link to the previous stable version, or "No notable
    changes in this release." without an entry. Patches of an older release line are not marked as
    latest. Publishing a release creates its tag.
 5. Pre-releases (alpha, beta, rc): creates only the tag `vX` at the head of `releases/vX` in pwa
-   and `theme-ios11`, and no GitHub release, so new pre-releases don't appear on the
+   and `theme-nova`, and no GitHub release, so new pre-releases don't appear on the
    release pages. Their changes are in the `CHANGELOG.md` of the tagged commit.
-6. Removes `releases/vX` in `theme-ios11` and in pwa, in that order. From here on the
+6. Removes `releases/vX` in `theme-nova` and in pwa, in that order. From here on the
    version is referenced by its tag `vX`. A branch is only removed where that tag exists. A
    deletion that fails is only reported, since the release is complete: delete that branch by
    hand. When the job is retried after this step, it finds the tag without the branch and
@@ -240,14 +240,15 @@ The pipeline of `pwa-liveupdate` starts the job right after `release:prepare` an
 ### `release:themes` and `release:tablet-themes`
 
 Both run after `finalize`. Each job checks out the tag `vX`, since `finalize` has removed the
-release branch, and uploads `theme-ios11` with `sgconnect`. A failed upload, including a failed
-processing of `theme-ios11` on the platform, fails the job, which can be retried on its own. With
+release branch, and uploads `theme-nova` with `sgconnect`. A failed upload, including a failed
+processing of `theme-nova` on the platform, fails the job, which can be retried on its own. With
 `DRY_RUN=true`, they check out `BRANCH` instead, since nothing is tagged, and skip the upload.
 The pipeline also runs a job for `theme-gmd`, which older release lines still contain; it finds
 no `themes/theme-gmd` in this version and ends without an upload.
 
-- `release:themes` uploads `theme-ios11` under its own ID for every version.
-- `release:tablet-themes` renames `theme-ios11` to `theme-ios11-tablet` before the upload. It runs
+- `release:themes` uploads `theme-nova` under its platform ID `@shopgate/theme-ios11` for every
+  version.
+- `release:tablet-themes` uploads it under the ID `@shopgate/theme-ios11-tablet`. It runs
   automatically for stable versions; for prereleases it's a manual job that can be skipped.
 
 With `DRY_RUN=true`, all Slack messages of the new process are sent as well, marked with
@@ -265,11 +266,11 @@ A retry clones the repositories again and continues from what is already on GitH
 job that failed halfway doesn't leave anything behind that blocks it:
 
 - Pushes that already went through report "Everything up-to-date". `git subtree push` produces the
-  same commits again, so a branch of `theme-ios11` that was already pushed doesn't reject the
+  same commits again, so a branch of `theme-nova` that was already pushed doesn't reject the
   retry.
 - A push that was rejected because the target moved in the meantime (e.g. someone merged into
   master during `finalize`) goes through on the retry, since the job fetches and merges first.
-- A master of `theme-ios11` that was already updated in a failed `finalize` is found to be part of
+- A master of `theme-nova` that was already updated in a failed `finalize` is found to be part of
   `releases/vX` on the retry, so nothing is merged and the push reports "Everything up-to-date".
 - External causes (SSH key, `GITHUB_AUTH_TOKEN`, GitHub or npm outages): fix the cause, then
   retry.
@@ -282,7 +283,7 @@ continues on `releases/vX`, so later changes to `BRANCH` are not part of it.
 
 A version whose `finalize` went through can't be resumed: its release branch is removed, and
 `check` reports it as released. That's intended, since nothing is left to do but the uploads of
-`theme-ios11`, and those are retried in the pipeline of the release.
+`theme-nova`, and those are retried in the pipeline of the release.
 
 **`check` stops because master has commits that are missing in `BRANCH`** (only for releases that
 update master, e.g. after someone merged into master by mistake): nothing was created yet. Merge
@@ -292,7 +293,7 @@ retry the job or start a new pipeline, `RESUME` isn't needed.
 **Before the approval**, nothing is public. Failed pushes are fixed by retrying or resuming.
 
 **Aborting a release** before the approval, e.g. after a wrong version: reject or cancel the
-waiting run of "Publish packages", and delete the branch `releases/vX` in pwa and `theme-ios11`
+waiting run of "Publish packages", and delete the branch `releases/vX` in pwa and `theme-nova`
 on GitHub. Otherwise `check` reports the version as taken in later pipelines.
 After the approval, treat the version as final and release a new one instead of unpublishing it.
 
@@ -312,20 +313,20 @@ npmjs.com. The workflow didn't start at all when the release branch doesn't cont
 
 **After the approval**, the packages are public and `finalize` has to be completed:
 
-- **Merge conflict with master of `theme-ios11`** (someone committed directly in `theme-ios11`):
-  run `git subtree pull --prefix=themes/theme-ios11 git@github.com:shopgate/theme-ios11.git master`
+- **Merge conflict with master of `theme-nova`** (someone committed directly in `theme-nova`):
+  run `git subtree pull --prefix=themes/theme-nova git@github.com:shopgate/theme-nova.git master`
   on `releases/vX`, resolve the conflict, push `releases/vX` and retry `finalize`.
 - **Merge conflict with master of pwa**: merge master into `releases/vX`, resolve the conflict, push
   `releases/vX` and retry `finalize`.
 
-Master of `theme-ios11` is pushed before master of pwa, so after a failure it can already be
+Master of `theme-nova` is pushed before master of pwa, so after a failure it can already be
 updated while master of pwa is not. Retrying `finalize` completes it.
 
 ### Theme upload
 
 A failed `release:themes` or `release:tablet-themes` job only affects its upload: retry that job
 in the pipeline of the release. The packages and the GitHub releases or tags are already done at
-that point, and the job takes `theme-ios11` from the tag, so it doesn't need the release branch. A
+that point, and the job takes `theme-nova` from the tag, so it doesn't need the release branch. A
 new pipeline with `resume` can't be used for it.
 
 Re-running a publish job of the workflow "Publish packages" after `finalize` fails with "moved

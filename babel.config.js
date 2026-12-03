@@ -2,7 +2,7 @@ module.exports = (api) => {
   api.cache(true);
 
   return {
-    extends: './themes/theme-ios11/babel.config.js',
+    extends: './themes/theme-nova/babel.config.js',
     env: {
       production: {
         presets: [
