@@ -5,12 +5,12 @@ describe('isiOSTheme', () => {
   afterAll(() => {
     process.env.THEME = orgTHEME;
   });
-  it('should return false for gmd', () => {
-    process.env.THEME = 'gmd';
-    expect(isiOSTheme()).toBe(false);
+  it('should return true for the nova theme', () => {
+    process.env.THEME = 'theme-nova';
+    expect(isiOSTheme()).toBe(true);
   });
-  it('should return true for ios', () => {
-    process.env.THEME = 'ios';
+  it('should return true for the deployed theme id', () => {
+    process.env.THEME = '@shopgate-theme-ios11';
     expect(isiOSTheme()).toBe(true);
   });
 });

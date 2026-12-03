@@ -1,8 +1,8 @@
 # Shopgate Connect - PWA Extension Kit
 ## .env - environment helpers
 ### isIOSTheme
-This function checks the extension runs in an [ios theme](https://github.com/shopgate/theme-ios11).
-Check if performed during the app lifetime. Every time the function is called.
+This function checks the extension runs in an iOS-style theme. It always returns `true` since
+`theme-gmd` was removed: the only theme is [Nova](https://github.com/shopgate/theme-nova).
 
 #### Purpose
 Most Shopgate apps are deployed with gmd and ios templates. Even though both templates are quite similar, there are some rare cases when it's needed to adjust your component in order to achieve better user experience, or avoid some pitfalls.

@@ -8,7 +8,7 @@ import { cx } from '@shopgate/engage/styles';
 import connect from './connector';
 
 /**
- * ProductCard component for theme-ios11.
+ * ProductCard component for theme-nova.
  * @param {Object} props The component props.
  * @param {Object} props.product The product object.
  * @param {Function} props.render The render function for the card content.

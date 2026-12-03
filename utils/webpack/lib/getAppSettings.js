@@ -1,7 +1,7 @@
 const importFresh = require('import-fresh');
 
 /**
- * @typedef {import('../../../themes/theme-ios11/config/app.json')} AppSettings
+ * @typedef {import('../../../themes/theme-nova/config/app.json')} AppSettings
  */
 
 /**

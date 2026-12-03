@@ -33,7 +33,7 @@
       },
       "params": {
         "type": "json",
-        "label": "IOS Theme Config",
+        "label": "Nova Theme Config",
         "required": true
       }
     },

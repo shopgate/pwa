@@ -199,7 +199,7 @@ export interface ThemeComponentMap {
    */
   ProductHeader: ComponentType;
   /**
-   * Tab bar component provided by the theme. Only available inside the ios11 theme.
+   * Tab bar component provided by the theme. Only available inside the Nova theme.
    */
   TabBar?: ThemeTabBar;
 }

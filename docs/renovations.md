@@ -8,10 +8,10 @@ open, what is in place until then, and what has to happen. Remove an entry once 
 - **Status:** nothing in this repo imports glamor anymore. It stays only for extensions, which
   still import it in many places. `@shopgate/eslint-config` warns about the import, and AGENTS.md
   lists it under "Deprecated APIs".
-- **Until then:** an npm override pins glamor's `fbjs` to 3.x (root and both theme
-  `package.json` files), which removes its vulnerable dependencies.
+- **Until then:** an npm override pins glamor's `fbjs` to 3.x (root and theme `package.json`),
+  which removes its vulnerable dependencies.
 - **To do:** migrate the extensions in use to `makeStyles` (needs a list of the extension
-  versions that live shops actually run). Then remove glamor from both themes,
+  versions that live shops actually run). Then remove glamor from the theme,
   `libraries/common` and `libraries/ui-material`, the glamor alias in `utils/webpack`, the glamor
   handling in the local tss-react `cx`, the insertion order workaround in `engage/styles/tss`, the
   `fbjs` override and `@shopgate/pwa-ui-shared/AddToCartButton/style`. Breaking for extensions
@@ -30,15 +30,15 @@ open, what is in place until then, and what has to happen. Remove an entry once 
 
 ## Raise the browser targets, then upgrade Sentry
 
-- **Status:** the `.browserslistrc` files (root, `themes/theme-gmd`, `themes/theme-ios11`) target
-  `iOS >= 13.4`, set in CURB-4562 (November 2025) without a documented reason. The PWA runs in the
-  React Native app (`react-native-engage`: iOS 15.6 since September 2025, Android 8.0 / API 26)
-  and on the website.
+- **Status:** the `.browserslistrc` files (root, `themes/theme-nova`) target `iOS >= 13.4`, set
+  in CURB-4562 (November 2025) without a documented reason. The PWA runs in the React Native app
+  (`react-native-engage`: iOS 15.6 since September 2025, Android 8.0 / API 26) and on the
+  website.
   `@sentry/browser` stays on 7 because Sentry 9 and later officially require Safari 14. Babel
   doesn't transpile `node_modules`, so Sentry has to run as published.
 - **Decided:** the website may drop iOS 13 and 14 (based on Google Analytics, October 2026).
 - **To do:**
-  1. Raise the targets in all three `.browserslistrc` files to `iOS >= 15.6`. Keep
+  1. Raise the targets in both `.browserslistrc` files to `iOS >= 15.6`. Keep
      `Chrome >= 80`, since the Android system WebView has no guaranteed minimum version. Smoke
      test on iOS and Android devices (start page, product page, cart, login), since the whole
      bundle changes.
@@ -60,12 +60,15 @@ open, what is in place until then, and what has to happen. Remove an entry once 
 
 ## Replace enzyme
 
-- **Status:** enzyme is unmaintained and doesn't support React 18. `@shopgate/pwa-unit-test`
-  pins `cheerio` to the CommonJS release candidate 1.0.0-rc.10 for it (newer cheerio versions are
-  ESM-only and break enzyme). That version has no known vulnerabilities, but it keeps the
-  test setup on an outdated library.
-- **To do:** migrate the enzyme tests to React Testing Library, then remove enzyme and the
-  cheerio pin from `@shopgate/pwa-unit-test`. Breaking for extension tests that use enzyme.
+- **Status:** enzyme is unmaintained and doesn't support React 18. The tests in this repo use
+  React Testing Library since CURB-5954 (October 2026). `@shopgate/pwa-unit-test` still sets up
+  enzyme for extension tests: the React 17 adapter, the `enzyme-to-json` snapshot serializer and a
+  pin of `cheerio` to the CommonJS release candidate 1.0.0-rc.10 (newer cheerio versions are
+  ESM-only and break enzyme; root `package.json` override). That version has no known
+  vulnerabilities.
+- **To do:** in a major release, remove enzyme, its adapter, the serializer and the cheerio pin
+  from `@shopgate/pwa-unit-test` and the root `package.json`. Breaking for extension tests that
+  use enzyme.
 
 ## query-string in @virtuous/conductor
 
@@ -75,7 +78,7 @@ open, what is in place until then, and what has to happen. Remove an entry once 
   encoding can freeze the tab. `decode-uri-component` 0.5.0 fixes it, but it's ESM-only, so
   `query-string` 6 can't use it.
 - **Tried and postponed:** an npm override `"@virtuous/conductor": { "query-string": "^9.5.1" }`
-  (root and both theme `package.json` files) removes the finding. `query-string` 9 behaved
+  (root and theme `package.json`) removes the finding. `query-string` 9 behaved
   identically for our `parseUrl` / `stringify` calls in a comparison of 28 cases. It and its
   dependencies (`decode-uri-component`, `filter-obj`, `split-on-first`) are ESM and use newer
   syntax, so the webpack Babel rule in `utils/webpack` and the Jest `transformIgnorePatterns` in

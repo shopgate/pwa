@@ -1,4 +1,4 @@
-# iOS11 theme for the Shopgate Connect PWA
+# Nova theme for the Shopgate Connect PWA
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 
@@ -14,6 +14,6 @@ Shopgate offers everything online retailers need to be successful in mobile. Our
 
 ## License
 
-iOS11 theme for the Shopgate Connect PWA is available under the Apache License, Version 2.0.
+Nova theme for the Shopgate Connect PWA is available under the Apache License, Version 2.0.
 
 See the [LICENSE.md](./LICENSE.md) file for more information.

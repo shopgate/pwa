@@ -1,14 +1,14 @@
 {
-  "name": "@shopgate/theme-ios11",
+  "name": "@shopgate/theme-nova",
   "version": "7.34.1",
   "private": true,
   "engines": {
     "node": ">=22.15.0"
   },
-  "description": "iOS11 theme for the Shopgate Connect PWA.",
-  "repository": "shopgate/theme-ios11",
-  "bugs": "https://github.com/shopgate/theme-ios11/issues",
-  "homepage": "https://github.com/shopgate/theme-ios11",
+  "description": "Nova theme for the Shopgate Connect PWA.",
+  "repository": "shopgate/theme-nova",
+  "bugs": "https://github.com/shopgate/theme-nova/issues",
+  "homepage": "https://github.com/shopgate/theme-nova",
   "license": "Apache-2.0",
   "scripts": {
     "lint": "eslint --quiet --ext .js --ext .jsx --ext .json .",
