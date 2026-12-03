@@ -63,8 +63,6 @@ const config = {
     },
     vendor: [
       'glamor',
-      'intl',
-      `intl/locale-data/jsonp/${isoLang}`,
       'react',
       'react-dom',
       'react-redux',
@@ -93,8 +91,6 @@ const config = {
       redux: resolveForAliasPackage('redux'),
       reselect: resolveForAliasPackage('reselect'),
       glamor: resolveForAliasPackage('glamor'),
-      intl: resolveForAliasPackage('intl'),
-      'intl/locale-data/jsonp': resolveForAliasPackage('intl', '/locale-data/jsonp'),
 
       // Additional packages that are sometimes used in devDependencies of extensions
       'react-helmet': resolveForAliasPackage('react-helmet'),
