@@ -895,10 +895,10 @@
   "formats": {
     "date": {
       "DD": {
-        "day": "2-siffrig"
+        "day": "2-digit"
       },
       "MMM": {
-        "month": "kort"
+        "month": "short"
       },
       "pattern": "dd.mm.åååå"
     },

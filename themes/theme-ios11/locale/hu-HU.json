@@ -896,10 +896,10 @@
   "formats": {
     "date": {
       "DD": {
-        "day": "2 számjegyű"
+        "day": "2-digit"
       },
       "MMM": {
-        "month": "rövid"
+        "month": "short"
       },
       "pattern": "nn.hh.éééé"
     },
