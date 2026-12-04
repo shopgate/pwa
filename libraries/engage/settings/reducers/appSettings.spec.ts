@@ -294,6 +294,12 @@ describe('settings / reducers / appSettings', () => {
           left: 8,
           right: 8,
         },
+        buttonMargins: {
+          top: 12,
+          bottom: 12,
+          left: 4,
+          right: 4,
+        },
       },
       icons: {
         cart: {
@@ -339,6 +345,28 @@ describe('settings / reducers / appSettings', () => {
     });
   });
 
+  it('defaults the button widget margins to a vertical gap', () => {
+    expect(DEFAULT_APP_SETTINGS.widgets.buttonMargins).toEqual({
+      top: 16,
+      bottom: 16,
+      left: 0,
+      right: 0,
+    });
+  });
+
+  it('deep merges a partial button margins payload', () => {
+    const state = appSettings(DEFAULT_APP_SETTINGS, receiveAppSettings({
+      widgets: { buttonMargins: { bottom: 24 } },
+    }));
+
+    expect(state.widgets.buttonMargins).toEqual({
+      top: 16,
+      bottom: 24,
+      left: 0,
+      right: 0,
+    });
+  });
+
   it('keeps the widget defaults when the branch is cleared', () => {
     const state = appSettings(DEFAULT_APP_SETTINGS, receiveAppSettings({
       widgets: null,
@@ -360,6 +388,24 @@ describe('settings / reducers / appSettings', () => {
     expect(state.widgets.mediaMargins).toEqual({
       top: 16,
       bottom: 0,
+      left: 0,
+      right: 0,
+    });
+  });
+
+  it('keeps the default of a single cleared button side', () => {
+    const state = appSettings(DEFAULT_APP_SETTINGS, receiveAppSettings({
+      widgets: {
+        buttonMargins: {
+          top: null,
+          bottom: 4,
+        },
+      },
+    } as unknown as AppSettingsPayload));
+
+    expect(state.widgets.buttonMargins).toEqual({
+      top: 16,
+      bottom: 4,
       left: 0,
       right: 0,
     });

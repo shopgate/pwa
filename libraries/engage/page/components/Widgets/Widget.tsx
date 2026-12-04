@@ -5,11 +5,11 @@ import { useSelector } from 'react-redux';
 import { makeStyles } from '@shopgate/engage/styles';
 import { VisibilityOffIcon, TimeIcon, Loading } from '@shopgate/engage/components';
 import { usePressHandler } from '@shopgate/engage/core/hooks';
-import { getWidgetMediaMargins } from '@shopgate/engage/settings/selectors/appSettings';
+import { getWidgetDefaultMargins } from '@shopgate/engage/settings/selectors/appSettings';
 import WidgetProvider from './WidgetProvider';
 import { dispatchWidgetPreviewEvent } from './events';
 import { useWidgetsPreview } from './hooks';
-import { getAppliedMediaMargins, resolveWidgetLayout } from './helpers';
+import { getAppliedDefaultMargins, resolveWidgetLayout } from './helpers';
 import Tooltip from './Tooltip';
 import { type WidgetDefinition, type WidgetLayout } from './types';
 
@@ -82,13 +82,13 @@ const Widget = ({
   isPreview,
   isCustomLegacyWidget = false,
 }: WidgetProps) => {
-  const mediaMargins = useSelector(getWidgetMediaMargins);
+  const defaultMargins = useSelector(getWidgetDefaultMargins);
 
   const layout = useMemo(() => resolveWidgetLayout(
     definition?.layout,
-    getAppliedMediaMargins(definition?.widgetConfigDefinitionCode),
-    mediaMargins
-  ), [definition, mediaMargins]);
+    getAppliedDefaultMargins(definition?.widgetConfigDefinitionCode),
+    defaultMargins
+  ), [definition, defaultMargins]);
 
   const { classes, cx } = useStyles(layout);
 

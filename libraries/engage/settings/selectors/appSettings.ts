@@ -1,6 +1,8 @@
 import { createSelector } from 'reselect';
 import { COLOR_SCHEME_SELECTABLE } from '../types/appSettings';
-import type { AppSettingsSlice, AppSettingsState, ColorSchemeMode } from '../types/appSettings';
+import type {
+  AppSettingsSlice, AppSettingsState, ColorSchemeMode, WidgetSettings,
+} from '../types/appSettings';
 import { DEFAULT_APP_SETTINGS } from '../reducers/appSettings';
 
 /**
@@ -229,6 +231,26 @@ export const getCardShadowSize = createSelector(
 export const getWidgetMediaMargins = createSelector(
   getAppSettingsState,
   appSettings => appSettings.widgets?.mediaMargins ?? DEFAULT_APP_SETTINGS.widgets.mediaMargins
+);
+
+/**
+ * Selects the margins that are applied around button widgets.
+ */
+export const getWidgetButtonMargins = createSelector(
+  getAppSettingsState,
+  appSettings => appSettings.widgets?.buttonMargins ?? DEFAULT_APP_SETTINGS.widgets.buttonMargins
+);
+
+/**
+ * Selects all default widget margins, keyed by the widget setting that holds them.
+ */
+export const getWidgetDefaultMargins = createSelector(
+  getWidgetMediaMargins,
+  getWidgetButtonMargins,
+  (mediaMargins, buttonMargins): WidgetSettings => ({
+    mediaMargins,
+    buttonMargins,
+  })
 );
 
 /**

@@ -47,6 +47,40 @@
               }
             }
           ]
+        },
+        "applyButtonMargins": {
+          "description": "On which sides the widget gets the button widget margins that merchants configure in the theme settings. Margins configured for a single widget instance in the page builder always win. When a widget asks for the media widget margins on the same side, those win.",
+          "default": false,
+          "oneOf": [
+            {
+              "type": "boolean",
+              "description": "true applies the button widget margins to all four sides, false to none."
+            },
+            {
+              "type": "object",
+              "description": "Opts in per side. An omitted side does not get the margin.",
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "top": {
+                  "type": "boolean",
+                  "description": "Whether the widget gets the button widget margin above it."
+                },
+                "bottom": {
+                  "type": "boolean",
+                  "description": "Whether the widget gets the button widget margin below it."
+                },
+                "left": {
+                  "type": "boolean",
+                  "description": "Whether the widget gets the button widget margin on its left. Widgets that are meant to touch the screen edges leave this out."
+                },
+                "right": {
+                  "type": "boolean",
+                  "description": "Whether the widget gets the button widget margin on its right. Widgets that are meant to touch the screen edges leave this out."
+                }
+              }
+            }
+          ]
         }
       }
     }

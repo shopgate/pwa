@@ -3941,6 +3941,131 @@
           ]
         },
         {
+          "code": "buttonWidgetMargins",
+          "name": {
+            "de-de": "Abstände für Button-Widgets",
+            "en-us": "Button widget margins"
+          },
+          "description": {
+            "de-de": "Standardabstände für alle Button-Widgets. Können pro Widget überschrieben werden.",
+            "en-us": "Default margins for all button widgets. Can be overridden per widget."
+          },
+          "configInputs": [
+            {
+              "code": "theme.buttonWidgets.margin.top",
+              "label": {
+                "de-de": "Oben",
+                "en-us": "Top"
+              },
+              "required": true,
+              "type": "number",
+              "visibilityConditions": null,
+              "typeSpecificSettings": {
+                "validationMinValue": 0,
+                "validationMaxValue": 64
+              },
+              "defaultValue": 16,
+              "destination": {
+                "type": "appSetting",
+                "path": "widgets.buttonMargins.top",
+                "property": null,
+                "unit": "px"
+              },
+              "permissions": [],
+              "themed": false,
+              "layout": {
+                "group": "buttonWidgetMargins",
+                "groupLabel": {
+                  "de-de": "Standardabstand",
+                  "en-us": "Default margin"
+                },
+                "row": "buttonWidgetMarginY"
+              }
+            },
+            {
+              "code": "theme.buttonWidgets.margin.bottom",
+              "label": {
+                "de-de": "Unten",
+                "en-us": "Bottom"
+              },
+              "required": true,
+              "type": "number",
+              "visibilityConditions": null,
+              "typeSpecificSettings": {
+                "validationMinValue": 0,
+                "validationMaxValue": 64
+              },
+              "defaultValue": 16,
+              "destination": {
+                "type": "appSetting",
+                "path": "widgets.buttonMargins.bottom",
+                "property": null,
+                "unit": "px"
+              },
+              "permissions": [],
+              "themed": false,
+              "layout": {
+                "group": "buttonWidgetMargins",
+                "row": "buttonWidgetMarginY"
+              }
+            },
+            {
+              "code": "theme.buttonWidgets.margin.left",
+              "label": {
+                "de-de": "Links",
+                "en-us": "Left"
+              },
+              "required": true,
+              "type": "number",
+              "visibilityConditions": null,
+              "typeSpecificSettings": {
+                "validationMinValue": 0,
+                "validationMaxValue": 64
+              },
+              "defaultValue": 0,
+              "destination": {
+                "type": "appSetting",
+                "path": "widgets.buttonMargins.left",
+                "property": null,
+                "unit": "px"
+              },
+              "permissions": [],
+              "themed": false,
+              "layout": {
+                "group": "buttonWidgetMargins",
+                "row": "buttonWidgetMarginX"
+              }
+            },
+            {
+              "code": "theme.buttonWidgets.margin.right",
+              "label": {
+                "de-de": "Rechts",
+                "en-us": "Right"
+              },
+              "required": true,
+              "type": "number",
+              "visibilityConditions": null,
+              "typeSpecificSettings": {
+                "validationMinValue": 0,
+                "validationMaxValue": 64
+              },
+              "defaultValue": 0,
+              "destination": {
+                "type": "appSetting",
+                "path": "widgets.buttonMargins.right",
+                "property": null,
+                "unit": "px"
+              },
+              "permissions": [],
+              "themed": false,
+              "layout": {
+                "group": "buttonWidgetMargins",
+                "row": "buttonWidgetMarginX"
+              }
+            }
+          ]
+        },
+        {
           "code": "shadows",
           "name": {
             "de-de": "Schatten",

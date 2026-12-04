@@ -1,5 +1,5 @@
-import { type MediaMarginSettings } from '@shopgate/engage/settings/types/appSettings';
-import { getAppliedMediaMargins, resolveWidgetLayout } from './helpers';
+import { type WidgetSettings } from '@shopgate/engage/settings/types/appSettings';
+import { getAppliedDefaultMargins, resolveWidgetLayout } from './helpers';
 
 jest.mock('@shopgate/pwa-common/helpers/config', () => ({
   componentsConfig: {
@@ -23,6 +23,42 @@ jest.mock('@shopgate/pwa-common/helpers/config', () => ({
           },
         },
       },
+      '@shopgate/widgets/buttonWidget': {
+        path: '@shopgate/engage/page/widgets/Button',
+        config: {
+          layout: { applyButtonMargins: true },
+        },
+      },
+      '@vendor/widgets/mixedWidget': {
+        path: '@vendor/widgets/Mixed',
+        config: {
+          layout: {
+            applyMediaMargins: {
+              left: true,
+              right: true,
+            },
+            applyButtonMargins: true,
+          },
+        },
+      },
+      '@vendor/widgets/buttonTopOnly': {
+        path: '@vendor/widgets/ButtonTopOnly',
+        config: {
+          layout: {
+            applyMediaMargins: false,
+            applyButtonMargins: { top: true },
+          },
+        },
+      },
+      '@vendor/widgets/nullDeclaration': {
+        path: '@vendor/widgets/NullDeclaration',
+        config: {
+          layout: {
+            applyMediaMargins: null,
+            applyButtonMargins: false,
+          },
+        },
+      },
       '@shopgate/widgets/richTextWidget': {
         path: '@shopgate/engage/page/widgets/RichText',
       },
@@ -31,22 +67,37 @@ jest.mock('@shopgate/pwa-common/helpers/config', () => ({
 }));
 
 const ALL_SIDES = {
-  top: true,
-  bottom: true,
-  left: true,
-  right: true,
-};
+  top: 'mediaMargins',
+  bottom: 'mediaMargins',
+  left: 'mediaMargins',
+  right: 'mediaMargins',
+} as const;
 
 const VERTICAL_ONLY = {
-  top: true,
-  bottom: true,
-};
+  top: 'mediaMargins',
+  bottom: 'mediaMargins',
+} as const;
 
-const SETTINGS: MediaMarginSettings = {
-  top: 16,
-  bottom: 16,
-  left: 8,
-  right: 8,
+const BUTTON_SIDES = {
+  top: 'buttonMargins',
+  bottom: 'buttonMargins',
+  left: 'buttonMargins',
+  right: 'buttonMargins',
+} as const;
+
+const SETTINGS: WidgetSettings = {
+  mediaMargins: {
+    top: 16,
+    bottom: 16,
+    left: 8,
+    right: 8,
+  },
+  buttonMargins: {
+    top: 12,
+    bottom: 12,
+    left: 4,
+    right: 4,
+  },
 };
 
 const NO_LAYOUT = {
@@ -57,21 +108,44 @@ const NO_LAYOUT = {
 };
 
 describe('page / components / Widgets / helpers', () => {
-  describe('getAppliedMediaMargins', () => {
+  describe('getAppliedDefaultMargins', () => {
     it('expands a blanket declaration to all sides', () => {
-      expect(getAppliedMediaMargins('@shopgate/widgets/imageWidget')).toEqual(ALL_SIDES);
+      expect(getAppliedDefaultMargins('@shopgate/widgets/imageWidget')).toEqual(ALL_SIDES);
     });
 
     it('passes a per side declaration through', () => {
-      expect(getAppliedMediaMargins('@shopgate/widgets/headlineWidget')).toEqual(VERTICAL_ONLY);
+      expect(getAppliedDefaultMargins('@shopgate/widgets/headlineWidget')).toEqual(VERTICAL_ONLY);
+    });
+
+    it('applies the button margins to a widget that asked for them', () => {
+      expect(getAppliedDefaultMargins('@shopgate/widgets/buttonWidget')).toEqual(BUTTON_SIDES);
+    });
+
+    it('lets the media margins win on the sides a widget asked for both', () => {
+      expect(getAppliedDefaultMargins('@vendor/widgets/mixedWidget')).toEqual({
+        top: 'buttonMargins',
+        bottom: 'buttonMargins',
+        left: 'mediaMargins',
+        right: 'mediaMargins',
+      });
+    });
+
+    it('passes a per side button declaration through and ignores a false one', () => {
+      expect(getAppliedDefaultMargins('@vendor/widgets/buttonTopOnly')).toEqual({
+        top: 'buttonMargins',
+      });
+    });
+
+    it('returns no sides for a null or false declaration', () => {
+      expect(getAppliedDefaultMargins('@vendor/widgets/nullDeclaration')).toEqual({});
     });
 
     it('returns no sides for a widget without a declaration', () => {
-      expect(getAppliedMediaMargins('@shopgate/widgets/richTextWidget')).toEqual({});
+      expect(getAppliedDefaultMargins('@shopgate/widgets/richTextWidget')).toEqual({});
     });
 
     it('returns no sides for an unknown widget', () => {
-      expect(getAppliedMediaMargins('@vendor/widgets/unknown')).toEqual({});
+      expect(getAppliedDefaultMargins('@vendor/widgets/unknown')).toEqual({});
     });
   });
 
@@ -102,6 +176,15 @@ describe('page / components / Widgets / helpers', () => {
         marginBottom: 16,
         marginLeft: 0,
         marginRight: 0,
+      });
+    });
+
+    it('applies the margins of the group a widget asked for', () => {
+      expect(resolveWidgetLayout(NO_LAYOUT, BUTTON_SIDES, SETTINGS)).toEqual({
+        marginTop: 12,
+        marginBottom: 12,
+        marginLeft: 4,
+        marginRight: 4,
       });
     });
 
@@ -148,7 +231,7 @@ describe('page / components / Widgets / helpers', () => {
     });
 
     it('resolves to zero without a layout and without settings', () => {
-      expect(resolveWidgetLayout(undefined, ALL_SIDES, undefined as unknown as MediaMarginSettings))
+      expect(resolveWidgetLayout(undefined, ALL_SIDES, undefined))
         .toEqual({
           marginTop: 0,
           marginBottom: 0,
