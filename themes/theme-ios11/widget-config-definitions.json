@@ -3381,7 +3381,9 @@
         "type": "richText",
         "localizable": true,
         "visibilityConditions": null,
-        "typeSpecificSettings": null,
+        "typeSpecificSettings": {
+          "defaultTextAlign": "center"
+        },
         "defaultValue": null
       },
       {
