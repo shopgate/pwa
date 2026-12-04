@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { useWidget } from '@shopgate/engage/page/hooks';
@@ -16,10 +16,10 @@ jest.mock('@shopgate/engage/core/helpers', () => ({
   },
 }));
 jest.mock('@shopgate/engage/components', () => {
-  const Swiper = ({ children, onSlideChange }: {
-    children: ReactNode; onSlideChange: (index: number) => void;
+  const Swiper = ({ children, onSlideChange, style }: {
+    children: ReactNode; onSlideChange: (index: number) => void; style: CSSProperties;
   }) => (
-    <div>
+    <div style={style}>
       {children}
       <button type="button" onClick={() => onSlideChange(1)}>swipe</button>
     </div>
@@ -95,10 +95,16 @@ const looks = [
   },
 ];
 
-const renderLookbook = (config: object) => {
+const renderLookbook = (config: object, marginLeft = 0) => {
   (useWidget as jest.Mock).mockReturnValue({
     code: 'w1',
     isPreview: false,
+    layout: {
+      marginTop: 0,
+      marginBottom: 0,
+      marginLeft,
+      marginRight: 0,
+    },
     config: {
       looks,
       ...config,
@@ -119,6 +125,15 @@ describe('<Lookbook />', () => {
     expect(screen.getByRole('img', { name: 'Outdoor look' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Autumn in the city' })).toBeInTheDocument();
     expect(screen.getByText('Warm jacket, loose trousers.')).toBeInTheDocument();
+  });
+
+  it('lets the looks scroll into the media widget margin', () => {
+    renderLookbook({}, 16);
+
+    expect(screen.getByRole('button', { name: 'swipe' }).parentElement).toHaveStyle({
+      marginLeft: '-16px',
+      paddingLeft: '16px',
+    });
   });
 
   it('shows the products of the look in front below the slider', () => {

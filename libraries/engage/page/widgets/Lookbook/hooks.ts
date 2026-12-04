@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, type CSSProperties } from 'react';
 import { useWidget } from '@shopgate/engage/page/hooks';
 import type { ProductsWidgetInputConfig } from '@shopgate/engage/page/helpers';
 import type { HeadlineProps } from '../../components/WidgetHeadline/WidgetHeadline';
@@ -87,6 +87,20 @@ export const useLookbookWidget = () => {
     showRating,
   }), [sort, showName, showPrice, showRating]);
 
+  const { marginLeft, marginRight } = widget.layout;
+  const sliderStyle = useMemo(() => ({
+    ...marginLeft ? {
+      marginLeft: marginLeft * -1,
+      paddingLeft: marginLeft,
+      '--swiper-pagination-inset-left': `-${marginLeft}px`,
+    } : {},
+    ...marginRight ? {
+      marginRight: marginRight * -1,
+      paddingRight: marginRight,
+      '--swiper-pagination-inset-right': `-${marginRight}px`,
+    } : {},
+  }) as CSSProperties, [marginLeft, marginRight]);
+
   return {
     widget,
     headline: widget.config.showHeadline && widget.config.headline?.text
@@ -94,6 +108,7 @@ export const useLookbookWidget = () => {
       : null,
     looks: looksWithImage,
     imageSpacing,
+    sliderStyle,
     borderRadius: resolveBorderRadiusFromWidgetConfig({
       borderRadius,
       borderRadiusCustom,

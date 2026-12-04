@@ -32,10 +32,6 @@ const useStyles = makeStyles()(theme => ({
   },
   look: {
     height: '100%',
-    '&[data-selected]': {
-      outline: `2px solid ${theme.palette.primary.main}`,
-      outlineOffset: -2,
-    },
   },
   content: {
     padding: theme.spacing(2, 2, 0),
@@ -56,6 +52,7 @@ const Lookbook = () => {
     headline,
     looks,
     imageSpacing,
+    sliderStyle,
     borderRadius,
     showProductStrip,
     showShopTheLook,
@@ -104,6 +101,7 @@ const Lookbook = () => {
       {headline ? <WidgetHeadline headline={headline} /> : null}
       <Swiper
         className={cx(classes.slider, 'widget__lookbook__slider')}
+        style={sliderStyle}
         slidesPerView={slidesPerView}
         spaceBetween={imageSpacing}
         indicators
