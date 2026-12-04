@@ -7,7 +7,6 @@ import {
   ALLOWED_ADMIN_PREVIEW_ORIGINS,
   PREVIEW_READY_MESSAGE,
 } from '@shopgate/engage/admin-preview/constants';
-import { applyAppTexts } from '@shopgate/engage/admin-preview/helpers';
 import { receiveAppSettings } from '@shopgate/engage/settings/action-creators/appSettings';
 import { getTypographyFontCssUrls } from '@shopgate/engage/settings/selectors/appSettings';
 import { logger } from '@shopgate/engage/core/helpers';
@@ -59,10 +58,6 @@ const FrontendSettingsPreviewBridge = () => {
       // preview against the previous urls.
       if (data.payload?.appSettings) {
         dispatch(receiveAppSettings(data.payload.appSettings));
-      }
-
-      if (data.payload?.texts) {
-        sendToParent(applyAppTexts(data.payload.texts));
       }
 
       setStyling(data.payload?.styling ?? null);

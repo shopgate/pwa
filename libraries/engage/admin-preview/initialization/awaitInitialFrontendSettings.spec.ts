@@ -3,7 +3,6 @@ import { RECEIVE_APP_SETTINGS } from '@shopgate/engage/settings/constants/appSet
 import { getReferrerOrigin, isFrontendSettingsAdminPreviewActive } from '../helpers';
 import { PREVIEW_STYLE_TAG_ID } from '../components/FrontendSettingsPreviewBridge/helpers';
 import type { FrontendSettingsPreviewBridgeMessage } from '../components/FrontendSettingsPreviewBridge/types';
-import { applyAppTexts } from '../helpers/appTexts';
 import { awaitInitialFrontendSettings } from './awaitInitialFrontendSettings';
 import {
   getInitialFrontendSettingsCustomCss,
@@ -16,16 +15,6 @@ jest.mock('../helpers', () => ({
   ...jest.requireActual('../helpers'),
   isFrontendSettingsAdminPreviewActive: jest.fn(() => true),
   getReferrerOrigin: jest.fn(() => 'https://admin-mono.shopgate.com'),
-}));
-
-jest.mock('../helpers/appTexts', () => ({
-  applyAppTexts: jest.fn(() => ({
-    type: 'appTextsApplied',
-    payload: {
-      locale: 'en-us',
-      invalidKeys: ['cart.broken'],
-    },
-  })),
 }));
 
 jest.mock('@sentry/browser', () => ({
@@ -115,7 +104,7 @@ describe('engage > admin-preview > awaitInitialFrontendSettings', () => {
       expect(postMessage).toHaveBeenCalledWith(
         {
           type: 'frontendSettingsPreviewReady',
-          payload: { features: ['iconCatalog', 'elementPicker', 'navigationCatalog', 'appTexts'] },
+          payload: { features: ['iconCatalog', 'elementPicker', 'navigationCatalog'] },
         },
         ALLOWED_ORIGIN
       );
@@ -164,39 +153,6 @@ describe('engage > admin-preview > awaitInitialFrontendSettings', () => {
         type: RECEIVE_APP_SETTINGS,
         settings: appSettings,
       });
-    });
-
-    it('should apply the received texts and answer the admin', async () => {
-      const texts = { 'en-us': { 'cart.broken': '{oops' } };
-      const promise = awaitInitialFrontendSettings(store);
-      const postMessage = jest.spyOn(window.parent, 'postMessage');
-
-      deliver({
-        type: 'receiveFrontendSettings',
-        payload: { texts },
-      });
-      await promise;
-
-      expect(applyAppTexts).toHaveBeenCalledWith(texts);
-      expect(postMessage).toHaveBeenCalledWith(
-        {
-          type: 'appTextsApplied',
-          payload: {
-            locale: 'en-us',
-            invalidKeys: ['cart.broken'],
-          },
-        },
-        ALLOWED_ORIGIN
-      );
-    });
-
-    it('should not touch the texts when the payload has none', async () => {
-      const promise = awaitInitialFrontendSettings(store);
-
-      deliver(settings);
-      await promise;
-
-      expect(applyAppTexts).not.toHaveBeenCalled();
     });
 
     it('should hand the styling over to the bridge', async () => {

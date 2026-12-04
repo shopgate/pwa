@@ -16,9 +16,6 @@ const i18n = {
   getLang: () => 'de-DE',
   getPath: path => path,
   has: path => typeof path === 'string' && /^\S+\.\S+/.test(path),
-  setOverrides: () => [],
-  subscribe: () => () => {},
-  revision: 0,
 };
 
 module.exports = {

@@ -3,7 +3,6 @@ import type { IconCatalog } from '@shopgate/engage/icons/types';
 import type { NavigationCatalog } from '@shopgate/engage/navigation/types';
 import type { ColorSchemeName } from '@shopgate/engage/styles/theme/createTheme';
 import type { ADMIN_PREVIEW_FEATURES } from '../../constants';
-import type { AppTextsAppliedMessage, AppTextsByLocale } from '../AppTextsPreviewBridge/types';
 
 /**
  * A preview feature that an app version supports, e.g. `iconCatalog`.
@@ -23,10 +22,6 @@ export type FrontendSettingsPreviewBridgeMessage =
        */
       customCss?: string;
       appSettings?: AppSettingsPayload;
-      /**
-       * Draft texts of all locales. Replaces the applied overrides; without it they stay as they are.
-       */
-      texts?: AppTextsByLocale;
     };
   }
   | {
@@ -113,5 +108,4 @@ export type FrontendSettingsPreviewBridgeMessage =
      */
     type: 'elementPickerStopped';
     payload?: never;
-  }
-  | AppTextsAppliedMessage;
+  };

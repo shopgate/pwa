@@ -188,23 +188,6 @@ describe('i18n', () => {
       expect(i18n.text('countries.DE')).toBe('Germany');
     });
 
-    it('should increase the revision and notify subscribers on every call', () => {
-      const listener = jest.fn();
-      const unsubscribe = i18n.subscribe(listener);
-      const { revision } = i18n;
-
-      i18n.setOverrides({ 'cart.title': 'Basket' });
-      i18n.setOverrides({ 'cart.title': 'Basket' });
-
-      expect(i18n.revision).toBe(revision + 2);
-      expect(listener).toHaveBeenCalledTimes(2);
-
-      unsubscribe();
-      i18n.setOverrides({});
-
-      expect(listener).toHaveBeenCalledTimes(2);
-    });
-
     it('should leave the formatters untouched', () => {
       const { price, date } = i18n;
 

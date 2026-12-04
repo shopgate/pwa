@@ -5,7 +5,7 @@
 const messageCache = {};
 
 /**
- * Removes all cached instances, so texts that changed at runtime are formatted anew.
+ * Removes all cached instances, so texts replaced by i18n.setOverrides are formatted anew.
  */
 export const clearMessageCache = () => {
   Object.keys(messageCache).forEach((hash) => {

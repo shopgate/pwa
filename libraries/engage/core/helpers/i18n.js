@@ -26,8 +26,6 @@ import { isProtectedTextKey, isValidTextOverride } from '@shopgate/engage/i18n/h
  * @property {Function} has - Check whether a translation key resolves to a value
  * @property {Function} getLang - Get locale lang code, eg de-DE
  * @property {Function} setOverrides - Replaces the text overrides, returns the rejected keys
- * @property {Function} subscribe - Registers a listener for new overrides, returns the unsubscribe
- * @property {number} revision - Increases with every setOverrides call
  */
 
 /**
@@ -36,7 +34,6 @@ import { isProtectedTextKey, isValidTextOverride } from '@shopgate/engage/i18n/h
  */
 const I18n = () => {
   let didInit = false;
-  const listeners = new Set();
   /**
    * Function that throws when called. Used in a default instance of i18n to notify developer
    * when the module is used without initialization.
@@ -94,24 +91,9 @@ const I18n = () => {
       clearMessageCache();
       this.text = getTranslator(locales, this.getLang());
       this.getPath = path => get(locales, path);
-      this.revision += 1;
-      Array.from(listeners).forEach(listener => listener());
 
       return invalidKeys;
     },
-    /**
-     * Registers a listener that is called after every setOverrides call.
-     * @param {Function} listener The listener.
-     * @returns {Function} Removes the listener again.
-     */
-    subscribe(listener) {
-      listeners.add(listener);
-
-      return () => {
-        listeners.delete(listener);
-      };
-    },
-    revision: 0,
     text: notReadyCb,
     textWithDefault: notReadyCb,
     price: notReadyCb,

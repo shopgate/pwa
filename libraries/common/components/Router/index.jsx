@@ -18,7 +18,6 @@ import {
 import { UIEvents } from '@shopgate/pwa-core';
 import { hasSGJavaScriptBridge } from '@shopgate/pwa-core/helpers';
 import { hasWebBridge } from '@shopgate/engage/core';
-import AppTextsRemount from '@shopgate/engage/admin-preview/components/AppTextsRemount';
 import { sanitizeLink } from '../../subscriptions/helpers/handleLinks';
 import authRoutes from '../../collections/AuthRoutes';
 import { EVENT_USER_INITIALIZED } from '../../constants/user';
@@ -281,9 +280,7 @@ class Router extends React.Component {
 
     return (
       <RouterContext.Provider value={this.contextValue}>
-        <AppTextsRemount>
-          {children}
-        </AppTextsRemount>
+        {children}
       </RouterContext.Provider>
     );
   }

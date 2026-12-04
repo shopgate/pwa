@@ -7,7 +7,6 @@ import {
   resetInitialFrontendSettings,
   setInitialFrontendSettings,
 } from '../../initialization/_internal/initialFrontendSettings';
-import { applyAppTexts } from '../../helpers/appTexts';
 import FrontendSettingsPreviewBridge from './FrontendSettingsPreviewBridge';
 import { PREVIEW_STYLE_TAG_ID } from './helpers';
 import type { FrontendSettingsPreviewBridgeMessage } from './types';
@@ -108,16 +107,6 @@ jest.mock('@shopgate/engage/navigation/registry', () => ({
 
 jest.mock('@shopgate/engage/core/helpers', () => ({
   logger: { warn: jest.fn() },
-}));
-
-jest.mock('../../helpers/appTexts', () => ({
-  applyAppTexts: jest.fn(() => ({
-    type: 'appTextsApplied',
-    payload: {
-      locale: 'en-us',
-      invalidKeys: [],
-    },
-  })),
 }));
 
 describe('engage > admin-preview > FrontendSettingsPreviewBridge', () => {
@@ -265,38 +254,7 @@ describe('engage > admin-preview > FrontendSettingsPreviewBridge', () => {
 
     expect(mockedSendToParent).toHaveBeenCalledWith({
       type: 'frontendSettingsPreviewReady',
-      payload: { features: ['iconCatalog', 'elementPicker', 'navigationCatalog', 'appTexts'] },
-    });
-  });
-
-  describe('texts', () => {
-    it('should apply the draft texts and answer the admin', () => {
-      const texts = { 'en-us': { 'cart.title': 'Basket' } };
-
-      render(<FrontendSettingsPreviewBridge />);
-      sendMessage({
-        type: 'receiveFrontendSettings',
-        payload: { texts },
-      });
-
-      expect(applyAppTexts).toHaveBeenCalledWith(texts);
-      expect(mockedSendToParent).toHaveBeenCalledWith({
-        type: 'appTextsApplied',
-        payload: {
-          locale: 'en-us',
-          invalidKeys: [],
-        },
-      });
-    });
-
-    it('should leave the applied texts alone when the payload has none', () => {
-      render(<FrontendSettingsPreviewBridge />);
-      sendMessage({
-        type: 'receiveFrontendSettings',
-        payload: { styling: {} },
-      });
-
-      expect(applyAppTexts).not.toHaveBeenCalled();
+      payload: { features: ['iconCatalog', 'elementPicker', 'navigationCatalog'] },
     });
   });
 
