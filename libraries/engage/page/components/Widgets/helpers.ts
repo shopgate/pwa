@@ -1,13 +1,17 @@
 import { componentsConfig } from '@shopgate/pwa-common/helpers/config';
 import { PAGE_PREVIEW_PATTERN } from '@shopgate/engage/page/constants';
-import { type MediaMarginSettings } from '@shopgate/engage/settings/types/appSettings';
 import {
-  type AppliedMediaMargins,
+  type WidgetMarginSettings,
+  type WidgetSettings,
+} from '@shopgate/engage/settings/types/appSettings';
+import {
+  type AppliedDefaultMargins,
+  type DefaultMarginsConfig,
   type WidgetConfig,
   type WidgetDefinitionLayout,
   type WidgetLayout,
 } from './types';
-import { MARGIN_SIDES, MARGIN_SIDE_SETTINGS, MEDIA_MARGIN_SIDES } from './constants';
+import { DEFAULT_MARGIN_SIDES, MARGIN_SIDES, MARGIN_SIDE_SETTINGS } from './constants';
 
 /**
  * Retrieves the scroll container for the current page. Depending on the PWA mode this can be
@@ -103,50 +107,63 @@ interface WidgetComponentsConfig {
 }
 
 /**
- * Retrieves the sides on which a widget gets the media widget margins. Widgets declare them in a
- * "config.json" inside their folder, which the build adds to the widget mapping. A widget that
- * declares nothing keeps the margins of its own configuration.
- * @param name The name of the widget.
- * @returns The sides that get the media widget margins.
+ * Checks whether a margin declaration of a widget config covers a side. Extension configs are not
+ * validated against the schema, so a null has to be survived.
+ * @param declared The declaration from the widget config.
+ * @param side The side to check.
+ * @returns Whether the side gets the margin.
  */
-export function getAppliedMediaMargins(name: string): AppliedMediaMargins {
+const coversSide = (
+  declared: DefaultMarginsConfig[keyof DefaultMarginsConfig] | null,
+  side: keyof WidgetMarginSettings
+): boolean => declared === true || !!(declared && typeof declared === 'object' && declared[side]);
+
+/**
+ * Retrieves which default margins a widget gets on each side. Widgets opt into them in a
+ * "config.json" inside their folder, which the build adds to the widget mapping. A widget that
+ * declares nothing keeps the margins of its own configuration. On a side a widget asks for both,
+ * the media widget margins win.
+ * @param name The name of the widget.
+ * @returns The widget setting whose margins apply, per side.
+ */
+export function getAppliedDefaultMargins(name: string): AppliedDefaultMargins {
   const { widgetsV2 } = componentsConfig as WidgetComponentsConfig;
-  const declared = widgetsV2?.[name]?.config?.layout?.applyMediaMargins;
+  const { applyMediaMargins, applyButtonMargins } = widgetsV2?.[name]?.config?.layout ?? {};
 
-  if (declared === true) {
-    return MEDIA_MARGIN_SIDES.reduce<AppliedMediaMargins>((sides, side) => ({
-      ...sides,
-      [side]: true,
-    }), {});
-  }
+  const applied: AppliedDefaultMargins = {};
 
-  if (declared && typeof declared === 'object') {
-    return declared;
-  }
+  DEFAULT_MARGIN_SIDES.forEach((side) => {
+    if (coversSide(applyMediaMargins, side)) {
+      applied[side] = 'mediaMargins';
+    } else if (coversSide(applyButtonMargins, side)) {
+      applied[side] = 'buttonMargins';
+    }
+  });
 
-  return {};
+  return applied;
 }
 
 /**
  * Resolves the margins of a widget container. The configuration of the widget instance wins over
- * the media widget margin, which only applies to the sides the widget asked for.
+ * the default margins, which only apply to the sides the widget asked for.
  * @param definitionLayout The layout settings of the widget instance.
- * @param appliedMediaMargins The sides on which the widget gets the media widget margins.
- * @param settings The media widget margins.
+ * @param appliedMargins The widget setting whose margins apply, per side.
+ * @param settings The widget settings that hold the default margins.
  * @returns The resolved margins.
  */
 export function resolveWidgetLayout(
   definitionLayout: Partial<WidgetDefinitionLayout> | undefined,
-  appliedMediaMargins: AppliedMediaMargins,
-  settings: MediaMarginSettings
+  appliedMargins: AppliedDefaultMargins,
+  settings: Partial<WidgetSettings> | undefined
 ): WidgetLayout {
   return MARGIN_SIDES.reduce<WidgetLayout>((layout, side) => {
-    const mediaSide = MARGIN_SIDE_SETTINGS[side];
+    const settingsSide = MARGIN_SIDE_SETTINGS[side];
+    const group = appliedMargins?.[settingsSide];
 
     return {
       ...layout,
       [side]: definitionLayout?.[side]
-        ?? (appliedMediaMargins?.[mediaSide] ? settings?.[mediaSide] ?? 0 : 0),
+        ?? (group ? settings?.[group]?.[settingsSide] ?? 0 : 0),
     };
   }, {} as WidgetLayout);
 }

@@ -16,6 +16,7 @@ import type {
   ProductAddToCartBarSettings,
   ProductGallerySettings,
   ProductVariantSelectorSettings,
+  WidgetMarginSettings,
 } from '../types/appSettings';
 import type { ReceiveAppSettingsAction } from '../action-creators/appSettings';
 import {
@@ -153,6 +154,21 @@ const pickValidTabBarItems = (items: unknown): NavigationActionSettings[] | unde
       link: typeof link === 'string' ? link : '',
     }));
 };
+
+/**
+ * Maps incoming widget margins side by side, because the admin clears a single margin with a null
+ * just like it clears a whole branch with one.
+ * @param margins The incoming margins.
+ * @returns The margins with cleared sides left out, or undefined for a cleared branch.
+ */
+const toMarginSettings = (
+  margins: Partial<Record<keyof WidgetMarginSettings, number | null>> | null | undefined
+): Partial<WidgetMarginSettings> | undefined => (!margins ? undefined : {
+  top: margins.top ?? undefined,
+  bottom: margins.bottom ?? undefined,
+  left: margins.left ?? undefined,
+  right: margins.right ?? undefined,
+});
 
 /**
  * The built-in default app settings. Used as the reducer's initial state and as
@@ -306,6 +322,12 @@ export const DEFAULT_APP_SETTINGS: AppSettingsSlice = {
       left: 0,
       right: 0,
     },
+    buttonMargins: {
+      top: 16,
+      bottom: 16,
+      left: 0,
+      right: 0,
+    },
   },
   icons: {},
   images: {
@@ -345,7 +367,7 @@ const appSettings: Reducer<AppSettingsSlice, AppSettingsAction> = (
     const {
       images, typography, appearance, widgets, product, category, cart, navigation, search, icons,
     } = action.settings ?? {};
-    const { mediaMargins } = widgets ?? {};
+    const { mediaMargins, buttonMargins } = widgets ?? {};
 
     // Merged over the defaults rather than over the current state, so a field an incoming payload
     // omits falls back to its default instead of keeping the value of an earlier one. The admin
@@ -458,14 +480,8 @@ const appSettings: Reducer<AppSettingsSlice, AppSettingsAction> = (
       },
       widgets: widgets === null ? undefined : {
         ...widgets,
-        // Sides are mapped one by one, because the admin clears a single margin with a null just
-        // like it clears a whole branch with one.
-        mediaMargins: !mediaMargins ? undefined : {
-          top: mediaMargins.top ?? undefined,
-          bottom: mediaMargins.bottom ?? undefined,
-          left: mediaMargins.left ?? undefined,
-          right: mediaMargins.right ?? undefined,
-        },
+        mediaMargins: toMarginSettings(mediaMargins),
+        buttonMargins: toMarginSettings(buttonMargins),
       },
       icons: pickValidIconOverrides(icons),
     }, { isHydrated: true });
