@@ -1,4 +1,4 @@
-import { type MediaMarginSettings } from '@shopgate/engage/settings/types/appSettings';
+import { type WidgetMarginSettings } from '@shopgate/engage/settings/types/appSettings';
 
 /**
  * Whether to consider vertical margins when calculating the overlay position.
@@ -11,11 +11,11 @@ export const CONSIDER_CONTAINER_MARGINS_ON_SCROLL_DEFAULT = false;
 export const MARGIN_SIDES = ['marginTop', 'marginBottom', 'marginLeft', 'marginRight'] as const;
 
 /**
- * The media widget margin side that belongs to each margin of a widget container.
+ * The default margin side that belongs to each margin of a widget container.
  */
 export const MARGIN_SIDE_SETTINGS: Record<
   typeof MARGIN_SIDES[number],
-  keyof MediaMarginSettings
+  keyof WidgetMarginSettings
 > = {
   marginTop: 'top',
   marginBottom: 'bottom',
@@ -24,9 +24,9 @@ export const MARGIN_SIDE_SETTINGS: Record<
 };
 
 /**
- * The sides of the media widget margins.
+ * The sides of the default widget margins.
  */
-export const MEDIA_MARGIN_SIDES = Object.values(MARGIN_SIDE_SETTINGS);
+export const DEFAULT_MARGIN_SIDES = Object.values(MARGIN_SIDE_SETTINGS);
 
 /**
  * The number of widgets a page renders at once; the rest follows in further batches of this size.

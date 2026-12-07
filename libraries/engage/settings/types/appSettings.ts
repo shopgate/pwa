@@ -382,10 +382,10 @@ export interface ImageSettings {
 }
 
 /**
- * Margins around media widgets - the widgets that bring no spacing of their own, like images,
- * sliders and videos. Applied per side, and only to widgets that ask for them.
+ * Default margins around a group of widgets, like the media widgets (images, sliders and videos)
+ * or the button widgets. Applied per side, and only to widgets that ask for them.
  */
-export interface MediaMarginSettings {
+export interface WidgetMarginSettings {
   /**
    * Margin above the widget.
    */
@@ -405,13 +405,23 @@ export interface MediaMarginSettings {
 }
 
 /**
+ * Margins around media widgets.
+ * @deprecated Use {@link WidgetMarginSettings}, which also describes the button widget margins.
+ */
+export type MediaMarginSettings = WidgetMarginSettings;
+
+/**
  * Settings for the cms widgets.
  */
 export interface WidgetSettings {
   /**
    * Margins around media widgets.
    */
-  mediaMargins: MediaMarginSettings;
+  mediaMargins: WidgetMarginSettings;
+  /**
+   * Margins around button widgets.
+   */
+  buttonMargins: WidgetMarginSettings;
 }
 
 /**

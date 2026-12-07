@@ -12,6 +12,8 @@ import {
   getTypographyFontCssUrls,
   getTypographySettings,
   getWidgetMediaMargins,
+  getWidgetButtonMargins,
+  getWidgetDefaultMargins,
 } from './appSettings';
 import { DEFAULT_APP_SETTINGS } from '../reducers/appSettings';
 import type {
@@ -52,11 +54,14 @@ const stateWithAppearance = (appearance: AppearanceSettings): AppSettingsState =
   },
 });
 
-const stateWithWidgets = (widgets: WidgetSettings): AppSettingsState => ({
+const stateWithWidgets = (widgets: Partial<WidgetSettings>): AppSettingsState => ({
   settings: {
     appSettings: {
       ...DEFAULT_APP_SETTINGS,
-      widgets,
+      widgets: {
+        ...DEFAULT_APP_SETTINGS.widgets,
+        ...widgets,
+      },
     },
   },
 });
@@ -177,6 +182,52 @@ describe('settings/selectors/appSettings', () => {
       } as AppSettingsState;
 
       expect(getWidgetMediaMargins(state)).toEqual(DEFAULT_APP_SETTINGS.widgets.mediaMargins);
+    });
+  });
+
+  describe('getWidgetButtonMargins', () => {
+    it('returns the configured button widget margins', () => {
+      const buttonMargins = {
+        top: 12,
+        bottom: 12,
+        left: 0,
+        right: 0,
+      };
+
+      expect(getWidgetButtonMargins(stateWithWidgets({ buttonMargins }))).toEqual(buttonMargins);
+    });
+
+    it('falls back to the defaults when the branch is missing', () => {
+      const state = {
+        settings: { appSettings: { } },
+      } as AppSettingsState;
+
+      expect(getWidgetButtonMargins(state)).toEqual(DEFAULT_APP_SETTINGS.widgets.buttonMargins);
+    });
+  });
+
+  describe('getWidgetDefaultMargins', () => {
+    it('returns the margins of every widget group', () => {
+      const widgets = {
+        mediaMargins: {
+          top: 16,
+          bottom: 16,
+          left: 8,
+          right: 8,
+        },
+        buttonMargins: {
+          top: 12,
+          bottom: 12,
+          left: 0,
+          right: 0,
+        },
+      };
+
+      expect(getWidgetDefaultMargins(stateWithWidgets(widgets))).toEqual(widgets);
+    });
+
+    it('falls back to the defaults when the slice is missing', () => {
+      expect(getWidgetDefaultMargins({} as AppSettingsState)).toEqual(DEFAULT_APP_SETTINGS.widgets);
     });
   });
 
