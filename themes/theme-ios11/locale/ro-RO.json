@@ -865,7 +865,20 @@
   },
   "page": {
     "not_found": "Din păcate, pagina solicitată nu a fost găsită.",
-    "continue": "Continuați cumpărăturile"
+    "continue": "Continuați cumpărăturile",
+    "countdown": {
+      "days": "{count, plural, one {Zi} other {Zile}}",
+      "hours": "Ore",
+      "minutes": "Min.",
+      "seconds": "Sec.",
+      "remaining": "Timp rămas: {days, plural, =0 {} one {# zi, } few {# zile, } other {# de zile, }}{hours, plural, one {# oră} few {# ore} other {# de ore}}, {minutes, plural, one {# minut} few {# minute} other {# de minute}} și {seconds, plural, one {# secundă} few {# secunde} other {# de secunde}}"
+    },
+    "lookbook": {
+      "shop_the_look": "Cumpără look-ul",
+      "shop_the_look_label": "Cumpără look-ul: {title}",
+      "play_video": "Redă videoclipul",
+      "pause_video": "Întrerupe videoclipul"
+    }
   },
   "registration": {
     "create_account": "Creați cont",

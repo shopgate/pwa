@@ -1,4 +1,5 @@
 import { router, ACTION_REPLACE } from '@virtuous/conductor';
+import { isAvailable, InAppBrowser } from '@shopgate/native-modules';
 import flushTab from '@shopgate/pwa-core/commands/flushTab';
 import openPage from '@shopgate/pwa-core/commands/openPage';
 import showTab from '@shopgate/pwa-core/commands/showTab';
@@ -72,6 +73,19 @@ export const hasKnownProtocols = location => new RegExp(protocols.join('|')).tes
 export const isExternalLink = location => (
   location.startsWith(PROTOCOL_HTTP) || location.startsWith(PROTOCOL_HTTPS)
 );
+
+/**
+ * Checks whether the location is a link to a PDF file.
+ * @param {string} location The location to open.
+ * @return {boolean}
+ */
+export const isPdfLink = (location) => {
+  try {
+    return new URL(location).pathname.toLowerCase().endsWith('.pdf');
+  } catch (e) {
+    return false;
+  }
+};
 
 /**
  * Checks whether the location is an native link.
@@ -191,7 +205,32 @@ export const handleAppRedirect = (historyAction, state) => {
 };
 
 /**
- * Opens a link in the in-app-browser.
+ * Opens a link in the in-app-browser tab of the app.
+ * @param {string} location The location to open.
+ */
+const openInAppBrowserTab = (location) => {
+  showTab({
+    targetTab: 'in_app_browser',
+    animation: 'slideInFromBottom',
+  });
+
+  openPage({
+    src: location,
+    previewSrc: 'sgapi:page_preview',
+    emulateBrowser: true,
+    targetTab: 'in_app_browser',
+    animated: false,
+    navigationBarParams: {
+      type: 'in-app-browser-default',
+      popTab: 'in_app_browser',
+      animation: 'none',
+    },
+  });
+};
+
+/**
+ * Opens a link in the in-app-browser. PDF files open in the native in-app browser of the app,
+ * which offers sharing and opening them in the device's browser.
  * @param {string} location The location to open.
  * @param {string} historyAction The history action which was used to open the link.
  * @param {Object} state The application state.
@@ -219,24 +258,20 @@ export const openExternalLink = (location, historyAction, state, locationState =
     return;
   }
 
-  showTab({
-    targetTab: 'in_app_browser',
-    animation: 'slideInFromBottom',
-  });
+  if (isPdfLink(location) && isAvailable()) {
+    InAppBrowser.openLink({
+      url: location,
+      options: { enableDefaultShare: true },
+    }).catch((error) => {
+      logger.error(error);
+      openInAppBrowserTab(location);
+    });
 
-  openPage({
-    src: location,
-    previewSrc: 'sgapi:page_preview',
-    emulateBrowser: true,
-    targetTab: 'in_app_browser',
-    animated: false,
-    navigationBarParams: {
-      type: 'in-app-browser-default',
-      popTab: 'in_app_browser',
-      animation: 'none',
-    },
-  });
+    handleAppRedirect(historyAction, state);
+    return;
+  }
 
+  openInAppBrowserTab(location);
   handleAppRedirect(historyAction, state);
 };
 
