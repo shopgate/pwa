@@ -63,6 +63,8 @@ const useStyles = makeStyles()(theme => ({
     overflow: 'hidden',
     padding: theme.spacing(1, 2),
     paddingTop: `calc(${theme.layout.safeArea.top} + ${theme.spacing(1)}px)`,
+    paddingLeft: `calc(${theme.spacing(2)}px + ${theme.layout.safeArea.left})`,
+    paddingRight: `calc(${theme.spacing(2)}px + ${theme.layout.safeArea.right})`,
     color: theme.components.appBar.color,
   },
   headerBackground: {
@@ -119,6 +121,8 @@ const useStyles = makeStyles()(theme => ({
     overflowX: 'hidden',
     overflowY: 'auto',
     WebkitOverflowScrolling: 'touch',
+    paddingLeft: theme.layout.safeArea.left,
+    paddingRight: theme.layout.safeArea.right,
   },
 }));
 

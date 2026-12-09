@@ -24,7 +24,7 @@ import Above from '../Above';
 import Below from '../Below';
 import ParallaxProvider from './components/ParallaxProvider';
 
-const useStyles = makeStyles()({
+const useStyles = makeStyles()(theme => ({
   containerBase: {
     display: 'flex',
     flexDirection: 'column',
@@ -62,12 +62,16 @@ const useStyles = makeStyles()({
   containerInnerIosScroll: {
     minHeight: 'calc(100% + var(--extra-ios-scroll-space, 0px))',
   },
+  // Page content stays out of the side insets, so nothing scrolls beneath the status column or a
+  // tab bar standing in it.
   scrollableContent: {
     display: 'flex',
     flexDirection: 'column',
     flexGrow: 1,
+    paddingLeft: theme.layout.safeArea.left,
+    paddingRight: theme.layout.safeArea.right,
   },
-});
+}));
 
 /**
  * The ViewContent component.

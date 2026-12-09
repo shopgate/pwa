@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { themeConfig } from '@shopgate/engage';
 import { UIEvents } from '@shopgate/engage/core/events';
@@ -102,6 +102,36 @@ export const useTabBarScrollObserver = (isVisible: boolean) => {
       UIEvents.emit(SHOW_TAB_BAR, { scroll: true });
     },
   });
+};
+
+/**
+ * Reads the edge the iOS app shows the status column on, from `data-side-bar` on `<html>`. The
+ * attribute can disappear and come back while the device folds or rotates.
+ * @returns The edge, null without a status column.
+ */
+export const useSideBar = (): string | null => {
+  const [side, setSide] = useState(() => document.documentElement.getAttribute('data-side-bar'));
+
+  useEffect(() => {
+    const root = document.documentElement;
+    /**
+     * Takes over the current attribute value.
+     */
+    const update = () => {
+      setSide(root.getAttribute('data-side-bar'));
+    };
+    const observer = new MutationObserver(update);
+
+    update();
+    observer.observe(root, {
+      attributes: true,
+      attributeFilter: ['data-side-bar'],
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  return side;
 };
 
 /**

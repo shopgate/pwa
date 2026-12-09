@@ -39,7 +39,9 @@ import {
 import TabBarActionComponent from './components/TabBarAction';
 import { useShowFavoritesCounter } from './components/FavoritesIconBadge/hooks';
 import { tabs } from './helpers/getTabActionComponentForType';
-import { useTabBarItems, useTabBarSettings, useTabBarScrollObserver } from './hooks';
+import {
+  useSideBar, useTabBarItems, useTabBarSettings, useTabBarScrollObserver,
+} from './hooks';
 import TabBar from './index';
 
 let mockKeyboardOpen = false;
@@ -59,6 +61,7 @@ jest.mock('@shopgate/engage/core/hooks', () => ({
   useElementSize: jest.fn(),
 }));
 jest.mock('@shopgate/engage/styles/helpers', () => ({
+  ...jest.requireActual('@shopgate/engage/styles/helpers'),
   setCSSCustomProp: jest.fn(),
 }));
 jest.mock('@shopgate/engage/icons/helpers', () => ({
@@ -74,6 +77,7 @@ jest.mock('./hooks', () => ({
   useTabBarSettings: jest.fn(),
   useTabBarScrollObserver: jest.fn(),
   useTabBarItems: jest.fn(),
+  useSideBar: jest.fn(),
 }));
 jest.mock('./components/actions', () => ({
   navigate: params => mockNavigate(params),
@@ -213,6 +217,7 @@ describe('<TabBar />', () => {
     useTabBarSettings.mockReturnValue({});
     useTabBarItems.mockReturnValue(defaultItems);
     useElementSize.mockReturnValue({ height: 49 });
+    useSideBar.mockReturnValue(null);
   });
 
   it('should render when visible', () => {
@@ -318,6 +323,40 @@ describe('<TabBar />', () => {
 
     expect(tabBar).toHaveClass('variant-floating');
     expect(tabBar).not.toHaveClass('variant-fixed', 'variant-docked');
+  });
+
+  it('should stand as the fixed variant in a status column on the right', () => {
+    useSideBar.mockReturnValue('right');
+    useTabBarSettings.mockReturnValue({
+      variant: 'floating',
+      hideOnScroll: true,
+    });
+
+    const { container } = render(<TabBar {...props} />);
+    const tabBar = container.querySelector('.theme__tab-bar__container');
+
+    expect(tabBar).toHaveClass('variant-fixed', 'transition-none');
+    expect(tabBar).toHaveAttribute('data-border');
+    expect(useTabBarScrollObserver).toHaveBeenCalledWith(false);
+    expect(setCSSCustomProp).toHaveBeenLastCalledWith('--tabbar-height', '0px');
+  });
+
+  it('should follow the border setting of the fixed variant in a status column', () => {
+    useSideBar.mockReturnValue('right');
+    useTabBarSettings.mockReturnValue({ fixed: { borderEnabled: false } });
+
+    const { container } = render(<TabBar {...props} />);
+
+    expect(container.querySelector('.theme__tab-bar__container')).not.toHaveAttribute('data-border');
+  });
+
+  it('should stay at the bottom with a status column on the left', () => {
+    useSideBar.mockReturnValue('left');
+
+    const { container } = render(<TabBar {...props} />);
+
+    expect(container.querySelector('.theme__tab-bar__container')).not.toHaveAttribute('data-border');
+    expect(setCSSCustomProp).toHaveBeenLastCalledWith('--tabbar-height', '49px');
   });
 
   it('should render the configured items in their order with the tab labels', () => {

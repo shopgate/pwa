@@ -23,7 +23,7 @@ import { FulfillmentSheet } from '@shopgate/engage/locations';
 import { BackBar } from 'Components/AppBar/presets';
 import { getPageSettings } from '@shopgate/engage/core/config';
 import { ProductListTypeProvider } from '@shopgate/engage/product';
-import { makeStyles, useMediaQuery } from '@shopgate/engage/styles';
+import { makeStyles, useMediaQuery, getBarClearance } from '@shopgate/engage/styles';
 import { getCartPaymentBarSettings } from '@shopgate/engage/settings/selectors/appSettings';
 import { useFooterBarLayout } from '../../../../components/TabBar/hooks';
 import CouponField from '../CouponField';
@@ -51,14 +51,16 @@ const useStyles = makeStyles()(theme => ({
   },
   totals: {
     marginTop: 4,
+    paddingLeft: theme.spacing(1.5),
+    paddingRight: theme.spacing(1.5),
     paddingBottom: theme.spacing(1),
     background: theme.palette.background.surface,
   },
   bar: {
     [theme.breakpoints.up('md')]: {
       '&&[data-variant="floating"]': {
-        paddingLeft: `max(${theme.spacing(4)}px, calc(100% - ${SUMMARY_MAX_WIDTH}px - ${theme.spacing(4)}px))`,
-        paddingRight: theme.spacing(4),
+        paddingLeft: `max(calc(${theme.spacing(4)}px + ${getBarClearance(theme.layout, 'bottomBar', 'left')}), calc(100% - ${SUMMARY_MAX_WIDTH}px - ${theme.spacing(4)}px - ${getBarClearance(theme.layout, 'bottomBar', 'right')}))`,
+        paddingRight: `calc(${theme.spacing(4)}px + ${getBarClearance(theme.layout, 'bottomBar', 'right')})`,
       },
     },
   },
@@ -68,6 +70,12 @@ const useStyles = makeStyles()(theme => ({
     alignItems: 'start',
     rowGap: theme.spacing(3),
     padding: theme.spacing(1, 4, 4),
+    // The columns already keep the content off the screen edges, so the item cards line up with
+    // the summary instead of sitting inside the side padding the card list has for phones.
+    '& .theme__cart__items > .ui-shared__card-list': {
+      paddingLeft: 0,
+      paddingRight: 0,
+    },
     [theme.breakpoints.up('lg')]: {
       gridTemplateColumns: 'minmax(0, 1fr) 320px',
       columnGap: theme.spacing(4),

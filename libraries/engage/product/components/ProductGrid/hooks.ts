@@ -10,6 +10,7 @@ import {
   getProductGridColumns,
 } from '@shopgate/engage/settings/selectors/appSettings';
 import { SCREEN_SIZE_BREAKPOINTS } from '@shopgate/engage/settings/constants/appSettings';
+import { keepMediumInRange } from '@shopgate/engage/settings/helpers';
 import type {
   ScreenSize,
   ProductColumns,
@@ -63,7 +64,7 @@ export const useProductGridColumns = (): number => {
   const isInsideWidget = Boolean(widgetCode);
 
   const areAppSettingsHydrated = useSelector(getAreAppSettingsHydrated);
-  // The built-in default { small: 2, large: 4 } until hydrated, the source value after.
+  // The built-in default { small: 2, medium: 3, large: 4 } until hydrated, the source value after.
   const appSettingsColumns = useSelector(getProductGridColumns);
 
   const { columns: legacyColumns } =
@@ -82,7 +83,7 @@ export const useProductGridColumns = (): number => {
 
   const breakpoints = useMemo(
     () => {
-      const mapped = (Object.entries(sizes) as [ScreenSize, number][]).reduce(
+      const mapped = (Object.entries(keepMediumInRange(sizes)) as [ScreenSize, number][]).reduce(
         (acc, [size, value]) => {
           acc[SCREEN_SIZE_BREAKPOINTS[size]] = value;
           return acc;

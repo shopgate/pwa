@@ -27,7 +27,9 @@ const useStyles = makeStyles()(theme => ({
   badge: {
     position: 'absolute',
     top: theme.spacing(0.25),
-    right: 0,
+    // Keeps the badge inside the button, so on the last button it clears the screen edge or the
+    // status column's line.
+    right: theme.spacing(0.5),
     transform: 'scale(0.875)',
     transformOrigin: 'top right',
   },

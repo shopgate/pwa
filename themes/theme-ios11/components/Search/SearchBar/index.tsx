@@ -29,6 +29,8 @@ const useStyles = makeStyles()(theme => ({
     alignItems: 'center',
     gap: theme.spacing(1),
     padding: theme.spacing(0.5, 2, 1),
+    paddingLeft: `calc(${theme.spacing(2)}px + ${theme.layout.safeArea.left})`,
+    paddingRight: `calc(${theme.spacing(2)}px + ${theme.layout.safeArea.right})`,
     background: theme.components.appBar.background,
     '&&': {
       pointerEvents: 'auto',

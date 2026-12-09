@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import type { FooterBarVariant, NavigationActionSettings } from '@shopgate/engage/settings/types/appSettings';
 import { registerNavigationAction } from '@shopgate/engage/navigation/registry';
@@ -7,6 +7,7 @@ import { useScrollDirectionChange } from '@shopgate/engage/core/hooks';
 import {
   resolveTabBarItems,
   useFooterBarLayout,
+  useSideBar,
   useTabBarItems,
   useTabBarScrollObserver,
 } from './hooks';
@@ -57,6 +58,41 @@ const ScrollObserver = () => {
   useTabBarScrollObserver(true);
   return null;
 };
+
+/**
+ * Renders the edge of the status column as text.
+ * @returns The edge.
+ */
+const SideBar = () => <span>{useSideBar() ?? 'none'}</span>;
+
+describe('useSideBar()', () => {
+  afterEach(() => {
+    document.documentElement.removeAttribute('data-side-bar');
+  });
+
+  it('follows the data-side-bar attribute of the document element', () => {
+    document.documentElement.setAttribute('data-side-bar', 'right');
+    render(<SideBar />);
+
+    const [[onMutation]] = (global as unknown as {
+      mutationConstructorSpy: jest.Mock;
+    }).mutationConstructorSpy.mock.calls.slice(-1);
+
+    expect(screen.getByText('right')).toBeInTheDocument();
+
+    act(() => {
+      document.documentElement.removeAttribute('data-side-bar');
+      onMutation();
+    });
+    expect(screen.getByText('none')).toBeInTheDocument();
+
+    act(() => {
+      document.documentElement.setAttribute('data-side-bar', 'right');
+      onMutation();
+    });
+    expect(screen.getByText('right')).toBeInTheDocument();
+  });
+});
 
 describe('useTabBarScrollObserver()', () => {
   it('reports every scroll past the offset, since a route change shows the tab bar again', () => {

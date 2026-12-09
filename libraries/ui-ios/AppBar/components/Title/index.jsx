@@ -1,18 +1,25 @@
 import React, { forwardRef, useMemo } from 'react';
 import PropTypes from 'prop-types';
 import { Typography } from '@shopgate/engage/components';
-import { makeStyles } from '@shopgate/engage/styles';
+import { makeStyles, getBarClearanceBeyondSafeArea } from '@shopgate/engage/styles';
 import htmlToText from '@shopgate/pwa-common/helpers/html/htmlToText';
 
-const useStyles = makeStyles()({
-  root: {
-    flexGrow: 1,
-    lineHeight: '44px',
-    left: 'var(--app-bar-title-inset, 90px)',
-    position: 'absolute',
-    right: 'var(--app-bar-title-inset, 90px)',
-    top: 0,
-  },
+const useStyles = makeStyles()((theme) => {
+  const [rowPaddingLeft, rowPaddingRight] = ['left', 'right'].map(side => (
+    getBarClearanceBeyondSafeArea(theme.layout, 'topBar', side)
+  ));
+  const inset = `calc(var(--app-bar-title-inset, 90px) + max(${rowPaddingLeft}, ${rowPaddingRight}))`;
+
+  return {
+    root: {
+      flexGrow: 1,
+      lineHeight: theme.layout.topBar.height,
+      left: inset,
+      position: 'absolute',
+      right: inset,
+      top: 0,
+    },
+  };
 });
 
 /**

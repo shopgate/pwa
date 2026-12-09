@@ -5,27 +5,149 @@
  * The `--safe-area-inset-*` variables are set at runtime by `updatePageInsets` based on the
  * device page insets.
  *
+ * The bar variables (`--top-bar-*`, `--bottom-bar-*`, `--side-bar-*`) are written by the iOS app on
+ * iOS 27.2+, see "Safe Areas and Bar Insets" in AGENTS.md.
+ *
  * This node only maps theme properties to those existing variables (`var(--...)`), so consumers
  * can read `theme.layout.*` instead of hardcoding the variable names.
  */
+
+/**
+ * Device safe area insets.
+ */
 export interface SafeArea {
+  /**
+   * Safe area inset at the top edge.
+   */
   top: string;
+  /**
+   * Safe area inset at the bottom edge.
+   */
   bottom: string;
+  /**
+   * Safe area inset at the left edge.
+   */
   left: string;
+  /**
+   * Safe area inset at the right edge.
+   */
   right: string;
 }
 
-export interface Layout {
-  /** Device safe-area insets (`--safe-area-inset-*`). */
-  safeArea: SafeArea;
+/**
+ * Layout region of a bar at the top edge.
+ */
+export interface TopBar {
+  /**
+   * Top of the region, falls back to the safe area top.
+   */
+  insetTop: string;
+  /**
+   * Left inset of the region including the bar margin, falls back to 0px.
+   */
+  insetLeft: string;
+  /**
+   * Right inset of the region including the bar margin, falls back to 0px.
+   */
+  insetRight: string;
+  /**
+   * Height of the bar row, falls back to 44px.
+   */
+  height: string;
 }
 
+/**
+ * Layout region of a bar at the bottom edge.
+ */
+export interface BottomBar {
+  /**
+   * Bottom of the region, falls back to the safe area bottom. Can be smaller than the safe area.
+   */
+  insetBottom: string;
+  /**
+   * Left inset of the region including the bar margin, falls back to 0px.
+   */
+  insetLeft: string;
+  /**
+   * Right inset of the region including the bar margin, falls back to 0px.
+   */
+  insetRight: string;
+}
+
+/**
+ * Layout region of a bar in the status column on a side edge. Only valid under `data-side-bar`.
+ */
+export interface SideBar {
+  /**
+   * Top of the region, below the status elements in the column.
+   */
+  insetTop: string;
+  /**
+   * Bottom inset of the region.
+   */
+  insetBottom: string;
+  /**
+   * Left inset of the region.
+   */
+  insetLeft: string;
+  /**
+   * Right inset of the region.
+   */
+  insetRight: string;
+  /**
+   * Width of the region.
+   */
+  width: string;
+}
+
+/**
+ * Runtime layout values of the theme.
+ */
+export interface Layout {
+  /**
+   * Device safe-area insets (`--safe-area-inset-*`).
+   */
+  safeArea: SafeArea;
+  /**
+   * Top bar region of the iOS app (`--top-bar-*`).
+   */
+  topBar: TopBar;
+  /**
+   * Bottom bar region of the iOS app (`--bottom-bar-*`).
+   */
+  bottomBar: BottomBar;
+  /**
+   * Side bar region of the iOS app (`--side-bar-*`).
+   */
+  sideBar: SideBar;
+}
+
+const safeArea: SafeArea = {
+  top: 'var(--safe-area-inset-top)',
+  bottom: 'var(--safe-area-inset-bottom)',
+  left: 'var(--safe-area-inset-left)',
+  right: 'var(--safe-area-inset-right)',
+};
+
 const layout: Layout = {
-  safeArea: {
-    top: 'var(--safe-area-inset-top)',
-    bottom: 'var(--safe-area-inset-bottom)',
-    left: 'var(--safe-area-inset-left)',
-    right: 'var(--safe-area-inset-right)',
+  safeArea,
+  topBar: {
+    insetTop: `var(--top-bar-inset-top, ${safeArea.top})`,
+    insetLeft: 'var(--top-bar-inset-left, 0px)',
+    insetRight: 'var(--top-bar-inset-right, 0px)',
+    height: 'var(--top-bar-height, 44px)',
+  },
+  bottomBar: {
+    insetBottom: `var(--bottom-bar-inset-bottom, ${safeArea.bottom})`,
+    insetLeft: 'var(--bottom-bar-inset-left, 0px)',
+    insetRight: 'var(--bottom-bar-inset-right, 0px)',
+  },
+  sideBar: {
+    insetTop: 'var(--side-bar-inset-top)',
+    insetBottom: 'var(--side-bar-inset-bottom)',
+    insetLeft: 'var(--side-bar-inset-left)',
+    insetRight: 'var(--side-bar-inset-right)',
+    width: 'var(--side-bar-width)',
   },
 };
 

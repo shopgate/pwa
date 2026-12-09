@@ -7,3 +7,4 @@ export type {
   ResolvedProductImageContext,
   ResolvedProductImageSettings,
 } from './resolveImageSettings';
+export { keepMediumInRange } from './keepMediumInRange';

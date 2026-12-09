@@ -1,6 +1,6 @@
 import { createPortal } from 'react-dom';
 import { ResponsiveContainer } from '@shopgate/engage/components';
-import { makeStyles } from '@shopgate/engage/styles';
+import { makeStyles, getBarClearance } from '@shopgate/engage/styles';
 import { useFilterPage } from '@shopgate/engage/filter/hooks';
 import ApplyButton from '../ApplyButton';
 import ResetButton from '../ResetButton';
@@ -15,10 +15,14 @@ const useStyles = makeStyles()(theme => ({
     position: 'relative',
     zIndex: 2,
     paddingBottom: `calc(${theme.spacing(1.5)}px + ${theme.layout.safeArea.bottom})`,
+    paddingLeft: `calc(${theme.spacing(2)}px + ${getBarClearance(theme.layout, 'bottomBar', 'left')})`,
+    paddingRight: `calc(${theme.spacing(2)}px + ${getBarClearance(theme.layout, 'bottomBar', 'right')})`,
     [theme.breakpoints.up('md')]: {
       justifyContent: 'space-between',
       padding: theme.spacing(1.5, 4),
       paddingBottom: `calc(${theme.spacing(1.5)}px + ${theme.layout.safeArea.bottom})`,
+      paddingLeft: `calc(${theme.spacing(4)}px + ${getBarClearance(theme.layout, 'bottomBar', 'left')})`,
+      paddingRight: `calc(${theme.spacing(4)}px + ${getBarClearance(theme.layout, 'bottomBar', 'right')})`,
     },
   },
   apply: {

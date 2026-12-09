@@ -4,7 +4,7 @@ import React, {
 import PropTypes from 'prop-types';
 import { KeyboardConsumer, SurroundPortals } from '@shopgate/engage/components';
 import { UIEvents } from '@shopgate/engage/core/events';
-import { makeStyles } from '@shopgate/engage/styles';
+import { makeStyles, getBarClearance } from '@shopgate/engage/styles';
 import { setCSSCustomProp } from '@shopgate/engage/styles/helpers';
 import { isAndroidOs } from '@shopgate/engage/core/helpers';
 import { useElementSize } from '@shopgate/engage/core/hooks';
@@ -17,7 +17,9 @@ import {
   TAB_CART,
 } from './constants';
 import connect from './connector';
-import { useTabBarItems, useTabBarScrollObserver, useTabBarSettings } from './hooks';
+import {
+  useSideBar, useTabBarItems, useTabBarScrollObserver, useTabBarSettings,
+} from './hooks';
 import { CORE_TAB_TYPES, getCoreTabType } from './coreTabData';
 import ExtensionAction from './components/ExtensionAction';
 
@@ -39,12 +41,31 @@ const useStyles = makeStyles()(theme => ({
   tabBarContainerFixed: {
     background: theme.components.tabBar.background,
     minHeight: `calc(${theme.components.tabBar.minHeight} + ${theme.layout.safeArea.bottom})`,
+    paddingLeft: getBarClearance(theme.layout, 'bottomBar', 'left'),
+    paddingRight: getBarClearance(theme.layout, 'bottomBar', 'right'),
   },
   tabBarContainerBorder: {
     borderTop: `1px solid ${theme.components.tabBar.border}`,
   },
   tabBarContainerFloating: {
-    padding: '0 16px',
+    paddingLeft: `calc(16px + ${getBarClearance(theme.layout, 'bottomBar', 'left')})`,
+    paddingRight: `calc(16px + ${getBarClearance(theme.layout, 'bottomBar', 'right')})`,
+  },
+  // The fixed bar standing in the status column, its tabs stacked up from the region's bottom.
+  // The right padding (2 × region right inset + region width − column width) centres them on the
+  // region.
+  tabBarContainerSide: {
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 'auto',
+    width: theme.layout.safeArea.right,
+    minHeight: 0,
+    padding: `${theme.layout.sideBar.insetTop} max(0px, calc(2 * ${theme.layout.sideBar.insetRight} + ${theme.layout.sideBar.width} - ${theme.layout.safeArea.right})) ${theme.layout.sideBar.insetBottom} 0`,
+    // An inset shadow takes no room, so the tabs stay centred on the region.
+    '&[data-border]': {
+      boxShadow: `inset 1px 0 0 ${theme.components.tabBar.border}`,
+    },
   },
   tabBarBase: {
     display: 'flex',
@@ -55,6 +76,31 @@ const useStyles = makeStyles()(theme => ({
   },
   tabBarFixed: {
     paddingBottom: theme.layout.safeArea.bottom,
+  },
+  tabBarSide: {
+    flexDirection: 'column-reverse',
+    justifyContent: 'flex-start',
+    height: '100%',
+    padding: 0,
+    // Tabs share one height that fits an icon and a one-line label. The content starts at the top,
+    // so badges stay at their icons.
+    '& .theme__tab-bar__tab-bar-action': {
+      flex: '0 0 auto',
+      width: '100%',
+      height: 62,
+      padding: '6px 0',
+      gap: 2,
+      '& > svg, & > .theme__tab-bar__icon': {
+        flexGrow: 0,
+      },
+    },
+    // The 24px glyph starts 10px below the tab's top here (6px padding and 4px in the 32px tall
+    // svg). The badge sits a little up and right of the glyph's top right corner, closer than in
+    // the bottom bar, since the tabs stack vertically.
+    '& .theme__tab-bar__badge': {
+      top: -2,
+      left: 'calc(50% + 16px)',
+    },
   },
   tabBarFloating: {
     background: theme.components.tabBar.background,
@@ -161,13 +207,16 @@ const TabBar = ({
   const items = useTabBarItems();
   const {
     transition = 'fade',
-    variant = 'fixed',
+    variant: configuredVariant = 'fixed',
     hideOnScroll: hideOnScrollSetting = false,
     fixed: { borderEnabled = true } = {},
   } = useTabBarSettings();
-  const hideOnScroll = hideOnScrollSetting && activeTab !== TAB_CART;
+  const isSideBar = useSideBar() === 'right';
+  const variant = isSideBar ? 'fixed' : configuredVariant;
+  const hasSideBorder = isSideBar && (configuredVariant === 'floating' || borderEnabled);
+  const hideOnScroll = hideOnScrollSetting && activeTab !== TAB_CART && !isSideBar;
 
-  useTabBarScrollObserver(isVisibleProp && activeTab !== TAB_CART);
+  useTabBarScrollObserver(isVisibleProp && activeTab !== TAB_CART && !isSideBar);
 
   const [ariaHidden, setAriaHidden] = useState(modalCount > 0);
   const [isScrolledOut, setIsScrolledOut] = useState(false);
@@ -198,10 +247,10 @@ const TabBar = ({
 
   // Effect to update the CSS custom property for tab bar height
   useEffect(() => {
-    const update = !isVisible || isScrolledOut ? 0 : tabBarHeight;
+    const update = !isVisible || isScrolledOut || isSideBar ? 0 : tabBarHeight;
     // Set a global css variable that indicates the current height of the TabBar
     setCSSCustomProp('--tabbar-height', `${update}px`);
-  }, [isScrolledOut, isVisible, tabBarHeight]);
+  }, [isScrolledOut, isSideBar, isVisible, tabBarHeight]);
 
   /**
    * Callback for the tab bar events invoked when the tab bar is shown.
@@ -291,8 +340,9 @@ const TabBar = ({
         'variant-fixed': variant !== 'floating',
         'variant-floating': variant === 'floating',
         [classes.tabBarContainerFixed]: variant !== 'floating',
-        [classes.tabBarContainerBorder]: variant !== 'floating' && borderEnabled,
+        [classes.tabBarContainerBorder]: variant !== 'floating' && borderEnabled && !isSideBar,
         [classes.tabBarContainerFloating]: variant === 'floating',
+        [classes.tabBarContainerSide]: isSideBar,
         [classes.hidden]: !isVisible,
       }
     );
@@ -306,6 +356,7 @@ const TabBar = ({
       {
         [classes.tabBarFixed]: variant !== 'floating',
         [classes.tabBarFloating]: variant === 'floating',
+        [classes.tabBarSide]: isSideBar,
       }
     );
 
@@ -320,8 +371,10 @@ const TabBar = ({
     classes.tabBarContainerFixed,
     classes.tabBarContainerBorder,
     classes.tabBarContainerFloating,
+    classes.tabBarContainerSide,
     classes.tabBarFixed,
     classes.tabBarFloating,
+    classes.tabBarSide,
     classes.transitionFadeBase,
     classes.transitionFadeIn,
     classes.transitionFadeOut,
@@ -335,6 +388,7 @@ const TabBar = ({
     transitionVisibility,
     variant,
     borderEnabled,
+    isSideBar,
     cx,
   ]);
 
@@ -351,6 +405,7 @@ const TabBar = ({
             <div
               className={tabBarClasses.container}
               aria-hidden={ariaHidden}
+              data-border={hasSideBorder ? '' : undefined}
               onTransitionEnd={handleTransitionEnd}
               ref={tabBarRef}
             >

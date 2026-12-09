@@ -221,6 +221,7 @@ export const DEFAULT_APP_SETTINGS: AppSettingsSlice = {
     grid: {
       columns: {
         small: 2,
+        medium: 3,
         large: 4,
       },
     },
@@ -282,6 +283,7 @@ export const DEFAULT_APP_SETTINGS: AppSettingsSlice = {
     grid: {
       columns: {
         small: 2,
+        medium: 3,
         large: 4,
       },
     },

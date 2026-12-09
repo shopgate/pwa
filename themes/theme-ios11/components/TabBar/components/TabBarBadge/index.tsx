@@ -26,7 +26,7 @@ type Props = Pick<BadgeProps, 'count' | 'max' | 'showCount' | 'className'>;
 const TabBarBadge = ({ className, ...badgeProps }: Props) => {
   const { classes, cx } = useStyles();
 
-  return <Badge {...badgeProps} className={cx(classes.root, className)} />;
+  return <Badge {...badgeProps} className={cx(classes.root, 'theme__tab-bar__badge', className)} />;
 };
 
 export default TabBarBadge;

@@ -184,6 +184,7 @@ describe('settings / reducers / appSettings', () => {
         grid: {
           columns: {
             small: 1,
+            medium: 2,
             large: 3,
           },
         },
@@ -245,6 +246,7 @@ describe('settings / reducers / appSettings', () => {
         grid: {
           columns: {
             small: 3,
+            medium: 4,
             large: 6,
           },
         },
@@ -602,6 +604,7 @@ describe('settings / reducers / appSettings', () => {
       grid: {
         columns: {
           small: 2,
+          medium: 3,
           large: 5,
         },
       },

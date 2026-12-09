@@ -1,7 +1,7 @@
 import { useLayoutEffect, useMemo } from 'react';
 import type { ComponentType, ReactNode } from 'react';
 import { AppBarIOS as UntypedAppBar, Logo, SurroundPortals } from '@shopgate/engage/components';
-import { makeStyles } from '@shopgate/engage/styles';
+import { makeStyles, getBarClearanceBeyondSafeArea } from '@shopgate/engage/styles';
 import {
   APP_BAR_ACTIONS_LEFT,
   APP_BAR_ACTIONS_RIGHT,
@@ -71,7 +71,8 @@ const useStyles = makeStyles<{
       },
     },
     floatingInner: {
-      padding: theme.spacing(0, 1.5),
+      paddingLeft: `calc(${theme.spacing(1.5)}px + ${getBarClearanceBeyondSafeArea(theme.layout, 'topBar', 'left')})`,
+      paddingRight: `calc(${theme.spacing(1.5)}px + ${getBarClearanceBeyondSafeArea(theme.layout, 'topBar', 'right')})`,
       '--app-bar-title-inset': `${inset + theme.spacing(1.5)}px`,
     },
     logo: {
