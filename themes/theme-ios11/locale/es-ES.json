@@ -488,6 +488,7 @@
     "default_coupon_label": "Cupón",
     "coupon_was_added": "¡El cupón ha sido añadido a su cesta!",
     "coupons_not_supported": "Agregue los cupones y vales de regalo mientras realiza el pago",
+    "coupons_redeemable_at_checkout": "Los cupones se pueden canjear al realizar el pago.",
     "free_shipping": "Envío gratis",
     "allow_substitution_all": "¿Permitir sustituciones para todos los productos?",
     "allow_substitution": "Permitir sustituciones",

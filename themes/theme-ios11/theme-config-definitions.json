@@ -8177,6 +8177,42 @@
               "themed": false
             }
           ]
+        },
+        {
+          "code": "cartCoupon",
+          "name": {
+            "de-de": "Gutscheine",
+            "en-us": "Coupons"
+          },
+          "description": {
+            "de-de": "Eingabe von Gutscheincodes im Warenkorb.",
+            "en-us": "Entry of coupon codes in the cart."
+          },
+          "configInputs": [
+            {
+              "code": "cart.coupon.hideInput",
+              "label": {
+                "de-de": "Gutscheineingabe ausblenden",
+                "en-us": "Hide coupon input"
+              },
+              "required": false,
+              "type": "boolean",
+              "description": {
+                "de-de": "Zeigt im Warenkorb statt der Gutscheineingabe einen Hinweis, dass Gutscheine im Checkout eingelöst werden können. Sinnvoll, wenn das Shopsystem Gutscheine nur im Checkout annimmt. Bereits eingelöste Gutscheine bleiben sichtbar.",
+                "en-us": "Shows a note in the cart that coupons can be redeemed at checkout instead of the coupon input. Useful if the shop system only accepts coupons at checkout. Coupons that are already applied stay visible."
+              },
+              "visibilityConditions": null,
+              "typeSpecificSettings": {},
+              "defaultValue": false,
+              "destination": {
+                "type": "appSetting",
+                "path": "cart.coupon.hideInput",
+                "property": null
+              },
+              "permissions": [],
+              "themed": false
+            }
+          ]
         }
       ]
     },

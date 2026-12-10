@@ -488,6 +488,7 @@
     "default_coupon_label": "Gutschein",
     "coupon_was_added": "Gutschein wurde hinzugefügt!",
     "coupons_not_supported": "Lösen Sie Gutscheine und Geschenkkarten im nächsten Schritt ein",
+    "coupons_redeemable_at_checkout": "Gutscheine können im Checkout eingelöst werden.",
     "free_shipping": "Kostenloser Versand",
     "allow_substitution_all": "Ersatzartikel für alle Produkte erlauben?",
     "allow_substitution": "Ersatzartikel erlauben",

@@ -1,7 +1,10 @@
-import React from 'react';
-import PropTypes from 'prop-types';
 import Icon from '@shopgate/pwa-common/components/Icon';
+import type { IconProps } from '@shopgate/pwa-common/components/Icon';
 import { makeStyles } from '@shopgate/engage/styles';
+
+export interface CouponFieldIconProps extends Omit<IconProps, 'content'> {
+  disabled?: boolean;
+}
 
 const useStyles = makeStyles()(theme => ({
   iconCircleEnabled: {
@@ -20,10 +23,9 @@ const useStyles = makeStyles()(theme => ({
 
 /**
  * Coupon field add icon.
- * @param {Object} props The component props.
- * @returns {JSX}
+ * @returns The icon.
  */
-const CouponFieldIcon = ({ disabled, ...props }) => {
+const CouponFieldIcon = ({ disabled = false, ...props }: CouponFieldIconProps) => {
   const { classes } = useStyles();
   const content = `
     <g transform="translate(1357 5547)">
@@ -45,14 +47,6 @@ const CouponFieldIcon = ({ disabled, ...props }) => {
   return (
     <Icon viewBox="1671 5924 30 30" content={content} {...props} />
   );
-};
-
-CouponFieldIcon.propTypes = {
-  disabled: PropTypes.bool,
-};
-
-CouponFieldIcon.defaultProps = {
-  disabled: false,
 };
 
 export default CouponFieldIcon;

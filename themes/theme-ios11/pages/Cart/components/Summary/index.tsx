@@ -3,13 +3,9 @@ import { Card, SurroundPortals, Typography } from '@shopgate/engage/components';
 import { CART_COUPON_FIELD, PaymentBarContent, PaymentBarTotals } from '@shopgate/engage/cart';
 import { i18n } from '@shopgate/engage/core/helpers';
 import { makeStyles } from '@shopgate/engage/styles';
-import UntypedCouponField from '../CouponField';
+import CouponField from '../CouponField';
 import UntypedFooter from '../Footer';
 
-const CouponField = UntypedCouponField as unknown as ComponentType<{
-  embedded?: boolean;
-  onFocus?: (isFocused: boolean) => void;
-}>;
 const Footer = UntypedFooter as unknown as ComponentType;
 
 export const SUMMARY_MAX_WIDTH = 400;

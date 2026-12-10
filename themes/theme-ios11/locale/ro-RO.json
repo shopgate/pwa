@@ -488,6 +488,7 @@
     "default_coupon_label": "Cupon",
     "coupon_was_added": "Cuponul a fost adăugat!",
     "coupons_not_supported": "Răscumpărați cupoanele și cardurile cadou în etapa următoare",
+    "coupons_redeemable_at_checkout": "Cupoanele pot fi utilizate la finalizarea comenzii.",
     "free_shipping": "Livrare gratuită",
     "allow_substitution_all": "Permiteți substituirea tuturor produselor?",
     "allow_substitution": "Permiteți substituirea",

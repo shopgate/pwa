@@ -488,6 +488,7 @@
     "default_coupon_label": "Kupon",
     "coupon_was_added": "A kupon hozzá lett adva!",
     "coupons_not_supported": "Kuponok és ajándékkártyák beváltása a következő lépésben",
+    "coupons_redeemable_at_checkout": "A kuponok a pénztárnál válthatók be.",
     "free_shipping": "Ingyenes szállítás",
     "allow_substitution_all": "Engedélyezi a helyettesítést minden termékre?",
     "allow_substitution": "Helyettesítés engedélyezése",
