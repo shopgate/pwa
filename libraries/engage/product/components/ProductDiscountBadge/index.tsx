@@ -9,6 +9,9 @@ import ProductBadges from '../ProductBadges';
 
 export interface ProductDiscountBadgeProps {
   productId: string;
+  /** Id of the variant whose data is shown. Its discount replaces the one of the main product. */
+  variantId?: string | null;
+  className?: string;
 }
 
 const useStyles = makeStyles()(theme => ({
@@ -38,16 +41,23 @@ const useStyles = makeStyles()(theme => ({
  * Renders the discount badge of the product page.
  * @returns The rendered component.
  */
-const ProductDiscountBadge = ({ productId }: ProductDiscountBadgeProps) => {
+const ProductDiscountBadge = ({
+  productId,
+  variantId,
+  className,
+}: ProductDiscountBadgeProps) => {
   const { classes, cx } = useStyles();
   const discount: number | null = useSelector((state: object) => (
-    getProductDiscount(state, { productId })
+    getProductDiscount(state, {
+      productId,
+      variantId,
+    })
   ));
   const showBadge = useSelector(getShowDiscountBadgeOnProductPage);
 
   return (
     <ProductBadges
-      className={classes.portal}
+      className={cx(classes.portal, className)}
       location="productDiscountBadge"
       productId={productId}
     >

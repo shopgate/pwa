@@ -1,20 +1,12 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`<ProductDiscountBadge /> should not render with discount if widgetSetting is false 1`] = `
-<DocumentFragment>
-  <div
-    class="product_badges product_badges__product-discount-badge sg-1y89v43-root-portal"
-  />
-</DocumentFragment>
-`;
-
 exports[`<ProductDiscountBadge /> should render with discount 1`] = `
 <DocumentFragment>
   <div
     class="product_badges product_badges__product-discount-badge sg-1y89v43-root-portal"
   >
     <div
-      class="theme__product__product-discount sg-1amw3ay-container"
+      class="sg-1qgq0ze-container theme__product__product-discount"
     >
       <div
         aria-label="cart.discount: -12%"

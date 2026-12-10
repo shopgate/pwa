@@ -14,11 +14,7 @@ import {
   getAppBarSettings,
   getProductActionButtons,
 } from '@shopgate/engage/settings/selectors/appSettings';
-import {
-  FLOATING_BUTTON_INSET,
-  FLOATING_BUTTON_SIZE,
-  SEARCH_BAR_FLOATING_HEIGHT_VAR,
-} from 'Components/AppBar/constants';
+import { BELOW_FLOATING_HEADER, FLOATING_BUTTON_SIZE } from 'Components/AppBar/constants';
 import connect from './connector';
 
 const BULLETS_BELOW_OFFSET = 28;
@@ -59,7 +55,7 @@ const useStyles = makeStyles()(theme => ({
       },
     },
     '&[data-floating-header][data-position="topRight"]': {
-      top: `calc(var(--app-bar-height, 0px) + var(${SEARCH_BAR_FLOATING_HEIGHT_VAR}, 0px) + ${FLOATING_BUTTON_INSET}px)`,
+      top: BELOW_FLOATING_HEADER,
     },
     '&[data-floating-header] > button, &[data-floating-header] > * > button': {
       width: FLOATING_BUTTON_SIZE,
