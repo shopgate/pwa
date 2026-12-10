@@ -55,6 +55,28 @@ describe('<ProductDiscountBadge />', () => {
     expect(screen.queryAllByText('-12%')).toHaveLength(badgeCount);
   });
 
+  it.each([
+    ['the discount of the variant', 30, ['-30%']],
+    ['no badge for a variant without a discount', 0, []],
+  ])('should show %s', (_, discount, badges) => {
+    const { productsById } = mockedStateWithDiscount.product;
+    const store = mockedStore({
+      product: {
+        productsById: {
+          ...productsById,
+          variant: { productData: { price: { discount } } },
+        },
+      },
+    });
+    render(
+      <Provider store={store}>
+        <ProductDiscountBadge productId={mockedProduct1.productId} variantId="variant" />
+      </Provider>
+    );
+
+    expect(screen.queryAllByText(/%$/).map(badge => badge.textContent)).toEqual(badges);
+  });
+
   it('should show the badge by default', () => {
     createComponent(mockedStateWithDiscount);
 

@@ -40,6 +40,7 @@ export const FLOATING_BUTTON_SIZE = APP_BAR_BUTTON_SIZE - (2 * FLOATING_BUTTON_I
 export const SEARCH_BAR_HEIGHT_VAR = '--sg-search-bar-height';
 export const SEARCH_BAR_OFFSET_VAR = '--sg-search-bar-offset';
 export const SEARCH_BAR_FLOATING_HEIGHT_VAR = '--sg-search-bar-floating-height';
+export const BELOW_FLOATING_HEADER = `calc(var(--app-bar-height, 0px) + var(${SEARCH_BAR_FLOATING_HEIGHT_VAR}, 0px) + ${FLOATING_BUTTON_INSET}px)`;
 
 export const SEARCH_BAR_PAGE_TYPES = {
   [INDEX_PATH]: 'home',
