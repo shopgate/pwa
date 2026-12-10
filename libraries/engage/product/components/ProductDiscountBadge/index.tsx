@@ -1,12 +1,15 @@
-import React from 'react';
-import PropTypes from 'prop-types';
+import { useSelector } from 'react-redux';
 import { SurroundPortals } from '@shopgate/engage/components';
 import { makeStyles, responsiveMediaQuery } from '@shopgate/engage/styles';
 import DiscountBadge from '@shopgate/pwa-ui-shared/DiscountBadge';
 import { PRODUCT_DISCOUNT } from '@shopgate/pwa-common-commerce/product/constants/Portals';
-import { useWidgetSettings } from '@shopgate/engage/core';
+import { getProductDiscount } from '@shopgate/pwa-common-commerce/product/selectors/product';
+import { getShowDiscountBadgeOnProductPage } from '@shopgate/engage/settings/selectors/appSettings';
 import ProductBadges from '../ProductBadges';
-import connect from './connector';
+
+export interface ProductDiscountBadgeProps {
+  productId: string;
+}
 
 const useStyles = makeStyles()(theme => ({
   portal: {
@@ -32,29 +35,24 @@ const useStyles = makeStyles()(theme => ({
 }));
 
 /**
- * ProductDiscountBadge
- * @return {JSX.Element}
+ * Renders the discount badge of the product page.
+ * @returns The rendered component.
  */
-const ProductDiscountBadge = ({ productId, discount }) => {
-  const {
-    pdp = {
-      show: false,
-      style: {},
-    },
-  } = useWidgetSettings('@shopgate/engage/product/components/ProductDiscountBadge') || {};
-  const { classes, cx, css } = useStyles();
+const ProductDiscountBadge = ({ productId }: ProductDiscountBadgeProps) => {
+  const { classes, cx } = useStyles();
+  const discount: number | null = useSelector((state: object) => (
+    getProductDiscount(state, { productId })
+  ));
+  const showBadge = useSelector(getShowDiscountBadgeOnProductPage);
 
   return (
     <ProductBadges
       className={classes.portal}
       location="productDiscountBadge"
       productId={productId}
-      portalProps={{
-        ...pdp,
-      }}
     >
-      { pdp.show && discount ? (
-        <div className={cx(classes.container, css(pdp.style), 'theme__product__product-discount')}>
+      { showBadge && discount ? (
+        <div className={cx(classes.container, 'theme__product__product-discount')}>
           <SurroundPortals
             portalName={PRODUCT_DISCOUNT}
             portalProps={{
@@ -66,18 +64,8 @@ const ProductDiscountBadge = ({ productId, discount }) => {
           </SurroundPortals>
         </div>
       ) : null}
-
     </ProductBadges>
   );
 };
 
-ProductDiscountBadge.propTypes = {
-  productId: PropTypes.string.isRequired,
-  discount: PropTypes.number,
-};
-
-ProductDiscountBadge.defaultProps = {
-  discount: null,
-};
-
-export default connect(ProductDiscountBadge);
+export default ProductDiscountBadge;

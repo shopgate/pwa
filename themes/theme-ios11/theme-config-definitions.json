@@ -7958,8 +7958,8 @@
             "en-us": "Other"
           },
           "description": {
-            "de-de": "Bewertungen und Hersteller.",
-            "en-us": "Ratings, reviews and manufacturer."
+            "de-de": "Bewertungen, Hersteller und Rabatt-Badge.",
+            "en-us": "Ratings, reviews, manufacturer and discount badge."
           },
           "configInputs": [
             {
@@ -8075,6 +8075,36 @@
                 "groupLabel": {
                   "de-de": "Hersteller",
                   "en-us": "Manufacturer"
+                }
+              }
+            },
+            {
+              "code": "product.discountBadge.showOnProductPage",
+              "label": {
+                "en-us": "Show discount badge",
+                "de-de": "Rabatt-Badge anzeigen"
+              },
+              "required": false,
+              "type": "boolean",
+              "description": {
+                "en-us": "Shows the discount in percent as a badge on the product image of the product detail page. Product lists and sliders are not affected.",
+                "de-de": "Zeigt den Rabatt in Prozent als Badge auf dem Produktbild der Produktdetailseite an. Produktlisten und Produkt-Slider sind davon nicht betroffen."
+              },
+              "visibilityConditions": null,
+              "typeSpecificSettings": {},
+              "defaultValue": true,
+              "destination": {
+                "type": "appSetting",
+                "path": "product.discountBadge.showOnProductPage",
+                "property": null
+              },
+              "permissions": [],
+              "themed": false,
+              "layout": {
+                "group": "discountBadge",
+                "groupLabel": {
+                  "de-de": "Rabatt-Badge",
+                  "en-us": "Discount badge"
                 }
               }
             }

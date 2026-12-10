@@ -308,12 +308,6 @@
             "propertyLabel": "",
             "showLabel": false
           },
-          "@shopgate/engage/product/components/ProductDiscountBadge": {
-            "pdp": {
-              "style": {},
-              "show": false
-            }
-          },
           "@shopgate/theme-ios11/components/TabBar/FavoritesIconBadge": {
             "showCounter": true
           }

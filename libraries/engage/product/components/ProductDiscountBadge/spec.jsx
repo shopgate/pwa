@@ -1,27 +1,15 @@
 import React from 'react';
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import configureStore from 'redux-mock-store';
 import { Provider } from 'react-redux';
-import { useWidgetSettings } from '@shopgate/engage/core/hooks/useWidgetSettings';
+import { DEFAULT_APP_SETTINGS } from '@shopgate/engage/settings/reducers/appSettings';
 import { mockedProduct1, mockedStateWithDiscount, mockedStateWithoutDiscount } from './mock';
 import ProductDiscountBadge from './index';
 
 jest.mock('@shopgate/engage/components');
-jest.mock('@shopgate/engage/core/hooks/useWidgetSettings', () => ({
-  useWidgetSettings: jest.fn(),
-}));
 
 describe('<ProductDiscountBadge />', () => {
   const mockedStore = configureStore();
-
-  beforeEach(() => {
-    useWidgetSettings.mockReturnValue({
-      pdp: {
-        show: true,
-        style: { color: 'blue' },
-      },
-    });
-  });
 
   /**
    * createComponent
@@ -47,15 +35,29 @@ describe('<ProductDiscountBadge />', () => {
     expect(wrapper.asFragment()).toMatchSnapshot();
   });
 
-  it('should not render with discount if widgetSetting is false', () => {
-    useWidgetSettings.mockReturnValue({
-      pdp: {
-        show: false,
-        style: {},
+  it.each([
+    [true, 1],
+    [false, 0],
+  ])('should respect the app setting %p', (showOnProductPage, badgeCount) => {
+    createComponent({
+      ...mockedStateWithDiscount,
+      settings: {
+        appSettings: {
+          ...DEFAULT_APP_SETTINGS,
+          product: {
+            ...DEFAULT_APP_SETTINGS.product,
+            discountBadge: { showOnProductPage },
+          },
+        },
       },
     });
 
-    const wrapper = createComponent(mockedStateWithDiscount);
-    expect(wrapper.asFragment()).toMatchSnapshot();
+    expect(screen.queryAllByText('-12%')).toHaveLength(badgeCount);
+  });
+
+  it('should show the badge by default', () => {
+    createComponent(mockedStateWithDiscount);
+
+    expect(screen.getByText('-12%')).toBeInTheDocument();
   });
 });
