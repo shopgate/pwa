@@ -17,7 +17,11 @@ import {
 } from '@shopgate/engage/product/providers';
 import { ProductContext } from '@shopgate/engage/product/contexts';
 import { useProductGallerySettings } from '@shopgate/engage/product/hooks';
-import { getProductActionButtons } from '@shopgate/engage/settings/selectors/appSettings';
+import {
+  getAppBarSettings,
+  getProductActionButtons,
+} from '@shopgate/engage/settings/selectors/appSettings';
+import { BELOW_FLOATING_HEADER } from 'Components/AppBar/constants';
 import ProductImageSlider from './components/ProductImageSlider';
 import ProductMediaSlider from './components/ProductMediaSlider';
 import CTAButtons from '../Header/components/CTAButtons';
@@ -67,6 +71,9 @@ const useStyles = makeStyles()((theme) => {
         isolation: 'isolate',
       },
     },
+    badgeBelowHeader: {
+      top: BELOW_FLOATING_HEADER,
+    },
     slider: {
       '&:not(.common__swiper), & > .swiper': rounded,
       '[data-pagination$="Below"] & > .swiper': {
@@ -100,6 +107,8 @@ const Media = ({ 'aria-hidden': ariaHidden, className }) => {
   const { pagination, thumbnails } = useProductGallerySettings();
   const [thumbnailsContainer, setThumbnailsContainer] = useState(null);
   const { position: actionButtonsPosition } = useSelector(getProductActionButtons);
+  const { variant: headerVariant, floating: floatingHeader } = useSelector(getAppBarSettings);
+  const headerFloats = headerVariant === 'floating' && floatingHeader.product;
   const sliderClassName = cx(classes.slider, className);
   const stacked = useMediaQuery(theme => theme.breakpoints.up('md'));
 
@@ -125,7 +134,11 @@ const Media = ({ 'aria-hidden': ariaHidden, className }) => {
                     data-pagination={pagination}
                     data-action-buttons-position={actionButtonsPosition}
                   >
-                    <ProductDiscountBadge productId={productId} />
+                    <ProductDiscountBadge
+                      productId={productId}
+                      variantId={variantId}
+                      className={headerFloats ? classes.badgeBelowHeader : undefined}
+                    />
 
                     <SurroundPortals
                       portalName={PORTAL_PRODUCT_IMAGE_SLIDER}
