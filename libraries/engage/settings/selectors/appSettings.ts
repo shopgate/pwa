@@ -186,6 +186,14 @@ export const getCartPaymentBarSettings = createSelector(
 );
 
 /**
+ * Selects whether the cart shows a note instead of the coupon input.
+ */
+export const getHideCartCouponInput = createSelector(
+  getAppSettingsState,
+  appSettings => appSettings.cart.coupon.hideInput
+);
+
+/**
  * Selects the variant selector settings.
  */
 export const getVariantSelectorSettings = createSelector(

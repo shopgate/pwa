@@ -488,6 +488,7 @@
     "default_coupon_label": "Kupón",
     "coupon_was_added": "Kupón byl přidán!",
     "coupons_not_supported": "Uplatnění kupónů a dárkových karet v dalším kroku",
+    "coupons_redeemable_at_checkout": "Kupóny lze uplatnit v pokladně.",
     "free_shipping": "Doprava zdarma",
     "allow_substitution_all": "Povolit náhradu za všechny produkty?",
     "allow_substitution": "Povolit náhradu",

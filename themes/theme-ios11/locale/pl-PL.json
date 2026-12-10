@@ -487,6 +487,7 @@
     "default_coupon_label": "Voucher",
     "coupon_was_added": "Voucher został dodany!",
     "coupons_not_supported": "Realizacja bonów i kart podarunkowych w następnym kroku",
+    "coupons_redeemable_at_checkout": "Kupony można zrealizować przy kasie.",
     "free_shipping": "Darmowa wysyłka",
     "allow_substitution_all": "Zezwolić na zamienniki dla wszystkich produktów?",
     "allow_substitution": "Zezwól na zamienniki",

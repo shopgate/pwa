@@ -6,7 +6,7 @@
  * device page insets.
  *
  * The bar variables (`--top-bar-*`, `--bottom-bar-*`, `--side-bar-*`) are written by the iOS app on
- * iOS 27.2+, see "Safe Areas and Bar Insets" in AGENTS.md.
+ * iOS 27.2+, see docs/safe-areas.md.
  *
  * This node only maps theme properties to those existing variables (`var(--...)`), so consumers
  * can read `theme.layout.*` instead of hardcoding the variable names.

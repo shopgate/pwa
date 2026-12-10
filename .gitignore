@@ -56,3 +56,4 @@ themes/*/extensions/
 # AI coding assistants — share settings.json, ignore local state
 .claude/*
 !.claude/settings.json
+!.claude/skills/

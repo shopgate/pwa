@@ -488,6 +488,7 @@
     "default_coupon_label": "Cupom",
     "coupon_was_added": "O cupom foi adicionado ao carrinho!",
     "coupons_not_supported": "Adicione cupons e vales presente durante o checkout",
+    "coupons_redeemable_at_checkout": "Os cupons podem ser utilizados durante o checkout.",
     "free_shipping": "Envio Grátis",
     "allow_substitution_all": "Permitir substituições para todos os produtos?",
     "allow_substitution": "Permitir substituições",

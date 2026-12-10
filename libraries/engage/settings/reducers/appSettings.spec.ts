@@ -281,6 +281,9 @@ describe('settings / reducers / appSettings', () => {
         paymentBar: {
           variant: 'floating',
         },
+        coupon: {
+          hideInput: true,
+        },
       },
       cards: {
         style: 'border',
@@ -687,6 +690,7 @@ describe('settings / reducers / appSettings', () => {
       },
       cart: {
         paymentBar: { variant: null },
+        coupon: { hideInput: 'yes' },
       },
     } as unknown as AppSettingsPayload));
 
