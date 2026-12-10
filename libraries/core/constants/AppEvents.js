@@ -1,3 +1,7 @@
+/**
+ * @deprecated The app doesn't send this event anymore. Use `useKeyboardState` or `KeyboardConsumer`
+ * instead. Only kept because released extensions import it.
+ */
 export const EVENT_KEYBOARD_WILL_CHANGE = 'keyboardWillChange';
 
 export const APP_EVENT_VIEW_DID_APPEAR = 'viewDidAppear';

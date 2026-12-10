@@ -4,6 +4,7 @@ import {
   hasNewServices,
   appSupportsAndroidEdgeToEdge,
   updateAndroidNavigationBarColor,
+  togglePageScroll,
 } from '@shopgate/engage/core/helpers';
 import { CONFIGURATION_COLLECTION_KEY_BASE_URL } from '@shopgate/engage/core/constants';
 import { appConfig } from '@shopgate/engage';
@@ -32,6 +33,9 @@ export default function app(subscribe) {
     window.reloadSGApp = () => {
       dispatch(reloadApp());
     };
+
+    // Keep the page in place when the keyboard opens
+    togglePageScroll(true);
 
     if (appSupportsAndroidEdgeToEdge() && androidNavigationBarDefaultColor) {
       // Set the navigation bar color for android devices with edge-to-edge screens

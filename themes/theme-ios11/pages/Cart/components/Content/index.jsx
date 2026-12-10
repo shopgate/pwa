@@ -59,8 +59,8 @@ const useStyles = makeStyles()(theme => ({
   bar: {
     [theme.breakpoints.up('md')]: {
       '&&[data-variant="floating"]': {
-        paddingLeft: `max(calc(${theme.spacing(4)}px + ${getBarClearance(theme.layout, 'bottomBar', 'left')}), calc(100% - ${SUMMARY_MAX_WIDTH}px - ${theme.spacing(4)}px - ${getBarClearance(theme.layout, 'bottomBar', 'right')}))`,
-        paddingRight: `calc(${theme.spacing(4)}px + ${getBarClearance(theme.layout, 'bottomBar', 'right')})`,
+        paddingLeft: `max(${theme.spacing(4)}px, calc(100% - ${SUMMARY_MAX_WIDTH}px - ${theme.spacing(4)}px - ${getBarClearance(theme.layout, 'bottomBar', 'left')} - ${getBarClearance(theme.layout, 'bottomBar', 'right')}))`,
+        paddingRight: theme.spacing(4),
       },
     },
   },
@@ -109,6 +109,12 @@ function CartContent(props) {
       isMountedRef.current = false;
     };
   }, []);
+
+  // A focused field is removed without a blur when the layout changes, e.g. on rotation. So the
+  // payment bar would stay hidden.
+  useEffect(() => {
+    setIsPaymentBarVisible(true);
+  }, [isWide]);
 
   const isLoading = getIsLoading(CART_PATH);
   const hasItems = (cartItems.length > 0);

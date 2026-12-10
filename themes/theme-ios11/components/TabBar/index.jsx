@@ -397,7 +397,9 @@ const TabBar = ({
       {({ open }) => (
         <div
           className={cx(classes.keyboardWrapper, 'theme__tab-bar__wrapper', {
-            [classes.hidden]: open,
+            // Android shrinks the web view for the keyboard, so the tab bar would sit above it and
+            // cover the content. On iOS the keyboard covers the tab bar, so it stays in place.
+            [classes.hidden]: open && isAndroidOs,
           })}
           data-has-safe-area-inset="true"
         >

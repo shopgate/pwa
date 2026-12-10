@@ -1,6 +1,8 @@
 import React, { forwardRef } from 'react';
 import PropTypes from 'prop-types';
 import { createPortal } from 'react-dom';
+import { hasWebBridge } from '@shopgate/engage/core/helpers/bridge';
+import { useKeyboardState } from '@shopgate/engage/core/hooks/events/useKeyboardState';
 import { useTrackModalState } from '@shopgate/engage/a11y/hooks';
 import { makeStyles } from '@shopgate/engage/styles';
 
@@ -19,7 +21,12 @@ const useStyles = makeStyles()(theme => ({
     flexDirection: 'column',
     alignItems: 'center',
     justifyContent: 'center',
-    height: '100%',
+    // While iOS rotates the screen, a fixed element keeps its old size until the end. Viewport
+    // units have the new size right away, so the content doesn't jump. In the browser they would
+    // include the address bar and the scrollbar.
+    width: hasWebBridge() ? '100%' : '100vw',
+    height: hasWebBridge() ? '100%' : '100vh',
+    boxSizing: 'border-box',
   },
   content: {
     position: 'relative',
@@ -43,6 +50,8 @@ const Modal = forwardRef(({
   const { classes, cx } = useStyles();
   // Track modal visibility for accessibility purposes.
   useTrackModalState();
+  // Keeps the content centered in the area above the keyboard, so inputs inside stay visible.
+  const keyboard = useKeyboardState();
 
   return (
     createPortal((
@@ -53,7 +62,13 @@ const Modal = forwardRef(({
         {...props}
         ref={ref}
       >
-        <div className={cx(classes.layout, customClasses?.layout)}>
+        <div
+          className={cx(classes.layout, customClasses?.layout)}
+          style={{
+            paddingBottom: keyboard.overlap,
+            transition: `padding-bottom ${keyboard.duration}s ease-out`,
+          }}
+        >
           <div className={cx(classes.content, customClasses?.content)}>
             {children}
           </div>

@@ -64,8 +64,8 @@ const useStyles = makeStyles({ name: 'FooterBar' })(theme => ({
       paddingBottom: TAB_BAR_HEIGHT,
     },
     '&[data-variant="floating"]': {
-      paddingLeft: `calc(${theme.spacing(2)}px + ${getBarClearance(theme.layout, 'bottomBar', 'left')})`,
-      paddingRight: `calc(${theme.spacing(2)}px + ${getBarClearance(theme.layout, 'bottomBar', 'right')})`,
+      paddingLeft: theme.spacing(2),
+      paddingRight: theme.spacing(2),
       paddingBottom: 'var(--footer-bar-offset)',
     },
     '&[data-empty]': {
@@ -84,15 +84,23 @@ const useStyles = makeStyles({ name: 'FooterBar' })(theme => ({
     '[data-variant="fixed"] > &': {
       boxShadow: `0 -4px 5px -2px rgb(from ${theme.palette.shadow} r g b / 0.1)`,
       paddingBottom: `max(0px, calc(${theme.layout.safeArea.bottom} - ${TAB_BAR_HEIGHT}))`,
-      paddingLeft: getBarClearance(theme.layout, 'bottomBar', 'left'),
-      paddingRight: getBarClearance(theme.layout, 'bottomBar', 'right'),
       maxHeight: '50vh',
       overflowY: 'auto',
     },
     '[data-variant="floating"] > &': {
+      // Margins, because iOS keeps the old width after a rotation when the safe area changes in a
+      // padding.
+      marginLeft: getBarClearance(theme.layout, 'bottomBar', 'left'),
+      marginRight: getBarClearance(theme.layout, 'bottomBar', 'right'),
       borderRadius: theme.shape.borderRadius,
       boxShadow: theme.components.tabBar.floatingBoxShadow,
       overflow: 'hidden',
+    },
+  },
+  content: {
+    '[data-variant="fixed"] > * > &': {
+      marginLeft: getBarClearance(theme.layout, 'bottomBar', 'left'),
+      marginRight: getBarClearance(theme.layout, 'bottomBar', 'right'),
     },
   },
 }));
@@ -157,7 +165,7 @@ const FooterBar = ({
           onBlur={handleBlur}
         >
           <div className={cx(classes.surface, 'engage__footer-bar__surface')}>
-            <div ref={contentRef}>
+            <div ref={contentRef} className={classes.content}>
               {children}
             </div>
           </div>

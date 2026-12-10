@@ -45,6 +45,7 @@ import {
 import TabBar from './index';
 
 let mockKeyboardOpen = false;
+let mockIsAndroidOs = false;
 const mockNavigate = jest.fn(params => ({
   type: 'NAVIGATE',
   params,
@@ -93,6 +94,12 @@ jest.mock('@shopgate/pwa-common-commerce/favorites/selectors', () => ({
 jest.mock('@shopgate/engage/settings/selectors/shopSettings', () => ({
   ...jest.requireActual('@shopgate/engage/settings/selectors/shopSettings'),
   getShowWishlistItemsCountBadge: jest.fn(() => true),
+}));
+jest.mock('@shopgate/pwa-core/helpers/version', () => ({
+  ...jest.requireActual('@shopgate/pwa-core/helpers/version'),
+  get isAndroidOs() {
+    return mockIsAndroidOs;
+  },
 }));
 jest.mock('@shopgate/engage/core/helpers/environment', () => ({
   ...jest.requireActual('@shopgate/engage/core/helpers/environment'),
@@ -211,6 +218,7 @@ describe('<TabBar />', () => {
     useShowFavoritesCounter.mockReturnValue(true);
     hasNewServices.mockReturnValue(false);
     mockKeyboardOpen = false;
+    mockIsAndroidOs = false;
     mockCardActive = false;
     portalCollection.registerPortals({});
     portalCollection.registerConfig({});
@@ -237,12 +245,21 @@ describe('<TabBar />', () => {
     expect(setCSSCustomProp).toHaveBeenLastCalledWith('--tabbar-height', '0px');
   });
 
-  it('should be hidden while the keyboard is open', () => {
+  it('should be hidden while the keyboard is open on Android', () => {
     mockKeyboardOpen = true;
+    mockIsAndroidOs = true;
 
     render(<TabBar {...props} />);
 
     expect(getTabList()).not.toBeVisible();
+  });
+
+  it('should stay visible while the keyboard is open on iOS', () => {
+    mockKeyboardOpen = true;
+
+    render(<TabBar {...props} />);
+
+    expect(getTabList()).toBeVisible();
   });
 
   it('should not hide on scroll in the cart', () => {
