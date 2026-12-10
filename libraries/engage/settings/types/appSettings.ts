@@ -153,6 +153,14 @@ export interface ProductManufacturerSettings {
 }
 
 /**
+ * Settings for the product discount badge.
+ */
+export interface ProductDiscountBadgeSettings {
+  /** Whether the product page shows the discount badge on the product image. */
+  showOnProductPage: boolean;
+}
+
+/**
  * Display type of a characteristic in the variant selector.
  */
 export type VariantSelectorType = 'dropdown' | 'chips';
@@ -224,6 +232,7 @@ export interface ProductSettings {
   slider: ProductSliderSettings;
   rating: ProductRatingSettings;
   manufacturer: ProductManufacturerSettings;
+  discountBadge: ProductDiscountBadgeSettings;
   /** Product cards (sliders, relations, live shopping). */
   card: { productName: ProductNameSettings };
   /** Product grid tiles. */

@@ -5,6 +5,7 @@ import {
   getProductFilterBarSettings,
   getDefaultColorSchemeMode,
   getProductGallerySettings,
+  getShowDiscountBadgeOnProductPage,
   getShowManufacturerOnProductPage,
   getShowReviews,
   getShowWriteReview,
@@ -115,6 +116,21 @@ describe('settings/selectors/appSettings', () => {
 
     it('shows the manufacturer when the slice is missing', () => {
       expect(getShowManufacturerOnProductPage({} as AppSettingsState)).toBe(true);
+    });
+  });
+
+  describe('getShowDiscountBadgeOnProductPage', () => {
+    it('returns the configured setting', () => {
+      expect(getShowDiscountBadgeOnProductPage(stateWithSettings({
+        product: {
+          ...DEFAULT_APP_SETTINGS.product,
+          discountBadge: { showOnProductPage: false },
+        },
+      }))).toBe(false);
+    });
+
+    it('shows the discount badge when the slice is missing', () => {
+      expect(getShowDiscountBadgeOnProductPage({} as AppSettingsState)).toBe(true);
     });
   });
 
