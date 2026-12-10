@@ -488,6 +488,7 @@
     "default_coupon_label": "Coupon",
     "coupon_was_added": "Il coupon è stato aggiunto al carrello!",
     "coupons_not_supported": "Aggiungi i coupon e buoni regalo alla cassa",
+    "coupons_redeemable_at_checkout": "I coupon possono essere riscattati alla cassa.",
     "free_shipping": "Spedizione Gratuita",
     "allow_substitution_all": "Consentire sostituzioni per tutti i prodotti?",
     "allow_substitution": "Consenti sostituzioni",

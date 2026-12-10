@@ -124,10 +124,19 @@ export interface CartPaymentBarSettings {
 }
 
 /**
+ * Settings for coupons in the cart.
+ */
+export interface CartCouponSettings {
+  /** Replaces the coupon input with a note that coupons can be redeemed at checkout. */
+  hideInput: boolean;
+}
+
+/**
  * Settings for the cart page.
  */
 export interface CartSettings {
   paymentBar: CartPaymentBarSettings;
+  coupon: CartCouponSettings;
 }
 
 /**

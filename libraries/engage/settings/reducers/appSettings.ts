@@ -304,6 +304,9 @@ export const DEFAULT_APP_SETTINGS: AppSettingsSlice = {
     paymentBar: {
       variant: 'fixed',
     },
+    coupon: {
+      hideInput: false,
+    },
   },
   cards: {
     style: 'shadow',
@@ -477,6 +480,7 @@ const appSettings: Reducer<AppSettingsSlice, AppSettingsAction> = (
           DEFAULT_APP_SETTINGS.cart.paymentBar,
           PAYMENT_BAR_OPTIONS
         ),
+        coupon: pickValidSettings(cart?.coupon, DEFAULT_APP_SETTINGS.cart.coupon),
       },
       widgets: widgets === null ? undefined : {
         ...widgets,

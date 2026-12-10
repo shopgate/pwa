@@ -487,6 +487,7 @@
     "default_coupon_label": "Kupong",
     "coupon_was_added": "Kupongen har lagts till!",
     "coupons_not_supported": "Lös in kuponger och presentkort i nästa steg",
+    "coupons_redeemable_at_checkout": "Kuponger kan lösas in i kassan.",
     "free_shipping": "Fri frakt",
     "allow_substitution_all": "Tillåt ersättningsartiklar för alla produkter?",
     "allow_substitution": "Tillåt ersättningsartiklar",

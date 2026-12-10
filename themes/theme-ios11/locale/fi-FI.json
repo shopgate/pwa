@@ -488,6 +488,7 @@
     "default_coupon_label": "Kuponki",
     "coupon_was_added": "Kuponki on lisätty!",
     "coupons_not_supported": "Kuponkien ja lahjakorttien lunastaminen seuraavassa vaiheessa",
+    "coupons_redeemable_at_checkout": "Kupongit voi lunastaa kassalla.",
     "free_shipping": "Ilmainen toimitus",
     "allow_substitution_all": "Sallitko korvaavat tuotteet kaikille?",
     "allow_substitution": "Salli korvaavat tuotteet",

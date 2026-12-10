@@ -488,6 +488,7 @@
     "default_coupon_label": "Coupon",
     "coupon_was_added": "Coupon has been added to cart!",
     "coupons_not_supported": "Add coupons and gift certificates during checkout",
+    "coupons_redeemable_at_checkout": "Coupons can be redeemed at checkout.",
     "free_shipping": "Free Shipping",
     "allow_substitution_all": "Allow Substitutions on All Products?",
     "allow_substitution": "Allow Substitutions?",

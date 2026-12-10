@@ -488,6 +488,7 @@
     "default_coupon_label": "Κουπόνι",
     "coupon_was_added": "Το κουπόνι έχει προστεθεί!",
     "coupons_not_supported": "Εξαργύρωση κουπονιών και δωροκαρτών στο επόμενο βήμα",
+    "coupons_redeemable_at_checkout": "Τα κουπόνια μπορούν να εξαργυρωθούν κατά την ολοκλήρωση της αγοράς.",
     "free_shipping": "Δωρεάν αποστολή",
     "allow_substitution_all": "Να επιτρέπεται η αντικατάσταση για όλα τα προϊόντα;",
     "allow_substitution": "Να επιτρέπεται η αντικατάσταση",

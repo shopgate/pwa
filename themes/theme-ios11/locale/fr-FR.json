@@ -488,6 +488,7 @@
     "default_coupon_label": "Coupon",
     "coupon_was_added": "Le coupon a été ajouté à votre panier!",
     "coupons_not_supported": "Utilisez vos bons et cartes-cadeaux à l'étape suivante",
+    "coupons_redeemable_at_checkout": "Les bons peuvent être utilisés lors du paiement.",
     "free_shipping": "Livraison gratuite",
     "allow_substitution_all": "Autoriser les produits de substitution pour tous les articles ?",
     "allow_substitution": "Autoriser les produits de substitution",

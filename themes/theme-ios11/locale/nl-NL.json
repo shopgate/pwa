@@ -488,6 +488,7 @@
     "default_coupon_label": "Coupon",
     "coupon_was_added": "Coupon is aan winkelwagen toegevoegd!",
     "coupons_not_supported": "Wissel uw vouchers en cadeaubonnen in bij de volgende stap",
+    "coupons_redeemable_at_checkout": "Vouchers kunnen bij het afrekenen worden ingewisseld.",
     "free_shipping": "Gratis verzending",
     "allow_substitution_all": "Vervangende artikelen toestaan voor alle producten?",
     "allow_substitution": "Vervangende artikelen toestaan",
