@@ -865,7 +865,20 @@
   },
   "page": {
     "not_found": "Malheureusement, la page demandée est introuvable.",
-    "continue": "Continuer vos achats"
+    "continue": "Continuer vos achats",
+    "countdown": {
+      "days": "{count, plural, one {Jour} other {Jours}}",
+      "hours": "Heures",
+      "minutes": "Min.",
+      "seconds": "Sec.",
+      "remaining": "Encore {days, plural, =0 {} one {# jour, } other {# jours, }}{hours, plural, one {# heure} other {# heures}}, {minutes, plural, one {# minute} other {# minutes}} et {seconds, plural, one {# seconde} other {# secondes}}"
+    },
+    "lookbook": {
+      "shop_the_look": "Acheter le look",
+      "shop_the_look_label": "Acheter le look : {title}",
+      "play_video": "Lire la vidéo",
+      "pause_video": "Mettre la vidéo en pause"
+    }
   },
   "registration": {
     "create_account": "Créer un compte",

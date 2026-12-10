@@ -240,6 +240,9 @@ export const DEFAULT_APP_SETTINGS: AppSettingsSlice = {
     manufacturer: {
       showOnProductPage: true,
     },
+    discountBadge: {
+      showOnProductPage: true,
+    },
     card: {
       productName: { maxLines: 3 },
     },
@@ -441,6 +444,10 @@ const appSettings: Reducer<AppSettingsSlice, AppSettingsAction> = (
         manufacturer: pickValidSettings(
           product?.manufacturer,
           DEFAULT_APP_SETTINGS.product.manufacturer
+        ),
+        discountBadge: pickValidSettings(
+          product?.discountBadge,
+          DEFAULT_APP_SETTINGS.product.discountBadge
         ),
         filterBar: pickValidSettings(
           product?.filterBar,

@@ -119,6 +119,27 @@ describe('settings / reducers / appSettings', () => {
     expect(state.product.manufacturer).toEqual(DEFAULT_APP_SETTINGS.product.manufacturer);
   });
 
+  it('hides the discount badge on the product page when the payload turns it off', () => {
+    const state = appSettings(DEFAULT_APP_SETTINGS, receiveAppSettings({
+      product: { discountBadge: { showOnProductPage: false } },
+    }));
+
+    expect(state.product.discountBadge.showOnProductPage).toBe(false);
+  });
+
+  it.each([
+    undefined,
+    null,
+    { showOnProductPage: null },
+    { showOnProductPage: 'false' },
+  ])('keeps showing the discount badge for the branch %p', (branch) => {
+    const state = appSettings(DEFAULT_APP_SETTINGS, receiveAppSettings({
+      product: { discountBadge: branch },
+    } as unknown as AppSettingsPayload));
+
+    expect(state.product.discountBadge.showOnProductPage).toBe(true);
+  });
+
   it('ignores unrelated actions', () => {
     const state = appSettings(DEFAULT_APP_SETTINGS, { type: 'SOME_OTHER_ACTION' });
 
@@ -201,6 +222,9 @@ describe('settings / reducers / appSettings', () => {
           showWriteReview: false,
         },
         manufacturer: {
+          showOnProductPage: false,
+        },
+        discountBadge: {
           showOnProductPage: false,
         },
         card: {

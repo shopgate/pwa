@@ -122,6 +122,14 @@ export const getShowManufacturerOnProductPage = createSelector(
 );
 
 /**
+ * Selects whether the product page shows the discount badge.
+ */
+export const getShowDiscountBadgeOnProductPage = createSelector(
+  getAppSettingsState,
+  appSettings => appSettings.product.discountBadge.showOnProductPage
+);
+
+/**
  * Selects the action buttons of product tiles and of the product page.
  */
 export const getProductActionButtons = createSelector(

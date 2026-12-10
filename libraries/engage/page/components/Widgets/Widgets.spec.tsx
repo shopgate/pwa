@@ -66,6 +66,8 @@ jest.mock('@shopgate/engage/core/hooks', () => ({
 
 jest.mock('./hooks', () => ({
   usePreviewIframeCommunication: jest.fn(),
+  useRenderedWidgetCount: (total: number) => total,
+  useWidgetEntrance: () => jest.fn(),
   useWidgetsPreview: () => ({
     activeWidget: null,
     setActiveWidget: jest.fn(),
