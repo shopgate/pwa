@@ -1,5 +1,26 @@
 # Changelog
 
+## [v7.35.0](https://github.com/shopgate/pwa/compare/v7.34.2...v7.35.0) (2026-12-10)
+
+#### :rocket: Enhancement
+* [#1571](https://github.com/shopgate/pwa/pull/1571) Add the Lookbook widget ([@AylinUenal](https://github.com/AylinUenal))
+* [#1567](https://github.com/shopgate/pwa/pull/1567) Let extensions offer their actions for the header buttons ([@fkloes](https://github.com/fkloes))
+* [#1554](https://github.com/shopgate/pwa/pull/1554) Type declarations for the library folders and a check for app feature flags ([@fkloes](https://github.com/fkloes))
+* [#1549](https://github.com/shopgate/pwa/pull/1549) Gallery thumbnails and fullscreen media viewer ([@AylinUenal](https://github.com/AylinUenal))
+* [#1543](https://github.com/shopgate/pwa/pull/1543) Responsive product, cart, favourites and filter pages for tablets ([@AylinUenal](https://github.com/AylinUenal))
+* [#1542](https://github.com/shopgate/pwa/pull/1542) Customizable icons ([@fkloes](https://github.com/fkloes))
+* [#1539](https://github.com/shopgate/pwa/pull/1539) Apply the custom CSS from admin themeconfig ([@AylinUenal](https://github.com/AylinUenal))
+* [#1499](https://github.com/shopgate/pwa/pull/1499) Remove GMD theme ([@AylinUenal](https://github.com/AylinUenal))
+
+#### :bug: Bug Fix
+* [#1575](https://github.com/shopgate/pwa/pull/1575) Keep HTML links working after a tap outside a link ([@fkloes](https://github.com/fkloes))
+* [#1570](https://github.com/shopgate/pwa/pull/1570) Show Back in Stock and Privacy Settings in the Theme Config preview ([@fkloes](https://github.com/fkloes))
+* [#1544](https://github.com/shopgate/pwa/pull/1544) Open external links from QR codes only for allowed domains ([@fkloes](https://github.com/fkloes))
+
+#### :house: Internal
+* [#1499](https://github.com/shopgate/pwa/pull/1499) Remove GMD theme ([@AylinUenal](https://github.com/AylinUenal))
+
+
 ## [v7.34.0](https://github.com/shopgate/pwa/compare/v7.33.5...v7.34.0) (2026-11-12)
 
 #### :rocket: Enhancement
