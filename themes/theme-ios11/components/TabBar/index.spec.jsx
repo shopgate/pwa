@@ -344,6 +344,7 @@ describe('<TabBar />', () => {
     expect(tabBar).toHaveAttribute('data-border');
     expect(useTabBarScrollObserver).toHaveBeenCalledWith(false);
     expect(setCSSCustomProp).toHaveBeenLastCalledWith('--tabbar-height', '0px');
+    expect(getTabList()).toHaveAttribute('aria-orientation', 'vertical');
   });
 
   it('should follow the border setting of the fixed variant in a status column', () => {
@@ -362,6 +363,7 @@ describe('<TabBar />', () => {
 
     expect(container.querySelector('.theme__tab-bar__container')).not.toHaveAttribute('data-border');
     expect(setCSSCustomProp).toHaveBeenLastCalledWith('--tabbar-height', '49px');
+    expect(getTabList()).not.toHaveAttribute('aria-orientation');
   });
 
   it('should render the configured items in their order with the tab labels', () => {

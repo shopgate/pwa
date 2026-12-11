@@ -416,6 +416,7 @@ const TabBar = ({
             className={tabBarClasses.component}
             data-test-id="tabBar"
             role="tablist"
+            aria-orientation={isSideBar ? 'vertical' : undefined}
             aria-hidden={ariaHidden}
           >
             {items.map((item, index) => renderItem(item, index, activeTab, path))}

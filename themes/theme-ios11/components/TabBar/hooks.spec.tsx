@@ -382,6 +382,40 @@ describe('useIsShrunkByKeyboard()', () => {
     expect(screen.getByText('full')).toBeInTheDocument();
   });
 
+  it('is false again when the keyboard closes in split screen and the field keeps the focus', () => {
+    render(<Page />);
+    resizePage(433);
+    act(() => screen.getByRole('textbox').focus());
+
+    resizePage(250);
+    expect(screen.getByText('shrunk')).toBeInTheDocument();
+
+    resizePage(433);
+    expect(screen.getByRole('textbox')).toHaveFocus();
+    expect(screen.getByText('full')).toBeInTheDocument();
+  });
+
+  it('is true for a reopened keyboard after leaving split screen with a focused field', () => {
+    render(<Page />);
+    resizePage(433);
+    act(() => screen.getByRole('textbox').focus());
+
+    resizePage(876);
+    expect(screen.getByText('full')).toBeInTheDocument();
+
+    resizePage(564);
+    expect(screen.getByText('shrunk')).toBeInTheDocument();
+  });
+
+  it('stays false when the device rotates to landscape with a focused field', () => {
+    render(<Page />);
+    act(() => screen.getByRole('textbox').focus());
+
+    jest.spyOn(window.screen, 'height', 'get').mockReturnValue(411);
+    resizePage(363);
+    expect(screen.getByText('full')).toBeInTheDocument();
+  });
+
   it('does nothing on iOS', () => {
     mockIsAndroidOs = false;
     render(<Page />);

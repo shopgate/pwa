@@ -236,10 +236,18 @@ export const useIsShrunkByKeyboard = (): boolean => {
       return undefined;
     }
 
+    let heightWithoutKeyboard = visualViewport.height;
+
     const handleResize = () => {
+      const { height } = visualViewport;
       const hasFocusedField = !!document.activeElement?.matches('input, textarea, [contenteditable]');
-      const visibleRatio = visualViewport.height / window.screen.height;
-      setIsShrunk(hasFocusedField && visibleRatio < MIN_VISIBLE_RATIO_WITHOUT_KEYBOARD);
+
+      if (!hasFocusedField || height > heightWithoutKeyboard) {
+        heightWithoutKeyboard = height;
+      }
+
+      const fullHeight = Math.min(heightWithoutKeyboard, window.screen.height);
+      setIsShrunk(height < fullHeight * MIN_VISIBLE_RATIO_WITHOUT_KEYBOARD);
     };
 
     visualViewport.addEventListener('resize', handleResize);

@@ -25,9 +25,10 @@ What happens when the keyboard opens depends on the system:
   as bottom space. A scroll container also needs `useScrollToFocusedField` from the same folder, which
   keeps the focused field in view. The page content, sheets and dialogs already make room.
 - **Android:** the app doesn't send the keyboard event, so `useKeyboardState` and `KeyboardConsumer`
-  always report a closed keyboard. Compare `visualViewport.height` with `screen.height` while a field
-  is focused, as `useIsShrunkByKeyboard` does (`themes/theme-ios11/components/TabBar/hooks.ts`).
-  `innerHeight` only works up to Android 14.
+  always report a closed keyboard. Compare `visualViewport.height` with its value before the field was
+  focused, capped at `screen.height` for rotations, as `useIsShrunkByKeyboard` does
+  (`themes/theme-ios11/components/TabBar/hooks.ts`). `innerHeight` only works up to Android 14, and
+  `screen.height` alone is too large in split screen.
 - **Focus alone is not enough:** the Android back button closes the keyboard, but the field stays
   focused.
 
