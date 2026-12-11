@@ -2,7 +2,7 @@ import React, {
   useMemo, useEffect, useCallback, useState, useRef, memo,
 } from 'react';
 import PropTypes from 'prop-types';
-import { KeyboardConsumer, SurroundPortals } from '@shopgate/engage/components';
+import { SurroundPortals } from '@shopgate/engage/components';
 import { UIEvents } from '@shopgate/engage/core/events';
 import { makeStyles, getBarClearance } from '@shopgate/engage/styles';
 import { setCSSCustomProp } from '@shopgate/engage/styles/helpers';
@@ -18,7 +18,11 @@ import {
 } from './constants';
 import connect from './connector';
 import {
-  useSideBar, useTabBarItems, useTabBarScrollObserver, useTabBarSettings,
+  useIsShrunkByKeyboard,
+  useSideBar,
+  useTabBarItems,
+  useTabBarScrollObserver,
+  useTabBarSettings,
 } from './hooks';
 import { CORE_TAB_TYPES, getCoreTabType } from './coreTabData';
 import ExtensionAction from './components/ExtensionAction';
@@ -211,6 +215,7 @@ const TabBar = ({
     hideOnScroll: hideOnScrollSetting = false,
     fixed: { borderEnabled = true } = {},
   } = useTabBarSettings();
+  const isShrunkByKeyboard = useIsShrunkByKeyboard();
   const isSideBar = useSideBar() === 'right';
   const variant = isSideBar ? 'fixed' : configuredVariant;
   const hasSideBorder = isSideBar && (configuredVariant === 'floating' || borderEnabled);
@@ -393,38 +398,32 @@ const TabBar = ({
   ]);
 
   return (
-    <KeyboardConsumer>
-      {({ open }) => (
+    <div
+      className={cx(classes.keyboardWrapper, 'theme__tab-bar__wrapper', {
+        [classes.hidden]: isShrunkByKeyboard,
+      })}
+      data-has-safe-area-inset="true"
+    >
+      <SurroundPortals portalName={TAB_BAR} portalProps={portalProps}>
         <div
-          className={cx(classes.keyboardWrapper, 'theme__tab-bar__wrapper', {
-            // Android shrinks the web view for the keyboard, so the tab bar would sit above it and
-            // cover the content. On iOS the keyboard covers the tab bar, so it stays in place.
-            [classes.hidden]: open && isAndroidOs,
-          })}
-          data-has-safe-area-inset="true"
+          className={tabBarClasses.container}
+          aria-hidden={ariaHidden}
+          data-border={hasSideBorder ? '' : undefined}
+          onTransitionEnd={handleTransitionEnd}
+          ref={tabBarRef}
         >
-          <SurroundPortals portalName={TAB_BAR} portalProps={portalProps}>
-            <div
-              className={tabBarClasses.container}
-              aria-hidden={ariaHidden}
-              data-border={hasSideBorder ? '' : undefined}
-              onTransitionEnd={handleTransitionEnd}
-              ref={tabBarRef}
-            >
-              <div
-                className={tabBarClasses.component}
-                data-test-id="tabBar"
-                role="tablist"
-                aria-hidden={ariaHidden}
-              >
-                {items.map((item, index) => renderItem(item, index, activeTab, path))}
-                {orphanTabTypes.map(type => renderOrphanPortals(type, activeTab, path))}
-              </div>
-            </div>
-          </SurroundPortals>
+          <div
+            className={tabBarClasses.component}
+            data-test-id="tabBar"
+            role="tablist"
+            aria-hidden={ariaHidden}
+          >
+            {items.map((item, index) => renderItem(item, index, activeTab, path))}
+            {orphanTabTypes.map(type => renderOrphanPortals(type, activeTab, path))}
+          </div>
         </div>
-      )}
-    </KeyboardConsumer>
+      </SurroundPortals>
+    </div>
   );
 };
 

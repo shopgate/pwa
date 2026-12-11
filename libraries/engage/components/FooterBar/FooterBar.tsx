@@ -159,7 +159,9 @@ const FooterBar = ({
           aria-hidden={hasOpenModal || undefined}
           style={{
             '--footer-bar-offset': offset,
-            bottom: hasFocus && keyboard.overlap > 0 ? keyboard.overlap : undefined,
+            bottom: hasFocus && keyboard.overlap > 0
+              ? `max(0px, calc(${keyboard.overlap}px - ${TAB_BAR_HEIGHT}))`
+              : undefined,
           } as CSSProperties}
           onFocus={handleFocus}
           onBlur={handleBlur}

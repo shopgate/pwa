@@ -10,6 +10,8 @@ import throttle from 'lodash/throttle';
 import UIEvents from '@shopgate/pwa-core/emitters/ui';
 import Backdrop from '@shopgate/pwa-common/components/Backdrop';
 import Drawer from '@shopgate/pwa-common/components/Drawer';
+import { useKeyboardState } from '@shopgate/engage/core/hooks/events/useKeyboardState';
+import { useScrollToFocusedField } from '@shopgate/engage/core/hooks/events/useScrollToFocusedField';
 import { makeStyles, keyframes, responsiveMediaQuery } from '@shopgate/engage/styles';
 import ProgressBar from '../ProgressBar';
 import Header from './components/Header';
@@ -164,6 +166,8 @@ const SheetView = ({
   handleSearchInput,
 }) => {
   const { classes, cx } = useStyles();
+  const { overlap } = useKeyboardState();
+  useScrollToFocusedField(contentRef, overlap);
 
   const animation = useMemo(() => ({
     duration: durationProp,
@@ -228,6 +232,10 @@ const SheetView = ({
           ref={contentRef}
           onScroll={onScroll}
           className={contentClassNames}
+          style={overlap ? {
+            paddingBottom: overlap,
+            scrollPaddingBottom: overlap + 32,
+          } : undefined}
         >
           {children}
         </div>

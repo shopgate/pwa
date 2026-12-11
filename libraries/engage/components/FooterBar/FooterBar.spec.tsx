@@ -1,14 +1,18 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import FooterBar from './FooterBar';
 
 let mockHeight = 62;
 let mockModalCount = 0;
+let mockOverlap = 0;
 
 jest.mock('react-redux', () => ({ useSelector: (selector: () => unknown) => selector() }));
 jest.mock('@shopgate/engage/a11y/selectors', () => ({ getModalCount: () => mockModalCount }));
 jest.mock('@shopgate/engage/core/hooks', () => ({
   useElementSize: () => ({ height: mockHeight }),
+}));
+jest.mock('@shopgate/engage/core/hooks/events/useKeyboardState', () => ({
+  useKeyboardState: () => ({ overlap: mockOverlap }),
 }));
 
 const footerBarHeight = () => document.documentElement.style.getPropertyValue('--footer-bar-height');
@@ -22,6 +26,7 @@ describe('<FooterBar />', () => {
   afterEach(() => {
     mockHeight = 62;
     mockModalCount = 0;
+    mockOverlap = 0;
   });
 
   it('publishes the height of a fixed bar on top of the tab bar', () => {
@@ -59,6 +64,20 @@ describe('<FooterBar />', () => {
     render(<FooterBar variant="fixed">content</FooterBar>);
 
     expect(bar()).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  it('moves above the keyboard only while a field inside the bar is focused', () => {
+    mockOverlap = 386;
+    const setBottom = jest.spyOn(CSSStyleDeclaration.prototype, 'bottom', 'set');
+    render(<FooterBar variant="fixed"><input /></FooterBar>);
+    expect(setBottom).not.toHaveBeenCalledWith(expect.stringContaining('386px'));
+
+    act(() => screen.getByRole('textbox').focus());
+    expect(setBottom).toHaveBeenLastCalledWith('max(0px, calc(386px - var(--tabbar-height, 0px)))');
+
+    act(() => screen.getByRole('textbox').blur());
+    expect(setBottom).toHaveBeenLastCalledWith('');
+    setBottom.mockRestore();
   });
 
   it('renders in front of the tab bar and nothing without the app footer', () => {

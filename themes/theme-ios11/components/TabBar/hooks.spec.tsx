@@ -7,12 +7,14 @@ import { useScrollDirectionChange } from '@shopgate/engage/core/hooks';
 import {
   resolveTabBarItems,
   useFooterBarLayout,
+  useIsShrunkByKeyboard,
   useSideBar,
   useTabBarItems,
   useTabBarScrollObserver,
 } from './hooks';
 
 let mockTabBarVariant = 'fixed';
+let mockIsAndroidOs = false;
 let mockTabBarItems: NavigationActionSettings[] | undefined;
 
 jest.mock('react-redux', () => ({ useSelector: (selector: () => unknown) => selector() }));
@@ -31,6 +33,11 @@ jest.mock('@shopgate/engage/navigation/actions', () => ({
   CORE_NAVIGATION_ACTIONS: {
     openSearch: () => null,
     cart: () => null,
+  },
+}));
+jest.mock('@shopgate/engage/core/helpers', () => ({
+  get isAndroidOs() {
+    return mockIsAndroidOs;
   },
 }));
 jest.mock('@shopgate/engage/core/hooks', () => ({
@@ -314,5 +321,72 @@ describe('useTabBarItems()', () => {
 
     expect(results).toHaveLength(2);
     expect(results[1]).toBe(results[0]);
+  });
+});
+
+describe('useIsShrunkByKeyboard()', () => {
+  let visualViewport: EventTarget & { height: number };
+
+  /**
+   * Renders a field and whether the keyboard shrinks the visible page.
+   * @returns The component.
+   */
+  const Page = () => (
+    <>
+      <input />
+      <span>{useIsShrunkByKeyboard() ? 'shrunk' : 'full'}</span>
+    </>
+  );
+
+  /**
+   * Resizes the visible part of the page.
+   * @param height The new visible height.
+   */
+  const resizePage = (height: number) => {
+    visualViewport.height = height;
+    act(() => {
+      visualViewport.dispatchEvent(new Event('resize'));
+    });
+  };
+
+  beforeEach(() => {
+    mockIsAndroidOs = true;
+    jest.spyOn(window.screen, 'height', 'get').mockReturnValue(924);
+    visualViewport = Object.assign(new EventTarget(), { height: 876 });
+    Object.defineProperty(window, 'visualViewport', {
+      value: visualViewport,
+      configurable: true,
+    });
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+    Reflect.deleteProperty(window, 'visualViewport');
+  });
+
+  it('is true while the keyboard of a focused field shrinks the visible page', () => {
+    render(<Page />);
+    act(() => screen.getByRole('textbox').focus());
+    expect(screen.getByText('full')).toBeInTheDocument();
+
+    resizePage(564);
+    expect(screen.getByText('shrunk')).toBeInTheDocument();
+
+    resizePage(876);
+    expect(screen.getByText('full')).toBeInTheDocument();
+  });
+
+  it('ignores a small page without a focused field', () => {
+    render(<Page />);
+    resizePage(400);
+    expect(screen.getByText('full')).toBeInTheDocument();
+  });
+
+  it('does nothing on iOS', () => {
+    mockIsAndroidOs = false;
+    render(<Page />);
+    act(() => screen.getByRole('textbox').focus());
+    resizePage(564);
+    expect(screen.getByText('full')).toBeInTheDocument();
   });
 });

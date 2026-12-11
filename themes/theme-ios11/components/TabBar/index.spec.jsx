@@ -40,19 +40,20 @@ import TabBarActionComponent from './components/TabBarAction';
 import { useShowFavoritesCounter } from './components/FavoritesIconBadge/hooks';
 import { tabs } from './helpers/getTabActionComponentForType';
 import {
-  useSideBar, useTabBarItems, useTabBarSettings, useTabBarScrollObserver,
+  useIsShrunkByKeyboard,
+  useSideBar,
+  useTabBarItems,
+  useTabBarSettings,
+  useTabBarScrollObserver,
 } from './hooks';
 import TabBar from './index';
 
-let mockKeyboardOpen = false;
-let mockIsAndroidOs = false;
 const mockNavigate = jest.fn(params => ({
   type: 'NAVIGATE',
   params,
 }));
 
 jest.mock('@shopgate/engage/components', () => ({
-  KeyboardConsumer: ({ children }) => children({ open: mockKeyboardOpen }),
   SurroundPortals: jest.fn(({ children }) => children),
   I18n: { Text: ({ string }) => string },
   Badge: ({ count }) => (count ? <span>{count}</span> : null),
@@ -79,6 +80,7 @@ jest.mock('./hooks', () => ({
   useTabBarScrollObserver: jest.fn(),
   useTabBarItems: jest.fn(),
   useSideBar: jest.fn(),
+  useIsShrunkByKeyboard: jest.fn(),
 }));
 jest.mock('./components/actions', () => ({
   navigate: params => mockNavigate(params),
@@ -94,12 +96,6 @@ jest.mock('@shopgate/pwa-common-commerce/favorites/selectors', () => ({
 jest.mock('@shopgate/engage/settings/selectors/shopSettings', () => ({
   ...jest.requireActual('@shopgate/engage/settings/selectors/shopSettings'),
   getShowWishlistItemsCountBadge: jest.fn(() => true),
-}));
-jest.mock('@shopgate/pwa-core/helpers/version', () => ({
-  ...jest.requireActual('@shopgate/pwa-core/helpers/version'),
-  get isAndroidOs() {
-    return mockIsAndroidOs;
-  },
 }));
 jest.mock('@shopgate/engage/core/helpers/environment', () => ({
   ...jest.requireActual('@shopgate/engage/core/helpers/environment'),
@@ -217,8 +213,7 @@ describe('<TabBar />', () => {
     getShowWishlistItemsCountBadge.mockReturnValue(true);
     useShowFavoritesCounter.mockReturnValue(true);
     hasNewServices.mockReturnValue(false);
-    mockKeyboardOpen = false;
-    mockIsAndroidOs = false;
+    useIsShrunkByKeyboard.mockReturnValue(false);
     mockCardActive = false;
     portalCollection.registerPortals({});
     portalCollection.registerConfig({});
@@ -245,20 +240,13 @@ describe('<TabBar />', () => {
     expect(setCSSCustomProp).toHaveBeenLastCalledWith('--tabbar-height', '0px');
   });
 
-  it('should be hidden while the keyboard is open on Android', () => {
-    mockKeyboardOpen = true;
-    mockIsAndroidOs = true;
-
-    render(<TabBar {...props} />);
-
+  it('should be hidden while the keyboard shrinks the page', () => {
+    useIsShrunkByKeyboard.mockReturnValue(true);
+    const { rerender } = render(<TabBar {...props} />);
     expect(getTabList()).not.toBeVisible();
-  });
 
-  it('should stay visible while the keyboard is open on iOS', () => {
-    mockKeyboardOpen = true;
-
-    render(<TabBar {...props} />);
-
+    useIsShrunkByKeyboard.mockReturnValue(false);
+    rerender(<TabBar {...props} path="/other" />);
     expect(getTabList()).toBeVisible();
   });
 

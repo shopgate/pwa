@@ -16,6 +16,7 @@ import SurroundPortals from '@shopgate/pwa-common/components/SurroundPortals';
 import { VIEW_CONTENT } from '@shopgate/pwa-common/constants/Portals';
 import { applyScrollContainer, isIOs } from '@shopgate/engage/core/helpers';
 import { useKeyboardState } from '@shopgate/engage/core/hooks/events/useKeyboardState';
+import { useScrollToFocusedField } from '@shopgate/engage/core/hooks/events/useScrollToFocusedField';
 import { makeStyles } from '@shopgate/engage/styles';
 import { isAdminPreviewActive } from '@shopgate/engage/admin-preview/helpers';
 import { ConditionalWrapper } from '../../../ConditionalWrapper';
@@ -139,15 +140,7 @@ const ViewContent = ({
 
   // The app keeps the page itself from scrolling when the keyboard opens, so the app bar stays
   // visible. Scroll the focused field into view inside this container instead.
-  useEffect(() => {
-    if (!keyboardHeight || !scrollContainer || noScrollOnKeyboard) {
-      return;
-    }
-    const { activeElement } = document;
-    if (activeElement && ref.current?.contains(activeElement)) {
-      activeElement.scrollIntoView({ block: 'nearest' });
-    }
-  }, [keyboardHeight, scrollContainer, noScrollOnKeyboard]);
+  useScrollToFocusedField(ref, scrollContainer && !noScrollOnKeyboard ? keyboardHeight : 0);
 
   // Remembers the scroll position of the route when the view goes away.
   useLayoutEffect(() => () => {

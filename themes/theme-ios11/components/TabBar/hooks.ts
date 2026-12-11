@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { themeConfig } from '@shopgate/engage';
 import { UIEvents } from '@shopgate/engage/core/events';
+import { isAndroidOs } from '@shopgate/engage/core/helpers';
 import { useWidgetSettings, useScrollDirectionChange } from '@shopgate/engage/core/hooks';
 import { DEFAULT_TAB_BAR_ITEMS, TAB_BAR_MAX_ITEMS } from '@shopgate/engage/navigation/constants';
 import { isExtensionActionFor } from '@shopgate/engage/navigation/registry';
@@ -22,6 +23,8 @@ import {
 import { getCoreTabType } from './coreTabData';
 
 const { variables: { scroll: { offset = 100 } = {} } } = themeConfig || {};
+
+const MIN_VISIBLE_RATIO_WITHOUT_KEYBOARD = 0.8;
 
 /**
  * The effective TabBar settings, resolved from either the legacy widget
@@ -221,4 +224,27 @@ export const useTabBarItems = (): readonly TabBarItem[] => {
     () => Object.freeze(resolveTabBarItems(stored).map(item => Object.freeze({ ...item }))),
     [stored]
   );
+};
+
+export const useIsShrunkByKeyboard = (): boolean => {
+  const [isShrunk, setIsShrunk] = useState(false);
+
+  useEffect(() => {
+    const { visualViewport } = window;
+
+    if (!isAndroidOs || !visualViewport) {
+      return undefined;
+    }
+
+    const handleResize = () => {
+      const hasFocusedField = !!document.activeElement?.matches('input, textarea, [contenteditable]');
+      const visibleRatio = visualViewport.height / window.screen.height;
+      setIsShrunk(hasFocusedField && visibleRatio < MIN_VISIBLE_RATIO_WITHOUT_KEYBOARD);
+    };
+
+    visualViewport.addEventListener('resize', handleResize);
+    return () => visualViewport.removeEventListener('resize', handleResize);
+  }, []);
+
+  return isShrunk;
 };

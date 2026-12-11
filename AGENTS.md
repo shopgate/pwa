@@ -32,6 +32,7 @@ doc first; it holds the rules and pitfalls of that area.
 | Exports of a library, `tsconfig*.json`, a `.d.ts`, JSDoc types, `npm run typecheck`, the dev server type check | [docs/typescript.md](docs/typescript.md) |
 | Component markup or class names, a new component, `data-*` attributes, theme tokens and CSS variables | [docs/css-classes.md](docs/css-classes.md) |
 | The app bar, tab bar, footer bars, overlays or full-width elements: safe areas, bar insets, the iPhone Duo | [docs/safe-areas.md](docs/safe-areas.md) |
+| The system keyboard: fields inside bars, sheets or dialogs, bars that hide or move while typing | [docs/keyboard.md](docs/keyboard.md) |
 | Releases, publishing, package versions, `CHANGELOG.md`, `scripts/release/` | [scripts/release/README.md](scripts/release/README.md) |
 | CMS widgets (`libraries/engage/page/widgets/`) | [libraries/engage/page/widgets/README.md](libraries/engage/page/widgets/README.md) |
 | Upgrades or larger clean-ups (glamor, validate.js, browser targets, Sentry, …) | [docs/renovations.md](docs/renovations.md); update it when an entry is done |
