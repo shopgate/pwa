@@ -236,6 +236,10 @@
     },
     "description_heading": "Sobre",
     "share": "Partilhar produto",
+    "media_viewer": "Imagens e vídeos do produto",
+    "media_thumbnail_image": "Mostrar imagem {index}",
+    "media_thumbnail_video": "Mostrar vídeo {index}",
+    "media_video": "Reproduzir vídeo",
     "pick_an_attribute": "Escolher {0}",
     "tax_disclaimer": "* Incl. IVA eventualmente acrescido de custos de envio",
     "tax_disclaimer_aria": "IVA incluído, eventualmente acrescido de custos de envio",
@@ -484,6 +488,7 @@
     "default_coupon_label": "Cupom",
     "coupon_was_added": "O cupom foi adicionado ao carrinho!",
     "coupons_not_supported": "Adicione cupons e vales presente durante o checkout",
+    "coupons_redeemable_at_checkout": "Os cupons podem ser utilizados durante o checkout.",
     "free_shipping": "Envio Grátis",
     "allow_substitution_all": "Permitir substituições para todos os produtos?",
     "allow_substitution": "Permitir substituições",
@@ -589,7 +594,12 @@
     "profile": "Perfil",
     "back": "Voltar para {title}",
     "open_menu": "Abrir menu",
-    "open_link": "Abrir página"
+    "open_link": "Abrir página",
+    "scanner": "Scanner",
+    "menuSubHeader": {
+      "more": "Mais",
+      "about": "Sobre nós"
+    }
   },
   "reviews": {
     "rating": "Avaliação",
@@ -856,7 +866,20 @@
   },
   "page": {
     "not_found": "Lamentamos, a página solicitada não foi encontrada.",
-    "continue": "Continuar a comprar"
+    "continue": "Continuar a comprar",
+    "countdown": {
+      "days": "{count, plural, one {Dia} other {Dias}}",
+      "hours": "Horas",
+      "minutes": "Min.",
+      "seconds": "Seg.",
+      "remaining": "Tempo restante: {days, plural, =0 {} one {# dia, } other {# dias, }}{hours, plural, one {# hora} other {# horas}}, {minutes, plural, one {# minuto} other {# minutos}} e {seconds, plural, one {# segundo} other {# segundos}}"
+    },
+    "lookbook": {
+      "shop_the_look": "Comprar o look",
+      "shop_the_look_label": "Comprar o look: {title}",
+      "play_video": "Reproduzir vídeo",
+      "pause_video": "Pausar vídeo"
+    }
   },
   "registration": {
     "create_account": "Criar conta",

@@ -12,9 +12,23 @@ const mediaMargins = {
   right: 8,
 };
 
+const buttonMargins = {
+  top: 12,
+  bottom: 12,
+  left: 0,
+  right: 0,
+};
+
 jest.mock('react-redux', () => ({
   useSelector: (selector: (state: unknown) => unknown) => selector({
-    settings: { appSettings: { widgets: { mediaMargins } } },
+    settings: {
+      appSettings: {
+        widgets: {
+          mediaMargins,
+          buttonMargins,
+        },
+      },
+    },
   }),
 }));
 
@@ -33,6 +47,7 @@ jest.mock('@shopgate/pwa-common/helpers/config', () => ({
           },
         },
       },
+      button: { config: { layout: { applyButtonMargins: true } } },
       noDeclaration: {},
     },
   },
@@ -110,6 +125,40 @@ describe('<Widget />', () => {
     });
     expect(section.style.marginLeft).toBe('');
     expect(section.style.marginRight).toBe('');
+  });
+
+  it('applies the button margins to a widget that asked for them', () => {
+    const section = renderWidget('button');
+
+    expect(section).toHaveStyle({
+      'margin-top': '12px',
+      'margin-bottom': '12px',
+    });
+    expect(section.style.marginLeft).toBe('');
+    expect(section.style.marginRight).toBe('');
+  });
+
+  it('lets the configuration of a button widget win over the button margins', () => {
+    const section = renderWidget('button', {
+      ...NO_LAYOUT,
+      marginTop: 0,
+      marginBottom: 32,
+    });
+
+    expect(section.style.marginTop).toBe('');
+    expect(section).toHaveStyle({ 'margin-bottom': '32px' });
+  });
+
+  it('keeps the button margin on a side the layout tab leaves empty', () => {
+    const section = renderWidget('button', {
+      ...NO_LAYOUT,
+      marginBottom: 32,
+    });
+
+    expect(section).toHaveStyle({
+      'margin-top': '12px',
+      'margin-bottom': '32px',
+    });
   });
 
   it('renders no inline margins for a widget without a declaration', () => {

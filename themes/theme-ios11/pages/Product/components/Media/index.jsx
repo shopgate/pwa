@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import { useSelector } from 'react-redux';
-import { makeStyles } from '@shopgate/engage/styles';
+import { makeStyles, useMediaQuery } from '@shopgate/engage/styles';
 import { isBeta } from '@shopgate/engage/core';
 import { SurroundPortals } from '@shopgate/engage/components';
 import {
@@ -17,10 +17,15 @@ import {
 } from '@shopgate/engage/product/providers';
 import { ProductContext } from '@shopgate/engage/product/contexts';
 import { useProductGallerySettings } from '@shopgate/engage/product/hooks';
-import { getProductActionButtons } from '@shopgate/engage/settings/selectors/appSettings';
+import {
+  getAppBarSettings,
+  getProductActionButtons,
+} from '@shopgate/engage/settings/selectors/appSettings';
+import { BELOW_FLOATING_HEADER } from 'Components/AppBar/constants';
 import ProductImageSlider from './components/ProductImageSlider';
 import ProductMediaSlider from './components/ProductMediaSlider';
 import CTAButtons from '../Header/components/CTAButtons';
+import { MEDIA_COLUMN_HEIGHT } from '../Layout';
 
 const SWIPER_FRACTION_MARGIN = 4;
 
@@ -37,9 +42,19 @@ const useStyles = makeStyles()((theme) => {
     wrapper: {
       padding: margin,
       [theme.vars.components.iconButton.boxShadow]: theme.components.actionButton.boxShadow,
+      [theme.breakpoints.up('md')]: {
+        display: 'flex',
+        flexDirection: 'column',
+        minHeight: 0,
+      },
     },
     frame: {
       position: 'relative',
+      [theme.breakpoints.up('md')]: {
+        display: 'flex',
+        flexDirection: 'column',
+        minHeight: 0,
+      },
       '--swiper-pagination-fraction-top-offset': `${fractionOffset}px`,
       '& [data-pagination="progressbar"]': {
         '--swiper-pagination-inset-left': borderRadius,
@@ -48,6 +63,16 @@ const useStyles = makeStyles()((theme) => {
     },
     root: {
       position: 'relative',
+      [theme.breakpoints.up('md')]: {
+        minHeight: 0,
+        overflowY: 'auto',
+        overscrollBehaviorY: 'contain',
+        WebkitOverflowScrolling: 'touch',
+        isolation: 'isolate',
+      },
+    },
+    badgeBelowHeader: {
+      top: BELOW_FLOATING_HEADER,
     },
     slider: {
       '&:not(.common__swiper), & > .swiper': rounded,
@@ -59,6 +84,16 @@ const useStyles = makeStyles()((theme) => {
         top: 'auto',
         bottom: fractionOffset,
       },
+      '&[data-stacked]': {
+        display: 'flex',
+        flexDirection: 'column',
+        gap: theme.spacing(1),
+        borderRadius: 0,
+      },
+      '&[data-stacked] > *, &[data-stacked] .common__image__container': rounded,
+      '&[data-stacked] .common__image': {
+        maxHeight: MEDIA_COLUMN_HEIGHT,
+      },
     },
   };
 });
@@ -69,9 +104,13 @@ const useStyles = makeStyles()((theme) => {
  */
 const Media = ({ 'aria-hidden': ariaHidden, className }) => {
   const { classes, cx } = useStyles();
-  const { pagination } = useProductGallerySettings();
+  const { pagination, thumbnails } = useProductGallerySettings();
+  const [thumbnailsContainer, setThumbnailsContainer] = useState(null);
   const { position: actionButtonsPosition } = useSelector(getProductActionButtons);
+  const { variant: headerVariant, floating: floatingHeader } = useSelector(getAppBarSettings);
+  const headerFloats = headerVariant === 'floating' && floatingHeader.product;
   const sliderClassName = cx(classes.slider, className);
+  const stacked = useMediaQuery(theme => theme.breakpoints.up('md'));
 
   return (
     <ProductContext.Consumer>
@@ -95,7 +134,11 @@ const Media = ({ 'aria-hidden': ariaHidden, className }) => {
                     data-pagination={pagination}
                     data-action-buttons-position={actionButtonsPosition}
                   >
-                    <ProductDiscountBadge productId={productId} />
+                    <ProductDiscountBadge
+                      productId={productId}
+                      variantId={variantId}
+                      className={headerFloats ? classes.badgeBelowHeader : undefined}
+                    />
 
                     <SurroundPortals
                       portalName={PORTAL_PRODUCT_IMAGE_SLIDER}
@@ -114,6 +157,8 @@ const Media = ({ 'aria-hidden': ariaHidden, className }) => {
                           characteristics={characteristics}
                           aria-hidden={ariaHidden}
                           className={sliderClassName}
+                          stacked={stacked}
+                          thumbnailsContainer={thumbnailsContainer}
                         />
                       ) : (
                         <ProductImageSlider
@@ -121,6 +166,8 @@ const Media = ({ 'aria-hidden': ariaHidden, className }) => {
                           variantId={variantId}
                           aria-hidden={ariaHidden}
                           className={sliderClassName}
+                          stacked={stacked}
+                          thumbnailsContainer={thumbnailsContainer}
                         />
                       )}
                     </SurroundPortals>
@@ -131,6 +178,7 @@ const Media = ({ 'aria-hidden': ariaHidden, className }) => {
                   displayedProductId={variantId || productId}
                 />
               </div>
+              {thumbnails && !stacked && <div ref={setThumbnailsContainer} />}
             </div>
           </ProductListEntryProvider>
         </ProductListTypeProvider>

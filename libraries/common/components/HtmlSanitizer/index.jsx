@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import classNames from 'classnames';
 import { embeddedMedia, configuration } from '@shopgate/engage/core/collections';
 import { CONFIGURATION_COLLECTION_KEY_UNIVERSAL_LINK_HANDLER } from '@shopgate/engage/core/constants';
+import { logger } from '@shopgate/engage/core/helpers';
 import SafeHtml from '@shopgate/engage/components/SafeHtml';
 import EmbeddedMedia from '../EmbeddedMedia';
 import parseHTML from '../../helpers/html/parseHTML';
@@ -101,8 +102,6 @@ class HtmlSanitizer extends Component {
       return;
     }
 
-    this.setState({ openingLink: true });
-
     const linkTag = event.target.closest('a');
 
     if (!linkTag) return;
@@ -113,6 +112,7 @@ class HtmlSanitizer extends Component {
     if (!href) return;
 
     event.preventDefault();
+    this.setState({ openingLink: true });
 
     /**
      * Runs async logic to open links to potentially resolve universal links.
@@ -123,25 +123,26 @@ class HtmlSanitizer extends Component {
       );
 
       let link = href;
-      // If the universalLinkHandler is registered by an extension and the link looks like a
-      // qualified URL, we try to resolve it as a universal link.
-      if (typeof universalLinkHandler === 'function' && isUniversalLink(link)) {
-        const {
-          redirectLink = null,
-          handled = false,
-        } = await universalLinkHandler({ link }) ?? {};
+      try {
+        // If the universalLinkHandler is registered by an extension and the link looks like a
+        // qualified URL, we try to resolve it as a universal link.
+        if (typeof universalLinkHandler === 'function' && isUniversalLink(link)) {
+          const {
+            redirectLink = null,
+            handled = false,
+          } = await universalLinkHandler({ link }) ?? {};
 
-        if (handled) {
-          this.setState({ openingLink: false });
-          return;
-        }
+          if (handled) {
+            return;
+          }
 
-        if (redirectLink) {
-          link = redirectLink;
+          if (redirectLink) {
+            link = redirectLink;
+          }
         }
+      } finally {
+        this.setState({ openingLink: false });
       }
-
-      this.setState({ openingLink: false });
 
       if (!link) {
         return;
@@ -154,7 +155,7 @@ class HtmlSanitizer extends Component {
       }
     };
 
-    openLink();
+    openLink().catch(error => logger.error(error));
   };
 
   /**

@@ -4,8 +4,14 @@ import {
   NAV_MENU_STORE_INFORMATION_BEFORE,
   NAV_MENU_STORE_INFORMATION,
   NAV_MENU_STORE_INFORMATION_AFTER,
+  NAV_MENU_PRIVACY_SETTINGS,
 } from '@shopgate/engage/core/constants';
+import { isPrivacySettingsEntryVisible } from '@shopgate/engage/tracking/helpers';
 import StoreInfo from './index';
+
+jest.mock('@shopgate/engage/tracking/helpers', () => ({
+  isPrivacySettingsEntryVisible: jest.fn(() => false),
+}));
 
 jest.mock('@shopgate/pwa-common-commerce/market/helpers/showReturnPolicy', () => true);
 jest.mock('@shopgate/pwa-common/components/Portal', () => function Portal({ name, children }) {
@@ -44,6 +50,21 @@ describe('<StoreInfo />', () => {
       });
       expect(within(portals[1]).getByRole('button')).toBeInTheDocument();
     });
+  });
+
+  it('should render the privacy settings entry when it is visible', () => {
+    isPrivacySettingsEntryVisible.mockReturnValueOnce(true);
+    const { container } = render(<StoreInfo />);
+    const portal = container.querySelector(`[data-portal="${NAV_MENU_PRIVACY_SETTINGS}"]`);
+
+    expect(portal).toBeInTheDocument();
+    expect(within(portal).getByRole('button')).toBeInTheDocument();
+  });
+
+  it('should not render the privacy settings entry when it is not visible', () => {
+    const { container } = render(<StoreInfo />);
+
+    expect(container.querySelector(`[data-portal="${NAV_MENU_PRIVACY_SETTINGS}"]`)).not.toBeInTheDocument();
   });
 });
 /* eslint-enable react/prop-types */

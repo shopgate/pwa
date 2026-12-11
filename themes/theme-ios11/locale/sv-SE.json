@@ -236,6 +236,10 @@
     },
     "description_heading": "Beskrivning",
     "share": "Dela produkt",
+    "media_viewer": "Produktbilder och videor",
+    "media_thumbnail_image": "Visa bild {index}",
+    "media_thumbnail_video": "Visa video {index}",
+    "media_video": "Spela upp video",
     "pick_an_attribute": "{0} välj",
     "tax_disclaimer": "* Inkl. moms eventuellt plus fraktkostnader",
     "tax_disclaimer_aria": "Inklusive moms, eventuellt tillkommer fraktkostnader",
@@ -483,6 +487,7 @@
     "default_coupon_label": "Kupong",
     "coupon_was_added": "Kupongen har lagts till!",
     "coupons_not_supported": "Lös in kuponger och presentkort i nästa steg",
+    "coupons_redeemable_at_checkout": "Kuponger kan lösas in i kassan.",
     "free_shipping": "Fri frakt",
     "allow_substitution_all": "Tillåt ersättningsartiklar för alla produkter?",
     "allow_substitution": "Tillåt ersättningsartiklar",
@@ -588,7 +593,12 @@
     "profile": "Profil",
     "back": "Tillbaka till {title}",
     "open_menu": "Öppna meny",
-    "open_link": "Öppna sida"
+    "open_link": "Öppna sida",
+    "scanner": "Skanner",
+    "menuSubHeader": {
+      "more": "Mer",
+      "about": "Om oss"
+    }
   },
   "reviews": {
     "rating": "Betyg",
@@ -855,7 +865,20 @@
   },
   "page": {
     "not_found": "Tyvärr kunde vi inte hitta den begärda sidan.",
-    "continue": "Fortsätt handla"
+    "continue": "Fortsätt handla",
+    "countdown": {
+      "days": "{count, plural, one {Dag} other {Dagar}}",
+      "hours": "Tim.",
+      "minutes": "Min.",
+      "seconds": "Sek.",
+      "remaining": "{days, plural, =0 {} one {# dag, } other {# dagar, }}{hours, plural, one {# timme} other {# timmar}}, {minutes, plural, one {# minut} other {# minuter}} och {seconds, plural, one {# sekund} other {# sekunder}} kvar"
+    },
+    "lookbook": {
+      "shop_the_look": "Shoppa looken",
+      "shop_the_look_label": "Shoppa looken: {title}",
+      "play_video": "Spela upp video",
+      "pause_video": "Pausa video"
+    }
   },
   "registration": {
     "create_account": "Skapa konto",

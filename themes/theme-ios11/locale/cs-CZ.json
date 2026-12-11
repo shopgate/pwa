@@ -236,6 +236,10 @@
     },
     "description_heading": "Popis",
     "share": "Sdílet produkt",
+    "media_viewer": "Obrázky a videa produktu",
+    "media_thumbnail_image": "Zobrazit obrázek {index}",
+    "media_thumbnail_video": "Zobrazit video {index}",
+    "media_video": "Přehrát video",
     "pick_an_attribute": "{0} vybrat",
     "tax_disclaimer": "* Včetně DPH případně plus náklady na dopravu",
     "tax_disclaimer_aria": "Včetně DPH případně plus náklady na dopravu",
@@ -484,6 +488,7 @@
     "default_coupon_label": "Kupón",
     "coupon_was_added": "Kupón byl přidán!",
     "coupons_not_supported": "Uplatnění kupónů a dárkových karet v dalším kroku",
+    "coupons_redeemable_at_checkout": "Kupóny lze uplatnit v pokladně.",
     "free_shipping": "Doprava zdarma",
     "allow_substitution_all": "Povolit náhradu za všechny produkty?",
     "allow_substitution": "Povolit náhradu",
@@ -589,7 +594,12 @@
     "profile": "Profil",
     "back": "Zpět na {title}",
     "open_menu": "Otevřít menu",
-    "open_link": "Otevřít stránku"
+    "open_link": "Otevřít stránku",
+    "scanner": "Skener",
+    "menuSubHeader": {
+      "more": "Více",
+      "about": "O nás"
+    }
   },
   "reviews": {
     "rating": "Hodnocení",
@@ -856,7 +866,20 @@
   },
   "page": {
     "not_found": "Požadovaná stránka nebyla nalezena.",
-    "continue": "Pokračovat v nakupování"
+    "continue": "Pokračovat v nakupování",
+    "countdown": {
+      "days": "{count, plural, one {Den} few {Dny} other {Dní}}",
+      "hours": "Hod.",
+      "minutes": "Min.",
+      "seconds": "Sek.",
+      "remaining": "Zbývá {days, plural, =0 {} one {# den, } few {# dny, } many {# dne, } other {# dní, }}{hours, plural, one {# hodina} few {# hodiny} many {# hodiny} other {# hodin}}, {minutes, plural, one {# minuta} few {# minuty} many {# minuty} other {# minut}} a {seconds, plural, one {# sekunda} few {# sekundy} many {# sekundy} other {# sekund}}"
+    },
+    "lookbook": {
+      "shop_the_look": "Nakupte tento look",
+      "shop_the_look_label": "Nakupte tento look: {title}",
+      "play_video": "Přehrát video",
+      "pause_video": "Pozastavit video"
+    }
   },
   "registration": {
     "create_account": "Vytvořit účet",

@@ -1,6 +1,8 @@
 import {
-  isNil, isPlainObject, mapValues, merge, omitBy,
+  isNil, isPlainObject, mapValues, merge, omitBy, pickBy,
 } from 'lodash';
+import type { IconOverride, IconOverrides } from '@shopgate/engage/icons/types';
+import { pickIconOptions } from '@shopgate/engage/icons/helpers/iconOptions';
 import type { Reducer, UnknownAction } from 'redux';
 import type {
   AppBarButtonSlot,
@@ -8,11 +10,13 @@ import type {
   AppSettingsSlice,
   CartPaymentBarSettings,
   CategorySettings,
+  NavigationActionSettings,
   PerScreenSize,
   ProductActionButtonsSettings,
   ProductAddToCartBarSettings,
   ProductGallerySettings,
   ProductVariantSelectorSettings,
+  WidgetMarginSettings,
 } from '../types/appSettings';
 import type { ReceiveAppSettingsAction } from '../action-creators/appSettings';
 import {
@@ -103,6 +107,70 @@ const APP_BAR_MODERN_OPTIONS: {
 };
 
 /**
+ * Keeps the icon overrides that have svg markup and drops invalid fields.
+ * @param icons The incoming icon overrides.
+ * @returns The valid overrides, or undefined when the branch is no object.
+ */
+const pickValidIconOverrides = (icons: unknown): IconOverrides | undefined => {
+  if (!isPlainObject(icons)) {
+    return undefined;
+  }
+
+  const overrides = mapValues(icons as Record<string, unknown>, (icon) => {
+    if (!isPlainObject(icon)) {
+      return null;
+    }
+
+    const override = icon as Partial<IconOverride>;
+
+    return typeof override.svg === 'string'
+      ? {
+        svg: override.svg,
+        ...pickIconOptions(override),
+      }
+      : null;
+  });
+
+  return pickBy(overrides, icon => !!icon?.svg?.trim()) as IconOverrides;
+};
+
+/**
+ * Keeps the tab bar items that name an action and reduces each to its known fields.
+ * @param items The incoming tab bar items.
+ * @returns The valid items, or undefined when the value is no array.
+ */
+const pickValidTabBarItems = (items: unknown): NavigationActionSettings[] | undefined => {
+  if (!Array.isArray(items)) {
+    return undefined;
+  }
+
+  return items
+    .filter((item): item is Record<string, unknown> => (
+      isPlainObject(item) && typeof item.action === 'string' && item.action !== ''
+    ))
+    .map(({ action, icon, link }) => ({
+      action: action as string,
+      icon: typeof icon === 'string' ? icon : '',
+      link: typeof link === 'string' ? link : '',
+    }));
+};
+
+/**
+ * Maps incoming widget margins side by side, because the admin clears a single margin with a null
+ * just like it clears a whole branch with one.
+ * @param margins The incoming margins.
+ * @returns The margins with cleared sides left out, or undefined for a cleared branch.
+ */
+const toMarginSettings = (
+  margins: Partial<Record<keyof WidgetMarginSettings, number | null>> | null | undefined
+): Partial<WidgetMarginSettings> | undefined => (!margins ? undefined : {
+  top: margins.top ?? undefined,
+  bottom: margins.bottom ?? undefined,
+  left: margins.left ?? undefined,
+  right: margins.right ?? undefined,
+});
+
+/**
  * The built-in default app settings. Used as the reducer's initial state and as
  * a safe fallback for selectors when the slice is not present in the store yet.
  */
@@ -132,6 +200,8 @@ export const DEFAULT_APP_SETTINGS: AppSettingsSlice = {
       },
       floating: {
         scrollBehavior: 'revealBar',
+        home: true,
+        product: true,
       },
     },
     tabBar: {
@@ -169,6 +239,9 @@ export const DEFAULT_APP_SETTINGS: AppSettingsSlice = {
     manufacturer: {
       showOnProductPage: true,
     },
+    discountBadge: {
+      showOnProductPage: true,
+    },
     card: {
       productName: { maxLines: 3 },
     },
@@ -200,6 +273,7 @@ export const DEFAULT_APP_SETTINGS: AppSettingsSlice = {
     },
     gallery: {
       pagination: 'bullets',
+      thumbnails: false,
     },
     addToCartBar: {
       variant: 'fixed',
@@ -233,6 +307,9 @@ export const DEFAULT_APP_SETTINGS: AppSettingsSlice = {
     paymentBar: {
       variant: 'fixed',
     },
+    coupon: {
+      hideInput: false,
+    },
   },
   cards: {
     style: 'shadow',
@@ -251,7 +328,14 @@ export const DEFAULT_APP_SETTINGS: AppSettingsSlice = {
       left: 0,
       right: 0,
     },
+    buttonMargins: {
+      top: 16,
+      bottom: 16,
+      left: 0,
+      right: 0,
+    },
   },
+  icons: {},
   images: {
     quality: DEFAULT_IMAGE_QUALITY,
     // Already in the image service's format, so the unhydrated path needs no conversion.
@@ -287,9 +371,9 @@ const appSettings: Reducer<AppSettingsSlice, AppSettingsAction> = (
 ) => {
   if (isReceiveAppSettingsAction(action)) {
     const {
-      images, typography, appearance, widgets, product, category, cart, navigation, search,
+      images, typography, appearance, widgets, product, category, cart, navigation, search, icons,
     } = action.settings ?? {};
-    const { mediaMargins } = widgets ?? {};
+    const { mediaMargins, buttonMargins } = widgets ?? {};
 
     // Merged over the defaults rather than over the current state, so a field an incoming payload
     // omits falls back to its default instead of keeping the value of an earlier one. The admin
@@ -362,6 +446,10 @@ const appSettings: Reducer<AppSettingsSlice, AppSettingsAction> = (
           product?.manufacturer,
           DEFAULT_APP_SETTINGS.product.manufacturer
         ),
+        discountBadge: pickValidSettings(
+          product?.discountBadge,
+          DEFAULT_APP_SETTINGS.product.discountBadge
+        ),
         filterBar: pickValidSettings(
           product?.filterBar,
           DEFAULT_APP_SETTINGS.product.filterBar
@@ -399,18 +487,14 @@ const appSettings: Reducer<AppSettingsSlice, AppSettingsAction> = (
           DEFAULT_APP_SETTINGS.cart.paymentBar,
           PAYMENT_BAR_OPTIONS
         ),
+        coupon: pickValidSettings(cart?.coupon, DEFAULT_APP_SETTINGS.cart.coupon),
       },
       widgets: widgets === null ? undefined : {
         ...widgets,
-        // Sides are mapped one by one, because the admin clears a single margin with a null just
-        // like it clears a whole branch with one.
-        mediaMargins: !mediaMargins ? undefined : {
-          top: mediaMargins.top ?? undefined,
-          bottom: mediaMargins.bottom ?? undefined,
-          left: mediaMargins.left ?? undefined,
-          right: mediaMargins.right ?? undefined,
-        },
+        mediaMargins: toMarginSettings(mediaMargins),
+        buttonMargins: toMarginSettings(buttonMargins),
       },
+      icons: pickValidIconOverrides(icons),
     }, { isHydrated: true });
 
     // Converted on the way in, so the slice holds wire ready values and every image url does not
@@ -418,6 +502,8 @@ const appSettings: Reducer<AppSettingsSlice, AppSettingsAction> = (
     // value - both converters are idempotent.
     nextState.images.fillColor = toThumborColor(nextState.images.fillColor);
     nextState.images.quality = toImageQuality(nextState.images.quality);
+
+    nextState.navigation.tabBar.items = pickValidTabBarItems(navigation?.tabBar?.items);
 
     return nextState;
   }

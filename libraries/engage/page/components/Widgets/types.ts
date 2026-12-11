@@ -1,4 +1,7 @@
-import { type MediaMarginSettings } from '@shopgate/engage/settings/types/appSettings';
+import {
+  type WidgetMarginSettings,
+  type WidgetSettings,
+} from '@shopgate/engage/settings/types/appSettings';
 
 /**
  * Visibility settings for a widget.
@@ -46,9 +49,32 @@ export interface WidgetDefinitionLayout {
 export type WidgetLayout = Record<keyof WidgetDefinitionLayout, number>;
 
 /**
- * The sides on which a widget gets the media widget margins. An omitted side does not.
+ * The sides on which a widget gets a group of default margins. An omitted side does not.
  */
-export type AppliedMediaMargins = Partial<Record<keyof MediaMarginSettings, boolean>>;
+export type MarginSidesConfig = Partial<Record<keyof WidgetMarginSettings, boolean>>;
+
+/**
+ * The default margins that merchants configure in the theme settings, which a widget opts into.
+ * Each entry takes true for all sides, false for none, or an object to opt in per side. Margins
+ * configured for a single widget instance always win.
+ */
+export interface DefaultMarginsConfig {
+  /**
+   * On which sides the widget gets the media widget margins.
+   */
+  applyMediaMargins?: boolean | MarginSidesConfig;
+  /**
+   * On which sides the widget gets the button widget margins.
+   */
+  applyButtonMargins?: boolean | MarginSidesConfig;
+}
+
+/**
+ * The widget setting whose margins a widget gets on each side. An omitted side gets none.
+ */
+export type AppliedDefaultMargins = Partial<
+  Record<keyof WidgetMarginSettings, keyof WidgetSettings>
+>;
 
 /**
  * Static configuration a widget declares about itself. It is picked up at build time, so its
@@ -58,14 +84,7 @@ export interface WidgetConfig {
   /**
    * How the container that the page builder renders around the widget behaves.
    */
-  layout?: {
-    /**
-     * On which sides the widget gets the media widget margins that merchants configure in the
-     * theme settings. True for all sides, false for none, or an object to opt in per side.
-     * Margins configured for a single widget instance always win.
-     */
-    applyMediaMargins?: boolean | AppliedMediaMargins;
-  };
+  layout?: DefaultMarginsConfig;
 }
 
 /**
