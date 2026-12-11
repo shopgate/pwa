@@ -21,6 +21,7 @@ export { i18n, getWeekDaysOrder } from './i18n';
 export { updateLegacyNavigationBar } from './updateLegacyNavigationBar';
 export { updateAndroidNavigationBarColor } from './androidNavigationBar';
 export { setStatusBarHidden } from './statusBar';
+export { togglePageScroll } from './pageScroll';
 export { default as nl2br } from './nl2br';
 export * from './string';
 export { isIOSTheme } from './isIOSTheme';

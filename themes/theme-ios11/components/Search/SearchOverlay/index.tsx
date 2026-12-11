@@ -5,10 +5,8 @@ import ReactDOM from 'react-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { getCurrentPathname, getCurrentRoute } from '@shopgate/engage/core/selectors';
 import { RouteContext } from '@shopgate/engage/core/contexts';
-import { registerEvents } from '@shopgate/engage/core/commands';
-import { EVENT_KEYBOARD_WILL_CHANGE } from '@shopgate/engage/core/constants';
-import { event } from '@shopgate/engage/core/classes';
 import { i18n } from '@shopgate/engage/core/helpers';
+import { useKeyboardState } from '@shopgate/engage/core/hooks';
 import { UIEvents } from '@shopgate/engage/core/events';
 import { updateStatusBarBackground } from '@shopgate/engage/core/actions';
 import { SurroundPortals } from '@shopgate/engage/components';
@@ -63,6 +61,8 @@ const useStyles = makeStyles()(theme => ({
     overflow: 'hidden',
     padding: theme.spacing(1, 2),
     paddingTop: `calc(${theme.layout.safeArea.top} + ${theme.spacing(1)}px)`,
+    paddingLeft: `calc(${theme.spacing(2)}px + ${theme.layout.safeArea.left})`,
+    paddingRight: `calc(${theme.spacing(2)}px + ${theme.layout.safeArea.right})`,
     color: theme.components.appBar.color,
   },
   headerBackground: {
@@ -119,6 +119,13 @@ const useStyles = makeStyles()(theme => ({
     overflowX: 'hidden',
     overflowY: 'auto',
     WebkitOverflowScrolling: 'touch',
+    paddingLeft: theme.layout.safeArea.left,
+    paddingRight: theme.layout.safeArea.right,
+  },
+  // Always a little taller than the body, so iOS rubber-bands it even when the content is short,
+  // like the pages do.
+  bodyInner: {
+    minHeight: 'calc(100% + 1px)',
   },
 }));
 
@@ -158,7 +165,7 @@ const SearchOverlay = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [openCount, setOpenCount] = useState(0);
   const [query, setQuery] = useState('');
-  const [keyboardHeight, setKeyboardHeight] = useState(0);
+  const keyboard = useKeyboardState();
   const searchPhrase = useDebouncedValue(query.trim(), openCount);
   const preview = useSearchPreview(isOpen ? searchPhrase : '');
   const inputRef = useRef<HTMLInputElement>(null);
@@ -219,20 +226,6 @@ const SearchOverlay = () => {
     UIEvents.addListener(OPEN_SEARCH, handleOpen);
     return () => {
       UIEvents.removeListener(OPEN_SEARCH, handleOpen);
-    };
-  }, []);
-
-  useEffect(() => {
-    registerEvents([EVENT_KEYBOARD_WILL_CHANGE]);
-    /**
-     * @param payload The keyboard event payload.
-     * @param payload.overlap Height of the keyboard over the content.
-     * @returns Nothing.
-     */
-    const handleKeyboardChange = ({ overlap }: { overlap: number }) => setKeyboardHeight(overlap);
-    event.addCallback(EVENT_KEYBOARD_WILL_CHANGE, handleKeyboardChange);
-    return () => {
-      event.removeCallback(EVENT_KEYBOARD_WILL_CHANGE, handleKeyboardChange);
     };
   }, []);
 
@@ -382,20 +375,22 @@ const SearchOverlay = () => {
         </div>
         <div
           className={cx(classes.body, 'theme__search-overlay__body')}
-          style={{ paddingBottom: keyboardHeight }}
+          style={{ paddingBottom: keyboard.overlap }}
           ref={(node) => { elementsRef.current.body = node; }}
         >
-          <RouteContext.Provider value={route}>
-            <Content
-              query={query}
-              searchPhrase={searchPhrase}
-              preview={preview}
-              history={history}
-              onSelect={handleSelect}
-              onFilter={handleFilter}
-              onClearHistory={handleClearHistory}
-            />
-          </RouteContext.Provider>
+          <div className={classes.bodyInner}>
+            <RouteContext.Provider value={route}>
+              <Content
+                query={query}
+                searchPhrase={searchPhrase}
+                preview={preview}
+                history={history}
+                onSelect={handleSelect}
+                onFilter={handleFilter}
+                onClearHistory={handleClearHistory}
+              />
+            </RouteContext.Provider>
+          </div>
         </div>
       </div>
     </SurroundPortals>,

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import type { FooterBarVariant, NavigationActionSettings } from '@shopgate/engage/settings/types/appSettings';
 import { registerNavigationAction } from '@shopgate/engage/navigation/registry';
@@ -7,11 +7,14 @@ import { useScrollDirectionChange } from '@shopgate/engage/core/hooks';
 import {
   resolveTabBarItems,
   useFooterBarLayout,
+  useIsShrunkByKeyboard,
+  useSideBar,
   useTabBarItems,
   useTabBarScrollObserver,
 } from './hooks';
 
 let mockTabBarVariant = 'fixed';
+let mockIsAndroidOs = false;
 let mockTabBarItems: NavigationActionSettings[] | undefined;
 
 jest.mock('react-redux', () => ({ useSelector: (selector: () => unknown) => selector() }));
@@ -30,6 +33,11 @@ jest.mock('@shopgate/engage/navigation/actions', () => ({
   CORE_NAVIGATION_ACTIONS: {
     openSearch: () => null,
     cart: () => null,
+  },
+}));
+jest.mock('@shopgate/engage/core/helpers', () => ({
+  get isAndroidOs() {
+    return mockIsAndroidOs;
   },
 }));
 jest.mock('@shopgate/engage/core/hooks', () => ({
@@ -57,6 +65,41 @@ const ScrollObserver = () => {
   useTabBarScrollObserver(true);
   return null;
 };
+
+/**
+ * Renders the edge of the status column as text.
+ * @returns The edge.
+ */
+const SideBar = () => <span>{useSideBar() ?? 'none'}</span>;
+
+describe('useSideBar()', () => {
+  afterEach(() => {
+    document.documentElement.removeAttribute('data-side-bar');
+  });
+
+  it('follows the data-side-bar attribute of the document element', () => {
+    document.documentElement.setAttribute('data-side-bar', 'right');
+    render(<SideBar />);
+
+    const [[onMutation]] = (global as unknown as {
+      mutationConstructorSpy: jest.Mock;
+    }).mutationConstructorSpy.mock.calls.slice(-1);
+
+    expect(screen.getByText('right')).toBeInTheDocument();
+
+    act(() => {
+      document.documentElement.removeAttribute('data-side-bar');
+      onMutation();
+    });
+    expect(screen.getByText('none')).toBeInTheDocument();
+
+    act(() => {
+      document.documentElement.setAttribute('data-side-bar', 'right');
+      onMutation();
+    });
+    expect(screen.getByText('right')).toBeInTheDocument();
+  });
+});
 
 describe('useTabBarScrollObserver()', () => {
   it('reports every scroll past the offset, since a route change shows the tab bar again', () => {
@@ -278,5 +321,106 @@ describe('useTabBarItems()', () => {
 
     expect(results).toHaveLength(2);
     expect(results[1]).toBe(results[0]);
+  });
+});
+
+describe('useIsShrunkByKeyboard()', () => {
+  let visualViewport: EventTarget & { height: number };
+
+  /**
+   * Renders a field and whether the keyboard shrinks the visible page.
+   * @returns The component.
+   */
+  const Page = () => (
+    <>
+      <input />
+      <span>{useIsShrunkByKeyboard() ? 'shrunk' : 'full'}</span>
+    </>
+  );
+
+  /**
+   * Resizes the visible part of the page.
+   * @param height The new visible height.
+   */
+  const resizePage = (height: number) => {
+    visualViewport.height = height;
+    act(() => {
+      visualViewport.dispatchEvent(new Event('resize'));
+    });
+  };
+
+  beforeEach(() => {
+    mockIsAndroidOs = true;
+    jest.spyOn(window.screen, 'height', 'get').mockReturnValue(924);
+    visualViewport = Object.assign(new EventTarget(), { height: 876 });
+    Object.defineProperty(window, 'visualViewport', {
+      value: visualViewport,
+      configurable: true,
+    });
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+    Reflect.deleteProperty(window, 'visualViewport');
+  });
+
+  it('is true while the keyboard of a focused field shrinks the visible page', () => {
+    render(<Page />);
+    act(() => screen.getByRole('textbox').focus());
+    expect(screen.getByText('full')).toBeInTheDocument();
+
+    resizePage(564);
+    expect(screen.getByText('shrunk')).toBeInTheDocument();
+
+    resizePage(876);
+    expect(screen.getByText('full')).toBeInTheDocument();
+  });
+
+  it('ignores a small page without a focused field', () => {
+    render(<Page />);
+    resizePage(400);
+    expect(screen.getByText('full')).toBeInTheDocument();
+  });
+
+  it('is false again when the keyboard closes in split screen and the field keeps the focus', () => {
+    render(<Page />);
+    resizePage(433);
+    act(() => screen.getByRole('textbox').focus());
+
+    resizePage(250);
+    expect(screen.getByText('shrunk')).toBeInTheDocument();
+
+    resizePage(433);
+    expect(screen.getByRole('textbox')).toHaveFocus();
+    expect(screen.getByText('full')).toBeInTheDocument();
+  });
+
+  it('is true for a reopened keyboard after leaving split screen with a focused field', () => {
+    render(<Page />);
+    resizePage(433);
+    act(() => screen.getByRole('textbox').focus());
+
+    resizePage(876);
+    expect(screen.getByText('full')).toBeInTheDocument();
+
+    resizePage(564);
+    expect(screen.getByText('shrunk')).toBeInTheDocument();
+  });
+
+  it('stays false when the device rotates to landscape with a focused field', () => {
+    render(<Page />);
+    act(() => screen.getByRole('textbox').focus());
+
+    jest.spyOn(window.screen, 'height', 'get').mockReturnValue(411);
+    resizePage(363);
+    expect(screen.getByText('full')).toBeInTheDocument();
+  });
+
+  it('does nothing on iOS', () => {
+    mockIsAndroidOs = false;
+    render(<Page />);
+    act(() => screen.getByRole('textbox').focus());
+    resizePage(564);
+    expect(screen.getByText('full')).toBeInTheDocument();
   });
 });

@@ -1,7 +1,8 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { themeConfig } from '@shopgate/engage';
 import { UIEvents } from '@shopgate/engage/core/events';
+import { isAndroidOs } from '@shopgate/engage/core/helpers';
 import { useWidgetSettings, useScrollDirectionChange } from '@shopgate/engage/core/hooks';
 import { DEFAULT_TAB_BAR_ITEMS, TAB_BAR_MAX_ITEMS } from '@shopgate/engage/navigation/constants';
 import { isExtensionActionFor } from '@shopgate/engage/navigation/registry';
@@ -22,6 +23,8 @@ import {
 import { getCoreTabType } from './coreTabData';
 
 const { variables: { scroll: { offset = 100 } = {} } } = themeConfig || {};
+
+const MIN_VISIBLE_RATIO_WITHOUT_KEYBOARD = 0.8;
 
 /**
  * The effective TabBar settings, resolved from either the legacy widget
@@ -102,6 +105,36 @@ export const useTabBarScrollObserver = (isVisible: boolean) => {
       UIEvents.emit(SHOW_TAB_BAR, { scroll: true });
     },
   });
+};
+
+/**
+ * Reads the edge the iOS app shows the status column on, from `data-side-bar` on `<html>`. The
+ * attribute can disappear and come back while the device folds or rotates.
+ * @returns The edge, null without a status column.
+ */
+export const useSideBar = (): string | null => {
+  const [side, setSide] = useState(() => document.documentElement.getAttribute('data-side-bar'));
+
+  useEffect(() => {
+    const root = document.documentElement;
+    /**
+     * Takes over the current attribute value.
+     */
+    const update = () => {
+      setSide(root.getAttribute('data-side-bar'));
+    };
+    const observer = new MutationObserver(update);
+
+    update();
+    observer.observe(root, {
+      attributes: true,
+      attributeFilter: ['data-side-bar'],
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  return side;
 };
 
 /**
@@ -191,4 +224,35 @@ export const useTabBarItems = (): readonly TabBarItem[] => {
     () => Object.freeze(resolveTabBarItems(stored).map(item => Object.freeze({ ...item }))),
     [stored]
   );
+};
+
+export const useIsShrunkByKeyboard = (): boolean => {
+  const [isShrunk, setIsShrunk] = useState(false);
+
+  useEffect(() => {
+    const { visualViewport } = window;
+
+    if (!isAndroidOs || !visualViewport) {
+      return undefined;
+    }
+
+    let heightWithoutKeyboard = visualViewport.height;
+
+    const handleResize = () => {
+      const { height } = visualViewport;
+      const hasFocusedField = !!document.activeElement?.matches('input, textarea, [contenteditable]');
+
+      if (!hasFocusedField || height > heightWithoutKeyboard) {
+        heightWithoutKeyboard = height;
+      }
+
+      const fullHeight = Math.min(heightWithoutKeyboard, window.screen.height);
+      setIsShrunk(height < fullHeight * MIN_VISIBLE_RATIO_WITHOUT_KEYBOARD);
+    };
+
+    visualViewport.addEventListener('resize', handleResize);
+    return () => visualViewport.removeEventListener('resize', handleResize);
+  }, []);
+
+  return isShrunk;
 };

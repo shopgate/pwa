@@ -7,7 +7,7 @@ import { useSelector } from 'react-redux';
 import KeyboardConsumer from '@shopgate/pwa-common/components/KeyboardConsumer';
 import { useElementSize } from '@shopgate/engage/core/hooks';
 import { getModalCount } from '@shopgate/engage/a11y/selectors';
-import { makeStyles } from '@shopgate/engage/styles';
+import { makeStyles, getBarClearance } from '@shopgate/engage/styles';
 import type { Theme } from '@shopgate/engage/styles';
 import { setCSSCustomProp } from '@shopgate/engage/styles/helpers';
 import type { FooterBarVariant } from '@shopgate/engage/settings/types/appSettings';
@@ -64,7 +64,8 @@ const useStyles = makeStyles({ name: 'FooterBar' })(theme => ({
       paddingBottom: TAB_BAR_HEIGHT,
     },
     '&[data-variant="floating"]': {
-      padding: `0 ${theme.spacing(2)}px`,
+      paddingLeft: theme.spacing(2),
+      paddingRight: theme.spacing(2),
       paddingBottom: 'var(--footer-bar-offset)',
     },
     '&[data-empty]': {
@@ -87,9 +88,19 @@ const useStyles = makeStyles({ name: 'FooterBar' })(theme => ({
       overflowY: 'auto',
     },
     '[data-variant="floating"] > &': {
+      // Margins, because iOS keeps the old width after a rotation when the safe area changes in a
+      // padding.
+      marginLeft: getBarClearance(theme.layout, 'bottomBar', 'left'),
+      marginRight: getBarClearance(theme.layout, 'bottomBar', 'right'),
       borderRadius: theme.shape.borderRadius,
       boxShadow: theme.components.tabBar.floatingBoxShadow,
       overflow: 'hidden',
+    },
+  },
+  content: {
+    '[data-variant="fixed"] > * > &': {
+      marginLeft: getBarClearance(theme.layout, 'bottomBar', 'left'),
+      marginRight: getBarClearance(theme.layout, 'bottomBar', 'right'),
     },
   },
 }));
@@ -148,13 +159,15 @@ const FooterBar = ({
           aria-hidden={hasOpenModal || undefined}
           style={{
             '--footer-bar-offset': offset,
-            bottom: hasFocus && keyboard.overlap > 0 ? keyboard.overlap : undefined,
+            bottom: hasFocus && keyboard.overlap > 0
+              ? `max(0px, calc(${keyboard.overlap}px - ${TAB_BAR_HEIGHT}))`
+              : undefined,
           } as CSSProperties}
           onFocus={handleFocus}
           onBlur={handleBlur}
         >
           <div className={cx(classes.surface, 'engage__footer-bar__surface')}>
-            <div ref={contentRef}>
+            <div ref={contentRef} className={classes.content}>
               {children}
             </div>
           </div>

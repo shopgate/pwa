@@ -6156,7 +6156,7 @@
                 },
                 "dark": {
                   "type": "static",
-                  "value": "#374151"
+                  "value": "#38383A"
                 }
               },
               "destination": {
@@ -6570,6 +6570,40 @@
                   "en-us": "Columns",
                   "de-de": "Spalten"
                 },
+                "row": "categoryGridColumns",
+                "verticalAlign": "top"
+              }
+            },
+            {
+              "code": "category.grid.columns.medium",
+              "label": {
+                "en-us": "Small tablet",
+                "de-de": "Kleines Tablet"
+              },
+              "required": false,
+              "type": "number",
+              "description": {
+                "en-us": "Number of categories side by side on small tablets and unfolded foldables.",
+                "de-de": "Anzahl Kategorien nebeneinander auf kleinen Tablets und aufgeklappten Foldables."
+              },
+              "visibilityConditions": {
+                "category.layout": "grid"
+              },
+              "typeSpecificSettings": {
+                "validationMinValue": 1,
+                "validationMaxValue": 6,
+                "maxNumberOfDecimals": 0
+              },
+              "defaultValue": 3,
+              "destination": {
+                "type": "appSetting",
+                "path": "category.grid.columns.medium",
+                "property": null
+              },
+              "permissions": [],
+              "themed": false,
+              "layout": {
+                "group": "categoryGridColumns",
                 "row": "categoryGridColumns",
                 "verticalAlign": "top"
               }
@@ -7796,6 +7830,53 @@
               "destination": {
                 "type": "appSetting",
                 "path": "product.grid.columns.small",
+                "property": null
+              },
+              "permissions": [],
+              "themed": false
+            },
+            {
+              "code": "product.grid.columns.medium",
+              "label": {
+                "en-us": "Products per row (medium screen width)",
+                "de-de": "Produkte pro Reihe (mittlere Bildschirmbreite)"
+              },
+              "required": false,
+              "type": "select",
+              "description": {
+                "en-us": "Number of products shown side by side in each grid row on medium screens.",
+                "de-de": "Anzahl der Produkte, die auf mittleren Bildschirmen nebeneinander in einer Rasterzeile angezeigt werden."
+              },
+              "visibilityConditions": null,
+              "typeSpecificSettings": {
+                "options": [
+                  {
+                    "value": 2,
+                    "label": {
+                      "en-us": "2 products",
+                      "de-de": "2 Produkte"
+                    }
+                  },
+                  {
+                    "value": 3,
+                    "label": {
+                      "en-us": "3 products",
+                      "de-de": "3 Produkte"
+                    }
+                  },
+                  {
+                    "value": 4,
+                    "label": {
+                      "en-us": "4 products",
+                      "de-de": "4 Produkte"
+                    }
+                  }
+                ]
+              },
+              "defaultValue": 3,
+              "destination": {
+                "type": "appSetting",
+                "path": "product.grid.columns.medium",
                 "property": null
               },
               "permissions": [],

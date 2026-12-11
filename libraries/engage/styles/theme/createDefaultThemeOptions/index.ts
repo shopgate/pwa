@@ -195,7 +195,7 @@ export const createDefaultThemeOptions = (
         tabBar: {
           vars: {
             background: '#1C1C1E',
-            border: '#374151',
+            border: '#38383A',
             inactive: '#9CA3AF',
             floatingBoxShadow: '0 0 12px rgba(0, 0, 0, 0.6)',
           },
