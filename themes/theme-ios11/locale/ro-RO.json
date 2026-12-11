@@ -910,10 +910,10 @@
   "formats": {
     "date": {
       "DD": {
-        "day": "2-cifre"
+        "day": "2-digit"
       },
       "MMM": {
-        "month": "scurt"
+        "month": "short"
       },
       "pattern": "zz.ll.aaaa"
     },

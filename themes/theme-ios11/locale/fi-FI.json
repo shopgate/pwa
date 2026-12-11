@@ -910,10 +910,10 @@
   "formats": {
     "date": {
       "DD": {
-        "day": "2-numeroinen"
+        "day": "2-digit"
       },
       "MMM": {
-        "month": "lyhyt"
+        "month": "short"
       },
       "pattern": "pp.kk.vvvv"
     },
