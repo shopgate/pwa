@@ -3,6 +3,7 @@ import '@testing-library/jest-dom';
 import Content from './Content';
 
 let mockSuggestions = [];
+const mockSurroundPortals = jest.fn(({ children }) => children);
 
 jest.mock('@shopgate/engage/core/helpers', () => ({
   i18n: {
@@ -11,7 +12,7 @@ jest.mock('@shopgate/engage/core/helpers', () => ({
 }));
 jest.mock('@shopgate/engage/components', () => ({
   /* eslint-disable react/prop-types */
-  SurroundPortals: ({ children }) => children,
+  SurroundPortals: props => mockSurroundPortals(props),
   Typography: ({ children, role }) => <span role={role}>{children}</span>,
   NoResults: ({ searchPhrase }) => <span>{`no results for ${searchPhrase}`}</span>,
   /* eslint-enable react/prop-types */
@@ -47,6 +48,30 @@ const handlers = () => ({
 describe('<SearchOverlay /> content', () => {
   beforeEach(() => {
     mockSuggestions = [];
+    mockSurroundPortals.mockClear();
+  });
+
+  it('renders the idle portal around the history, also without one', () => {
+    const props = handlers();
+    render(<Content query="" searchPhrase="" preview={EMPTY} history={[]} {...props} />);
+
+    expect(mockSurroundPortals).toHaveBeenCalledWith(expect.objectContaining({
+      portalName: 'search.overlay.idle',
+      portalProps: {
+        query: '',
+        history: [],
+        onSelect: props.onSelect,
+      },
+    }));
+    expect(screen.queryByText('search.history_title')).not.toBeInTheDocument();
+  });
+
+  it('leaves the idle portal out from three characters on', () => {
+    render(<Content query="jack" searchPhrase="jack" preview={EMPTY} history={['Jacket']} {...handlers()} />);
+
+    expect(mockSurroundPortals).not.toHaveBeenCalledWith(expect.objectContaining({
+      portalName: 'search.overlay.idle',
+    }));
   });
 
   it('shows the history while the field is empty', () => {
