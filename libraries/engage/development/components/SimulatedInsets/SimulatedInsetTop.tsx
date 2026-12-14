@@ -1,25 +1,27 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect } from 'react';
+import type { CSSProperties } from 'react';
 import { useSelector } from 'react-redux';
 import { makeStyles } from '@shopgate/engage/styles';
 import { getStatusBarStyleStorage } from '@shopgate/engage/development/selectors';
+import type { SimulatedPose } from '../../types';
 import type { SimulatedInsetProps } from './types';
 
 const useStyles = makeStyles()(theme => ({
   container: {
     position: 'fixed',
-    top: 0,
     display: 'flex',
-    justifyContent: 'space-between',
     alignItems: 'center',
-    height: theme.layout.safeArea.top,
-    width: '100%',
+    justifyContent: 'center',
     zIndex: 10000000,
-    pointerEvents: 'auto',
-    transition: 'background 0.2s ease',
-    fontSize: theme.typography.body1.fontSize,
-  },
-  containerHighlight: {
-    background: 'rgba(255, 0, 0, 0.7)',
+    pointerEvents: 'none',
+    '& > *': {
+      pointerEvents: 'auto',
+      cursor: 'pointer',
+    },
+    fontFamily: 'system-ui, -apple-system, sans-serif',
+    fontSize: 15.5,
+    fontWeight: 600,
+    lineHeight: '20px',
   },
   styleLight: {
     color: 'white',
@@ -30,23 +32,49 @@ const useStyles = makeStyles()(theme => ({
   styleNone: {
     color: 'transparent',
   },
-  info: {
-    flex: 1,
+  label: {
+    minWidth: 48,
     textAlign: 'center',
-    fontWeight: theme.typography.fontWeightMedium,
+    whiteSpace: 'nowrap',
   },
-  notch: {
-    flex: 1,
+  camera: {
+    flexShrink: 0,
     background: 'black',
-    height: `calc(${theme.layout.safeArea.top} - 16px)`,
-    maxWidth: 150,
-    borderRadius: 16,
+    width: 37,
+    height: 37,
+    marginBottom: 9,
+    borderRadius: '50%',
+  },
+  ring: {
+    flexShrink: 0,
+    width: 40,
+    height: 40,
+  },
+  gap: {
+    flexGrow: 1,
+  },
+  island: {
+    background: 'black',
+    width: 125,
+    height: 37,
+    margin: theme.spacing(0, 6),
+    borderRadius: 19,
     border: '1px solid rgba(255, 255, 255, 0.5)',
   },
 }));
 
 /**
- * Creates a human readable time string to mimic the iOS clock.
+ * Props for the SimulatedInsetTop component.
+ */
+export interface SimulatedInsetTopProps extends SimulatedInsetProps {
+  /**
+   * The simulated pose.
+   */
+  pose: SimulatedPose;
+}
+
+/**
+ * Creates a human readable time string to mimic the iOS clock, which never shows AM or PM.
  * @returns The current time in a human readable format.
  */
 const getTime = () => {
@@ -54,17 +82,120 @@ const getTime = () => {
   return now.toLocaleTimeString([], {
     hour: '2-digit',
     minute: '2-digit',
+    hourCycle: 'h23',
   });
 };
 
 /**
- * Renders a simulated iOS top inset in development.
+ * Determines whether a pose shows its status elements next to the app bar, as the Duo's inner
+ * display does when held upright.
+ * @param pose The simulated pose.
+ * @returns Whether the status elements are in the top right corner.
+ */
+const hasCornerStatus = (pose: SimulatedPose) => pose.topBar.insetRight > pose.topBar.insetLeft;
+
+/**
+ * Determines where a pose shows its status elements.
+ * @param pose The simulated pose.
+ * @returns The styles of the container around the status elements.
+ */
+const getPosition = (pose: SimulatedPose): CSSProperties => {
+  const { safeArea, topBar, sideBar } = pose;
+
+  if (sideBar) {
+    return {
+      top: 0,
+      right: sideBar.insetRight,
+      width: sideBar.width,
+      height: sideBar.insetTop,
+      paddingTop: 30,
+      flexDirection: 'column',
+      justifyContent: 'flex-start',
+      gap: 7,
+    };
+  }
+
+  if (hasCornerStatus(pose)) {
+    return {
+      top: topBar.insetTop,
+      right: 0,
+      width: topBar.insetRight,
+      height: topBar.height,
+      paddingRight: 6,
+      gap: 7,
+    };
+  }
+
+  return {
+    top: 0,
+    left: 0,
+    right: 0,
+    height: safeArea.top,
+    padding: '0 16px',
+  };
+};
+
+const RING_RADIUS = 18.5;
+const RING_LENGTH = 2 * Math.PI * RING_RADIUS;
+const GAP_ANGLE = 127;
+const WIFI_RADII = [4, 7.5, 11];
+const GAP_DOTS = [[-9.7, 35.7], [-3.3, 38.3], [3.3, 38.3], [9.7, 35.7]];
+
+/**
+ * Props for the WifiRing component.
+ */
+interface WifiRingProps {
+  /**
+   * Class name of the ring.
+   */
+  className: string;
+}
+
+/**
+ * Renders the Wi-Fi gauge of the status column: an arc that is open at the bottom, with the Wi-Fi
+ * symbol inside and dots in the gap.
+ */
+const WifiRing = ({ className }: WifiRingProps) => (
+  <svg className={className} viewBox="0 0 40 40" fill="currentColor">
+    <circle
+      cx={20}
+      cy={20}
+      r={RING_RADIUS}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.5}
+      strokeLinecap="round"
+      strokeDasharray={`${RING_LENGTH * (1 - GAP_ANGLE / 360)} ${RING_LENGTH}`}
+      transform={`rotate(${90 + GAP_ANGLE / 2} 20 20)`}
+    />
+    {WIFI_RADII.map((radius) => {
+      const offset = radius * Math.SQRT1_2;
+
+      return (
+        <path
+          key={radius}
+          d={`M ${20 - offset} ${24 - offset} A ${radius} ${radius} 0 0 1 ${20 + offset} ${24 - offset}`}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2.2}
+          strokeLinecap="round"
+        />
+      );
+    })}
+    <circle cx={20} cy={23.5} r={1.6} />
+    {GAP_DOTS.map(([x, y]) => (
+      <circle key={x} cx={20 + x} cy={y} r={1.3} fillOpacity={0.35} />
+    ))}
+  </svg>
+);
+
+/**
+ * Renders the simulated iOS status elements in development.
  */
 const SimulatedInsetTop = ({
-  highlightInset,
-  onClick,
-  ...props
-}: SimulatedInsetProps) => {
+  pose,
+  ...attrs
+}: SimulatedInsetTopProps) => {
   const { classes, cx } = useStyles();
   // State to hold the current time string for the status bar
   const [time, setTime] = useState(getTime());
@@ -79,28 +210,26 @@ const SimulatedInsetTop = ({
   }, []);
 
   const { statusBarStyle } = useSelector(getStatusBarStyleStorage);
-
-  const containerClasses = useMemo(
-    () => cx(classes.container, {
-      [classes.containerHighlight]: highlightInset,
-      [classes.styleDark]: statusBarStyle === 'dark',
-      [classes.styleLight]: statusBarStyle === 'light',
-      [classes.styleNone]: statusBarStyle === 'none',
-    }),
-    [highlightInset, statusBarStyle, classes, cx]
-  );
+  const isAcrossTop = !pose.sideBar && !hasCornerStatus(pose);
 
   return (
     <div
       aria-hidden
       role="presentation"
-      className={containerClasses}
-      {...props}
-      onClick={onClick}
+      className={cx(classes.container, {
+        [classes.styleDark]: statusBarStyle === 'dark',
+        [classes.styleLight]: statusBarStyle === 'light',
+        [classes.styleNone]: statusBarStyle === 'none',
+      })}
+      style={getPosition(pose)}
+      {...attrs}
     >
-      <div className={classes.info}>{time}</div>
-      <div className={classes.notch} />
-      <div className={classes.info}>5G</div>
+      {pose.hasColumnCamera && <div className={classes.camera} />}
+      <div className={classes.label}>{time}</div>
+      {isAcrossTop && <div className={pose.hasIsland ? classes.island : classes.gap} />}
+      {isAcrossTop
+        ? <div className={classes.label}>5G</div>
+        : <WifiRing className={classes.ring} />}
     </div>
   );
 };

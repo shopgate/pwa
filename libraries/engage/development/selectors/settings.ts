@@ -4,6 +4,7 @@ import {
   isDev as isDevelopment,
   hasSGJavaScriptBridge,
 } from '@shopgate/engage/core/helpers';
+import { SIMULATED_DEVICES } from '../constants';
 import { DEFAULT_DEVELOPMENT_SETTINGS } from '../reducers/settings';
 import type { DevelopmentSettingsState, DevelopmentState } from '../types';
 
@@ -76,6 +77,16 @@ export const getAreSimulatedInsetsInjected = createSelector(
     // Show insets on simulated iOS devices by default if insets decision is not set.
     return insetsVisible === null && md.os() === 'iOS';
   }
+);
+
+/**
+ * Creates a selector that returns the device whose insets are simulated. Persisted settings can
+ * lack the id or hold one that no longer exists, which falls back to the first device.
+ */
+export const getSimulatedDevice = createSelector(
+  getState,
+  ({ simulatedDeviceId }) => SIMULATED_DEVICES.find(({ id }) => id === simulatedDeviceId)
+    ?? SIMULATED_DEVICES[0]
 );
 
 /**

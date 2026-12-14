@@ -25,3 +25,31 @@ bottom bar include UIKit's bar margin, the same on both sides.
   the screen edges, the content stays inside the safe area.
 - **Status column:** with `data-side-bar="right"` the tab bar moves into the right column (always the
   fixed look). Without the attribute, or with `left`, it stays at the bottom.
+
+## Simulating in the browser
+
+In a development build outside the app, Ctrl+I shows the page on a simulated iPhone or iPad and
+switches the simulation off again. The development settings sheet has the same switch; to open it,
+hold the version information at the end of the "More" page for five seconds, twice. The controls
+above the device select the device, rotate it and show the safe areas. A click on the clock or the
+home indicator shows the safe areas as well.
+
+| Device | Size |
+| --- | --- |
+| iPhone 17 | 402 × 874 |
+| iPhone Duo outer display | 466 × 678 |
+| iPhone Duo inner display | 669 × 951, on its side 951 × 669 |
+| iPad Air 11-inch | 820 × 1180, on its side 1180 × 820 |
+
+- The device is a frame with the real size that loads the page again, so media queries and `100vw` are
+  exact. It only looks smaller when the window is too small. The page inside gets the CSS variables and
+  the `data-side-bar` attribute the app sends
+  (`libraries/engage/development/components/SimulatedInsets`).
+- In the developer tools, choose the frame "simulated-device" to run code in the console of the page.
+- With a mobile user agent, such as in the device toolbar of the developer tools, there is no frame and
+  no controls. The page itself gets the values of the last selected device; set the size from the
+  table.
+- The iPhone 17 and the Duo outer display always stay upright, as the app does on them.
+- The values are a snapshot from the iOS 27.2 simulator
+  (`libraries/engage/development/constants/simulatedDevices.ts`). Check the final result in the app
+  on a simulator or device.

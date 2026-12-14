@@ -13,6 +13,7 @@ const stateWith = (settings: Partial<DevelopmentSettingsState>): DevelopmentStat
   development: {
     settings: {
       showInsets: null,
+      simulatedDeviceId: 'iphone-17',
       showInsetHighlight: false,
       cms2PreviewEnabled: false,
       colorSchemeSelectionEnabled: false,
@@ -143,6 +144,21 @@ describe('development / selectors / settings', () => {
       });
 
       expect(getAreSimulatedInsetsInjected(stateWith({ showInsets: true }))).toBe(false);
+    });
+  });
+
+  describe('getSimulatedDevice', () => {
+    it.each([
+      ['the stored device', 'duo-outer', 'duo-outer'],
+      ['the iPhone 17 without a stored device', undefined, 'iphone-17'],
+      ['the iPhone 17 for an unknown device', 'unknown', 'iphone-17'],
+    ])('should return %s', (_, simulatedDeviceId, expected) => {
+      const { getSimulatedDevice } = loadSelectors({ isDev: true });
+      const state = stateWith({
+        simulatedDeviceId: simulatedDeviceId as DevelopmentSettingsState['simulatedDeviceId'],
+      });
+
+      expect(getSimulatedDevice(state).id).toBe(expected);
     });
   });
 
