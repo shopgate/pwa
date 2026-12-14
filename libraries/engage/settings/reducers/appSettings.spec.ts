@@ -119,6 +119,27 @@ describe('settings / reducers / appSettings', () => {
     expect(state.product.manufacturer).toEqual(DEFAULT_APP_SETTINGS.product.manufacturer);
   });
 
+  it('hides the discount badge on the product page when the payload turns it off', () => {
+    const state = appSettings(DEFAULT_APP_SETTINGS, receiveAppSettings({
+      product: { discountBadge: { showOnProductPage: false } },
+    }));
+
+    expect(state.product.discountBadge.showOnProductPage).toBe(false);
+  });
+
+  it.each([
+    undefined,
+    null,
+    { showOnProductPage: null },
+    { showOnProductPage: 'false' },
+  ])('keeps showing the discount badge for the branch %p', (branch) => {
+    const state = appSettings(DEFAULT_APP_SETTINGS, receiveAppSettings({
+      product: { discountBadge: branch },
+    } as unknown as AppSettingsPayload));
+
+    expect(state.product.discountBadge.showOnProductPage).toBe(true);
+  });
+
   it('ignores unrelated actions', () => {
     const state = appSettings(DEFAULT_APP_SETTINGS, { type: 'SOME_OTHER_ACTION' });
 
@@ -151,6 +172,8 @@ describe('settings / reducers / appSettings', () => {
           },
           floating: {
             scrollBehavior: 'scrollAway',
+            home: false,
+            product: true,
           },
         },
         tabBar: {
@@ -200,6 +223,9 @@ describe('settings / reducers / appSettings', () => {
         manufacturer: {
           showOnProductPage: false,
         },
+        discountBadge: {
+          showOnProductPage: false,
+        },
         card: {
           productName: { maxLines: 1 },
         },
@@ -231,6 +257,7 @@ describe('settings / reducers / appSettings', () => {
         },
         gallery: {
           pagination: 'fraction',
+          thumbnails: true,
         },
         addToCartBar: {
           variant: 'floating',
@@ -251,6 +278,9 @@ describe('settings / reducers / appSettings', () => {
       cart: {
         paymentBar: {
           variant: 'floating',
+        },
+        coupon: {
+          hideInput: true,
         },
       },
       cards: {
@@ -291,11 +321,24 @@ describe('settings / reducers / appSettings', () => {
           left: 8,
           right: 8,
         },
+        buttonMargins: {
+          top: 12,
+          bottom: 12,
+          left: 4,
+          right: 4,
+        },
+      },
+      icons: {
+        cart: {
+          svg: '<svg viewBox="0 0 48 48"><path d="M0 0h48"/></svg>',
+          keepColors: true,
+        },
       },
     };
 
     const state = appSettings(DEFAULT_APP_SETTINGS, receiveAppSettings(settings));
 
+    expect(state.icons).toEqual(settings.icons);
     expect(state.isHydrated).toBe(true);
     expect(state.navigation).toEqual(settings.navigation);
     expect(state.search).toEqual(settings.search);
@@ -329,6 +372,28 @@ describe('settings / reducers / appSettings', () => {
     });
   });
 
+  it('defaults the button widget margins to a vertical gap', () => {
+    expect(DEFAULT_APP_SETTINGS.widgets.buttonMargins).toEqual({
+      top: 16,
+      bottom: 16,
+      left: 0,
+      right: 0,
+    });
+  });
+
+  it('deep merges a partial button margins payload', () => {
+    const state = appSettings(DEFAULT_APP_SETTINGS, receiveAppSettings({
+      widgets: { buttonMargins: { bottom: 24 } },
+    }));
+
+    expect(state.widgets.buttonMargins).toEqual({
+      top: 16,
+      bottom: 24,
+      left: 0,
+      right: 0,
+    });
+  });
+
   it('keeps the widget defaults when the branch is cleared', () => {
     const state = appSettings(DEFAULT_APP_SETTINGS, receiveAppSettings({
       widgets: null,
@@ -350,6 +415,24 @@ describe('settings / reducers / appSettings', () => {
     expect(state.widgets.mediaMargins).toEqual({
       top: 16,
       bottom: 0,
+      left: 0,
+      right: 0,
+    });
+  });
+
+  it('keeps the default of a single cleared button side', () => {
+    const state = appSettings(DEFAULT_APP_SETTINGS, receiveAppSettings({
+      widgets: {
+        buttonMargins: {
+          top: null,
+          bottom: 4,
+        },
+      },
+    } as unknown as AppSettingsPayload));
+
+    expect(state.widgets.buttonMargins).toEqual({
+      top: 16,
+      bottom: 4,
       left: 0,
       right: 0,
     });
@@ -396,7 +479,55 @@ describe('settings / reducers / appSettings', () => {
       },
     }));
 
-    expect(state.product.gallery).toEqual({ pagination: 'bulletsBelow' });
+    expect(state.product.gallery).toEqual({
+      pagination: 'bulletsBelow',
+      thumbnails: false,
+    });
+  });
+
+  it('stores a hidden pagination of the product gallery', () => {
+    const state = appSettings(DEFAULT_APP_SETTINGS, receiveAppSettings({
+      product: {
+        gallery: {
+          pagination: 'none',
+        },
+      },
+    }));
+
+    expect(state.product.gallery).toEqual({
+      pagination: 'none',
+      thumbnails: false,
+    });
+  });
+
+  it('stores the thumbnails of the product gallery', () => {
+    const state = appSettings(DEFAULT_APP_SETTINGS, receiveAppSettings({
+      product: {
+        gallery: {
+          thumbnails: true,
+        },
+      },
+    }));
+
+    expect(state.product.gallery).toEqual({
+      pagination: 'bullets',
+      thumbnails: true,
+    });
+  });
+
+  it('keeps the thumbnails of the product gallery off for an invalid value', () => {
+    const state = appSettings(DEFAULT_APP_SETTINGS, receiveAppSettings({
+      product: {
+        gallery: {
+          thumbnails: 'true',
+        },
+      },
+    } as unknown as AppSettingsPayload));
+
+    expect(state.product.gallery).toEqual({
+      pagination: 'bullets',
+      thumbnails: false,
+    });
   });
 
   it.each([null, 'dots', 123, { type: 'fraction' }])(
@@ -410,7 +541,10 @@ describe('settings / reducers / appSettings', () => {
         },
       } as unknown as AppSettingsPayload));
 
-      expect(state.product.gallery).toEqual({ pagination: 'bullets' });
+      expect(state.product.gallery).toEqual({
+        pagination: 'bullets',
+        thumbnails: false,
+      });
     }
   );
 
@@ -553,6 +687,7 @@ describe('settings / reducers / appSettings', () => {
       },
       cart: {
         paymentBar: { variant: null },
+        coupon: { hideInput: 'yes' },
       },
     } as unknown as AppSettingsPayload));
 
@@ -966,7 +1101,11 @@ describe('settings / reducers / appSettings', () => {
               link: 42,
             },
           },
-          floating: { scrollBehavior: 'foo' },
+          floating: {
+            scrollBehavior: 'foo',
+            home: 'false',
+            product: 0,
+          },
         },
       },
       search: {
@@ -991,7 +1130,11 @@ describe('settings / reducers / appSettings', () => {
         link: '',
       },
     });
-    expect(appBar.floating.scrollBehavior).toBe('revealBar');
+    expect(appBar.floating).toEqual({
+      scrollBehavior: 'revealBar',
+      home: true,
+      product: true,
+    });
     expect(search).toEqual(DEFAULT_APP_SETTINGS.search);
   });
 
@@ -1024,5 +1167,226 @@ describe('settings / reducers / appSettings', () => {
     } as unknown as AppSettings));
 
     expect(state.navigation).toEqual(DEFAULT_APP_SETTINGS.navigation);
+  });
+
+  describe('tab bar items', () => {
+    const cart = {
+      action: 'cart',
+      icon: '',
+      link: '',
+    };
+    const home = {
+      action: 'home',
+      icon: 'heart',
+      link: '',
+    };
+
+    /**
+     * Receives a payload with the given tab bar items.
+     * @param items The incoming tab bar items.
+     * @param state The state to start from.
+     * @returns The stored tab bar items.
+     */
+    const receiveItems = (items: unknown, state = DEFAULT_APP_SETTINGS) => appSettings(
+      state,
+      receiveAppSettings({ navigation: { tabBar: { items } } } as unknown as AppSettings)
+    ).navigation.tabBar.items;
+
+    it('has no default list', () => {
+      expect(DEFAULT_APP_SETTINGS.navigation.tabBar.items).toBeUndefined();
+      expect(appSettings(DEFAULT_APP_SETTINGS, receiveAppSettings({})).navigation.tabBar.items)
+        .toBeUndefined();
+    });
+
+    it('keeps the configured items in their order', () => {
+      expect(receiveItems([cart, home])).toEqual([cart, home]);
+    });
+
+    it('keeps an empty list', () => {
+      expect(receiveItems([])).toEqual([]);
+    });
+
+    it.each([null, 'cart', { 0: cart }, 3])('falls back to the default list for %j', (items) => {
+      expect(receiveItems(items)).toBeUndefined();
+    });
+
+    it('drops entries without an action', () => {
+      expect(receiveItems([
+        null,
+        'cart',
+        [cart],
+        {
+          icon: 'cart',
+          link: '',
+        },
+        {
+          action: '',
+          icon: '',
+          link: '',
+        },
+        {
+          action: 42,
+          icon: '',
+          link: '',
+        },
+        home,
+      ])).toEqual([home]);
+    });
+
+    it('drops unknown fields and replaces invalid icons and links', () => {
+      expect(receiveItems([
+        {
+          action: '@shopgate/customer-card/card',
+          label: 'Card',
+        },
+        {
+          action: 'link',
+          icon: null,
+          link: 42,
+        },
+      ])).toEqual([
+        {
+          action: '@shopgate/customer-card/card',
+          icon: '',
+          link: '',
+        },
+        {
+          action: 'link',
+          icon: '',
+          link: '',
+        },
+      ]);
+    });
+
+    it('replaces a longer list of an earlier payload', () => {
+      const first = appSettings(DEFAULT_APP_SETTINGS, receiveAppSettings({
+        navigation: { tabBar: { items: [home, cart, home] } },
+      }));
+
+      expect(receiveItems([cart], first)).toEqual([cart]);
+    });
+
+    it('drops the list when a later payload omits it', () => {
+      const first = appSettings(DEFAULT_APP_SETTINGS, receiveAppSettings({
+        navigation: { tabBar: { items: [cart] } },
+      }));
+
+      expect(appSettings(first, receiveAppSettings({})).navigation.tabBar.items).toBeUndefined();
+    });
+  });
+
+  describe('icons', () => {
+    it('defaults to no icon overrides', () => {
+      expect(DEFAULT_APP_SETTINGS.icons).toEqual({});
+    });
+
+    it('keeps valid overrides and drops invalid fields and entries', () => {
+      const state = appSettings(DEFAULT_APP_SETTINGS, receiveAppSettings({
+        icons: {
+          cart: {
+            svg: '<svg><path d="M1 1"/></svg>',
+            keepColors: 'yes',
+          },
+          heart: { svg: '' },
+          home: { keepColors: true },
+          star: 'not an override',
+          tick: null,
+        },
+      } as unknown as AppSettings));
+
+      expect(state.icons).toEqual({
+        cart: {
+          svg: '<svg><path d="M1 1"/></svg>',
+          keepColors: false,
+        },
+      });
+    });
+
+    it('keeps the scale of an override and drops one that is no number', () => {
+      const state = appSettings(DEFAULT_APP_SETTINGS, receiveAppSettings({
+        icons: {
+          cart: {
+            svg: '<svg/>',
+            scale: 0.9,
+          },
+          heart: {
+            svg: '<svg/>',
+            scale: 'big',
+          },
+        },
+      } as unknown as AppSettings));
+
+      expect(state.icons).toEqual({
+        cart: {
+          svg: '<svg/>',
+          keepColors: false,
+          scale: 0.9,
+        },
+        heart: {
+          svg: '<svg/>',
+          keepColors: false,
+        },
+      });
+    });
+
+    it('keeps a positive line width of an override and drops invalid ones', () => {
+      const state = appSettings(DEFAULT_APP_SETTINGS, receiveAppSettings({
+        icons: {
+          cart: {
+            svg: '<svg/>',
+            strokeWidth: 1.5,
+          },
+          heart: {
+            svg: '<svg/>',
+            strokeWidth: -1,
+          },
+          home: {
+            svg: '<svg/>',
+            strokeWidth: 'thin',
+          },
+          share: {
+            svg: '<svg/>',
+            strokeWidth: Number.NaN,
+          },
+        },
+      } as unknown as AppSettings));
+
+      expect(state.icons).toEqual({
+        cart: {
+          svg: '<svg/>',
+          keepColors: false,
+          strokeWidth: 1.5,
+        },
+        heart: {
+          svg: '<svg/>',
+          keepColors: false,
+        },
+        home: {
+          svg: '<svg/>',
+          keepColors: false,
+        },
+        share: {
+          svg: '<svg/>',
+          keepColors: false,
+        },
+      });
+    });
+
+    it('drops an override a later payload omits', () => {
+      const first = appSettings(DEFAULT_APP_SETTINGS, receiveAppSettings({
+        icons: { cart: { svg: '<svg/>' } },
+      }));
+      const second = appSettings(first, receiveAppSettings({}));
+
+      expect(second.icons).toEqual({});
+    });
+
+    it.each([null, 'icons', ['<svg/>']])('falls back to no overrides for %j', (icons) => {
+      const state = appSettings(DEFAULT_APP_SETTINGS, receiveAppSettings({
+        icons,
+      } as unknown as AppSettings));
+
+      expect(state.icons).toEqual({});
+    });
   });
 });

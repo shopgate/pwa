@@ -5,8 +5,8 @@ import {
   NAV_MENU_STORE_INFORMATION,
   NAV_MENU_STORE_INFORMATION_AFTER,
 } from '@shopgate/engage/core/constants';
-import { hasNewServices, appSupportsCookieConsent } from '@shopgate/engage/core/helpers';
-import { appConfig } from '@shopgate/engage';
+import { hasNewServices } from '@shopgate/engage/core/helpers';
+import { isPrivacySettingsEntryVisible } from '@shopgate/engage/tracking/helpers';
 import portalProps from '../../portalProps';
 import Section from '../Section';
 import Shipping from './components/Shipping';
@@ -17,8 +17,6 @@ import ReturnPolicy from './components/ReturnPolicy';
 import Imprint from './components/Imprint';
 import LegalPages from './components/LegalPages';
 import PrivacySettings from './components/PrivacySettings';
-
-const { cookieConsent: { isCookieConsentActivated } = {} } = appConfig;
 
 /**
  * The StoreInfoComponent.
@@ -41,7 +39,7 @@ const StoreInfo = () => (
           <>
             <Terms />
             <Privacy />
-            {appSupportsCookieConsent() && isCookieConsentActivated && <PrivacySettings />}
+            {isPrivacySettingsEntryVisible() && <PrivacySettings />}
             <ReturnPolicy />
             <Imprint />
           </>

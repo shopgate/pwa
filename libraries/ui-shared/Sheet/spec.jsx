@@ -98,6 +98,35 @@ describe('<Sheet />', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
+  it('should close with Escape', () => {
+    const onCloseSpy = jest.fn();
+
+    render((
+      <Sheet isOpen title="Test-Title" onClose={onCloseSpy}>
+        <div>Test</div>
+      </Sheet>
+    ));
+
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+
+    expect(onCloseSpy).toHaveBeenCalled();
+    expect(screen.getByRole('dialog').className).toContain('drawerAnimOut');
+  });
+
+  it('should stay open on Escape when it may not be closed', () => {
+    const onCloseSpy = jest.fn();
+
+    render((
+      <Sheet isOpen allowClose={false} title="Test-Title" onClose={onCloseSpy}>
+        <div>Test</div>
+      </Sheet>
+    ));
+
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+
+    expect(onCloseSpy).not.toHaveBeenCalled();
+  });
+
   it('should open', () => {
     const { rerender } = render((
       <Sheet isOpen={false} title="Test-Title">

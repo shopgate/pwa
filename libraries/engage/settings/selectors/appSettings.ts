@@ -1,6 +1,8 @@
 import { createSelector } from 'reselect';
 import { COLOR_SCHEME_SELECTABLE } from '../types/appSettings';
-import type { AppSettingsSlice, AppSettingsState, ColorSchemeMode } from '../types/appSettings';
+import type {
+  AppSettingsSlice, AppSettingsState, ColorSchemeMode, WidgetSettings,
+} from '../types/appSettings';
 import { DEFAULT_APP_SETTINGS } from '../reducers/appSettings';
 
 /**
@@ -29,6 +31,14 @@ export const getAreAppSettingsHydrated = createSelector(
 export const getTabBarSettings = createSelector(
   getAppSettingsState,
   appSettings => appSettings.navigation.tabBar
+);
+
+/**
+ * Selects the configured tab bar items. Undefined when the merchant kept the app's default list.
+ */
+export const getTabBarItems = createSelector(
+  getAppSettingsState,
+  appSettings => appSettings.navigation.tabBar.items
 );
 
 /**
@@ -112,6 +122,14 @@ export const getShowManufacturerOnProductPage = createSelector(
 );
 
 /**
+ * Selects whether the product page shows the discount badge.
+ */
+export const getShowDiscountBadgeOnProductPage = createSelector(
+  getAppSettingsState,
+  appSettings => appSettings.product.discountBadge.showOnProductPage
+);
+
+/**
  * Selects the action buttons of product tiles and of the product page.
  */
 export const getProductActionButtons = createSelector(
@@ -165,6 +183,14 @@ export const getProductAddToCartBarSettings = createSelector(
 export const getCartPaymentBarSettings = createSelector(
   getAppSettingsState,
   appSettings => appSettings.cart.paymentBar
+);
+
+/**
+ * Selects whether the cart shows a note instead of the coupon input.
+ */
+export const getHideCartCouponInput = createSelector(
+  getAppSettingsState,
+  appSettings => appSettings.cart.coupon.hideInput
 );
 
 /**
@@ -224,6 +250,26 @@ export const getWidgetMediaMargins = createSelector(
 );
 
 /**
+ * Selects the margins that are applied around button widgets.
+ */
+export const getWidgetButtonMargins = createSelector(
+  getAppSettingsState,
+  appSettings => appSettings.widgets?.buttonMargins ?? DEFAULT_APP_SETTINGS.widgets.buttonMargins
+);
+
+/**
+ * Selects all default widget margins, keyed by the widget setting that holds them.
+ */
+export const getWidgetDefaultMargins = createSelector(
+  getWidgetMediaMargins,
+  getWidgetButtonMargins,
+  (mediaMargins, buttonMargins): WidgetSettings => ({
+    mediaMargins,
+    buttonMargins,
+  })
+);
+
+/**
  * Selects the raw appearance setting: a binding color scheme, or `selectable`.
  */
 const getConfiguredColorSchemeMode = createSelector(
@@ -269,4 +315,12 @@ export const getTypographyFontCssUrls = createSelector(
     typography.fontCssUrl,
     ...Object.values(typography.variants).map(variant => variant?.fontCssUrl),
   ].filter((url): url is string => typeof url === 'string' && url.length > 0)))
+);
+
+/**
+ * Selects the icons the merchant replaced, by icon name.
+ */
+export const getIconOverrides = createSelector(
+  getAppSettingsState,
+  appSettings => appSettings.icons
 );

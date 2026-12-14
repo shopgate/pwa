@@ -236,6 +236,10 @@
     },
     "description_heading": "About",
     "share": "Share product",
+    "media_viewer": "Product images and videos",
+    "media_thumbnail_image": "Show image {index}",
+    "media_thumbnail_video": "Show video {index}",
+    "media_video": "Play video",
     "pick_an_attribute": "Pick a {0}",
     "tax_disclaimer": "* Incl. VAT plus shipping costs if applicable",
     "tax_disclaimer_aria": "VAT included, plus shipping costs if applicable",
@@ -484,6 +488,7 @@
     "default_coupon_label": "Coupon",
     "coupon_was_added": "Coupon has been added to cart!",
     "coupons_not_supported": "Add coupons and gift certificates during checkout",
+    "coupons_redeemable_at_checkout": "Coupons can be redeemed at checkout.",
     "free_shipping": "Free Shipping",
     "allow_substitution_all": "Allow Substitutions on All Products?",
     "allow_substitution": "Allow Substitutions?",
@@ -589,7 +594,12 @@
     "profile": "Profile",
     "back": "Back to {title}",
     "open_menu": "Open menu",
-    "open_link": "Open page"
+    "open_link": "Open page",
+    "scanner": "Scanner",
+    "menuSubHeader": {
+      "more": "More",
+      "about": "About us"
+    }
   },
   "reviews": {
     "rating": "Rating",
@@ -856,7 +866,20 @@
   },
   "page": {
     "not_found": "The page you’re looking for can’t be found.",
-    "continue": "Continue shopping"
+    "continue": "Continue shopping",
+    "countdown": {
+      "days": "{count, plural, one {Day} other {Days}}",
+      "hours": "Hrs.",
+      "minutes": "Min.",
+      "seconds": "Sec.",
+      "remaining": "{days, plural, =0 {} one {# day, } other {# days, }}{hours, plural, one {# hour} other {# hours}}, {minutes, plural, one {# minute} other {# minutes}} and {seconds, plural, one {# second} other {# seconds}} left"
+    },
+    "lookbook": {
+      "shop_the_look": "Shop the look",
+      "shop_the_look_label": "Shop the look: {title}",
+      "play_video": "Play video",
+      "pause_video": "Pause video"
+    }
   },
   "registration": {
     "create_account": "Create account",

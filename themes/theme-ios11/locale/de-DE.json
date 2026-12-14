@@ -236,6 +236,10 @@
     },
     "description_heading": "Beschreibung",
     "share": "Produkt teilen",
+    "media_viewer": "Produktbilder und -videos",
+    "media_thumbnail_image": "Bild {index} anzeigen",
+    "media_thumbnail_video": "Video {index} anzeigen",
+    "media_video": "Video abspielen",
     "pick_an_attribute": "{0} auswählen",
     "tax_disclaimer": "* Inkl. MwSt. evtl. zzgl. Versandkosten",
     "tax_disclaimer_aria": "Inklusive Mehrwertsteuer, eventuell zuzüglich Versandkosten",
@@ -484,6 +488,7 @@
     "default_coupon_label": "Gutschein",
     "coupon_was_added": "Gutschein wurde hinzugefügt!",
     "coupons_not_supported": "Lösen Sie Gutscheine und Geschenkkarten im nächsten Schritt ein",
+    "coupons_redeemable_at_checkout": "Gutscheine können im Checkout eingelöst werden.",
     "free_shipping": "Kostenloser Versand",
     "allow_substitution_all": "Ersatzartikel für alle Produkte erlauben?",
     "allow_substitution": "Ersatzartikel erlauben",
@@ -589,7 +594,12 @@
     "profile": "Profil",
     "back": "Zurück zu {title}",
     "open_menu": "Menü öffnen",
-    "open_link": "Seite öffnen"
+    "open_link": "Seite öffnen",
+    "scanner": "Scanner",
+    "menuSubHeader": {
+      "more": "Mehr",
+      "about": "Über uns"
+    }
   },
   "reviews": {
     "rating": "Bewertung",
@@ -856,7 +866,20 @@
   },
   "page": {
     "not_found": "Leider wurde die gewünschte Seite nicht gefunden.",
-    "continue": "Weiter shoppen"
+    "continue": "Weiter shoppen",
+    "countdown": {
+      "days": "{count, plural, one {Tag} other {Tage}}",
+      "hours": "Std.",
+      "minutes": "Min.",
+      "seconds": "Sek.",
+      "remaining": "Noch {days, plural, =0 {} one {# Tag, } other {# Tage, }}{hours, plural, one {# Stunde} other {# Stunden}}, {minutes, plural, one {# Minute} other {# Minuten}} und {seconds, plural, one {# Sekunde} other {# Sekunden}}"
+    },
+    "lookbook": {
+      "shop_the_look": "Shop the Look",
+      "shop_the_look_label": "Shop the Look: {title}",
+      "play_video": "Video abspielen",
+      "pause_video": "Video pausieren"
+    }
   },
   "registration": {
     "create_account": "Account erstellen",

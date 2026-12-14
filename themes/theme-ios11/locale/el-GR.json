@@ -236,6 +236,10 @@
     },
     "description_heading": "Περιγραφή",
     "share": "Κοινοποίηση προϊόντος",
+    "media_viewer": "Εικόνες και βίντεο του προϊόντος",
+    "media_thumbnail_image": "Εμφάνιση εικόνας {index}",
+    "media_thumbnail_video": "Εμφάνιση βίντεο {index}",
+    "media_video": "Αναπαραγωγή βίντεο",
     "pick_an_attribute": "{0} επιλέξτε",
     "tax_disclaimer": "* Συμπεριλαμβανομένου του ΦΠΑ ενδεχομένως συν τα έξοδα αποστολής",
     "tax_disclaimer_aria": "Περιλαμβανομένου ΦΠΑ, ενδεχομένως συν επιπλέον έξοδα αποστολής",
@@ -484,6 +488,7 @@
     "default_coupon_label": "Κουπόνι",
     "coupon_was_added": "Το κουπόνι έχει προστεθεί!",
     "coupons_not_supported": "Εξαργύρωση κουπονιών και δωροκαρτών στο επόμενο βήμα",
+    "coupons_redeemable_at_checkout": "Τα κουπόνια μπορούν να εξαργυρωθούν κατά την ολοκλήρωση της αγοράς.",
     "free_shipping": "Δωρεάν αποστολή",
     "allow_substitution_all": "Να επιτρέπεται η αντικατάσταση για όλα τα προϊόντα;",
     "allow_substitution": "Να επιτρέπεται η αντικατάσταση",
@@ -589,7 +594,12 @@
     "profile": "Προφίλ",
     "back": "Επιστροφή στο {title}",
     "open_menu": "Άνοιγμα μενού",
-    "open_link": "Άνοιγμα σελίδας"
+    "open_link": "Άνοιγμα σελίδας",
+    "scanner": "Σαρωτής",
+    "menuSubHeader": {
+      "more": "Περισσότερα",
+      "about": "Σχετικά με εμάς"
+    }
   },
   "reviews": {
     "rating": "Αξιολόγηση",
@@ -856,7 +866,20 @@
   },
   "page": {
     "not_found": "Δυστυχώς, η σελίδα που ζητήσατε δεν βρέθηκε.",
-    "continue": "Συνέχεια στις αγορές"
+    "continue": "Συνέχεια στις αγορές",
+    "countdown": {
+      "days": "{count, plural, one {Ημέρα} other {Ημέρες}}",
+      "hours": "Ώρες",
+      "minutes": "Λεπτά",
+      "seconds": "Δευτ.",
+      "remaining": "Απομένουν {days, plural, =0 {} one {# ημέρα, } other {# ημέρες, }}{hours, plural, one {# ώρα} other {# ώρες}}, {minutes, plural, one {# λεπτό} other {# λεπτά}} και {seconds, plural, one {# δευτερόλεπτο} other {# δευτερόλεπτα}}"
+    },
+    "lookbook": {
+      "shop_the_look": "Αγοράστε το look",
+      "shop_the_look_label": "Αγοράστε το look: {title}",
+      "play_video": "Αναπαραγωγή βίντεο",
+      "pause_video": "Παύση βίντεο"
+    }
   },
   "registration": {
     "create_account": "Δημιουργία λογαριασμού",

@@ -16,7 +16,10 @@ import { SCANNER_PATH } from '@shopgate/engage/scanner/constants';
 import { checkoutRoutes } from '@shopgate/engage/checkout';
 import { FORGOT_PASSWORD_PATTERN } from '@shopgate/engage/login';
 
-export const OVERLAY_PATTERNS = [INDEX_PATH, ITEM_PATTERN];
+export const OVERLAY_PAGE_TYPES = {
+  [INDEX_PATH]: 'home',
+  [ITEM_PATTERN]: 'product',
+} as const;
 
 export const ACTION_BUTTONS_HIDDEN_PATTERNS = [
   ITEM_GALLERY_PATTERN,
@@ -37,6 +40,7 @@ export const FLOATING_BUTTON_SIZE = APP_BAR_BUTTON_SIZE - (2 * FLOATING_BUTTON_I
 export const SEARCH_BAR_HEIGHT_VAR = '--sg-search-bar-height';
 export const SEARCH_BAR_OFFSET_VAR = '--sg-search-bar-offset';
 export const SEARCH_BAR_FLOATING_HEIGHT_VAR = '--sg-search-bar-floating-height';
+export const BELOW_FLOATING_HEADER = `calc(var(--app-bar-height, 0px) + var(${SEARCH_BAR_FLOATING_HEIGHT_VAR}, 0px) + ${FLOATING_BUTTON_INSET}px)`;
 
 export const SEARCH_BAR_PAGE_TYPES = {
   [INDEX_PATH]: 'home',

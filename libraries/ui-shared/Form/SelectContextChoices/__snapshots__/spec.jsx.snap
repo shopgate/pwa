@@ -28,6 +28,7 @@ exports[`<SelectContextChoices /> should render select with 1 selected option 1`
         class="sg-1wmo01y-root-element"
       >
         <svg
+          aria-hidden="true"
           class="common__icon sg-lk7or6-root-chevron"
           viewBox="0 0 24 24"
           xmlns="http://www.w3.org/2000/svg"
@@ -82,6 +83,7 @@ exports[`<SelectContextChoices /> should render select with 2 options 1`] = `
         class="sg-1wmo01y-root-element"
       >
         <svg
+          aria-hidden="true"
           class="common__icon sg-lk7or6-root-chevron"
           viewBox="0 0 24 24"
           xmlns="http://www.w3.org/2000/svg"
@@ -136,6 +138,7 @@ exports[`<SelectContextChoices /> should render select with no options 1`] = `
         class="sg-1wmo01y-root-element"
       >
         <svg
+          aria-hidden="true"
           class="common__icon sg-lk7or6-root-chevron"
           viewBox="0 0 24 24"
           xmlns="http://www.w3.org/2000/svg"

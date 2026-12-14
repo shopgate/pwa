@@ -1,6 +1,7 @@
 import type {
   ColorSchemeMode, ColorSchemeName, ShadowSize, TypographyVariant,
 } from '@shopgate/engage/styles/theme';
+import type { IconOverrides } from '@shopgate/engage/icons/types';
 
 // Re-exported so consumers of these settings do not have to reach into the styles layer, which
 // owns the type because it owns the elevation scale the sizes map to. `TypographyVariant` and the
@@ -123,10 +124,19 @@ export interface CartPaymentBarSettings {
 }
 
 /**
+ * Settings for coupons in the cart.
+ */
+export interface CartCouponSettings {
+  /** Replaces the coupon input with a note that coupons can be redeemed at checkout. */
+  hideInput: boolean;
+}
+
+/**
  * Settings for the cart page.
  */
 export interface CartSettings {
   paymentBar: CartPaymentBarSettings;
+  coupon: CartCouponSettings;
 }
 
 /**
@@ -148,6 +158,14 @@ export interface ProductRatingSettings {
  */
 export interface ProductManufacturerSettings {
   /** Whether the product page shows the manufacturer below the product name. */
+  showOnProductPage: boolean;
+}
+
+/**
+ * Settings for the product discount badge.
+ */
+export interface ProductDiscountBadgeSettings {
+  /** Whether the product page shows the discount badge on the product image. */
   showOnProductPage: boolean;
 }
 
@@ -201,16 +219,18 @@ export interface ProductFilterBarSettings {
 
 /**
  * How the image gallery of the product page shows the position of the visible image. The `Below`
- * variants place the indicator under the image instead of on top of it.
+ * variants place the indicator under the image instead of on top of it, `none` hides it.
  */
 export type ProductGalleryPagination =
-  'bullets' | 'bulletsBelow' | 'fraction' | 'fractionBelow' | 'progressbar';
+  'bullets' | 'bulletsBelow' | 'fraction' | 'fractionBelow' | 'progressbar' | 'none';
 
 /**
  * Settings for the image gallery of the product page.
  */
 export interface ProductGallerySettings {
   pagination: ProductGalleryPagination;
+  /** Shows a strip of thumbnails below the image gallery of the product page. */
+  thumbnails: boolean;
 }
 
 /**
@@ -221,6 +241,7 @@ export interface ProductSettings {
   slider: ProductSliderSettings;
   rating: ProductRatingSettings;
   manufacturer: ProductManufacturerSettings;
+  discountBadge: ProductDiscountBadgeSettings;
   /** Product cards (sliders, relations, live shopping). */
   card: { productName: ProductNameSettings };
   /** Product grid tiles. */
@@ -379,10 +400,10 @@ export interface ImageSettings {
 }
 
 /**
- * Margins around media widgets - the widgets that bring no spacing of their own, like images,
- * sliders and videos. Applied per side, and only to widgets that ask for them.
+ * Default margins around a group of widgets, like the media widgets (images, sliders and videos)
+ * or the button widgets. Applied per side, and only to widgets that ask for them.
  */
-export interface MediaMarginSettings {
+export interface WidgetMarginSettings {
   /**
    * Margin above the widget.
    */
@@ -402,13 +423,23 @@ export interface MediaMarginSettings {
 }
 
 /**
+ * Margins around media widgets.
+ * @deprecated Use {@link WidgetMarginSettings}, which also describes the button widget margins.
+ */
+export type MediaMarginSettings = WidgetMarginSettings;
+
+/**
  * Settings for the cms widgets.
  */
 export interface WidgetSettings {
   /**
    * Margins around media widgets.
    */
-  mediaMargins: MediaMarginSettings;
+  mediaMargins: WidgetMarginSettings;
+  /**
+   * Margins around button widgets.
+   */
+  buttonMargins: WidgetMarginSettings;
 }
 
 /**
@@ -423,10 +454,12 @@ export interface AppearanceSettings {
 }
 
 /**
- * What a header button does. Extensions can register further actions under their own names.
+ * What a header button or tab bar item does. Extensions can register further actions under their
+ * own names.
  */
 export type NavigationActionType =
   | 'none'
+  | 'home'
   | 'link'
   | 'openSearch'
   | 'share'
@@ -439,7 +472,7 @@ export type NavigationActionType =
   | 'categoryDrawer';
 
 /**
- * A configurable button of the header.
+ * A configurable button of the header or item of the tab bar.
  */
 export interface NavigationActionSettings {
   /** The action, or the name an extension registered its action under. */
@@ -456,8 +489,8 @@ export interface NavigationActionSettings {
 export type AppBarButtonSlot = 'left1' | 'right1' | 'right2';
 
 /**
- * `fixed` keeps the bar on every page, `floating` lets logo and buttons float over home and
- * product page.
+ * `fixed` keeps the bar on every page, `floating` lets logo and buttons float over the pages
+ * selected in `floating`.
  */
 export type AppBarVariant = 'fixed' | 'floating';
 
@@ -477,6 +510,10 @@ export interface AppBarSettings {
   buttons: Record<AppBarButtonSlot, NavigationActionSettings>;
   floating: {
     scrollBehavior: AppBarScrollBehavior;
+    /** Whether the header floats on the home page. */
+    home: boolean;
+    /** Whether the header floats on the product page. */
+    product: boolean;
   };
 }
 
@@ -519,6 +556,10 @@ export interface AppSettings {
          */
         showCounter: boolean;
       }
+      /**
+       * The ordered tab bar items. Missing means the app's default list.
+       */
+      items?: NavigationActionSettings[];
     }
   }
   product: ProductSettings;
@@ -536,6 +577,10 @@ export interface AppSettings {
    * Settings for the cms widgets.
    */
   widgets: WidgetSettings;
+  /**
+   * Icons the merchant replaced, by icon name.
+   */
+  icons: IconOverrides;
 }
 
 /**

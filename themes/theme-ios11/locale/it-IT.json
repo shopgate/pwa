@@ -236,6 +236,10 @@
     },
     "description_heading": "A riguardo",
     "share": "Condividi prodotto",
+    "media_viewer": "Immagini e video del prodotto",
+    "media_thumbnail_image": "Mostra immagine {index}",
+    "media_thumbnail_video": "Mostra video {index}",
+    "media_video": "Riproduci video",
     "pick_an_attribute": "Seleziona un {0}",
     "tax_disclaimer": "* IVA inclusa, eventualmente più spese di spedizione",
     "tax_disclaimer_aria": "IVA inclusa, eventualmente più spese di spedizione",
@@ -484,6 +488,7 @@
     "default_coupon_label": "Coupon",
     "coupon_was_added": "Il coupon è stato aggiunto al carrello!",
     "coupons_not_supported": "Aggiungi i coupon e buoni regalo alla cassa",
+    "coupons_redeemable_at_checkout": "I coupon possono essere riscattati alla cassa.",
     "free_shipping": "Spedizione Gratuita",
     "allow_substitution_all": "Consentire sostituzioni per tutti i prodotti?",
     "allow_substitution": "Consenti sostituzioni",
@@ -589,7 +594,12 @@
     "profile": "Profilo",
     "back": "Indietro alla {title}",
     "open_menu": "Apra il menu",
-    "open_link": "Apri pagina"
+    "open_link": "Apri pagina",
+    "scanner": "Scanner",
+    "menuSubHeader": {
+      "more": "Di più",
+      "about": "Su di noi"
+    }
   },
   "reviews": {
     "rating": "valutazione",
@@ -856,7 +866,20 @@
   },
   "page": {
     "not_found": "Purtroppo, la pagina richiesta non è stata trovata.",
-    "continue": "Continua a fare acquisti"
+    "continue": "Continua a fare acquisti",
+    "countdown": {
+      "days": "{count, plural, one {Giorno} other {Giorni}}",
+      "hours": "Ore",
+      "minutes": "Min.",
+      "seconds": "Sec.",
+      "remaining": "Tempo rimanente: {days, plural, =0 {} one {# giorno, } other {# giorni, }}{hours, plural, one {# ora} other {# ore}}, {minutes, plural, one {# minuto} other {# minuti}} e {seconds, plural, one {# secondo} other {# secondi}}"
+    },
+    "lookbook": {
+      "shop_the_look": "Acquista il look",
+      "shop_the_look_label": "Acquista il look: {title}",
+      "play_video": "Riproduci video",
+      "pause_video": "Metti in pausa il video"
+    }
   },
   "registration": {
     "create_account": "Crea account",

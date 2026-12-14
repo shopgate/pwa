@@ -185,10 +185,17 @@ const SheetView = ({
   );
 
   return (
+    // eslint-disable-next-line jsx-a11y/no-static-element-interactions
     <section
       className={cx('ui-shared__sheet', {
         [classes.section]: isOpen,
       })}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && isOpen && allowClose) {
+          event.stopPropagation();
+          onClose();
+        }
+      }}
     >
       <Drawer
         className={drawerClassNames}

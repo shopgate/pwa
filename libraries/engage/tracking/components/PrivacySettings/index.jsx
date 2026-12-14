@@ -7,6 +7,7 @@ import PropTypes from 'prop-types';
 import { makeStyles } from '@shopgate/engage/styles';
 import { appConfig } from '@shopgate/engage';
 import { i18n } from '@shopgate/engage/core/helpers';
+import { isFrontendSettingsAdminPreviewActive } from '@shopgate/engage/admin-preview/helpers';
 import connect from './connector';
 
 const useStyles = makeStyles()(theme => ({
@@ -88,8 +89,20 @@ const PrivacySettings = ({
   const handleAcceptAllCookies = useCallback(() => {
     setAreStatisticsCookiesSelected(true);
     setAreComfortCookiesSelected(true);
-    acceptAllCookies();
+    if (!isFrontendSettingsAdminPreviewActive()) {
+      acceptAllCookies();
+    }
   }, [acceptAllCookies]);
+
+  const handleAcceptSelectedCookies = useCallback(() => {
+    if (isFrontendSettingsAdminPreviewActive()) {
+      return;
+    }
+    acceptSelectedCookies({
+      comfortCookiesAccepted: areComfortCookiesSelected,
+      statisticsCookiesAccepted: areStatisticsCookiesSelected,
+    });
+  }, [acceptSelectedCookies, areComfortCookiesSelected, areStatisticsCookiesSelected]);
 
   return (
     <Grid component="div" className={classes.container}>
@@ -142,10 +155,7 @@ const PrivacySettings = ({
           <I18n.Text string="cookieConsentModal.buttonAcceptAll" />
         </Button>
         <Button
-          onClick={() => acceptSelectedCookies({
-            comfortCookiesAccepted: areComfortCookiesSelected,
-            statisticsCookiesAccepted: areStatisticsCookiesSelected,
-          })}
+          onClick={handleAcceptSelectedCookies}
           className={cx(classes.button, 'privacy-settings__button-accept-selected')}
         >
           <I18n.Text string="cookieConsentModal.modalButtonConfirmSelected" />

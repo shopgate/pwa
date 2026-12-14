@@ -236,6 +236,10 @@
     },
     "description_heading": "Opis",
     "share": "Udostępnij produkt",
+    "media_viewer": "Zdjęcia i filmy produktu",
+    "media_thumbnail_image": "Pokaż zdjęcie {index}",
+    "media_thumbnail_video": "Pokaż film {index}",
+    "media_video": "Odtwórz film",
     "pick_an_attribute": "{0} wybierz",
     "tax_disclaimer": "* Z uwzględnieniem podatku VAT oraz ewentualnych kosztów wysyłki.",
     "tax_disclaimer_aria": "Z uwzględnieniem podatku VAT oraz ewentualnych kosztów wysyłki.",
@@ -483,6 +487,7 @@
     "default_coupon_label": "Voucher",
     "coupon_was_added": "Voucher został dodany!",
     "coupons_not_supported": "Realizacja bonów i kart podarunkowych w następnym kroku",
+    "coupons_redeemable_at_checkout": "Kupony można zrealizować przy kasie.",
     "free_shipping": "Darmowa wysyłka",
     "allow_substitution_all": "Zezwolić na zamienniki dla wszystkich produktów?",
     "allow_substitution": "Zezwól na zamienniki",
@@ -588,7 +593,12 @@
     "profile": "Profil",
     "back": "Powrót do {title}",
     "open_menu": "Otwórz menu",
-    "open_link": "Otwórz stronę"
+    "open_link": "Otwórz stronę",
+    "scanner": "Skaner",
+    "menuSubHeader": {
+      "more": "Więcej",
+      "about": "O nas"
+    }
   },
   "reviews": {
     "rating": "Przegląd",
@@ -855,7 +865,20 @@
   },
   "page": {
     "not_found": "Niestety, nie znaleziono poszukiwanej strony.",
-    "continue": "Kontynuuj zakupy"
+    "continue": "Kontynuuj zakupy",
+    "countdown": {
+      "days": "{count, plural, one {Dzień} other {Dni}}",
+      "hours": "Godz.",
+      "minutes": "Min.",
+      "seconds": "Sek.",
+      "remaining": "Pozostało: {days, plural, =0 {} one {# dzień, } few {# dni, } many {# dni, } other {# dnia, }}{hours, plural, one {# godzina} few {# godziny} many {# godzin} other {# godziny}}, {minutes, plural, one {# minuta} few {# minuty} many {# minut} other {# minuty}} i {seconds, plural, one {# sekunda} few {# sekundy} many {# sekund} other {# sekundy}}"
+    },
+    "lookbook": {
+      "shop_the_look": "Kup ten look",
+      "shop_the_look_label": "Kup ten look: {title}",
+      "play_video": "Odtwórz film",
+      "pause_video": "Wstrzymaj film"
+    }
   },
   "registration": {
     "create_account": "Utwórz konto",

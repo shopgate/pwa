@@ -1,7 +1,11 @@
 /** @jest-environment jsdom */
 
-import { render, screen, fireEvent } from '@testing-library/react';
-import { embeddedMedia } from '@shopgate/pwa-common/collections';
+import {
+  render, screen, fireEvent, act, waitFor,
+} from '@testing-library/react';
+import { embeddedMedia, configuration } from '@shopgate/pwa-common/collections';
+import { CONFIGURATION_COLLECTION_KEY_UNIVERSAL_LINK_HANDLER } from '@shopgate/engage/core/constants';
+import { logger } from '@shopgate/engage/core/helpers';
 import EmbeddedMedia from '../EmbeddedMedia';
 import HtmlSanitizer from './index';
 
@@ -179,6 +183,10 @@ describe('<HtmlSanitizer />', () => {
       mockedHandleClick.mockClear();
     });
 
+    afterEach(() => {
+      configuration.set(CONFIGURATION_COLLECTION_KEY_UNIVERSAL_LINK_HANDLER, undefined);
+    });
+
     it('follows a link from a plain <a>', () => {
       const html = '&lt;a id=&quot;link&quot; href=&quot;#follow-me-and-everything-is-alright&quot;&gt;Plain Link&lt;/a&gt;';
       createWrapper(html, {
@@ -203,6 +211,49 @@ describe('<HtmlSanitizer />', () => {
 
       expect(mockedHandleClick).toHaveBeenCalledTimes(1);
       expect(mockedHandleClick).toHaveBeenCalledWith('#I-ll-be-the-one-to-tuck-you-in-at-night', '_blank');
+    });
+
+    it('follows a link after clicks on text and on an anchor without href', () => {
+      const html = '&lt;p&gt;Plain Text&lt;/p&gt;&lt;a name=&quot;top&quot;&gt;Anchor&lt;/a&gt;&lt;a href=&quot;#after-text&quot;&gt;Link&lt;/a&gt;';
+      createWrapper(html, {
+        decode: true,
+        settings: { handleClick: mockedHandleClick },
+      });
+
+      fireEvent.click(screen.getByText('Plain Text'));
+      fireEvent.click(screen.getByText('Anchor'));
+      fireEvent.click(screen.getByRole('link', { name: 'Link' }));
+
+      expect(mockedHandleClick).toHaveBeenCalledTimes(1);
+      expect(mockedHandleClick).toHaveBeenCalledWith('#after-text', '');
+    });
+
+    it('follows a link after the universal link handler failed', async () => {
+      const error = new Error('failed');
+      const loggerSpy = jest.spyOn(logger, 'error').mockImplementation(() => {});
+      const universalLinkHandler = jest.fn()
+        .mockRejectedValueOnce(error)
+        .mockResolvedValue({ handled: false });
+      configuration.set(CONFIGURATION_COLLECTION_KEY_UNIVERSAL_LINK_HANDLER, universalLinkHandler);
+
+      const html = '&lt;a href=&quot;https://example.com/&quot;&gt;Link&lt;/a&gt;';
+      createWrapper(html, {
+        decode: true,
+        settings: { handleClick: mockedHandleClick },
+      });
+
+      await act(async () => {
+        fireEvent.click(screen.getByRole('link', { name: 'Link' }));
+      });
+      expect(mockedHandleClick).not.toHaveBeenCalled();
+
+      fireEvent.click(screen.getByRole('link', { name: 'Link' }));
+
+      await waitFor(() => expect(mockedHandleClick).toHaveBeenCalledWith('https://example.com/', ''));
+      expect(universalLinkHandler).toHaveBeenCalledTimes(2);
+      expect(loggerSpy).toHaveBeenCalledTimes(1);
+      expect(loggerSpy).toHaveBeenCalledWith(error);
+      loggerSpy.mockRestore();
     });
   });
 

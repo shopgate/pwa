@@ -236,6 +236,10 @@
     },
     "description_heading": "Over",
     "share": "Product delen",
+    "media_viewer": "Productafbeeldingen en -video’s",
+    "media_thumbnail_image": "Afbeelding {index} tonen",
+    "media_thumbnail_video": "Video {index} tonen",
+    "media_video": "Video afspelen",
     "pick_an_attribute": "Kies een {0}",
     "tax_disclaimer": "* Inclusief BTW, eventueel vermeerderd met verzendkosten",
     "tax_disclaimer_aria": "Inclusief BTW, eventueel vermeerderd met verzendkosten",
@@ -484,6 +488,7 @@
     "default_coupon_label": "Coupon",
     "coupon_was_added": "Coupon is aan winkelwagen toegevoegd!",
     "coupons_not_supported": "Wissel uw vouchers en cadeaubonnen in bij de volgende stap",
+    "coupons_redeemable_at_checkout": "Vouchers kunnen bij het afrekenen worden ingewisseld.",
     "free_shipping": "Gratis verzending",
     "allow_substitution_all": "Vervangende artikelen toestaan voor alle producten?",
     "allow_substitution": "Vervangende artikelen toestaan",
@@ -589,7 +594,12 @@
     "profile": "Profiel",
     "back": "Terug naar {title}",
     "open_menu": "Menu openen",
-    "open_link": "Pagina openen"
+    "open_link": "Pagina openen",
+    "scanner": "Scanner",
+    "menuSubHeader": {
+      "more": "Meer",
+      "about": "Over ons"
+    }
   },
   "reviews": {
     "rating": "Rating",
@@ -856,7 +866,20 @@
   },
   "page": {
     "not_found": "Helaas, de gewenste pagina is niet gevonden.",
-    "continue": "Verder winkelen"
+    "continue": "Verder winkelen",
+    "countdown": {
+      "days": "{count, plural, one {Dag} other {Dagen}}",
+      "hours": "Uur",
+      "minutes": "Min.",
+      "seconds": "Sec.",
+      "remaining": "Nog {days, plural, =0 {} one {# dag, } other {# dagen, }}{hours, plural, one {# uur} other {# uur}}, {minutes, plural, one {# minuut} other {# minuten}} en {seconds, plural, one {# seconde} other {# seconden}}"
+    },
+    "lookbook": {
+      "shop_the_look": "Shop de look",
+      "shop_the_look_label": "Shop de look: {title}",
+      "play_video": "Video afspelen",
+      "pause_video": "Video pauzeren"
+    }
   },
   "registration": {
     "create_account": "Account aanmaken",

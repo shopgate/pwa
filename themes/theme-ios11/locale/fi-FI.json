@@ -236,6 +236,10 @@
     },
     "description_heading": "Kuvaus",
     "share": "Jaa tuote",
+    "media_viewer": "Tuotteen kuvat ja videot",
+    "media_thumbnail_image": "Näytä kuva {index}",
+    "media_thumbnail_video": "Näytä video {index}",
+    "media_video": "Toista video",
     "pick_an_attribute": "{0} valitse",
     "tax_disclaimer": "* Sisältäen arvonlisäveron, mahdolliset toimituskulut erikseen",
     "tax_disclaimer_aria": "Sisältäen arvonlisäveron, mahdolliset toimituskulut erikseen",
@@ -484,6 +488,7 @@
     "default_coupon_label": "Kuponki",
     "coupon_was_added": "Kuponki on lisätty!",
     "coupons_not_supported": "Kuponkien ja lahjakorttien lunastaminen seuraavassa vaiheessa",
+    "coupons_redeemable_at_checkout": "Kupongit voi lunastaa kassalla.",
     "free_shipping": "Ilmainen toimitus",
     "allow_substitution_all": "Sallitko korvaavat tuotteet kaikille?",
     "allow_substitution": "Salli korvaavat tuotteet",
@@ -589,7 +594,12 @@
     "profile": "Profiili",
     "back": "Takaisin {title}",
     "open_menu": "Avaa valikko",
-    "open_link": "Avaa sivu"
+    "open_link": "Avaa sivu",
+    "scanner": "Skanneri",
+    "menuSubHeader": {
+      "more": "Lisää",
+      "about": "Tietoa meistä"
+    }
   },
   "reviews": {
     "rating": "Arviointi",
@@ -856,7 +866,20 @@
   },
   "page": {
     "not_found": "Valitettavasti sivua ei löytynyt.",
-    "continue": "Jatka ostoksia"
+    "continue": "Jatka ostoksia",
+    "countdown": {
+      "days": "{count, plural, one {Päivä} other {Päivää}}",
+      "hours": "Tuntia",
+      "minutes": "Min.",
+      "seconds": "Sek.",
+      "remaining": "Aikaa jäljellä: {days, plural, =0 {} one {# päivä, } other {# päivää, }}{hours, plural, one {# tunti} other {# tuntia}}, {minutes, plural, one {# minuutti} other {# minuuttia}} ja {seconds, plural, one {# sekunti} other {# sekuntia}}"
+    },
+    "lookbook": {
+      "shop_the_look": "Osta asukokonaisuus",
+      "shop_the_look_label": "Osta asukokonaisuus: {title}",
+      "play_video": "Toista video",
+      "pause_video": "Keskeytä video"
+    }
   },
   "registration": {
     "create_account": "Luo tili",

@@ -61,6 +61,24 @@ widget that is meant to touch the screen edges leaves out `left` and `right`.
 Margins that a merchant configures for a single widget instance in the page builder always win over
 the media widget margins.
 
+### Button widget margins
+
+Button widgets get their own default margins from the theme settings, so that buttons don't stick to
+each other or to the widget above. They arrive as `widgets.buttonMargins` and a widget asks for them
+with `applyButtonMargins`, which takes the same values as `applyMediaMargins`:
+
+```json
+{
+  "$schema": "../../widget.config.schema.json",
+  "layout": {
+    "applyButtonMargins": true
+  }
+}
+```
+
+A widget can ask for both groups on different sides. On a side it asks for both, the media widget
+margins win. Margins configured for a single widget instance win over either.
+
 ### Editor support
 
 The optional `"$schema"` entry gives autocompletion and inline validation while editing. It is an

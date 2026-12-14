@@ -5,12 +5,16 @@ import {
   getProductFilterBarSettings,
   getDefaultColorSchemeMode,
   getProductGallerySettings,
+  getShowDiscountBadgeOnProductPage,
   getShowManufacturerOnProductPage,
   getShowReviews,
   getShowWriteReview,
+  getTabBarItems,
   getTypographyFontCssUrls,
   getTypographySettings,
   getWidgetMediaMargins,
+  getWidgetButtonMargins,
+  getWidgetDefaultMargins,
 } from './appSettings';
 import { DEFAULT_APP_SETTINGS } from '../reducers/appSettings';
 import type {
@@ -51,11 +55,14 @@ const stateWithAppearance = (appearance: AppearanceSettings): AppSettingsState =
   },
 });
 
-const stateWithWidgets = (widgets: WidgetSettings): AppSettingsState => ({
+const stateWithWidgets = (widgets: Partial<WidgetSettings>): AppSettingsState => ({
   settings: {
     appSettings: {
       ...DEFAULT_APP_SETTINGS,
-      widgets,
+      widgets: {
+        ...DEFAULT_APP_SETTINGS.widgets,
+        ...widgets,
+      },
     },
   },
 });
@@ -112,6 +119,21 @@ describe('settings/selectors/appSettings', () => {
     });
   });
 
+  describe('getShowDiscountBadgeOnProductPage', () => {
+    it('returns the configured setting', () => {
+      expect(getShowDiscountBadgeOnProductPage(stateWithSettings({
+        product: {
+          ...DEFAULT_APP_SETTINGS.product,
+          discountBadge: { showOnProductPage: false },
+        },
+      }))).toBe(false);
+    });
+
+    it('shows the discount badge when the slice is missing', () => {
+      expect(getShowDiscountBadgeOnProductPage({} as AppSettingsState)).toBe(true);
+    });
+  });
+
   describe('getShowReviews', () => {
     it('returns the configured setting', () => {
       expect(getShowReviews(stateWithRating({ showReviews: false }))).toBe(false);
@@ -138,11 +160,18 @@ describe('settings/selectors/appSettings', () => {
     it('returns the configured setting', () => {
       expect(getProductGallerySettings(stateWithGallery({
         pagination: 'fraction',
-      }))).toEqual({ pagination: 'fraction' });
+        thumbnails: true,
+      }))).toEqual({
+        pagination: 'fraction',
+        thumbnails: true,
+      });
     });
 
     it('uses bullets when the slice is missing', () => {
-      expect(getProductGallerySettings({} as AppSettingsState)).toEqual({ pagination: 'bullets' });
+      expect(getProductGallerySettings({} as AppSettingsState)).toEqual({
+        pagination: 'bullets',
+        thumbnails: false,
+      });
     });
   });
 
@@ -169,6 +198,52 @@ describe('settings/selectors/appSettings', () => {
       } as AppSettingsState;
 
       expect(getWidgetMediaMargins(state)).toEqual(DEFAULT_APP_SETTINGS.widgets.mediaMargins);
+    });
+  });
+
+  describe('getWidgetButtonMargins', () => {
+    it('returns the configured button widget margins', () => {
+      const buttonMargins = {
+        top: 12,
+        bottom: 12,
+        left: 0,
+        right: 0,
+      };
+
+      expect(getWidgetButtonMargins(stateWithWidgets({ buttonMargins }))).toEqual(buttonMargins);
+    });
+
+    it('falls back to the defaults when the branch is missing', () => {
+      const state = {
+        settings: { appSettings: { } },
+      } as AppSettingsState;
+
+      expect(getWidgetButtonMargins(state)).toEqual(DEFAULT_APP_SETTINGS.widgets.buttonMargins);
+    });
+  });
+
+  describe('getWidgetDefaultMargins', () => {
+    it('returns the margins of every widget group', () => {
+      const widgets = {
+        mediaMargins: {
+          top: 16,
+          bottom: 16,
+          left: 8,
+          right: 8,
+        },
+        buttonMargins: {
+          top: 12,
+          bottom: 12,
+          left: 0,
+          right: 0,
+        },
+      };
+
+      expect(getWidgetDefaultMargins(stateWithWidgets(widgets))).toEqual(widgets);
+    });
+
+    it('falls back to the defaults when the slice is missing', () => {
+      expect(getWidgetDefaultMargins({} as AppSettingsState)).toEqual(DEFAULT_APP_SETTINGS.widgets);
     });
   });
 
@@ -341,6 +416,40 @@ describe('settings/selectors/appSettings', () => {
         showOnParentCategories: false,
         hideOnScroll: true,
       });
+    });
+  });
+
+  describe('getTabBarItems', () => {
+    it('returns the configured items', () => {
+      const items = [
+        {
+          action: 'cart',
+          icon: 'heart',
+          link: '',
+        },
+        {
+          action: 'home',
+          icon: '',
+          link: '',
+        },
+      ];
+      const navigation = {
+        ...DEFAULT_APP_SETTINGS.navigation,
+        tabBar: {
+          ...DEFAULT_APP_SETTINGS.navigation.tabBar,
+          items,
+        },
+      };
+
+      expect(getTabBarItems(stateWithSettings({ navigation }))).toEqual(items);
+    });
+
+    it('returns undefined while the merchant kept the default list', () => {
+      expect(getTabBarItems(stateWithSettings({}))).toBeUndefined();
+    });
+
+    it('returns undefined when the slice is missing', () => {
+      expect(getTabBarItems({} as AppSettingsState)).toBeUndefined();
     });
   });
 });

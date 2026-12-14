@@ -2,7 +2,7 @@ import React, { forwardRef } from 'react';
 import PropTypes from 'prop-types';
 import { createPortal } from 'react-dom';
 import { useTrackModalState } from '@shopgate/engage/a11y/hooks';
-import { makeStyles, responsiveMediaQuery } from '@shopgate/engage/styles';
+import { makeStyles } from '@shopgate/engage/styles';
 
 const useStyles = makeStyles()(theme => ({
   container: {
@@ -27,10 +27,7 @@ const useStyles = makeStyles()(theme => ({
     maxHeight: '100vh',
     paddingTop: theme.layout.safeArea.top,
     paddingBottom: theme.layout.safeArea.bottom,
-    overflowY: 'scroll',
-    [responsiveMediaQuery('>xs', { webOnly: true })]: {
-      overflowY: 'initial',
-    },
+    overflowY: 'auto',
   },
 }));
 

@@ -236,6 +236,10 @@
     },
     "description_heading": "à propos",
     "share": "Partager le produit",
+    "media_viewer": "Images et vidéos du produit",
+    "media_thumbnail_image": "Afficher l’image {index}",
+    "media_thumbnail_video": "Afficher la vidéo {index}",
+    "media_video": "Lire la vidéo",
     "pick_an_attribute": "Choisir un {0}",
     "tax_disclaimer": "* TVA incluse, plus frais de livraison éventuel",
     "tax_disclaimer_aria": "TVA incluse, plus frais de livraison éventuel",
@@ -484,6 +488,7 @@
     "default_coupon_label": "Coupon",
     "coupon_was_added": "Le coupon a été ajouté à votre panier!",
     "coupons_not_supported": "Utilisez vos bons et cartes-cadeaux à l'étape suivante",
+    "coupons_redeemable_at_checkout": "Les bons peuvent être utilisés lors du paiement.",
     "free_shipping": "Livraison gratuite",
     "allow_substitution_all": "Autoriser les produits de substitution pour tous les articles ?",
     "allow_substitution": "Autoriser les produits de substitution",
@@ -589,7 +594,12 @@
     "profile": "Profil",
     "back": "Retour à {title}",
     "open_menu": "Ouvrez le menu",
-    "open_link": "Ouvrir la page"
+    "open_link": "Ouvrir la page",
+    "scanner": "Scanner",
+    "menuSubHeader": {
+      "more": "Plus",
+      "about": "À propos de nous"
+    }
   },
   "reviews": {
     "rating": "Evaluation",
@@ -856,7 +866,20 @@
   },
   "page": {
     "not_found": "Malheureusement, la page demandée est introuvable.",
-    "continue": "Continuer vos achats"
+    "continue": "Continuer vos achats",
+    "countdown": {
+      "days": "{count, plural, one {Jour} other {Jours}}",
+      "hours": "Heures",
+      "minutes": "Min.",
+      "seconds": "Sec.",
+      "remaining": "Encore {days, plural, =0 {} one {# jour, } other {# jours, }}{hours, plural, one {# heure} other {# heures}}, {minutes, plural, one {# minute} other {# minutes}} et {seconds, plural, one {# seconde} other {# secondes}}"
+    },
+    "lookbook": {
+      "shop_the_look": "Acheter le look",
+      "shop_the_look_label": "Acheter le look : {title}",
+      "play_video": "Lire la vidéo",
+      "pause_video": "Mettre la vidéo en pause"
+    }
   },
   "registration": {
     "create_account": "Créer un compte",
