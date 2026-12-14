@@ -18,8 +18,8 @@
             "en-us": "Theme"
           },
           "description": {
-            "de-de": "Legt das Erscheinungsbild fest, in dem die App und diese Konfiguration dargestellt werden.",
-            "en-us": "Defines the appearance used by the app and this configuration."
+            "de-de": "Legt fest, in welchem Erscheinungsbild die App und diese Konfiguration dargestellt werden.",
+            "en-us": "Defines which appearance the app and this configuration use."
           },
           "configInputs": [
             {

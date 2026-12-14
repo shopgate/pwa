@@ -1,5 +1,51 @@
 # Changelog
 
+## [v7.35.0](https://github.com/shopgate/pwa/compare/v7.34.2...v7.35.0) (2026-12-14)
+
+#### :rocket: Enhancement
+* [#1580](https://github.com/shopgate/pwa/pull/1580) Hide the coupon input in the cart with a Theme Config setting ([@AylinUenal](https://github.com/AylinUenal))
+* [#1578](https://github.com/shopgate/pwa/pull/1578) Switch the discount badge of the product page in the Theme Config ([@AylinUenal](https://github.com/AylinUenal))
+* [#1576](https://github.com/shopgate/pwa/pull/1576) Open PDF links in the native in-app browser ([@AylinUenal](https://github.com/AylinUenal))
+* [#1574](https://github.com/shopgate/pwa/pull/1574) Default margins for button widgets ([@AylinUenal](https://github.com/AylinUenal))
+* [#1571](https://github.com/shopgate/pwa/pull/1571) Add the Lookbook widget ([@AylinUenal](https://github.com/AylinUenal))
+* [#1566](https://github.com/shopgate/pwa/pull/1566) Add an image with text widget for pages ([@patrick-scherer](https://github.com/patrick-scherer))
+* [#1562](https://github.com/shopgate/pwa/pull/1562) Add a product tabs widget ([@AylinUenal](https://github.com/AylinUenal))
+* [#1567](https://github.com/shopgate/pwa/pull/1567) Let extensions offer their actions for the header buttons ([@fkloes](https://github.com/fkloes))
+* [#1563](https://github.com/shopgate/pwa/pull/1563) Add widget aliases for CMS 2 pages ([@fkloes](https://github.com/fkloes))
+* [#1561](https://github.com/shopgate/pwa/pull/1561) Add an accordion widget ([@AylinUenal](https://github.com/AylinUenal))
+* [#1560](https://github.com/shopgate/pwa/pull/1560) Add a text band widget ([@AylinUenal](https://github.com/AylinUenal))
+* [#1559](https://github.com/shopgate/pwa/pull/1559) Add a countdown widget ([@AylinUenal](https://github.com/AylinUenal))
+* [#1557](https://github.com/shopgate/pwa/pull/1557) Hero banner button and button alignment for page widgets ([@AylinUenal](https://github.com/AylinUenal))
+* [#1555](https://github.com/shopgate/pwa/pull/1555) Loading placeholders and entrance animation for page widgets ([@AylinUenal](https://github.com/AylinUenal))
+* [#1554](https://github.com/shopgate/pwa/pull/1554) Type declarations for the library folders and a check for app feature flags ([@fkloes](https://github.com/fkloes))
+* [#1553](https://github.com/shopgate/pwa/pull/1553) Choose the floating header per page ([@AylinUenal](https://github.com/AylinUenal))
+* [#1551](https://github.com/shopgate/pwa/pull/1551) Configurable tab bar ([@fkloes](https://github.com/fkloes))
+* [#1550](https://github.com/shopgate/pwa/pull/1550) Show placeholders while the browse page loads root categories ([@AylinUenal](https://github.com/AylinUenal))
+* [#1549](https://github.com/shopgate/pwa/pull/1549) Gallery thumbnails and fullscreen media viewer ([@AylinUenal](https://github.com/AylinUenal))
+* [#1543](https://github.com/shopgate/pwa/pull/1543) Responsive product, cart, favourites and filter pages for tablets ([@AylinUenal](https://github.com/AylinUenal))
+* [#1542](https://github.com/shopgate/pwa/pull/1542) Customizable icons ([@fkloes](https://github.com/fkloes))
+* [#1539](https://github.com/shopgate/pwa/pull/1539) Apply the custom CSS from admin themeconfig ([@AylinUenal](https://github.com/AylinUenal))
+
+#### :bug: Bug Fix
+* [#1575](https://github.com/shopgate/pwa/pull/1575) Keep HTML links working after a tap outside a link ([@fkloes](https://github.com/fkloes))
+* [#1570](https://github.com/shopgate/pwa/pull/1570) Show Back in Stock and Privacy Settings in the Theme Config preview ([@fkloes](https://github.com/fkloes))
+* [#1565](https://github.com/shopgate/pwa/pull/1565) Fix the typings of core APIs for TypeScript extensions ([@fkloes](https://github.com/fkloes))
+* [#1564](https://github.com/shopgate/pwa/pull/1564) Keep the last scroll event and let bars follow the scroll position per frame ([@fkloes](https://github.com/fkloes))
+* [#1544](https://github.com/shopgate/pwa/pull/1544) Open external links from QR codes only for allowed domains ([@fkloes](https://github.com/fkloes))
+
+#### :boom: Breaking Change
+* [#1499](https://github.com/shopgate/pwa/pull/1499) Remove GMD theme ([@AylinUenal](https://github.com/AylinUenal))
+
+#### :house: Internal
+* [#1577](https://github.com/shopgate/pwa/pull/1577) Shorten AGENTS.md and move task-specific notes into docs and skills ([@AylinUenal](https://github.com/AylinUenal))
+
+
+## [v7.34.2](https://github.com/shopgate/pwa/compare/v7.34.1...v7.34.2) (2026-12-03)
+
+#### :rocket: Enhancement
+* [#1569](https://github.com/shopgate/pwa/pull/1569) Add externalNavigationIntercepted event ([@pvomhoff](https://github.com/pvomhoff))
+
+
 ## [v7.34.0](https://github.com/shopgate/pwa/compare/v7.33.5...v7.34.0) (2026-11-12)
 
 #### :rocket: Enhancement
