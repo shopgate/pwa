@@ -183,18 +183,24 @@ export const useWidgetProducts = (
       offset: 0,
     };
 
-    const result = await dispatch(fetchProductsByQuery(
-      REQUEST_TYPE_MAPPING[type],
-      value,
-      initialOptions,
-      code
-    ));
+    let result: ProductQueryResult | null;
+
+    try {
+      result = await dispatch(fetchProductsByQuery(
+        REQUEST_TYPE_MAPPING[type],
+        value,
+        initialOptions,
+        code
+      ));
+    } catch {
+      result = null;
+    }
 
     // Re-initialize offset and hasNext based on the result
     setOffset(limit);
     // When the result comes from a real pipeline request there will be "totalProductCount".
     // When the result are cached products, it can also be "totalResultCount".
-    setHasNext((result?.totalProductCount ?? result?.totalResultCount) > limit);
+    setHasNext((result?.totalProductCount ?? result?.totalResultCount ?? 0) > limit);
   }, [code, dispatch, type, value, limit, baseRequestOptions]);
 
   // Effect to trigger the initial fetch when the component mounts or the parameters change.
