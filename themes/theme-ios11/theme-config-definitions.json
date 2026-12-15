@@ -8100,6 +8100,11 @@
               },
               "permissions": [],
               "themed": false,
+              "marker": {
+                "variant": "new",
+                "version": "7.35.0",
+                "until": "2027-03-01"
+              },
               "layout": {
                 "group": "discountBadge",
                 "groupLabel": {
@@ -8180,6 +8185,11 @@
         },
         {
           "code": "cartCoupon",
+          "marker": {
+            "variant": "new",
+            "version": "7.35.0",
+            "until": "2027-03-01"
+          },
           "name": {
             "de-de": "Gutscheine",
             "en-us": "Coupons"
