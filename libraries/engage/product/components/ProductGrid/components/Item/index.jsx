@@ -32,6 +32,11 @@ const useStyles = makeStyles()((theme, { display }) => ({
     position: 'relative',
     '--product-tile-actions-inset': theme.components.tiles.imagePadding,
   },
+  badges: {
+    margin: theme.components.tiles.imagePadding,
+    right: 0,
+    width: 'auto',
+  },
   addToCartButton: {
     marginTop: 'auto',
     padding: theme.components.tiles.textPadding,
@@ -84,13 +89,13 @@ const Item = ({ product, display }) => {
             />}
         </Link>
         <ProductTileActions productId={product.id} />
+        <ProductBadges location="productGrid" productId={product.id} className={classes.badges}>
+          <ItemDiscount
+            productId={product.id}
+            discount={product.price.discount || null}
+          />
+        </ProductBadges>
       </div>
-      <ProductBadges location="productGrid" productId={product.id}>
-        <ItemDiscount
-          productId={product.id}
-          discount={product.price.discount || null}
-        />
-      </ProductBadges>
       <div className={classes.itemDetails}>
         <ItemDetails
           product={product}

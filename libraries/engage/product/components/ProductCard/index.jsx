@@ -51,6 +51,11 @@ const useStyles = makeStyles()(theme => ({
   imageLink: {
     display: 'block',
   },
+  badges: {
+    margin: theme.components.productCard.imagePadding,
+    right: 0,
+    width: 'auto',
+  },
   detailsLink: {
     flexGrow: 1,
   },
@@ -148,19 +153,19 @@ function ProductCard(props) {
           hideFavorites={hideFavorites}
           hideAddToCart={hideAddToCart}
         />
+        <ProductBadges location={location} productId={product.id} className={classes.badges}>
+          {!!(!hidePrice && product.price.discount) && (
+          <div className={classes.badgeWrapper}>
+            <SurroundPortals
+              portalName={PRODUCT_ITEM_DISCOUNT}
+              portalProps={{ productId: product.id }}
+            >
+              <DiscountBadge text={`-${product.price.discount}%`} />
+            </SurroundPortals>
+          </div>
+          )}
+        </ProductBadges>
       </div>
-      <ProductBadges location={location} productId={product.id}>
-        {!!(!hidePrice && product.price.discount) && (
-        <div className={classes.badgeWrapper}>
-          <SurroundPortals
-            portalName={PRODUCT_ITEM_DISCOUNT}
-            portalProps={{ productId: product.id }}
-          >
-            <DiscountBadge text={`-${product.price.discount}%`} />
-          </SurroundPortals>
-        </div>
-        )}
-      </ProductBadges>
       {showDetails && (
         <Link
           {...linkProps}
