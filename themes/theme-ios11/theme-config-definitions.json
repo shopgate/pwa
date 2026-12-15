@@ -1745,6 +1745,11 @@
         },
         {
           "code": "headings",
+          "marker": {
+            "variant": "new",
+            "version": "7.35.0",
+            "until": "2027-03-01"
+          },
           "name": {
             "de-de": "Überschriften",
             "en-us": "Headings"
@@ -3942,6 +3947,11 @@
         },
         {
           "code": "buttonWidgetMargins",
+          "marker": {
+            "variant": "new",
+            "version": "7.35.0",
+            "until": "2027-03-01"
+          },
           "name": {
             "de-de": "Abstände für Button-Widgets",
             "en-us": "Button widget margins"
@@ -4198,6 +4208,11 @@
     },
     {
       "code": "icons",
+      "marker": {
+        "variant": "new",
+        "version": "7.35.0",
+        "until": "2027-03-01"
+      },
       "name": {
         "de-de": "Icons",
         "en-us": "Icons"
@@ -5025,6 +5040,11 @@
               },
               "permissions": [],
               "themed": false,
+              "marker": {
+                "variant": "new",
+                "version": "7.35.0",
+                "until": "2027-03-01"
+              },
               "layout": {
                 "group": "appBarFloatingPages",
                 "groupLabel": {
@@ -5054,6 +5074,11 @@
               },
               "permissions": [],
               "themed": false,
+              "marker": {
+                "variant": "new",
+                "version": "7.35.0",
+                "until": "2027-03-01"
+              },
               "layout": {
                 "group": "appBarFloatingPages",
                 "groupLabel": {
@@ -6174,6 +6199,11 @@
         },
         {
           "code": "tabBarItems",
+          "marker": {
+            "variant": "new",
+            "version": "7.35.0",
+            "until": "2027-03-01"
+          },
           "name": {
             "en-us": "Main navigation items",
             "de-de": "Einträge der Hauptnavigation"
@@ -7109,6 +7139,11 @@
               },
               "permissions": [],
               "themed": false,
+              "marker": {
+                "variant": "new",
+                "version": "7.35.0",
+                "until": "2027-03-01"
+              },
               "layout": {
                 "group": "productGallery"
               }
@@ -8228,6 +8263,11 @@
     },
     {
       "code": "advancedStyling",
+      "marker": {
+        "variant": "new",
+        "version": "7.35.0",
+        "until": "2027-03-01"
+      },
       "name": {
         "de-de": "CSS",
         "en-us": "CSS"
