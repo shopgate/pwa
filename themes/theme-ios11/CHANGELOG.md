@@ -1,5 +1,11 @@
 # Changelog
 
+## [v7.35.1](https://github.com/shopgate/pwa/compare/v7.35.0...v7.35.1) (2026-12-15)
+
+#### :bug: Bug Fix
+* [#1583](https://github.com/shopgate/pwa/pull/1583) Hide widget placeholders after a failed products request and polish Lookbook texts ([@AylinUenal](https://github.com/AylinUenal))
+
+
 ## [v7.35.0](https://github.com/shopgate/pwa/compare/v7.34.2...v7.35.0) (2026-12-14)
 
 #### :rocket: Enhancement
