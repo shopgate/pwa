@@ -1,0 +1,970 @@
+{
+  "common": {
+    "countdown": "{days, plural, =0 {Bare {time} igjen} =1 {# dag {time}} other {# dager {time}}}",
+    "load_more": "Last inn flere",
+    "cancel": "Avbryt",
+    "apply": "Bruk",
+    "submit": "Send",
+    "undo": "Angre",
+    "required": "Påkrevd *",
+    "please_choose": "Velg",
+    "show_products": "Vis produkter",
+    "back": "Tilbake",
+    "close": "Lukk",
+    "products": "Produkter",
+    "error": "Det oppstod en uventet feil. Prøv igjen.",
+    "errors": {
+      "generic": "Det oppstod en uventet feil. Prøv igjen."
+    }
+  },
+  "titles": {
+    "categories": "Kategorier",
+    "allCategories": "Alle kategorier",
+    "filter": "Filter",
+    "cart": "Handlekurv",
+    "shipping": "Frakt",
+    "reviews": "Anmeldelser",
+    "browse": "Utforsk",
+    "favorites": "Favoritter",
+    "scanner": "Skanner",
+    "back_in_stock": "Varsler",
+    "checkout": "Kasse",
+    "checkout_confirmation": "Bestillingen er fullført",
+    "checkout_change_billing": "Endre fakturaadresse",
+    "register": "Registrer deg",
+    "order_details": "Ordredetaljer",
+    "store_finder": "Finn butikk",
+    "store_details": "Butikkdetaljer",
+    "order_history": "Ordrehistorikk",
+    "profile": "Profil",
+    "your_account": "Min konto",
+    "your_account_contact": "Adresse",
+    "page_not_found": "Fant ikke siden",
+    "checkout_addresses_shipping": "Velg leveringsadresse",
+    "checkout_addresses_billing": "Velg fakturaadresse",
+    "checkout_addresses_add_shipping": "Legg til ny leveringsadresse",
+    "checkout_addresses_add_billing": "Legg til ny fakturaadresse",
+    "checkout_addresses_edit_shipping": "Rediger leveringsadresse",
+    "checkout_addresses_edit_billing": "Rediger fakturaadresse"
+  },
+  "account": {
+    "profile": {
+      "customer": {
+        "number": "Kundenr.: {customerNumber}"
+      },
+      "form": {
+        "firstName": "Fornavn",
+        "middleName": "Mellomnavn",
+        "lastName": "Etternavn",
+        "emailAddress": "E-postadresse",
+        "address1": "Gate og husnr.",
+        "address2": "Adresse 2",
+        "address3": "Adresse 3",
+        "address4": "Adresse 4",
+        "postalCode": "Postnummer",
+        "city": "Poststed",
+        "country": "Land",
+        "phone": "Telefon",
+        "mobile": "Mobil",
+        "region": "Fylke",
+        "marketing_opt_in_label": "Hold meg oppdatert om nyheter og eksklusive tilbud",
+        "default_billing": "Primær fakturaadresse",
+        "default_shipping": "Primær leveringsadresse",
+        "save_default_billing": "Lagre som standard fakturaadresse for fremtidige bestillinger",
+        "save_default_shipping": "Lagre som standard leveringsadresse for fremtidige bestillinger",
+        "save": "Lagre",
+        "add": "Legg til adresse",
+        "success": "Profilen er lagret",
+        "error": "Kunne ikke lagre profilen"
+      },
+      "delete": "Slett konto",
+      "address_book": {
+        "title": "Adressebok",
+        "default_billing": "Primær fakturaadresse",
+        "default_shipping": "Primær leveringsadresse",
+        "add": "Legg til adresse",
+        "select": "Velg",
+        "selected": "Valgt",
+        "success": "Profilen er lagret",
+        "context": {
+          "edit": "Rediger",
+          "remove": "Fjern"
+        }
+      },
+      "confirm": {
+        "title": "Er du sikker?",
+        "confirm": "Bekreft",
+        "messageContact": "Er du sikker på at du vil slette denne adressen?",
+        "messageCustomer": "Er du sikker på at du vil slette kontoen din? Dette sletter alle personopplysningene og innstillingene dine."
+      }
+    }
+  },
+  "back_in_stock": {
+    "list_states": {
+      "active": "Aktive varsler",
+      "past": "Tidligere varsler"
+    },
+    "empty_list_reminder": "Du har ikke satt opp noen varsler",
+    "get_notified": "Varsle meg når varen er på lager igjen",
+    "we_will_remind_you": "Vi varsler deg når produktet er på lager igjen",
+    "add_back_in_stock_success_modal": {
+      "title": "Lagervarsel lagt til!",
+      "message": "Vi sender deg et pushvarsel når produktet er på lager igjen. Du kan administrere varslene dine i menyen."
+    },
+    "rationale": {
+      "message": "Tillat pushvarsler i neste steg, slik at vi kan varsle deg når produktet er på lager igjen.",
+      "confirm": "Tillat pushvarsler"
+    }
+  },
+  "favorites": {
+    "add": "Legg til i favorittlisten",
+    "added": "Produktet er lagt til i favorittlisten",
+    "continue": "Fortsett å handle",
+    "empty": "Du har ingen lagrede produkter",
+    "error_add": "Produktet kunne ikke legges til i favorittlisten",
+    "error_remove": "Produktet kunne ikke fjernes fra favorittlisten",
+    "error_limit": "Du har overskredet antallet produkter som er tillatt i favorittlisten.",
+    "remove": "Fjern fra favorittlisten",
+    "removed": "Fjernet fra favorittlisten",
+    "add_list_modal": {
+      "title": "Legg til ny liste",
+      "dismiss": "Avbryt",
+      "confirm": "Bekreft",
+      "message": "Skriv inn et navn på den nye favorittlisten",
+      "label": "Navn"
+    },
+    "rename_list_modal": {
+      "title": "Gi listen nytt navn",
+      "dismiss": "Avbryt",
+      "confirm": "Bekreft",
+      "message": "Skriv inn det nye navnet på favorittlisten",
+      "label": "Navn"
+    },
+    "add_list": "Legg til ny liste",
+    "errors": {
+      "invalid_name": "Skriv inn et gyldig navn på favorittlisten"
+    },
+    "delete_list_modal": {
+      "title": "Slett favorittliste",
+      "message": "Vil du virkelig slette favorittlisten «{name}»?"
+    },
+    "comment_modal": {
+      "titleAdd": "Legg til kommentar",
+      "titleEdit": "Rediger kommentar",
+      "dismiss": "Avbryt",
+      "confirm": "Bekreft",
+      "label": "Kommentar",
+      "characterCount": "{count} av {maxCount} tegn"
+    },
+    "comments": {
+      "add": "Legg til kommentar",
+      "notes": "Kommentar",
+      "edit": "Rediger",
+      "delete": "Slett",
+      "added": "Kommentar lagt til",
+      "removed": "Kommentar fjernet",
+      "updated": "Kommentar oppdatert"
+    },
+    "rename_list": "Gi nytt navn",
+    "remove_list": "Fjern",
+    "add_to_list": "Legg til i liste",
+    "remove_from_list": "Fjern fra liste",
+    "edit_lists": "Rediger lister",
+    "fo_method_chooser": {
+      "title": "Velg en metode"
+    },
+    "list_chooser": {
+      "title": "Velg en favorittliste",
+      "add": "Legg til",
+      "add_more": "Legg til flere",
+      "remove": "Fjern"
+    },
+    "modal": {
+      "message": "Velg variant for å legge dette produktet i handlekurven.",
+      "confirm": "Velg variant"
+    },
+    "open_list": "Åpne listen.",
+    "close_list": "Lukk listen.",
+    "load_more_button": "Last inn flere produkter",
+    "error_general": "Favorittlisten kunne ikke lagres"
+  },
+  "filter": {
+    "sort": {
+      "default": "Sorter etter",
+      "most_popular": "Mest populære",
+      "price_desc": "Pris høy til lav",
+      "price_asc": "Pris lav til høy",
+      "name_asc": "Navn A–Å",
+      "name_desc": "Navn Å–A",
+      "rank_asc": "Rangering lav til høy",
+      "rank_desc": "Rangering høy til lav"
+    },
+    "apply": "Ferdig",
+    "more": "mer",
+    "reset": "Nullstill alle filtre",
+    "clear_all": "Fjern alle",
+    "view_results": "Vis resultater",
+    "remove": "Fjern filteret {filter}",
+    "edit": "Rediger filteret {filter}",
+    "filter_by": "Filtrer etter {label}",
+    "filter_by_with_selected": "Filtrer etter {label}, valgt: {selected}",
+    "hits": "{label} ({count, plural, =1 {ett resultat} other {{count} resultater}})",
+    "label": {
+      "price": "Pris",
+      "category": "Kategori",
+      "manufacturer": "Merke"
+    }
+  },
+  "price": {
+    "from": "Fra {price}",
+    "range": "Pris fra {fromPrice} til {toPrice}",
+    "range_from": "Prisområde fra",
+    "range_to": "Prisområde til",
+    "tier": {
+      "set": "{from} stk.: {price}",
+      "range": "{from} eller flere: {price}"
+    },
+    "msrp": "Veil. pris",
+    "label": "Pris {price}.",
+    "label_old_price": "Tidligere pris {price}.",
+    "pricePerMeasurementFormat": "{price}/{refValue}{refUom}",
+    "free": "Gratis"
+  },
+  "product": {
+    "errors": {
+      "insufficientstock": "Beklager, dette produktet er for øyeblikket ikke på lager."
+    },
+    "description_heading": "Om produktet",
+    "share": "Del produkt",
+    "media_viewer": "Produktbilder og -videoer",
+    "media_thumbnail_image": "Vis bilde {index}",
+    "media_thumbnail_video": "Vis video {index}",
+    "media_video": "Spill av video",
+    "pick_an_attribute": "Velg {0}",
+    "tax_disclaimer": "* Inkl. mva., eventuelt pluss frakt",
+    "tax_disclaimer_aria": "Inkludert mva., eventuelt pluss fraktkostnader",
+    "item_added": "{count, plural, =0 {Ingen varer lagt til} =1 {{count} vare lagt til} other {{count} varer lagt til}}",
+    "adding_item": "{count, plural, =1 {Legger til én vare} other {Legger til {count} varer}}",
+    "pick_option_first": "Velg et alternativ først. {option}",
+    "variant_unavailable": "Ikke tilgjengelig i denne kombinasjonen",
+    "variant_sold_out": "Utsolgt",
+    "fill_out_required_input_first": "Fyll ut de påkrevde feltene først.",
+    "add_to_cart": "Legg i handlekurven",
+    "go_to_cart": "Gå til handlekurven",
+    "no_more_found": "Varen «{name}» er ikke lenger tilgjengelig.",
+    "quantity": "Antall",
+    "decrease_quantity": "Reduser antall",
+    "increase_quantity": "Øk antall",
+    "increased_quantity_to": "Antallet er økt til {quantity}",
+    "decreased_quantity_to": "Antallet er redusert til {quantity}",
+    "minOrderQuantity": "Min. bestillingsantall: {quantity} {unit}",
+    "maxOrderQuantity": "Maks. bestillingsantall: {quantity} {unit}",
+    "available": {
+      "at": "Tilgjengelig {startDate, date, DD} {startDate, date, MMM} kl. {startDate, time, short}",
+      "until": "Tilgjengelig til {endDate, date, DD} {endDate, date, MMM} kl. {endDate, time, short}",
+      "not": "For øyeblikket ikke tilgjengelig",
+      "not_search_similar": "{name} er ikke tilgjengelig. Søke etter lignende produkter?"
+    },
+    "relations": {
+      "showMore": "Vis alle"
+    },
+    "sections": {
+      "information": "Produktinformasjon",
+      "options": "Velg alternativer",
+      "fulfillment": "Tilgjengelighet",
+      "description": "Beskrivelse",
+      "properties": "Egenskaper",
+      "ratings": "Vurderinger",
+      "purchase": "Kjøp vare",
+      "quantity": "Antall"
+    },
+    "displayGroups": {
+      "general": "Generelt",
+      "features": "Funksjoner",
+      "pricing": "Priser",
+      "properties": "Egenskaper"
+    }
+  },
+  "location": {
+    "myStore": "Min butikk",
+    "makeMyStore": "Velg som min butikk",
+    "getDirections": "Veibeskrivelse",
+    "phone": "Telefon",
+    "storeHours": "Åpningstider",
+    "storesNearby": "Andre butikker i nærheten",
+    "open": "Åpen",
+    "findMoreStores": "Finn flere butikker",
+    "noStoresNearby": "Fant ingen butikker i nærheten av valgt sted",
+    "preferredLocationChanged": "Foretrukket butikk er endret til {storeName}",
+    "comingSoon": "Kommer snart"
+  },
+  "locations": {
+    "headline": "Butikker i nærheten",
+    "details": "Butikkdetaljer",
+    "hours_details": "Detaljer om åpningstider",
+    "today_hours": "I dag: {hours}",
+    "today_hours_long": "Åpningstider i dag: {hours}",
+    "address": "{postalCode} {city}",
+    "map_open": "Åpne i kart",
+    "phone": "Telefon",
+    "mon": "Mandag",
+    "tue": "Tirsdag",
+    "wed": "Onsdag",
+    "thu": "Torsdag",
+    "fri": "Fredag",
+    "sat": "Lørdag",
+    "sun": "Søndag",
+    "place_reservation": "Send reservasjon",
+    "firstName": "Fornavn",
+    "lastName": "Etternavn",
+    "cellPhone": "Mobilnummer for SMS-varsler",
+    "emailAddress": "E-postadresse",
+    "who_will_pickup": "Hvem henter denne bestillingen?",
+    "me": "Meg",
+    "someone_else": "Noen andre",
+    "success_heading": "Reservasjonsbekreftelse",
+    "success_title": "Takk for reservasjonen din",
+    "success_copy": "Vi sender deg en e-post/SMS så snart bestillingen din er klar til henting.",
+    "success_order_num": "Reservasjonsnr.",
+    "error_heading": "Det har oppstått en feil",
+    "error_title": "Beklager, reservasjonen din kunne ikke gjennomføres.",
+    "error_copy": "Det oppstod et problem da vi prøvde å gjennomføre reservasjonen din. Noen varer kan ha blitt utsolgt i mellomtiden. Sjekk tilgjengeligheten i en annen butikk.",
+    "error_invalid_zip_code": "Skriv inn et gyldig postnummer.",
+    "error_no_store_found": "Vi har ingen butikker som passer til dette stedet. Sjekk det du har skrevet inn.",
+    "search_placeholder": "Postnummer",
+    "change_location": "Endre sted",
+    "select_location": "Velg sted",
+    "store_info": "Butikkinfo",
+    "get_directions": "Veibeskrivelse",
+    "store_hours": "Åpningstider",
+    "radius_km": "{radius} km",
+    "radius_mi": "{radius} miles",
+    "radius": "Radius",
+    "stores_near": {
+      "zip_code": "Butikker i nærheten av «{zipCode}»",
+      "location": "Butikker i nærheten av deg"
+    },
+    "your_current_timeslot": {
+      "heading": "Hentetidspunkt",
+      "change": "Endre",
+      "today": "I dag",
+      "tomorrow": "I morgen",
+      "not_set": "Ikke valgt ennå",
+      "dialog": {
+        "title": "Velg et hentetidspunkt",
+        "date": "Dato",
+        "morning": "Morgen",
+        "afternoon": "Ettermiddag",
+        "evening": "Kveld",
+        "schedule": "Velg"
+      }
+    },
+    "your_current_location": {
+      "heading": "Ditt nåværende sted",
+      "change": "Endre"
+    },
+    "method": {
+      "ropis": "Reserver på nett, hent i butikk / utenfor butikken",
+      "bopis": "Kjøp på nett, hent i butikk / utenfor butikken",
+      "direct_ship": "Levering til adresse"
+    },
+    "choose_reservation_type": "Velg reservasjonstype",
+    "quick_reserve": "Hurtigreservasjon",
+    "reserve_to_cart": "Reserver i handlekurven",
+    "change_fulfillment_method": "Endre leveringsmåte",
+    "fulfillment": {
+      "heading": "Tilgjengelighet",
+      "direct_ship": "Direkte levering",
+      "ropis": "Reserver på nett, hent i butikk / utenfor butikken",
+      "bopis": "Kjøp på nett, hent i butikk / utenfor butikken",
+      "error": {
+        "direct_ship": "Denne kombinasjonen er ikke tilgjengelig for direkte levering. Velg et annet alternativ, eller sjekk om den er tilgjengelig i en butikk i nærheten.",
+        "reserve": "Dette produktet er ikke tilgjengelig i den valgte butikken. Velg en annen butikk.",
+        "not_ready": "Velg en foretrukket butikk du vil bestille til.",
+        "ropis": "Dette produktet er ikke tilgjengelig for «reserver på nett, hent i butikk» i den valgte butikken. Velg et annet alternativ eller en annen butikk.",
+        "bopis": "Dette produktet er ikke tilgjengelig for «kjøp på nett, hent i butikk» i den valgte butikken. Velg et annet alternativ eller en annen butikk."
+      }
+    },
+    "stock_info": {
+      "pick_up_at": "hos {storeName}",
+      "availableInventory": "{visibleInventory} på lager",
+      "available": "Tilgjengelig",
+      "limitedAvailability": "Bare {visibleInventory} igjen på lager",
+      "notAvailable": "Ikke på lager",
+      "customAvailability": "Ikke tilgjengelig i denne butikken",
+      "comingSoon": "Kommer snart"
+    },
+    "no_available": "ikke tilgjengelig",
+    "multi_location_modal": {
+      "title": "Bytt butikk",
+      "message": "Du har allerede produkter fra en annen butikk i handlekurven. Disse produktene blir flyttet til den nye butikken. Priser og tilgjengelighet kan variere.",
+      "change_store": "Bytt butikk"
+    }
+  },
+  "category": {
+    "error": {
+      "title": "Oi!",
+      "not_found": "Fant ikke kategorien"
+    },
+    "no_result": {
+      "heading": "Oi!",
+      "body": "Fant ingen produkter."
+    },
+    "sections": {
+      "categories": "Kategorier",
+      "products": "Produkter"
+    },
+    "showAllProducts": {
+      "label": "Vis alle produkter"
+    },
+    "drawer": {
+      "retry": "Prøv igjen",
+      "subcategories": "Underkategorier"
+    },
+    "errors": {
+      "404": "Fant ikke kategorien"
+    }
+  },
+  "search": {
+    "label": "Søk",
+    "cancel": "Avbryt",
+    "placeholder": "Søk",
+    "no_result": {
+      "heading": "Oi!",
+      "body": "Søket ditt etter «{searchPhrase}» ga 0 treff."
+    },
+    "history_title": "Nylige søk",
+    "history_clear": "Tøm historikk",
+    "results_count": "{count, plural, =1 {1 resultat} other {{count} resultater}}",
+    "show_all_results": "Vis alle resultater",
+    "clear": "Tøm søk",
+    "new_search": "Nytt søk"
+  },
+  "shipping": {
+    "unknown": "pluss frakt",
+    "free": "Gratis levering",
+    "free_short": "Gratis",
+    "cost": "{price} i frakt"
+  },
+  "liveshopping": {
+    "discount_badge": "SPAR {0} %"
+  },
+  "modal": {
+    "confirm": "Bekreft",
+    "dismiss": "Lukk",
+    "ok": "OK",
+    "title_error": "Oi!",
+    "body_error": "Det oppstod en uventet feil. Prøv igjen.",
+    "close": "Lukk",
+    "login": "Logg inn"
+  },
+  "cart": {
+    "grand_total": "Totalsum",
+    "current_total": "Nåværende sum",
+    "items": "Varer",
+    "price": "Pris",
+    "quantity": "Ant.",
+    "fulfilled_quantity": "Levert ant.",
+    "ordered_quantity": "Bestilt ant.",
+    "location": "Butikk",
+    "status": "Status",
+    "remove_item": "Fjern vare",
+    "subtotal": "Delsum",
+    "total": "Sum handlekurv",
+    "discount": "Rabatt",
+    "discount_with_label": "Rabatt ({label})",
+    "coupon_label": "Rabattkode: {label}",
+    "promotion_label": "{label}",
+    "checkout": "Gå til kassen",
+    "reserve": "Reserver",
+    "remove": "Fjern",
+    "edit": "Rediger",
+    "empty": "Handlekurven din er tom",
+    "continue": "Fortsett å handle",
+    "redeem_coupon": "Skriv inn rabattkode",
+    "submit_coupon": "Bruk rabattkode",
+    "delete_coupon": "Slett rabattkode",
+    "coupon_code": "Kode",
+    "default_coupon_label": "Rabattkode",
+    "coupon_was_added": "Rabattkoden er lagt til i handlekurven!",
+    "coupons_not_supported": "Legg til rabattkoder og gavekort i kassen",
+    "free_shipping": "Gratis frakt",
+    "allow_substitution_all": "Tillate erstatningsvarer for alle produkter?",
+    "allow_substitution": "Tillate erstatningsvarer?",
+    "message_type_info": "Info",
+    "message_type_error": "Feil",
+    "message_type_warning": "Advarsel",
+    "errors": {
+      "404": "Ett eller flere produkter er fjernet fra handlekurven fordi de ikke lenger er tilgjengelige.",
+      "1001": "Ett eller flere produkter i handlekurven er ikke på lager. Fjern produktene.",
+      "1002": "Bestillinger er begrenset til én hentebutikk. Velg bare én butikk.",
+      "1003": "Det valgte hentetidspunktet er ikke lenger tilgjengelig. Velg et annet hentetidspunkt.",
+      "item": {
+        "1001": "Ønsket antall er ikke tilgjengelig.",
+        "1004": "Velg et hentetidspunkt.",
+        "1005": "Minste bestillingsantall på {minQty} er ikke nådd.",
+        "1006": "Største bestillingsantall på {maxQty} er overskredet.",
+        "1007": "Velg en hentebutikk.",
+        "shopgate.cart.updateProducts": {
+          "1001": "Ønsket antall er ikke tilgjengelig."
+        },
+        "shopgate.cart.addProducts": {
+          "1001": "Ønsket antall er ikke tilgjengelig."
+        },
+        "generic": "Det oppstod en uventet feil med denne varen.",
+        "insufficientstock": "For øyeblikket ikke på lager."
+      },
+      "coupon": {
+        "404": "Fant ikke denne rabattkoden.",
+        "2000": "Denne rabattkoden er ikke gyldig.",
+        "2001": "Rabattkoden er ikke aktiv før {startDate, date, yyyyMMdd} kl. {startDate, time, short}.",
+        "2002": "Rabattkoden utløp {endDate, date, yyyyMMdd} kl. {endDate, time, short}.",
+        "2003": "Denne rabattkoden er ikke gyldig for handlekurven din.",
+        "2004": "Denne rabattkoden er allerede brukt.",
+        "2005": "Denne rabattkoden har nådd maksimalt antall bruk.",
+        "generic": "Det oppstod en uventet feil med denne rabattkoden."
+      },
+      "generic": "Det oppstod en uventet feil.",
+      "insufficientstock": "Ett eller flere produkter i handlekurven er ikke på lager. Fjern produktene.",
+      "multiplelocations": "Bestillinger er begrenset til én hentebutikk. Velg bare én butikk.",
+      "productsNotFound": "Ett eller flere produkter er fjernet fra handlekurven fordi de ikke lenger er tilgjengelige.",
+      "mixed_cart": "Vi støtter foreløpig ikke levering til adresse og reservasjon i handlekurven i samme bestilling. Oppdater leveringsalternativene dine og fortsett å handle, eller gå videre til kassen.",
+      "direct_ship_item": "Sjekk om denne varen kan reserveres i en butikk i nærheten.",
+      "ropis_cart_inventory": "Ikke alle varene dine kan reserveres. Sjekk produktene i handlekurven og endre leveringsalternativene.",
+      "ropis_item_inventory": "Denne varen kan ikke reserveres i den valgte butikken. Sjekk tilgjengeligheten i en annen butikk.",
+      "ropis_item_inventory_exceed": "Denne varen er ikke tilgjengelig i ønsket antall hos {storeName}. {inventory} blir reservert.",
+      "mixed_cart_coupon_removed": "Rabattkoden «{code}» er ikke gyldig for reservasjoner i butikk. Når du har fullført reservasjonen, kan den brukes på bestillinger med direkte levering igjen."
+    },
+    "change_fulfillment": {
+      "direct_ship": "Bytt til levering",
+      "bopis": "Bytt til henting i butikk",
+      "ropis": "Bytt til reservasjon"
+    },
+    "price_caption": {
+      "reservation": "Reservasjon",
+      "pay_in_store": "Betal i butikken"
+    }
+  },
+  "login": {
+    "headline": "Velkommen",
+    "subline": "Logg inn for å fortsette",
+    "email": "E-post",
+    "password": "Passord",
+    "forgot_password": "Glemt passordet?",
+    "forgot_password_popup": "Bruk nettsiden på datamaskin for å tilbakestille passordet ditt.",
+    "hide_password": "Skjul passord",
+    "show_password": "Vis passord",
+    "button": "Logg inn",
+    "no_account": "Har du ikke en konto?",
+    "signup": "Registrer deg",
+    "logout_message": "Du er logget ut.",
+    "auto_logout_message": "Du er automatisk logget ut.",
+    "error": "Brukernavnet og passordet samsvarer ikke med noen konto",
+    "reset_password": {
+      "subline": "Skriv inn e-postadressen din for å starte tilbakestillingen av passordet.",
+      "reset_instructions": "Instruksjoner for å tilbakestille passordet er sendt til {email}",
+      "back_to_login": "Tilbake til innlogging",
+      "customer_not_found": "Vi fant ingen konto for denne e-postadressen"
+    },
+    "errorAmount": "{amount, plural, =1 {én feil} other {{amount} feil}} i dette skjemaet."
+  },
+  "navigation": {
+    "login_register": "Logg inn / Registrer deg",
+    "your_account": "Min konto",
+    "home": "Hjem",
+    "categories": "Kategorier",
+    "favorites": "Favoritter",
+    "my_orders": "Mine bestillinger",
+    "cart": "Handlekurv",
+    "shipping": "Fraktmetoder",
+    "about": "Kontakt oss",
+    "contact": "Kontakt",
+    "payment": "Betalingsmåter",
+    "terms": "Vilkår og betingelser",
+    "privacy": "Personvernerklæring",
+    "privacySettings": "Personverninnstillinger",
+    "back_in_stock": "Varsler",
+    "welcome_message": "Velkommen, {name}",
+    "return_policy": "Returvilkår",
+    "logout": "Logg ut",
+    "store_information": "Butikkinformasjon",
+    "more_menu": "Mer",
+    "order_history": "Ordrehistorikk",
+    "profile": "Profil",
+    "back": "Tilbake til {title}",
+    "open_menu": "Åpne menyen",
+    "open_link": "Åpne siden",
+    "scanner": "Skanner",
+    "menuSubHeader": {
+      "more": "Mer",
+      "about": "Om oss"
+    }
+  },
+  "reviews": {
+    "rating": "Vurdering",
+    "no_reviews": "Bli den første til å vurdere dette produktet:",
+    "review_count": "({count} {count, plural, =1 {vurdering} other {vurderinger}})",
+    "button_add": "Skriv en anmeldelse",
+    "button_all": "Alle {count} anmeldelser",
+    "author": "av {author}",
+    "rating_stars": "{rate, plural, =1 {Én stjerne} other {{rate} stjerner}} av {maxRate}.",
+    "review_form_rate": "Vurder dette produktet:",
+    "review_form_author": "Navnet ditt",
+    "review_form_title": "Tittel på anmeldelsen (valgfritt)",
+    "review_form_text": "Produktanmeldelse (valgfritt)",
+    "review_form_error_author_empty": "Skriv inn et navn.",
+    "review_form_rate_error": "Velg en stjernevurdering.",
+    "review_form_error_length": "Maks. {length} tegn.",
+    "press_to_rate_with_x_stars": "Trykk for å gi {rate, plural, =1 {én stjerne} other {{rate} stjerner}}.",
+    "success_message": "Takk for anmeldelsen din!",
+    "summary_count": "{count, plural, =1 {# vurdering} other {# vurderinger}}",
+    "list_count": "{count, plural, =1 {# anmeldelse} other {# anmeldelser}}",
+    "list_empty": "Ingen anmeldelser ennå",
+    "button_retry": "Prøv igjen",
+    "verified": "Verifisert",
+    "verified_info": "Anmeldelser merket som verifisert er kontrollert av anmeldelsesleverandøren.",
+    "merchant_reply": "Svar fra forhandleren",
+    "merchant_reply_show": "Vis svar fra forhandleren",
+    "media_image": "Åpne bilde {index}",
+    "media_video": "Spill av video {index}",
+    "media_viewer": "Bilder og videoer fra anmeldelser",
+    "vote_question": "Var denne anmeldelsen nyttig?",
+    "vote_up": "Nyttig",
+    "vote_down": "Ikke nyttig",
+    "vote_pending": "Sender …",
+    "vote_error": "Sending mislyktes",
+    "sort_relevance": "Relevans",
+    "sort_dateDesc": "Nyeste først",
+    "sort_dateAsc": "Eldste først",
+    "sort_rateDesc": "Høyeste vurdering",
+    "sort_rateAsc": "Laveste vurdering",
+    "sort_helpfulDesc": "Mest nyttige",
+    "filter_media": "Med bilder/video",
+    "filter_verified": "Bare verifiserte",
+    "filter_rate_all": "Alle vurderinger",
+    "filter_rate_5": "5 stjerner",
+    "filter_rate_4": "4 stjerner",
+    "filter_rate_3": "3 stjerner",
+    "filter_rate_2": "2 stjerner",
+    "filter_rate_1": "1 stjerne",
+    "distribution_open": "{label}: vis anmeldelser",
+    "list_empty_filtered": "Ingen anmeldelser samsvarer med dette utvalget."
+  },
+  "tab_bar": {
+    "home": "Hjem",
+    "browse": "Utforsk",
+    "cart": "Handlekurv",
+    "more": "Mer",
+    "favorites": "Favoritter"
+  },
+  "scanner": {
+    "instructions": "Hold strekkoden eller QR-koden midt i bildet. Koden registreres automatisk.",
+    "noResult": {
+      "qrCode": "Vi fant ikke noe resultat for denne QR-koden.",
+      "barCode": "Fant ikke produktet."
+    },
+    "flashlight": {
+      "on": "Lommelykten er på",
+      "off": "Lommelykten er av",
+      "switchOn": "Slå på lommelykten",
+      "switchOff": "Slå av lommelykten"
+    }
+  },
+  "permissions": {
+    "access_denied": {
+      "settings_button": "Åpne innstillinger",
+      "camera_message": "Denne funksjonen krever tilgang til kameraet. Gi tilgang i innstillingene.",
+      "push_message": "Denne funksjonen krever tilgang til pushvarsler. Gi tilgang i innstillingene.",
+      "geolocation_message": "For å finne butikker i nærheten må du gå til Innstillinger og slå på stedstilgang.",
+      "geolocationMessageBackground": "For denne funksjonen trenger appen tilgang til posisjonen din også når appen er lukket. Endre tillatelsen i Innstillinger til «Alltid».",
+      "trackingMessage": "Denne funksjonen krever appsporing. Gi tilgang i innstillingene."
+    },
+    "accessGranted": {
+      "cameraMessage": "Tilgang til kameraet er allerede gitt.",
+      "pushMessage": "Tilgang til pushvarsler er allerede gitt.",
+      "locationMessage": "Stedstilgang er allerede gitt.",
+      "backgroundLocationMessage": "Stedstilgang i bakgrunnen er allerede gitt.",
+      "trackingMessage": "Tillatelse til appsporing er allerede gitt."
+    }
+  },
+  "checkout": {
+    "submit_order": "Kjøp nå",
+    "continue_payment": "Fortsett til betaling",
+    "continue": "Fortsett",
+    "steps": "Steg {from} av {to}",
+    "change_contacts": "Endre kontaktinformasjon",
+    "change_addresses": "Endre adresser",
+    "finalizePayment": "Fullfør bestillingen",
+    "payment": {
+      "title": "Hvordan vil du betale for denne bestillingen?",
+      "buttons": {
+        "stripe": "Kredittkort"
+      }
+    },
+    "shippingMethod": {
+      "title": "Fraktmetode",
+      "errors": {
+        "noShippingAddress": "Oppgi en leveringsadresse først.",
+        "invalidShippingAddress": "Denne handlekurven kan ikke sendes til denne leveringsadressen."
+      }
+    },
+    "errors": {
+      "genericInitialize": "Kassen er ikke tilgjengelig for øyeblikket. Prøv igjen senere.",
+      "genericUpdate": "Kunne ikke behandle bestillingen. Prøv igjen senere.",
+      "checkCart": "Sjekk handlekurven din.",
+      "genericSubmit": "Kunne ikke fullføre bestillingen. Sjekk handlekurven din.",
+      "paypalFunding": "Betalingsfeil: Betalingsmiddelet ble enten avvist av betalingsleverandøren eller banken, eller det kan ikke brukes til denne betalingen.",
+      "missingPaymentMethod": "Ingen betalingsmåte er konfigurert.",
+      "noPaymentTransaction": "Ingen betalingstransaksjon tilgjengelig.",
+      "genericUpdateBilling": "Kunne ikke oppdatere fakturaadressen.",
+      "payment": {
+        "genericExternal": "Betalingen med den valgte betalingsmåten mislyktes. Prøv en annen betalingsmåte."
+      }
+    },
+    "pickup_contact": {
+      "headline": "Kontaktinformasjon for henting",
+      "headline_reserve": "Kontaktperson for henting",
+      "subheadline": "Vi sender ordrebekreftelsen til denne e-postadressen og bruker telefonnummeret nedenfor bare hvis vi har spørsmål.",
+      "form": {
+        "firstName": "Fornavn",
+        "lastName": "Etternavn",
+        "mobile": "Mobilnummer",
+        "emailAddress": "E-postadresse",
+        "password": "Passord *",
+        "passwordConfirm": "Bekreft passord *",
+        "company": "Firma",
+        "address1": "Gate og husnr.",
+        "address2": "Adresse 2",
+        "postalCode": "Postnummer",
+        "city": "Poststed",
+        "country": "Land",
+        "region": "Region",
+        "who_will_pickup": "Hvem henter denne bestillingen?",
+        "me": "Meg",
+        "someone_else": "Noen andre",
+        "instructions": "Instruksjoner for henting"
+      }
+    },
+    "billing": {
+      "headline": "Fakturaadresse",
+      "headline_reserve": "Kontaktperson for bestillingen",
+      "save": "Lagre",
+      "address": "{postalCode} {city}, {region}",
+      "edit": "Rediger",
+      "change": "Endre",
+      "select_address": "Velg en fakturaadresse"
+    },
+    "shipping": {
+      "headline": "Leveringsadresse",
+      "save": "Lagre",
+      "address": "{postalCode} {city}, {region}",
+      "edit": "Rediger",
+      "change": "Endre",
+      "select_address": "Velg en leveringsadresse"
+    },
+    "creditCard": {
+      "headline": "Betaling",
+      "card": "Kredittkortnummer *",
+      "cvc": "Sikkerhetskode *",
+      "expiry": "Gyldig til *"
+    },
+    "summary": {
+      "headline": "Ordresammendrag",
+      "tax": "Mva.",
+      "subTotal": "Delsum",
+      "shippingTotal": "Fraktkostnad",
+      "total": "Totalsum"
+    },
+    "success": {
+      "title": "Takk!",
+      "instructions_1": "Nedenfor finner du detaljene for bestillingen din. Har du spørsmål om bestillingen, kan du kontakte butikken som mottok reservasjonen din.",
+      "instructions_2": "Merk at hentedatoer kan variere på grunn av helligdager og helger. Sjekk åpningstidene til butikken nedenfor for det mest nøyaktige hentetidspunktet.",
+      "order_number": "Ordrenummer: {orderNumber}",
+      "order_date": "Ordredato: {date}",
+      "your_items": "Dine varer",
+      "pick_up_contact": "Kontaktperson for henting",
+      "order_contact": "Kontaktperson for bestillingen",
+      "pickup_notes": "Merknader for henting",
+      "billed_to": "Fakturert til",
+      "shipped_to": "Sendt til",
+      "order_summary": "Ordresammendrag",
+      "name": "Navn",
+      "phone_number": "Telefon",
+      "email_address": "E-post",
+      "card_holder": "Kortinnehaver",
+      "address": "Adresse",
+      "payment_method": "Betalingsmåte",
+      "shipping_method": "Fraktmetode",
+      "continue": "Fortsett å handle"
+    }
+  },
+  "order": {
+    "status": {
+      "order": {
+        "submitted": "Sendt inn",
+        "inProgress": "Under behandling",
+        "ready": "Klar",
+        "completed": "Fullført",
+        "canceled": "Kansellert"
+      },
+      "line_item": {
+        "pending": "Venter",
+        "inProgress": "Under behandling",
+        "unavailable": "Ikke tilgjengelig",
+        "canceled": "Kansellert",
+        "fulfilled": "Levert",
+        "substituted": "Erstattet",
+        "replaced": "Byttet ut",
+        "itemAdded": "Lagt til",
+        "rejected": "Avvist",
+        "open": "Åpen"
+      }
+    }
+  },
+  "order_details": {
+    "pickup_location": {
+      "headline": "Hentested",
+      "address": "Adresse",
+      "phone_number": "Telefon"
+    },
+    "subline": {
+      "order_number": "Ordrenummeret ditt er: {orderNumber}",
+      "order_status": "Status: {status}"
+    },
+    "authenticate": {
+      "instructions": "Bekreft identiteten din med e-postadressen og telefonnummeret fra bestillingen.",
+      "or_login": "Eller logg inn."
+    },
+    "errors": {
+      "authenticate": "E-postadressen og telefonnummeret samsvarer ikke med denne bestillingen.",
+      "expired": "Økten for denne bestillingen er utløpt.",
+      "authorize": "Denne bestillingen tilhører ikke kontoen din.",
+      "not_found": "Fant ikke bestillingen."
+    },
+    "cancel": {
+      "button": "Kanseller bestilling",
+      "modal": {
+        "title": "Kanseller bestilling",
+        "message": "Er du sikker på at du vil kansellere bestillingen? Dette kan ikke angres!",
+        "confirm": "Ja, kanseller bestillingen"
+      }
+    }
+  },
+  "orders": {
+    "header": {
+      "date": "Ordredato",
+      "orderNumber": "Ordrenummer",
+      "status": "Status",
+      "lineItemCount": "Antall varer",
+      "total": "Ordresum"
+    },
+    "no_result": {
+      "body": "Fant ingen bestillinger."
+    },
+    "itemCount": "{count, plural, =1 {vare} other {varer}}"
+  },
+  "page": {
+    "not_found": "Vi finner ikke siden du leter etter.",
+    "continue": "Fortsett å handle"
+  },
+  "registration": {
+    "create_account": "Opprett konto",
+    "marketing_opt_in_label": "Hold meg oppdatert om nyheter og eksklusive tilbud",
+    "different_shipping_address_label": "Annen leveringsadresse",
+    "headlines": {
+      "create_new_account": "Opprett ny konto",
+      "shipping_address": "Leveringsadresse",
+      "billing_address": "Fakturaadresse",
+      "billing_address_reserve": "Kontaktperson for bestillingen"
+    }
+  },
+  "error": {
+    "general": "Tilkoblingsproblemer. Sjekk internettforbindelsen din, eller prøv igjen senere."
+  },
+  "validation": {
+    "required": "Fyll ut dette feltet",
+    "email": "Skriv inn en gyldig e-postadresse",
+    "numeric": "Skriv bare inn tall",
+    "alphaNumeric": "Skriv bare inn bokstaver og tall",
+    "mobileNumber": "Skriv inn et gyldig mobilnummer",
+    "date": "Skriv inn en gyldig dato",
+    "checkField": "Sjekk dette feltet",
+    "emailConflict": "Denne e-postadressen er allerede registrert",
+    "passwordMismatch": "Passordene samsvarer ikke",
+    "minPasswordLength": "Passordet må være på minst %'{count} tegn"
+  },
+  "formats": {
+    "date": {
+      "DD": {
+        "day": "2-digit"
+      },
+      "MMM": {
+        "month": "short"
+      },
+      "pattern": "dd.mm.åååå"
+    },
+    "distance": {
+      "pattern": "{distance} {unit}",
+      "units": {
+        "m": "m",
+        "km": "km",
+        "ft": "ft",
+        "mi": "mi"
+      }
+    },
+    "unitOfMeasurement": {
+      "mg": "mg",
+      "g": "g",
+      "kg": "kg",
+      "ml": "ml",
+      "l": "l",
+      "cm": "cm",
+      "m": "m",
+      "m2": "m²",
+      "m3": "m³",
+      "piece": "stk."
+    }
+  },
+  "supplementalData": {
+    "weekData": {
+      "firstDay": "mon"
+    }
+  },
+  "appRating": {
+    "yes": "Ja",
+    "no": "Nei",
+    "title": "Vurder appen",
+    "message": "Liker du appen vår? Vi blir glade for en vurdering!",
+    "rejectionApprovalMessage": "Vil du gi oss tilbakemelding? Det hjelper oss med å gjøre appen enda bedre."
+  },
+  "pushOptInModal": {
+    "title": "Få eksklusive rabattkoder og tilbud",
+    "buttonAllow": "Slå på varsler",
+    "buttonDeny": "Jeg vil ikke ha varsler",
+    "message": "Slå på varsler, så kan vi sende deg pushvarsler om nye tilbud, eksklusive rabattkoder og mer."
+  },
+  "cookieConsentModal": {
+    "title": "Tilpass din personlige handleopplevelse",
+    "buttonAcceptAll": "Godta alle",
+    "modalButtonOnlyRequired": "Bare nødvendige",
+    "modalButtonConfirmSelected": "Bekreft valg",
+    "buttonConfigure": "Tilpass innstillinger",
+    "message": "Appen vår er laget for å tilpasses best mulig til dine preferanser. Vi bruker moderne sporingsteknologier som analyserer handlemønstre, og bruker dataene til å forbedre appen og vise deg tilpasset innhold. Du kan når som helst endre innstillingene under «Min konto». Du finner mer informasjon i vår detaljerte {privacyLink}.",
+    "privacyText": "personvernerklæring"
+  },
+  "cookieSettings": {
+    "comfortTitle": "Komfort",
+    "statisticsTitle": "Personalisering og statistikk",
+    "requiredTitle": "Nødvendige",
+    "comfort": "Disse informasjonskapslene og teknologiene gir enkelte ekstra funksjoner og bedre ytelse.",
+    "statistics": "Disse dataene lar oss samle inn mer statistikk for å forbedre appen og vise deg mer relevante annonser.",
+    "required": "Data som er nødvendige for at appen skal fungere.",
+    "privacy": "Du finner mer informasjon i vår {privacyLink}."
+  },
+  "htmlSanitizer": {
+    "videoCookieConsent": {
+      "message": "Komfort-informasjonskapsler må tillates for å se innebygde videoer fra eksterne nettsteder.",
+      "link": "Klikk her for å tillate komfort-informasjonskapsler og se videoen"
+    }
+  }
+}

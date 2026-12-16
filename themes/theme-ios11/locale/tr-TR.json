@@ -1,0 +1,970 @@
+{
+  "common": {
+    "countdown": "{days, plural, =0 {Yalnızca {time} kaldı} =1 {# gün {time}} other {# gün {time}}}",
+    "load_more": "Daha fazla yükle",
+    "cancel": "İptal",
+    "apply": "Uygula",
+    "submit": "Gönder",
+    "undo": "Geri al",
+    "required": "Zorunlu *",
+    "please_choose": "Lütfen seçin",
+    "show_products": "Ürünleri göster",
+    "back": "Geri",
+    "close": "Kapat",
+    "products": "Ürünler",
+    "error": "Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin.",
+    "errors": {
+      "generic": "Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin."
+    }
+  },
+  "titles": {
+    "categories": "Kategoriler",
+    "allCategories": "Tüm kategoriler",
+    "filter": "Filtre",
+    "cart": "Sepet",
+    "shipping": "Kargo",
+    "reviews": "Değerlendirmeler",
+    "browse": "Keşfet",
+    "favorites": "Favoriler",
+    "scanner": "Barkod tarayıcı",
+    "back_in_stock": "Bildirimler",
+    "checkout": "Ödeme",
+    "checkout_confirmation": "Siparişiniz alındı",
+    "checkout_change_billing": "Fatura adresini değiştir",
+    "register": "Kayıt ol",
+    "order_details": "Sipariş detayları",
+    "store_finder": "Mağaza bul",
+    "store_details": "Mağaza detayları",
+    "order_history": "Sipariş geçmişi",
+    "profile": "Profil",
+    "your_account": "Hesabım",
+    "your_account_contact": "Adres",
+    "page_not_found": "Sayfa bulunamadı",
+    "checkout_addresses_shipping": "Teslimat adresi seçin",
+    "checkout_addresses_billing": "Fatura adresi seçin",
+    "checkout_addresses_add_shipping": "Yeni teslimat adresi ekle",
+    "checkout_addresses_add_billing": "Yeni fatura adresi ekle",
+    "checkout_addresses_edit_shipping": "Teslimat adresini düzenle",
+    "checkout_addresses_edit_billing": "Fatura adresini düzenle"
+  },
+  "account": {
+    "profile": {
+      "customer": {
+        "number": "Müşteri no.: {customerNumber}"
+      },
+      "form": {
+        "firstName": "Ad",
+        "middleName": "İkinci ad",
+        "lastName": "Soyad",
+        "emailAddress": "E-posta adresi",
+        "address1": "Sokak ve no.",
+        "address2": "Adres 2",
+        "address3": "Adres 3",
+        "address4": "Adres 4",
+        "postalCode": "Posta kodu",
+        "city": "Şehir",
+        "country": "Ülke",
+        "phone": "Telefon",
+        "mobile": "Cep telefonu",
+        "region": "İl",
+        "marketing_opt_in_label": "Yenilikler ve özel fırsatlardan haberdar olmak istiyorum",
+        "default_billing": "Varsayılan fatura adresi",
+        "default_shipping": "Varsayılan teslimat adresi",
+        "save_default_billing": "Gelecekteki siparişler için varsayılan fatura adresi olarak kaydet",
+        "save_default_shipping": "Gelecekteki siparişler için varsayılan teslimat adresi olarak kaydet",
+        "save": "Kaydet",
+        "add": "Adres ekle",
+        "success": "Profil kaydedildi",
+        "error": "Profil kaydedilemedi"
+      },
+      "delete": "Hesabı sil",
+      "address_book": {
+        "title": "Adres defteri",
+        "default_billing": "Varsayılan fatura adresi",
+        "default_shipping": "Varsayılan teslimat adresi",
+        "add": "Adres ekle",
+        "select": "Seç",
+        "selected": "Seçildi",
+        "success": "Profil kaydedildi",
+        "context": {
+          "edit": "Düzenle",
+          "remove": "Kaldır"
+        }
+      },
+      "confirm": {
+        "title": "Emin misiniz?",
+        "confirm": "Onayla",
+        "messageContact": "Bu adresi silmek istediğinizden emin misiniz?",
+        "messageCustomer": "Hesabınızı silmek istediğinizden emin misiniz? Bu işlem tüm kişisel verilerinizi ve tercihlerinizi silecektir."
+      }
+    }
+  },
+  "back_in_stock": {
+    "list_states": {
+      "active": "Aktif bildirimler",
+      "past": "Geçmiş bildirimler"
+    },
+    "empty_list_reminder": "Ayarlanmış bir bildiriminiz yok",
+    "get_notified": "Tekrar stokta olunca bana haber ver",
+    "we_will_remind_you": "Ürün tekrar stokta olduğunda size haber vereceğiz",
+    "add_back_in_stock_success_modal": {
+      "title": "Stok bildirimi eklendi!",
+      "message": "Ürün tekrar stokta olduğunda size bir anlık bildirim göndereceğiz. Bildirimlerinizi menüden yönetebilirsiniz."
+    },
+    "rationale": {
+      "message": "Ürün tekrar stokta olduğunda size bildirim gönderebilmemiz için lütfen bir sonraki adımda anlık bildirimlere izin verin.",
+      "confirm": "Anlık bildirimlere izin ver"
+    }
+  },
+  "favorites": {
+    "add": "Favori listesine ekle",
+    "added": "Ürün favori listesine eklendi",
+    "continue": "Alışverişe devam et",
+    "empty": "Kaydedilmiş ürününüz yok",
+    "error_add": "Ürün favori listesine eklenemedi",
+    "error_remove": "Ürün favori listesinden kaldırılamadı",
+    "error_limit": "Favori listesinde izin verilen ürün sayısını aştınız.",
+    "remove": "Favori listesinden kaldır",
+    "removed": "Favori listesinden kaldırıldı",
+    "add_list_modal": {
+      "title": "Yeni liste ekle",
+      "dismiss": "İptal",
+      "confirm": "Onayla",
+      "message": "Yeni favori listeniz için bir ad girin",
+      "label": "Ad"
+    },
+    "rename_list_modal": {
+      "title": "Listeyi yeniden adlandır",
+      "dismiss": "İptal",
+      "confirm": "Onayla",
+      "message": "Favori listeniz için yeni adı girin",
+      "label": "Ad"
+    },
+    "add_list": "Yeni liste ekle",
+    "errors": {
+      "invalid_name": "Lütfen favori listeniz için geçerli bir ad girin"
+    },
+    "delete_list_modal": {
+      "title": "Favori listesini sil",
+      "message": "\"{name}\" favori listesini gerçekten silmek istiyor musunuz?"
+    },
+    "comment_modal": {
+      "titleAdd": "Yorum ekle",
+      "titleEdit": "Yorumu düzenle",
+      "dismiss": "İptal",
+      "confirm": "Onayla",
+      "label": "Yorum",
+      "characterCount": "{count}/{maxCount} karakter"
+    },
+    "comments": {
+      "add": "Yorum ekle",
+      "notes": "Yorum",
+      "edit": "Düzenle",
+      "delete": "Sil",
+      "added": "Yorum eklendi",
+      "removed": "Yorum kaldırıldı",
+      "updated": "Yorum güncellendi"
+    },
+    "rename_list": "Yeniden adlandır",
+    "remove_list": "Kaldır",
+    "add_to_list": "Listeye ekle",
+    "remove_from_list": "Listeden kaldır",
+    "edit_lists": "Listeleri düzenle",
+    "fo_method_chooser": {
+      "title": "Yöntem seçin"
+    },
+    "list_chooser": {
+      "title": "Favori listesi seçin",
+      "add": "Ekle",
+      "add_more": "Daha fazla ekle",
+      "remove": "Kaldır"
+    },
+    "modal": {
+      "message": "Bu ürünü sepetinize eklemek için lütfen varyantları seçin.",
+      "confirm": "Varyantları seç"
+    },
+    "open_list": "Listeyi aç.",
+    "close_list": "Listeyi kapat.",
+    "load_more_button": "Daha fazla ürün yükle",
+    "error_general": "Favori listesi kaydedilemedi"
+  },
+  "filter": {
+    "sort": {
+      "default": "Sırala",
+      "most_popular": "En popüler",
+      "price_desc": "Fiyat: yüksekten düşüğe",
+      "price_asc": "Fiyat: düşükten yükseğe",
+      "name_asc": "İsim A - Z",
+      "name_desc": "İsim Z - A",
+      "rank_asc": "Sıralama: düşükten yükseğe",
+      "rank_desc": "Sıralama: yüksekten düşüğe"
+    },
+    "apply": "Tamam",
+    "more": "daha fazla",
+    "reset": "Tüm filtreleri sıfırla",
+    "clear_all": "Tümünü temizle",
+    "view_results": "Sonuçları göster",
+    "remove": "{filter} filtresini kaldır",
+    "edit": "{filter} filtresini düzenle",
+    "filter_by": "Filtrele: {label}",
+    "filter_by_with_selected": "Filtrele: {label}, seçilen: {selected}",
+    "hits": "{label} ({count, plural, =1 {bir sonuç} other {{count} sonuç}})",
+    "label": {
+      "price": "Fiyat",
+      "category": "Kategori",
+      "manufacturer": "Marka"
+    }
+  },
+  "price": {
+    "from": "En düşük {price}",
+    "range": "Fiyat aralığı: {fromPrice} - {toPrice}",
+    "range_from": "Minimum fiyat",
+    "range_to": "Maksimum fiyat",
+    "tier": {
+      "set": "{from} adet: {price}",
+      "range": "{from} adet ve üzeri: {price}"
+    },
+    "msrp": "Önerilen satış fiyatı",
+    "label": "Fiyat {price}.",
+    "label_old_price": "Eski fiyat {price}.",
+    "pricePerMeasurementFormat": "{price}/{refValue}{refUom}",
+    "free": "Ücretsiz"
+  },
+  "product": {
+    "errors": {
+      "insufficientstock": "Üzgünüz, bu ürün şu anda stokta yok."
+    },
+    "description_heading": "Ürün hakkında",
+    "share": "Ürünü paylaş",
+    "media_viewer": "Ürün görselleri ve videoları",
+    "media_thumbnail_image": "{index}. görseli göster",
+    "media_thumbnail_video": "{index}. videoyu göster",
+    "media_video": "Videoyu oynat",
+    "pick_an_attribute": "{0} seçin",
+    "tax_disclaimer": "* KDV dahil, varsa kargo ücreti hariç",
+    "tax_disclaimer_aria": "KDV dahil, varsa kargo ücreti hariç",
+    "item_added": "{count, plural, =0 {# ürün eklenmedi} =1 {{count} ürün eklendi} other {{count} ürün eklendi}}",
+    "adding_item": "{count, plural, =1 {Bir ürün ekleniyor} other {{count} ürün ekleniyor}}",
+    "pick_option_first": "Önce bir seçenek belirleyin. {option}",
+    "variant_unavailable": "Bu kombinasyonda mevcut değil",
+    "variant_sold_out": "Tükendi",
+    "fill_out_required_input_first": "Önce zorunlu alanları doldurun.",
+    "add_to_cart": "Sepete ekle",
+    "go_to_cart": "Sepete git",
+    "no_more_found": "\"{name}\" ürünü artık mevcut değil.",
+    "quantity": "Adet",
+    "decrease_quantity": "Adedi azalt",
+    "increase_quantity": "Adedi artır",
+    "increased_quantity_to": "Adet {quantity} olarak artırıldı",
+    "decreased_quantity_to": "Adet {quantity} olarak azaltıldı",
+    "minOrderQuantity": "Min. sipariş miktarı: {quantity} {unit}",
+    "maxOrderQuantity": "Maks. sipariş miktarı: {quantity} {unit}",
+    "available": {
+      "at": "Şu tarihten itibaren mevcut: {startDate, date, DD} {startDate, date, MMM}, saat {startDate, time, short}",
+      "until": "Şu tarihe kadar mevcut: {endDate, date, DD} {endDate, date, MMM}, saat {endDate, time, short}",
+      "not": "Şu anda mevcut değil",
+      "not_search_similar": "{name} mevcut değil. Benzer ürünler aransın mı?"
+    },
+    "relations": {
+      "showMore": "Tümünü göster"
+    },
+    "sections": {
+      "information": "Ürün bilgileri",
+      "options": "Seçenekleri belirleyin",
+      "fulfillment": "Stok durumu",
+      "description": "Açıklama",
+      "properties": "Özellikler",
+      "ratings": "Değerlendirmeler",
+      "purchase": "Ürünü satın al",
+      "quantity": "Adet"
+    },
+    "displayGroups": {
+      "general": "Genel",
+      "features": "Özellikler",
+      "pricing": "Fiyatlandırma",
+      "properties": "Nitelikler"
+    }
+  },
+  "location": {
+    "myStore": "Mağazam",
+    "makeMyStore": "Mağazam olarak seç",
+    "getDirections": "Yol tarifi al",
+    "phone": "Telefon",
+    "storeHours": "Çalışma saatleri",
+    "storesNearby": "Yakındaki diğer mağazalar",
+    "open": "Açık",
+    "findMoreStores": "Daha fazla mağaza bul",
+    "noStoresNearby": "Seçilen konumun yakınında mağaza bulunamadı",
+    "preferredLocationChanged": "Tercih ettiğiniz mağaza değiştirildi: {storeName}",
+    "comingSoon": "Çok yakında"
+  },
+  "locations": {
+    "headline": "Yakınınızdaki mağazalar",
+    "details": "Mağaza detayları",
+    "hours_details": "Mağaza çalışma saatleri",
+    "today_hours": "Bugün: {hours}",
+    "today_hours_long": "Bugünkü çalışma saatleri: {hours}",
+    "address": "{postalCode} {city}",
+    "map_open": "Haritalarda aç",
+    "phone": "Telefon",
+    "mon": "Pazartesi",
+    "tue": "Salı",
+    "wed": "Çarşamba",
+    "thu": "Perşembe",
+    "fri": "Cuma",
+    "sat": "Cumartesi",
+    "sun": "Pazar",
+    "place_reservation": "Rezervasyonu gönder",
+    "firstName": "Ad",
+    "lastName": "Soyad",
+    "cellPhone": "SMS bildirimleri için cep telefonu numarası",
+    "emailAddress": "E-posta adresi",
+    "who_will_pickup": "Bu siparişi kim teslim alacak?",
+    "me": "Ben",
+    "someone_else": "Başka biri",
+    "success_heading": "Rezervasyon onayı",
+    "success_title": "Rezervasyonunuz için teşekkür ederiz",
+    "success_copy": "Siparişiniz teslim almaya hazır olduğunda size kısa süre içinde e-posta/SMS göndereceğiz.",
+    "success_order_num": "Rezervasyon no.",
+    "error_heading": "Bir hata oluştu",
+    "error_title": "Üzgünüz, rezervasyonunuz oluşturulamadı.",
+    "error_copy": "Rezervasyonunuz oluşturulurken bir sorun oluştu. Bazı ürünler bu arada tükenmiş olabilir. Lütfen başka bir mağazadaki stok durumunu kontrol edin.",
+    "error_invalid_zip_code": "Lütfen geçerli bir posta kodu girin.",
+    "error_no_store_found": "Bu konumla eşleşen bir mağazamız yok, lütfen girdiğiniz bilgileri kontrol edin.",
+    "search_placeholder": "Posta kodu",
+    "change_location": "Konumu değiştir",
+    "select_location": "Konum seç",
+    "store_info": "Mağaza bilgileri",
+    "get_directions": "Yol tarifi al",
+    "store_hours": "Çalışma saatleri",
+    "radius_km": "{radius} km",
+    "radius_mi": "{radius} mil",
+    "radius": "Yarıçap",
+    "stores_near": {
+      "zip_code": "\"{zipCode}\" yakınındaki mağazalar",
+      "location": "Konumunuzun yakınındaki mağazalar"
+    },
+    "your_current_timeslot": {
+      "heading": "Teslim alma zamanı",
+      "change": "Değiştir",
+      "today": "Bugün",
+      "tomorrow": "Yarın",
+      "not_set": "Henüz belirlenmedi",
+      "dialog": {
+        "title": "Teslim alma zamanı seçin",
+        "date": "Tarih",
+        "morning": "Sabah",
+        "afternoon": "Öğleden sonra",
+        "evening": "Akşam",
+        "schedule": "Seç"
+      }
+    },
+    "your_current_location": {
+      "heading": "Mevcut konumunuz",
+      "change": "Değiştir"
+    },
+    "method": {
+      "ropis": "Online rezerve et, mağazada / araçta teslim al",
+      "bopis": "Online satın al, mağazada / araçta teslim al",
+      "direct_ship": "Adrese teslimat"
+    },
+    "choose_reservation_type": "Rezervasyon türünü seçin",
+    "quick_reserve": "Hızlı rezervasyon",
+    "reserve_to_cart": "Sepete rezerve et",
+    "change_fulfillment_method": "Teslimat yöntemini değiştir",
+    "fulfillment": {
+      "heading": "Stok durumu",
+      "direct_ship": "Doğrudan gönderim",
+      "ropis": "Online rezerve et, mağazada / araçta teslim al",
+      "bopis": "Online satın al, mağazada / araçta teslim al",
+      "error": {
+        "direct_ship": "Bu kombinasyon doğrudan gönderim için mevcut değil. Başka bir seçenek belirleyin veya yakınınızdaki bir mağazada mevcut olup olmadığını kontrol edin.",
+        "reserve": "Bu ürün seçtiğiniz mağazada mevcut değil. Lütfen başka bir mağaza seçin.",
+        "not_ready": "Lütfen sipariş vermek istediğiniz mağazayı seçin.",
+        "ropis": "Bu ürün seçtiğiniz mağazada \"Online rezerve et, mağazada teslim al\" seçeneği için mevcut değil. Lütfen başka bir seçenek veya mağaza seçin.",
+        "bopis": "Bu ürün seçtiğiniz mağazada \"Online satın al, mağazada teslim al\" seçeneği için mevcut değil. Lütfen başka bir seçenek veya mağaza seçin."
+      }
+    },
+    "stock_info": {
+      "pick_up_at": "{storeName} mağazasında",
+      "availableInventory": "Stokta {visibleInventory} adet",
+      "available": "Stokta var",
+      "limitedAvailability": "Stokta yalnızca {visibleInventory} adet kaldı",
+      "notAvailable": "Stokta yok",
+      "customAvailability": "Bu mağazada mevcut değil",
+      "comingSoon": "Çok yakında"
+    },
+    "no_available": "mevcut değil",
+    "multi_location_modal": {
+      "title": "Mağazayı değiştir",
+      "message": "Sepetinizde zaten başka bir mağazaya ait ürünler var. Bu ürünler yeni mağazaya aktarılacak. Fiyatlar ve stok durumu farklılık gösterebilir.",
+      "change_store": "Mağaza değiştir"
+    }
+  },
+  "category": {
+    "error": {
+      "title": "Hay aksi!",
+      "not_found": "Kategori bulunamadı"
+    },
+    "no_result": {
+      "heading": "Hay aksi!",
+      "body": "Ürün bulunamadı."
+    },
+    "sections": {
+      "categories": "Kategoriler",
+      "products": "Ürünler"
+    },
+    "showAllProducts": {
+      "label": "Tüm ürünleri göster"
+    },
+    "drawer": {
+      "retry": "Tekrar dene",
+      "subcategories": "Alt kategoriler"
+    },
+    "errors": {
+      "404": "Kategori bulunamadı"
+    }
+  },
+  "search": {
+    "label": "Ara",
+    "cancel": "İptal",
+    "placeholder": "Ara",
+    "no_result": {
+      "heading": "Hay aksi!",
+      "body": "\"{searchPhrase}\" araması için sonuç bulunamadı."
+    },
+    "history_title": "Son aramalar",
+    "history_clear": "Geçmişi temizle",
+    "results_count": "{count, plural, =1 {1 sonuç} other {{count} sonuç}}",
+    "show_all_results": "Tüm sonuçları göster",
+    "clear": "Aramayı temizle",
+    "new_search": "Yeni arama"
+  },
+  "shipping": {
+    "unknown": "kargo ücreti hariç",
+    "free": "Ücretsiz kargo",
+    "free_short": "Ücretsiz",
+    "cost": "{price} kargo ücreti"
+  },
+  "liveshopping": {
+    "discount_badge": "%{0} İNDİRİM"
+  },
+  "modal": {
+    "confirm": "Onayla",
+    "dismiss": "Kapat",
+    "ok": "Tamam",
+    "title_error": "Hay aksi!",
+    "body_error": "Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin.",
+    "close": "Kapat",
+    "login": "Giriş yap"
+  },
+  "cart": {
+    "grand_total": "Genel toplam",
+    "current_total": "Güncel toplam",
+    "items": "Ürünler",
+    "price": "Fiyat",
+    "quantity": "Adet",
+    "fulfilled_quantity": "Teslim edilen adet",
+    "ordered_quantity": "Sipariş edilen adet",
+    "location": "Konum",
+    "status": "Durum",
+    "remove_item": "Ürünü kaldır",
+    "subtotal": "Ara toplam",
+    "total": "Sepet toplamı",
+    "discount": "İndirim",
+    "discount_with_label": "İndirim ({label})",
+    "coupon_label": "Kupon: {label}",
+    "promotion_label": "{label}",
+    "checkout": "Ödemeye geç",
+    "reserve": "Rezerve et",
+    "remove": "Kaldır",
+    "edit": "Düzenle",
+    "empty": "Sepetiniz boş",
+    "continue": "Alışverişe devam et",
+    "redeem_coupon": "Kupon kodunu girin",
+    "submit_coupon": "Kupon kodunu uygula",
+    "delete_coupon": "Kupon kodunu sil",
+    "coupon_code": "Kod",
+    "default_coupon_label": "Kupon",
+    "coupon_was_added": "Kupon sepete eklendi!",
+    "coupons_not_supported": "Kupon ve hediye çeklerini ödeme sırasında ekleyin",
+    "free_shipping": "Ücretsiz kargo",
+    "allow_substitution_all": "Tüm ürünler için muadil ürüne izin verilsin mi?",
+    "allow_substitution": "Muadil ürüne izin verilsin mi?",
+    "message_type_info": "Bilgi",
+    "message_type_error": "Hata",
+    "message_type_warning": "Uyarı",
+    "errors": {
+      "404": "Bir veya daha fazla ürün stokta olmadığı için sepetinizden kaldırıldı.",
+      "1001": "Sepetteki bir veya daha fazla ürün stokta yok. Lütfen bu ürünleri kaldırın.",
+      "1002": "Siparişler tek bir teslim alma mağazasıyla sınırlıdır, lütfen yalnızca bir mağaza seçin.",
+      "1003": "Seçilen teslim alma zaman aralığı artık mevcut değil. Lütfen farklı bir teslim alma zamanı seçin.",
+      "item": {
+        "1001": "İstenen miktar mevcut değil.",
+        "1004": "Lütfen bir teslim alma zamanı seçin.",
+        "1005": "Minimum sipariş miktarına ({minQty}) ulaşılmadı.",
+        "1006": "Maksimum sipariş miktarı ({maxQty}) aşıldı.",
+        "1007": "Lütfen bir teslim alma mağazası seçin.",
+        "shopgate.cart.updateProducts": {
+          "1001": "İstenen miktar mevcut değil."
+        },
+        "shopgate.cart.addProducts": {
+          "1001": "İstenen miktar mevcut değil."
+        },
+        "generic": "Bu üründe beklenmeyen bir hata oluştu.",
+        "insufficientstock": "Şu anda stokta yok."
+      },
+      "coupon": {
+        "404": "Bu kupon bulunamadı.",
+        "2000": "Bu kupon geçerli değil.",
+        "2001": "Bu kupon şu tarihten itibaren geçerlidir: {startDate, date, yyyyMMdd} {startDate, time, short}.",
+        "2002": "Bu kuponun süresi şu tarihte doldu: {endDate, date, yyyyMMdd} {endDate, time, short}.",
+        "2003": "Bu kupon mevcut sepetiniz için geçerli değil.",
+        "2004": "Bu kupon zaten kullanılmış.",
+        "2005": "Bu kuponun toplam kullanım sınırı aşıldı.",
+        "generic": "Bu kuponla ilgili beklenmeyen bir hata oluştu."
+      },
+      "generic": "Beklenmeyen bir hata oluştu.",
+      "insufficientstock": "Sepetteki bir veya daha fazla ürün stokta yok. Lütfen bu ürünleri kaldırın.",
+      "multiplelocations": "Siparişler tek bir teslim alma mağazasıyla sınırlıdır, lütfen yalnızca bir mağaza seçin.",
+      "productsNotFound": "Bir veya daha fazla ürün stokta olmadığı için sepetinizden kaldırıldı.",
+      "mixed_cart": "Aynı işlemde adrese teslimat ve sepete rezervasyon şu anda desteklenmiyor. Lütfen teslimat seçeneklerinizi güncelleyin ve alışverişe devam edin ya da ödemeye geçin.",
+      "direct_ship_item": "Bu ürünün yakınınızdaki bir mağazada rezervasyon için mevcut olup olmadığını kontrol edin.",
+      "ropis_cart_inventory": "Ürünlerinizin tamamı rezerve edilemiyor. Lütfen sepetteki ürünleri kontrol edin ve teslimat seçeneklerini değiştirin.",
+      "ropis_item_inventory": "Bu ürün seçilen mağazada rezervasyon için mevcut değil. Başka bir mağazadaki stok durumunu kontrol edin.",
+      "ropis_item_inventory_exceed": "Bu ürün {storeName} mağazasında istenen miktarda mevcut değil. {inventory} adet rezerve edilecek.",
+      "mixed_cart_coupon_removed": "\"{code}\" kuponu mağaza rezervasyonları için geçerli değil. Rezervasyonunuzu tamamladıktan sonra kupon, doğrudan gönderim siparişleri için tekrar kullanılabilir olacak."
+    },
+    "change_fulfillment": {
+      "direct_ship": "Adrese teslimata geç",
+      "bopis": "Mağazadan teslim almaya geç",
+      "ropis": "Rezervasyona geç"
+    },
+    "price_caption": {
+      "reservation": "Rezervasyon",
+      "pay_in_store": "Mağazada öde"
+    }
+  },
+  "login": {
+    "headline": "Hoş geldiniz",
+    "subline": "Devam etmek için giriş yapın",
+    "email": "E-posta",
+    "password": "Şifre",
+    "forgot_password": "Şifremi unuttum",
+    "forgot_password_popup": "Şifrenizi sıfırlamak için lütfen web sitemizin masaüstü sürümünü kullanın.",
+    "hide_password": "Şifreyi gizle",
+    "show_password": "Şifreyi göster",
+    "button": "Giriş yap",
+    "no_account": "Hesabınız yok mu?",
+    "signup": "Kayıt ol",
+    "logout_message": "Oturumunuz kapatıldı.",
+    "auto_logout_message": "Oturumunuz otomatik olarak kapatıldı.",
+    "error": "Kullanıcı adınız ve şifreniz hiçbir hesapla eşleşmiyor",
+    "reset_password": {
+      "subline": "Şifre sıfırlama işlemini başlatmak için lütfen e-posta adresinizi girin.",
+      "reset_instructions": "Şifre sıfırlama talimatları şu adrese gönderildi: {email}",
+      "back_to_login": "Girişe geri dön",
+      "customer_not_found": "Bu e-posta adresine ait bir hesap bulamadık"
+    },
+    "errorAmount": "Bu formda {amount, plural, =1 {bir hata} other {{amount} hata}} var."
+  },
+  "navigation": {
+    "login_register": "Giriş yap / Kayıt ol",
+    "your_account": "Hesabım",
+    "home": "Ana sayfa",
+    "categories": "Kategoriler",
+    "favorites": "Favoriler",
+    "my_orders": "Siparişlerim",
+    "cart": "Alışveriş sepeti",
+    "shipping": "Teslimat yöntemleri",
+    "about": "Bize ulaşın",
+    "contact": "İletişim",
+    "payment": "Ödeme yöntemleri",
+    "terms": "Şartlar ve koşullar",
+    "privacy": "Gizlilik politikası",
+    "privacySettings": "Gizlilik ayarları",
+    "back_in_stock": "Bildirimler",
+    "welcome_message": "Hoş geldiniz, {name}",
+    "return_policy": "İade politikası",
+    "logout": "Çıkış yap",
+    "store_information": "Mağaza bilgileri",
+    "more_menu": "Daha fazla",
+    "order_history": "Sipariş geçmişi",
+    "profile": "Profil",
+    "back": "Geri: {title}",
+    "open_menu": "Menüyü aç",
+    "open_link": "Sayfayı aç",
+    "scanner": "Barkod tarayıcı",
+    "menuSubHeader": {
+      "more": "Daha fazla",
+      "about": "Hakkımızda"
+    }
+  },
+  "reviews": {
+    "rating": "Puan",
+    "no_reviews": "Bu ürünü ilk değerlendiren siz olun:",
+    "review_count": "({count} {count, plural, =1 {değerlendirme} other {değerlendirme}})",
+    "button_add": "Değerlendirme yaz",
+    "button_all": "Tüm değerlendirmeler ({count})",
+    "author": "{author} tarafından",
+    "rating_stars": "{maxRate} üzerinden {rate, plural, =1 {bir yıldız} other {{rate} yıldız}}.",
+    "review_form_rate": "Bu ürünü puanlayın:",
+    "review_form_author": "Adınız",
+    "review_form_title": "Değerlendirme başlığı (isteğe bağlı)",
+    "review_form_text": "Ürün değerlendirmesi (isteğe bağlı)",
+    "review_form_error_author_empty": "Lütfen bir ad girin.",
+    "review_form_rate_error": "Lütfen bir yıldız puanı seçin.",
+    "review_form_error_length": "En fazla {length} karakter.",
+    "press_to_rate_with_x_stars": "{rate, plural, =1 {Bir yıldız} other {{rate} yıldız}} vermek için dokunun.",
+    "success_message": "Değerlendirmeniz için teşekkürler!",
+    "summary_count": "{count, plural, =1 {# değerlendirme} other {# değerlendirme}}",
+    "list_count": "{count, plural, =1 {# değerlendirme} other {# değerlendirme}}",
+    "list_empty": "Henüz değerlendirme yok",
+    "button_retry": "Tekrar dene",
+    "verified": "Doğrulanmış",
+    "verified_info": "Doğrulanmış olarak işaretlenen değerlendirmeler, değerlendirme sağlayıcısı tarafından kontrol edilmiştir.",
+    "merchant_reply": "Satıcının yanıtı",
+    "merchant_reply_show": "Satıcının yanıtını göster",
+    "media_image": "{index}. görseli aç",
+    "media_video": "{index}. videoyu oynat",
+    "media_viewer": "Değerlendirme görselleri ve videoları",
+    "vote_question": "Bu değerlendirme faydalı oldu mu?",
+    "vote_up": "Faydalı",
+    "vote_down": "Faydalı değil",
+    "vote_pending": "Gönderiliyor…",
+    "vote_error": "Gönderilemedi",
+    "sort_relevance": "Alaka düzeyi",
+    "sort_dateDesc": "Önce en yeni",
+    "sort_dateAsc": "Önce en eski",
+    "sort_rateDesc": "En yüksek puan",
+    "sort_rateAsc": "En düşük puan",
+    "sort_helpfulDesc": "En faydalı",
+    "filter_media": "Görsel/video içerenler",
+    "filter_verified": "Yalnızca doğrulanmış",
+    "filter_rate_all": "Tüm puanlar",
+    "filter_rate_5": "5 yıldız",
+    "filter_rate_4": "4 yıldız",
+    "filter_rate_3": "3 yıldız",
+    "filter_rate_2": "2 yıldız",
+    "filter_rate_1": "1 yıldız",
+    "distribution_open": "{label}: değerlendirmeleri göster",
+    "list_empty_filtered": "Bu seçimle eşleşen değerlendirme yok."
+  },
+  "tab_bar": {
+    "home": "Ana sayfa",
+    "browse": "Keşfet",
+    "cart": "Sepet",
+    "more": "Daha fazla",
+    "favorites": "Favoriler"
+  },
+  "scanner": {
+    "instructions": "Lütfen barkodu veya QR kodunu ortada tutun. Algılama otomatik olarak yapılır.",
+    "noResult": {
+      "qrCode": "Bu QR kodu için bir sonuç bulamadık.",
+      "barCode": "Ürün bulunamadı."
+    },
+    "flashlight": {
+      "on": "El feneri açık",
+      "off": "El feneri kapalı",
+      "switchOn": "El fenerini aç",
+      "switchOff": "El fenerini kapat"
+    }
+  },
+  "permissions": {
+    "access_denied": {
+      "settings_button": "Ayarları aç",
+      "camera_message": "Bu özellik kameranıza erişim gerektirir. Lütfen ayarlardan erişime izin verin.",
+      "push_message": "Bu özellik anlık bildirimlere erişim gerektirir. Lütfen ayarlardan erişime izin verin.",
+      "geolocation_message": "Yakınınızdaki mağazaları bulmak için lütfen Ayarlar bölümüne gidin ve konum izinlerini etkinleştirin.",
+      "geolocationMessageBackground": "Bu özellik için uygulamanın, uygulama kapalıyken bile konumunuza erişmesi gerekir. Lütfen Ayarlar bölümünden izni \"Her Zaman\" olarak değiştirin.",
+      "trackingMessage": "Bu özellik uygulama izlemeyi gerektirir. Lütfen ayarlardan erişime izin verin."
+    },
+    "accessGranted": {
+      "cameraMessage": "Kamera izinleri zaten verildi.",
+      "pushMessage": "Anlık bildirim izinleri zaten verildi.",
+      "locationMessage": "Konum izinleri zaten verildi.",
+      "backgroundLocationMessage": "Arka planda konum izinleri zaten verildi.",
+      "trackingMessage": "Uygulama izleme izinleri zaten verildi."
+    }
+  },
+  "checkout": {
+    "submit_order": "Şimdi satın al",
+    "continue_payment": "Ödemeye devam et",
+    "continue": "Devam et",
+    "steps": "Adım {from}/{to}",
+    "change_contacts": "İletişim bilgilerini değiştir",
+    "change_addresses": "Adresleri değiştir",
+    "finalizePayment": "Siparişinizi tamamlayın",
+    "payment": {
+      "title": "Bu siparişi nasıl ödemek istersiniz?",
+      "buttons": {
+        "stripe": "Kredi kartı"
+      }
+    },
+    "shippingMethod": {
+      "title": "Teslimat yöntemi",
+      "errors": {
+        "noShippingAddress": "Lütfen önce bir teslimat adresi girin.",
+        "invalidShippingAddress": "Bu sepet bu teslimat adresine gönderilemez."
+      }
+    },
+    "errors": {
+      "genericInitialize": "Ödeme şu anda kullanılamıyor, lütfen daha sonra tekrar deneyin.",
+      "genericUpdate": "Sipariş işlenemedi, lütfen daha sonra tekrar deneyin.",
+      "checkCart": "Lütfen sepetinizi kontrol edin.",
+      "genericSubmit": "Sipariş tamamlanamadı, lütfen sepetinizi kontrol edin.",
+      "paypalFunding": "Ödeme hatası: Kullanılan ödeme aracı, ödeme kuruluşu veya banka tarafından reddedildi ya da bu ödeme için kullanılamıyor.",
+      "missingPaymentMethod": "Yapılandırılmış bir ödeme yöntemi yok.",
+      "noPaymentTransaction": "Kullanılabilir bir ödeme işlemi yok.",
+      "genericUpdateBilling": "Fatura adresi güncellenemedi.",
+      "payment": {
+        "genericExternal": "Seçilen ödeme yöntemiyle ödeme başarısız oldu. Lütfen farklı bir ödeme yöntemi deneyin."
+      }
+    },
+    "pickup_contact": {
+      "headline": "Teslim alacak kişinin bilgileri",
+      "headline_reserve": "Teslim alacak kişi",
+      "subheadline": "Sipariş onayınızı bu e-posta adresine göndereceğiz. Aşağıdaki telefon numarasını yalnızca sorumuz olursa kullanacağız.",
+      "form": {
+        "firstName": "Ad",
+        "lastName": "Soyad",
+        "mobile": "Cep telefonu numarası",
+        "emailAddress": "E-posta adresi",
+        "password": "Şifre *",
+        "passwordConfirm": "Şifreyi onayla *",
+        "company": "Firma",
+        "address1": "Sokak ve no.",
+        "address2": "Adres 2",
+        "postalCode": "Posta kodu",
+        "city": "Şehir",
+        "country": "Ülke",
+        "region": "Bölge",
+        "who_will_pickup": "Bu siparişi kim teslim alacak?",
+        "me": "Ben",
+        "someone_else": "Başka biri",
+        "instructions": "Teslim alma talimatları"
+      }
+    },
+    "billing": {
+      "headline": "Fatura adresi",
+      "headline_reserve": "Sipariş iletişim bilgileri",
+      "save": "Kaydet",
+      "address": "{postalCode} {city}, {region}",
+      "edit": "Düzenle",
+      "change": "Değiştir",
+      "select_address": "Fatura adresi seçin"
+    },
+    "shipping": {
+      "headline": "Teslimat adresi",
+      "save": "Kaydet",
+      "address": "{postalCode} {city}, {region}",
+      "edit": "Düzenle",
+      "change": "Değiştir",
+      "select_address": "Teslimat adresi seçin"
+    },
+    "creditCard": {
+      "headline": "Ödeme",
+      "card": "Kredi kartı numarası *",
+      "cvc": "Güvenlik kodu *",
+      "expiry": "Son kullanma tarihi *"
+    },
+    "summary": {
+      "headline": "Sipariş özeti",
+      "tax": "Vergi",
+      "subTotal": "Ara toplam",
+      "shippingTotal": "Kargo ücreti",
+      "total": "Genel toplam"
+    },
+    "success": {
+      "title": "Teşekkürler!",
+      "instructions_1": "Sipariş detaylarınızı aşağıda bulabilirsiniz. Siparişinizle ilgili sorularınız için rezervasyonunuzu alan mağazayla iletişime geçin.",
+      "instructions_2": "Teslim alma tarihlerinin resmi tatiller ve hafta sonları nedeniyle değişebileceğini lütfen unutmayın. En doğru teslim alma zamanı için aşağıdaki mağaza çalışma saatlerini kontrol edin.",
+      "order_number": "Sipariş numarası: {orderNumber}",
+      "order_date": "Sipariş tarihi: {date}",
+      "your_items": "Ürünleriniz",
+      "pick_up_contact": "Teslim alacak kişi",
+      "order_contact": "Sipariş iletişim bilgileri",
+      "pickup_notes": "Teslim alma notları",
+      "billed_to": "Fatura adresi",
+      "shipped_to": "Teslimat adresi",
+      "order_summary": "Sipariş özeti",
+      "name": "Ad",
+      "phone_number": "Telefon",
+      "email_address": "E-posta",
+      "card_holder": "Kart sahibi",
+      "address": "Adres",
+      "payment_method": "Ödeme yöntemi",
+      "shipping_method": "Teslimat yöntemi",
+      "continue": "Alışverişe devam et"
+    }
+  },
+  "order": {
+    "status": {
+      "order": {
+        "submitted": "Alındı",
+        "inProgress": "İşleniyor",
+        "ready": "Hazır",
+        "completed": "Tamamlandı",
+        "canceled": "İptal edildi"
+      },
+      "line_item": {
+        "pending": "Beklemede",
+        "inProgress": "İşleniyor",
+        "unavailable": "Mevcut değil",
+        "canceled": "İptal edildi",
+        "fulfilled": "Tamamlandı",
+        "substituted": "Muadiliyle değiştirildi",
+        "replaced": "Değiştirildi",
+        "itemAdded": "Eklendi",
+        "rejected": "Reddedildi",
+        "open": "Açık"
+      }
+    }
+  },
+  "order_details": {
+    "pickup_location": {
+      "headline": "Teslim alma noktası",
+      "address": "Adres",
+      "phone_number": "Telefon"
+    },
+    "subline": {
+      "order_number": "Sipariş numaranız: {orderNumber}",
+      "order_status": "Durum: {status}"
+    },
+    "authenticate": {
+      "instructions": "Lütfen siparişinizdeki e-posta adresi ve telefon numarasıyla kimliğinizi doğrulayın.",
+      "or_login": "Veya giriş yapın."
+    },
+    "errors": {
+      "authenticate": "E-posta adresi ve telefon numarası bu siparişle eşleşmiyor.",
+      "expired": "Bu siparişin oturum süresi doldu.",
+      "authorize": "Bu sipariş hesabınıza ait değil.",
+      "not_found": "Sipariş bulunamadı."
+    },
+    "cancel": {
+      "button": "Siparişi iptal et",
+      "modal": {
+        "title": "Siparişi iptal et",
+        "message": "Siparişinizi iptal etmek istediğinizden emin misiniz? Bu işlem geri alınamaz!",
+        "confirm": "Evet, siparişimi iptal et"
+      }
+    }
+  },
+  "orders": {
+    "header": {
+      "date": "Sipariş tarihi",
+      "orderNumber": "Sipariş numarası",
+      "status": "Durum",
+      "lineItemCount": "Ürün sayısı",
+      "total": "Sipariş toplamı"
+    },
+    "no_result": {
+      "body": "Sipariş bulunamadı."
+    },
+    "itemCount": "{count, plural, =1 {ürün} other {ürün}}"
+  },
+  "page": {
+    "not_found": "Aradığınız sayfa bulunamadı.",
+    "continue": "Alışverişe devam et"
+  },
+  "registration": {
+    "create_account": "Hesap oluştur",
+    "marketing_opt_in_label": "Yenilikler ve özel fırsatlardan haberdar olmak istiyorum",
+    "different_shipping_address_label": "Farklı teslimat adresi",
+    "headlines": {
+      "create_new_account": "Yeni hesap oluştur",
+      "shipping_address": "Teslimat adresi",
+      "billing_address": "Fatura adresi",
+      "billing_address_reserve": "Sipariş iletişim bilgileri"
+    }
+  },
+  "error": {
+    "general": "Bağlantı sorunu. Lütfen internet bağlantınızı kontrol edin veya daha sonra tekrar deneyin."
+  },
+  "validation": {
+    "required": "Lütfen bu alanı doldurun",
+    "email": "Lütfen geçerli bir e-posta adresi girin",
+    "numeric": "Lütfen yalnızca rakam girin",
+    "alphaNumeric": "Lütfen yalnızca harf ve rakam girin",
+    "mobileNumber": "Lütfen geçerli bir cep telefonu numarası girin",
+    "date": "Lütfen geçerli bir tarih girin",
+    "checkField": "Lütfen bu alanı kontrol edin",
+    "emailConflict": "Bu e-posta adresi zaten kayıtlı",
+    "passwordMismatch": "Şifreler eşleşmiyor",
+    "minPasswordLength": "Şifre en az %'{count} karakter uzunluğunda olmalıdır"
+  },
+  "formats": {
+    "date": {
+      "DD": {
+        "day": "2-digit"
+      },
+      "MMM": {
+        "month": "short"
+      },
+      "pattern": "gg.aa.yyyy"
+    },
+    "distance": {
+      "pattern": "{distance} {unit}",
+      "units": {
+        "m": "m",
+        "km": "km",
+        "ft": "ft",
+        "mi": "mi"
+      }
+    },
+    "unitOfMeasurement": {
+      "mg": "mg",
+      "g": "g",
+      "kg": "kg",
+      "ml": "ml",
+      "l": "l",
+      "cm": "cm",
+      "m": "m",
+      "m2": "m²",
+      "m3": "m³",
+      "piece": "adet"
+    }
+  },
+  "supplementalData": {
+    "weekData": {
+      "firstDay": "mon"
+    }
+  },
+  "appRating": {
+    "yes": "Evet",
+    "no": "Hayır",
+    "title": "Uygulama değerlendirmesi",
+    "message": "Uygulamamızı beğendiniz mi? Bir değerlendirme yaparsanız çok seviniriz!",
+    "rejectionApprovalMessage": "Bize geri bildirimde bulunmak ister misiniz? Bu, uygulamayı daha da geliştirmemize yardımcı olur."
+  },
+  "pushOptInModal": {
+    "title": "Özel kupon ve fırsatlardan yararlanın",
+    "buttonAllow": "Bildirimleri etkinleştir",
+    "buttonDeny": "Bildirim istemiyorum",
+    "message": "Yeni fırsatlar, özel kuponlar ve daha fazlası hakkında size anlık bildirim gönderebilmemiz için bildirimleri etkinleştirin."
+  },
+  "cookieConsentModal": {
+    "title": "Kişisel alışveriş deneyiminizi özelleştirin",
+    "buttonAcceptAll": "Tümünü kabul et",
+    "modalButtonOnlyRequired": "Yalnızca zorunlu olanlar",
+    "modalButtonConfirmSelected": "Seçimi onayla",
+    "buttonConfigure": "Ayarları yapılandır",
+    "message": "Uygulamamız, tercihlerinize en iyi şekilde uyum sağlayacak biçimde tasarlanmıştır. Alışveriş davranışlarını analiz eden modern izleme teknolojileri kullanıyor ve elde edilen verileri uygulamamızı geliştirmek ve size kişiselleştirilmiş içerik sunmak için değerlendiriyoruz. Ayarları istediğiniz zaman “Hesabım” bölümünden değiştirebilirsiniz. Daha fazla bilgiyi ayrıntılı {privacyLink} metnimizde bulabilirsiniz.",
+    "privacyText": "gizlilik politikası"
+  },
+  "cookieSettings": {
+    "comfortTitle": "Konfor",
+    "statisticsTitle": "Kişiselleştirme ve istatistikler",
+    "requiredTitle": "Zorunlu",
+    "comfort": "Bu çerezler ve teknolojiler bazı ek özellikler ve daha iyi performans sağlar.",
+    "statistics": "Bu veriler, uygulamamızı geliştirmek ve size daha alakalı reklamlar göstermek için daha fazla istatistik toplamamızı sağlar.",
+    "required": "Uygulamanın çalışması için gerekli veriler.",
+    "privacy": "Daha fazla bilgi için lütfen {privacyLink} metnimize göz atın."
+  },
+  "htmlSanitizer": {
+    "videoCookieConsent": {
+      "message": "Harici web sitelerindeki yerleştirilmiş videoları görüntülemek için konfor çerezlerine izin verilmesi gerekir.",
+      "link": "Konfor çerezlerine izin vermek ve videoyu görüntülemek için buraya dokunun"
+    }
+  }
+}
