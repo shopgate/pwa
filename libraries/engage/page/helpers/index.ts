@@ -94,6 +94,18 @@ export const parseImageUrl = (url: string, useHighRes?: boolean): string => {
 };
 
 /**
+ * Checks whether an image belongs to the first widget of the page that shows an image.
+ * @param image The image.
+ * @returns Whether the image is in the first widget with an image.
+ */
+export const isInFirstImageWidget = (image: HTMLImageElement): boolean => {
+  const widget = image.closest('[data-widget-name], .common__widgets > *');
+  const firstImage = image.closest('.engage__widgets, .common__widgets')?.querySelector('img');
+
+  return !!firstImage && !!widget?.contains(firstImage);
+};
+
+/**
  * Parameters for {@link resolveBorderRadiusFromWidgetConfig}.
  */
 interface BorderRadiusParams {

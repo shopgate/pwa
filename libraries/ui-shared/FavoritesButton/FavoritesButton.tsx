@@ -3,7 +3,7 @@ import React, {
 } from 'react';
 import classNames from 'classnames';
 import { i18n } from '@shopgate/engage/core/helpers';
-import { useReduceMotion } from '@shopgate/engage/a11y/hooks';
+import { usePulse } from '@shopgate/engage/core/hooks/html/usePulse';
 import { IconButton } from '@shopgate/engage/components/v2';
 import type { IconButtonSize } from '@shopgate/engage/components/v2';
 import HeartIcon from '../icons/HeartIcon';
@@ -11,20 +11,6 @@ import HeartOutlineIcon from '../icons/HeartOutlineIcon';
 import HeartPlusOutlineIcon from '../icons/HeartPlusOutlineIcon';
 import HeartPlus from '../icons/HeartPlusIcon';
 import connect from './connector';
-
-const PULSE: Keyframe[] = [
-  { transform: 'scale(1)' },
-  {
-    transform: 'scale(1.28)',
-    offset: 0.35,
-  },
-  {
-    transform: 'scale(0.94)',
-    offset: 0.65,
-  },
-  { transform: 'scale(1)' },
-];
-const PULSE_DURATION = 420;
 
 /**
  * Renders the button. Exported through `FavoritesButtonComponent`, which carries the public docs.
@@ -44,7 +30,7 @@ const FavoritesButton = ({
   size = 'small',
   wishlistItemQuantityEnabled = false,
 }: FavoritesButtonProps) => {
-  const reduceMotion = useReduceMotion();
+  const pulse = usePulse();
   const clickedOnceRef = useRef(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const tapRef = useRef<{ productId: string; savedQuantity: number } | null>(null);
@@ -54,13 +40,10 @@ const FavoritesButton = ({
     const isSaved = tap?.productId === productId && savedQuantity > tap.savedQuantity;
     tapRef.current = null;
 
-    if (isSaved && !reduceMotion) {
-      buttonRef.current?.querySelector('svg')?.animate?.(PULSE, {
-        duration: PULSE_DURATION,
-        easing: 'ease-out',
-      });
+    if (isSaved) {
+      pulse(buttonRef.current?.querySelector('svg'));
     }
-  }, [productId, reduceMotion, savedQuantity]);
+  }, [productId, pulse, savedQuantity]);
 
   const handleClick = useCallback((event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();

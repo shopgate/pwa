@@ -1,7 +1,10 @@
-import React, { useCallback, useMemo } from 'react';
+import React, {
+  useCallback, useEffect, useMemo, useRef,
+} from 'react';
 import PropTypes from 'prop-types';
 import times from 'lodash/times';
 import { i18n } from '@shopgate/engage/core/helpers';
+import { usePulse } from '@shopgate/engage/core/hooks/html/usePulse';
 import { makeStyles } from '@shopgate/engage/styles';
 import StarIcon from '../icons/StarIcon';
 import StarHalfIcon from '../icons/StarHalfIcon';
@@ -73,6 +76,9 @@ const RatingStars = ({
   onSelection,
 }) => {
   const { classes, cx } = useStyles();
+  const pulse = usePulse();
+  const starsRef = useRef(null);
+  const tappedValueRef = useRef(null);
   const ratedStars = value / RATING_SCALE_DIVISOR;
   const numFullStars = Math.floor(ratedStars);
   const numHalfStars = Math.ceil(ratedStars - numFullStars);
@@ -89,9 +95,21 @@ const RatingStars = ({
   ), []);
 
   const handleSelection = useCallback((e, pos) => {
-    e.target.value = pos * RATING_SCALE_DIVISOR;
+    const tappedValue = pos * RATING_SCALE_DIVISOR;
+    tappedValueRef.current = tappedValue;
+    e.target.value = tappedValue;
     onSelection(e);
   }, [onSelection]);
+
+  useEffect(() => {
+    if (tappedValueRef.current === value) {
+      Array.from(starsRef.current.children).forEach((layer) => {
+        Array.from(layer.children).slice(0, numFullStars).forEach(star => pulse(star));
+      });
+    }
+
+    tappedValueRef.current = null;
+  }, [numFullStars, pulse, value]);
 
   const iconClassName = cx(
     classes.icon,
@@ -161,6 +179,7 @@ const RatingStars = ({
 
   return (
     <div
+      ref={starsRef}
       role={isSelectable ? undefined : 'img'}
       className={rootClassName}
       aria-label={getTextualFinal(ratedStars)}

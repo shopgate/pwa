@@ -4,7 +4,7 @@ import { makeStyles, useResponsiveValue } from '@shopgate/engage/styles';
 import { useParallax } from 'react-scroll-parallax';
 import { useImageFadeIn } from '@shopgate/engage/core/hooks/html/useImageFadeIn';
 import { isAdminPreviewActive } from '@shopgate/engage/admin-preview/helpers';
-import { parseImageUrl } from '../../helpers';
+import { isInFirstImageWidget, parseImageUrl } from '../../helpers';
 
 /**
  * @callback OnImageRatioChange
@@ -63,18 +63,6 @@ const useStyles = makeStyles()({
     objectFit: 'cover',
   },
 });
-
-/**
- * Checks whether an image belongs to the first widget of the page that shows an image.
- * @param {HTMLImageElement} image The image.
- * @returns {boolean}
- */
-const isInFirstImageWidget = (image) => {
-  const widget = image.closest('[data-widget-name]');
-  const firstImage = image.closest('.engage__widgets')?.querySelector('img');
-
-  return !!widget && widget.contains(firstImage);
-};
 
 /**
  * @param {ResponsiveImageProps} props The component props.
