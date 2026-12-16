@@ -52,6 +52,10 @@ export interface ProductImageProps extends Omit<ImageProps, 'backgroundColor' | 
    */
   noBackground?: boolean;
   /**
+   * Renders the image without its portals, so that extensions neither wrap nor replace it.
+   */
+  noPortals?: boolean;
+  /**
    * Image to show instead of the placeholder icon. The shop wide setting wins over this.
    */
   placeholderSrc?: string | null;
@@ -116,6 +120,7 @@ const ProductImage = (props: ProductImageProps) => {
     className = null,
     context = null,
     noBackground = false,
+    noPortals = false,
     placeholderSrc = null,
     ratio = null,
     resolutions = null,
@@ -164,6 +169,24 @@ const ProductImage = (props: ProductImageProps) => {
     </div>
   );
 
+  const image = (
+    <div className={cx(isRounded && classes.rounded, className, 'engage__product__product-image')}>
+      <Image
+        {...props}
+        resolutions={resolved.resolutions}
+        ratio={resolved.ratio}
+        placeholder={placeholder}
+        className={showInnerShadow ? classes.innerShadow : ''}
+        backgroundColor={noBackground ? 'transparent' : theme.palette.common.white}
+        aria-hidden={!alt}
+      />
+    </div>
+  );
+
+  if (noPortals) {
+    return image;
+  }
+
   return (
     <SurroundPortals
       portalName={PORTAL_PRODUCT_IMAGE}
@@ -173,17 +196,7 @@ const ProductImage = (props: ProductImageProps) => {
         ratio: resolved.ratio,
       } : undefined}
     >
-      <div className={cx(isRounded && classes.rounded, className, 'engage__product__product-image')}>
-        <Image
-          {...props}
-          resolutions={resolved.resolutions}
-          ratio={resolved.ratio}
-          placeholder={placeholder}
-          className={showInnerShadow ? classes.innerShadow : ''}
-          backgroundColor={noBackground ? 'transparent' : theme.palette.common.white}
-          aria-hidden={!alt}
-        />
-      </div>
+      {image}
     </SurroundPortals>
   );
 };
