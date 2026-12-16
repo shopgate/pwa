@@ -33,6 +33,9 @@ release pushes to) and develop extensions in `extensions/*/frontend`.
   (`{ icon, adminLabel?, label? }`) for the header buttons. Set `adminLabel['en-us']` or `label`;
   without either, the admin shows the action name. The admin reads the placements through the preview's
   navigation catalog (`getNavigationCatalog`). Variants are separate registrations.
+- **Widgets in the page editor:** an extension's `widget-config-definitions.json` can give each
+  widget its own picture and icon, a "New" or "Update" badge and a Pro lock. The keys, checks
+  and drawing recommendations are in [widget-definitions.md](widget-definitions.md).
 
 ## Dependencies, tests and requirements
 

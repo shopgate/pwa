@@ -35,6 +35,7 @@ doc first; it holds the rules and pitfalls of that area.
 | The system keyboard: fields inside bars, sheets or dialogs, bars that hide or move while typing | [docs/keyboard.md](docs/keyboard.md) |
 | Releases, publishing, package versions, `CHANGELOG.md`, `scripts/release/` | [scripts/release/README.md](scripts/release/README.md) |
 | CMS widgets (`libraries/engage/page/widgets/`) | [libraries/engage/page/widgets/README.md](libraries/engage/page/widgets/README.md) |
+| A `widget-config-definitions.json` entry: page editor artwork, picker group, badges, Pro lock | [docs/widget-definitions.md](docs/widget-definitions.md) |
 | Upgrades or larger clean-ups (glamor, validate.js, browser targets, Sentry, …) | [docs/renovations.md](docs/renovations.md); update it when an entry is done |
 | Running the PWA in the app on an emulator, splash-screen hangs, test extensions and test files | [.claude/skills/dev-environment/SKILL.md](.claude/skills/dev-environment/SKILL.md) |
 | Merging one branch into another, merge conflicts, opening a pull request | [.claude/skills/branch-sync-and-pr/SKILL.md](.claude/skills/branch-sync-and-pr/SKILL.md) |
