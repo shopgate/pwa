@@ -2,6 +2,10 @@ import { render, act } from '@testing-library/react';
 import { ProductContext } from '@shopgate/engage/product/contexts';
 import Content from './index';
 
+jest.mock('react-redux', () => ({
+  ...jest.requireActual('react-redux'),
+  useSelector: selector => selector({}),
+}));
 jest.mock('@shopgate/engage/a11y', () => ({
   Section: ({ children }) => children,
 }));

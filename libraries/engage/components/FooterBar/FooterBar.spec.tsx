@@ -16,6 +16,7 @@ jest.mock('@shopgate/engage/core/hooks/events/useKeyboardState', () => ({
 }));
 
 const footerBarHeight = () => document.documentElement.style.getPropertyValue('--footer-bar-height');
+const footerBarCenter = () => document.documentElement.style.getPropertyValue('--footer-bar-center');
 const bar = () => document.querySelector('.engage__footer-bar') as HTMLElement;
 
 describe('<FooterBar />', () => {
@@ -49,6 +50,17 @@ describe('<FooterBar />', () => {
     expect(bar().style.getPropertyValue('--footer-bar-offset'))
       .toBe(offset);
     expect(footerBarHeight()).toBe(`max(calc(62px + ${offset}))`);
+  });
+
+  it('publishes the center of the bar', () => {
+    const { unmount } = render(<FooterBar variant="floating" gap={16}>content</FooterBar>);
+
+    expect(footerBarCenter()).toBe(
+      'max(calc(31px + max(calc(var(--tabbar-height, 0px) + 16px), 16px, var(--safe-area-inset-bottom))))'
+    );
+
+    unmount();
+    expect(footerBarCenter()).toBe('0px');
   });
 
   it('hides an empty bar and keeps the page offset clear of it', () => {
