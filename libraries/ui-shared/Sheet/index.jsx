@@ -10,6 +10,7 @@ import throttle from 'lodash/throttle';
 import UIEvents from '@shopgate/pwa-core/emitters/ui';
 import Backdrop from '@shopgate/pwa-common/components/Backdrop';
 import Drawer from '@shopgate/pwa-common/components/Drawer';
+import { useBackHandler } from '@shopgate/pwa-common/components/Router/backHandler';
 import { makeStyles, keyframes, responsiveMediaQuery } from '@shopgate/engage/styles';
 import ProgressBar from '../ProgressBar';
 import Header from './components/Header';
@@ -164,6 +165,7 @@ const SheetView = ({
   const rootRef = useRef(null);
 
   useSwipeToClose(rootRef, contentRef, isOpen && allowClose, onClose);
+  useBackHandler(isOpen && allowClose, onClose);
 
   const animation = useMemo(() => ({
     duration: durationProp,
