@@ -2614,8 +2614,8 @@
       "de-de": "Lookbook"
     },
     "description": {
-      "en-us": "Large looks with the products shown on them, to swipe or to scroll.",
-      "de-de": "Große Looks mit den gezeigten Produkten, zum Wischen oder Scrollen."
+      "en-us": "Large looks to swipe through, with the products shown on them.",
+      "de-de": "Große Looks zum Wischen, mit den gezeigten Produkten."
     },
     "widgetConfigInputs": [
       {
@@ -2737,16 +2737,16 @@
             {
               "code": "products",
               "label": {
-                "en-us": "",
-                "de-de": ""
+                "en-us": "Products",
+                "de-de": "Produkte"
               },
               "required": true,
               "type": "products",
               "localizable": true,
               "typeSpecificSettings": null,
               "description": {
-                "en-us": "The products shown on the look, in the strip and in the sheet.",
-                "de-de": "Die Produkte des Looks, in der Leiste und im Sheet."
+                "en-us": "These products are shown below the look and after tapping \"Shop the look\".",
+                "de-de": "Diese Produkte erscheinen unter dem Look und nach Tippen auf „Shop the Look“."
               }
             }
           ]
