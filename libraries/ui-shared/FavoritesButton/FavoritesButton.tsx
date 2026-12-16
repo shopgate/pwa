@@ -1,8 +1,9 @@
 import React, {
-  useCallback, useRef, useMemo, memo,
+  useCallback, useEffect, useRef, useMemo, memo,
 } from 'react';
 import classNames from 'classnames';
 import { i18n } from '@shopgate/engage/core/helpers';
+import { usePulse } from '@shopgate/engage/core/hooks/html/usePulse';
 import { IconButton } from '@shopgate/engage/components/v2';
 import type { IconButtonSize } from '@shopgate/engage/components/v2';
 import HeartIcon from '../icons/HeartIcon';
@@ -25,10 +26,24 @@ const FavoritesButton = ({
   removeFavorites,
   removeThrottle = 0,
   removeWithRelatives = false,
+  savedQuantity = 0,
   size = 'small',
   wishlistItemQuantityEnabled = false,
 }: FavoritesButtonProps) => {
+  const pulse = usePulse();
   const clickedOnceRef = useRef(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const tapRef = useRef<{ productId: string; savedQuantity: number } | null>(null);
+
+  useEffect(() => {
+    const tap = tapRef.current;
+    const isSaved = tap?.productId === productId && savedQuantity > tap.savedQuantity;
+    tapRef.current = null;
+
+    if (isSaved) {
+      pulse(buttonRef.current?.querySelector('svg'));
+    }
+  }, [productId, pulse, savedQuantity]);
 
   const handleClick = useCallback((event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
@@ -43,6 +58,11 @@ const FavoritesButton = ({
     if (!productId) {
       return;
     }
+
+    tapRef.current = {
+      productId,
+      savedQuantity,
+    };
 
     if (!active || wishlistItemQuantityEnabled) {
       addFavorites?.(productId);
@@ -60,6 +80,7 @@ const FavoritesButton = ({
     removeFavorites,
     removeWithRelatives,
     removeThrottle,
+    savedQuantity,
   ]);
 
   const icon = useMemo(() => {
@@ -83,6 +104,7 @@ const FavoritesButton = ({
 
   return (
     <IconButton
+      ref={buttonRef}
       aria-label={i18n.text(active ? 'favorites.remove' : 'favorites.add')}
       aria-hidden={ariaHidden}
       variant="surface"
@@ -144,6 +166,7 @@ export interface FavoritesButtonOwnProps {
 interface FavoritesButtonConnectedProps {
   addFavorites?: (productId: string) => void;
   removeFavorites?: (productId: string, removeWithRelatives?: boolean) => void;
+  savedQuantity?: number;
   loadWishlistOnAppStartEnabled?: boolean;
   wishlistItemQuantityEnabled?: boolean;
 }

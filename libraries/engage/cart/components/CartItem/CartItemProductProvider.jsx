@@ -3,6 +3,7 @@ import React, {
 } from 'react';
 import { CART_ITEM_TYPE_PRODUCT } from '@shopgate/pwa-common-commerce/cart/constants';
 import PropTypes from 'prop-types';
+import { useSlideOut } from '@shopgate/engage/core/hooks';
 import Context from './CartItemProductProvider.context';
 import connect from './CartItemProductProvider.connector';
 import CartItemProductProviderLegacy from './CartItemProductProviderLegacy';
@@ -52,14 +53,25 @@ const CartItemProductProvider = ({
   } = cartItem;
   const [editMode, setEditMode] = useState(false);
   const cartItemRef = useRef();
+  const slideOut = useSlideOut();
+
+  const slideOutRow = useCallback(() => {
+    const row = cartItemRef.current?.closest('li');
+    slideOut(row?.parentElement.closest('li') ?? row);
+  }, [slideOut]);
 
   const handleRemove = useCallback(() => {
+    slideOutRow();
     deleteProduct(id);
-  }, [deleteProduct, id]);
+  }, [deleteProduct, id, slideOutRow]);
 
   const handleUpdate = useCallback((updatedQuantity) => {
+    if (updatedQuantity === 0) {
+      slideOutRow();
+    }
+
     updateProduct(id, updatedQuantity);
-  }, [id, updateProduct]);
+  }, [id, slideOutRow, updateProduct]);
 
   const toggleEditMode = useCallback((isEnabled) => {
     // Give the keyboard some time to slide out after blur, before further actions are taken.

@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { forwardRef, useMemo } from 'react';
 import { I18n } from '@shopgate/engage/components';
 import Portal from '@shopgate/pwa-common/components/Portal';
 import * as portals from '@shopgate/pwa-common-commerce/cart/constants/Portals';
@@ -38,12 +38,12 @@ const useStyles = makeStyles()({
  * The Cart Empty component.
  * @return {JSX.Element}
  */
-const Empty = () => {
+const Empty = forwardRef((_props, ref) => {
   const { classes, cx } = useStyles();
   const imageSRC = useMemo(() => svgToDataUrl(emptyCart), []);
 
   return (
-    <div className={classes.wrapper}>
+    <div ref={ref} className={classes.wrapper}>
       <Portal name={portals.CART_EMPTY_BEFORE} />
       <Portal name={portals.CART_EMPTY}>
         <div className={classes.container}>
@@ -58,6 +58,6 @@ const Empty = () => {
       <Portal name={portals.CART_EMPTY_AFTER} />
     </div>
   );
-};
+});
 
 export default Empty;
