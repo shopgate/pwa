@@ -2,6 +2,7 @@ import React, { useMemo, useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { makeStyles, useResponsiveValue } from '@shopgate/engage/styles';
 import { useParallax } from 'react-scroll-parallax';
+import { useImageFadeIn } from '@shopgate/engage/core/hooks/html/useImageFadeIn';
 import { isAdminPreviewActive } from '@shopgate/engage/admin-preview/helpers';
 import { parseImageUrl } from '../../helpers';
 
@@ -64,6 +65,18 @@ const useStyles = makeStyles()({
 });
 
 /**
+ * Checks whether an image belongs to the first widget of the page that shows an image.
+ * @param {HTMLImageElement} image The image.
+ * @returns {boolean}
+ */
+const isInFirstImageWidget = (image) => {
+  const widget = image.closest('[data-widget-name]');
+  const firstImage = image.closest('.engage__widgets')?.querySelector('img');
+
+  return !!widget && widget.contains(firstImage);
+};
+
+/**
  * @param {ResponsiveImageProps} props The component props.
  * @returns {JSX.Element}
  */
@@ -89,6 +102,7 @@ const ResponsiveWidgetImage = ({
     translateY: [`-${parallaxPercent}`, `${parallaxPercent}`],
     disabled: !enableParallax,
   });
+  const fadeInClassName = useImageFadeIn(parallax.ref, true, isInFirstImageWidget);
 
   /**
    * Handles the image load event
@@ -148,7 +162,7 @@ const ResponsiveWidgetImage = ({
         // height 0 until a resize forces the browser to re-evaluate. Load eagerly there; keep lazy
         // loading for the live app.
         loading={isAdminPreviewActive() ? 'eager' : 'lazy'}
-        className={cx(classes.preventSave, classes.image, {
+        className={cx(classes.preventSave, classes.image, fadeInClassName, {
           [classes.banner]: isBanner,
         }, className)}
         onLoad={handleImageLoad}

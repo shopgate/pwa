@@ -2,6 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import LoadingIndicator from '@shopgate/pwa-ui-shared/LoadingIndicator';
 import { View } from '@shopgate/engage/components';
+import { useEmptyStateFadeIn } from '@shopgate/engage/core/hooks';
 import { BackBar } from 'Components/AppBar/presets';
 import connect from './connector';
 import EmptyFavorites from './components/EmptyFavorites';
@@ -16,6 +17,8 @@ const Favorites = ({
   favoritesCount,
   hasMultipleFavoritesListsSupport,
 }) => {
+  const emptyStateRef = useEmptyStateFadeIn(favoritesCount > 0);
+
   if (initialLoading) {
     return (
       <View>
@@ -31,7 +34,7 @@ const Favorites = ({
       {favoritesCount > 0 || hasMultipleFavoritesListsSupport ? (
         <FavoritesList />
       ) : (
-        <EmptyFavorites />
+        <EmptyFavorites ref={emptyStateRef} />
       )}
     </View>
   );

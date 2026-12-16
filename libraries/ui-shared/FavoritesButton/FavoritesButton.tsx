@@ -1,8 +1,9 @@
 import React, {
-  useCallback, useRef, useMemo, memo,
+  useCallback, useEffect, useRef, useMemo, memo,
 } from 'react';
 import classNames from 'classnames';
 import { i18n } from '@shopgate/engage/core/helpers';
+import { useReduceMotion } from '@shopgate/engage/a11y/hooks';
 import { IconButton } from '@shopgate/engage/components/v2';
 import type { IconButtonSize } from '@shopgate/engage/components/v2';
 import HeartIcon from '../icons/HeartIcon';
@@ -10,6 +11,20 @@ import HeartOutlineIcon from '../icons/HeartOutlineIcon';
 import HeartPlusOutlineIcon from '../icons/HeartPlusOutlineIcon';
 import HeartPlus from '../icons/HeartPlusIcon';
 import connect from './connector';
+
+const PULSE: Keyframe[] = [
+  { transform: 'scale(1)' },
+  {
+    transform: 'scale(1.28)',
+    offset: 0.35,
+  },
+  {
+    transform: 'scale(0.94)',
+    offset: 0.65,
+  },
+  { transform: 'scale(1)' },
+];
+const PULSE_DURATION = 420;
 
 /**
  * Renders the button. Exported through `FavoritesButtonComponent`, which carries the public docs.
@@ -25,10 +40,27 @@ const FavoritesButton = ({
   removeFavorites,
   removeThrottle = 0,
   removeWithRelatives = false,
+  savedQuantity = 0,
   size = 'small',
   wishlistItemQuantityEnabled = false,
 }: FavoritesButtonProps) => {
+  const reduceMotion = useReduceMotion();
   const clickedOnceRef = useRef(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const tapRef = useRef<{ productId: string; savedQuantity: number } | null>(null);
+
+  useEffect(() => {
+    const tap = tapRef.current;
+    const isSaved = tap?.productId === productId && savedQuantity > tap.savedQuantity;
+    tapRef.current = null;
+
+    if (isSaved && !reduceMotion) {
+      buttonRef.current?.querySelector('svg')?.animate?.(PULSE, {
+        duration: PULSE_DURATION,
+        easing: 'ease-out',
+      });
+    }
+  }, [productId, reduceMotion, savedQuantity]);
 
   const handleClick = useCallback((event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
@@ -43,6 +75,11 @@ const FavoritesButton = ({
     if (!productId) {
       return;
     }
+
+    tapRef.current = {
+      productId,
+      savedQuantity,
+    };
 
     if (!active || wishlistItemQuantityEnabled) {
       addFavorites?.(productId);
@@ -60,6 +97,7 @@ const FavoritesButton = ({
     removeFavorites,
     removeWithRelatives,
     removeThrottle,
+    savedQuantity,
   ]);
 
   const icon = useMemo(() => {
@@ -83,6 +121,7 @@ const FavoritesButton = ({
 
   return (
     <IconButton
+      ref={buttonRef}
       aria-label={i18n.text(active ? 'favorites.remove' : 'favorites.add')}
       aria-hidden={ariaHidden}
       variant="surface"
@@ -144,6 +183,7 @@ export interface FavoritesButtonOwnProps {
 interface FavoritesButtonConnectedProps {
   addFavorites?: (productId: string) => void;
   removeFavorites?: (productId: string, removeWithRelatives?: boolean) => void;
+  savedQuantity?: number;
   loadWishlistOnAppStartEnabled?: boolean;
   wishlistItemQuantityEnabled?: boolean;
 }

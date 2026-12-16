@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { forwardRef, useMemo } from 'react';
 import { I18n } from '@shopgate/engage/components';
 import SurroundPortals from '@shopgate/pwa-common/components/SurroundPortals';
 import { FAVORITES_EMPTY } from '@shopgate/pwa-common-commerce/favorites/constants/Portals';
@@ -37,12 +37,12 @@ const useStyles = makeStyles()(theme => ({
  * The Empty Favorites component
  * @return {JSX.Element}
  */
-const EmptyFavorites = () => {
+const EmptyFavorites = forwardRef((_props, ref) => {
   const { classes, cx } = useStyles();
   const imageSRC = useMemo(() => svgToDataUrl(emptyFavorites), []);
 
   return (
-    <div className={classes.container}>
+    <div ref={ref} className={classes.container}>
       <SurroundPortals portalName={FAVORITES_EMPTY}>
         <div
           className={cx(classes.iconContainer, 'empty-favorites__image')}
@@ -56,6 +56,6 @@ const EmptyFavorites = () => {
       </SurroundPortals>
     </div>
   );
-};
+});
 
 export default EmptyFavorites;
