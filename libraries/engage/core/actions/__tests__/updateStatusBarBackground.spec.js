@@ -151,6 +151,21 @@ describe('engage > core > actions > updateStatusBarBackground()', () => {
       });
     });
 
+    it('should not bring the color back after a reset until a new one is set', () => {
+      dispatch(updateStatusBarBackground('#12264d'));
+      dispatch(updateStatusBarBackground());
+      updateLegacyNavigationBar.mockClear();
+      dispatch(updateStatusColumnBackground('#ffffff'));
+      expect(updateLegacyNavigationBar).not.toHaveBeenCalled();
+
+      dispatch(updateStatusBarBackground('#12264d'));
+      expect(updateLegacyNavigationBar).toHaveBeenLastCalledWith({
+        statusBarBackground: '#12264d',
+        statusBarStyle: 'dark',
+        isDefault: false,
+      });
+    });
+
     it('should not update the status bar when the column color stays the same', () => {
       dispatch(updateStatusColumnBackground('#ffffff'));
       updateLegacyNavigationBar.mockClear();

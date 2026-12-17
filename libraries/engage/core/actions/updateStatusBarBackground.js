@@ -64,13 +64,13 @@ const getColumnStatusBarStyle = (color) => {
 /**
  * Updates the status bar background on iOS and Android devices that support edge-to-edge screens.
  * Apps that theme their in-app browser with the app bar colors receive the update on every device.
- * @param {string} color The background color.
+ * @param {string} [color] The background color. Left out when the PWA goes into the background.
  * @param {boolean} isDefault When set, the status bar will init with the color on next app start.
  * @return {Function} A redux thunk.
  */
 export default function updateStatusBarBackground(color, isDefault = false) {
   return (dispatch, getState) => {
-    currentColor = color || currentColor;
+    currentColor = color || null;
 
     const statusBarStyle = getColumnStatusBarStyle(color);
     const inAppBrowser = appSupportsInAppBrowserColors() ? getInAppBrowserColors() : null;
