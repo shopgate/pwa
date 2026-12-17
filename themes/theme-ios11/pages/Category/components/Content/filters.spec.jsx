@@ -10,6 +10,7 @@ jest.mock('./connector', () => component => component);
 jest.mock('@shopgate/engage/core/helpers', () => ({ hasNewServices: jest.fn() }));
 jest.mock('@shopgate/engage/core', () => ({ VIEW_CONTENT: 'view.content' }));
 jest.mock('@shopgate/engage/components', () => ({
+  ScrollToTopButton: () => null,
   SurroundPortals: ({ children }) => children,
 }));
 jest.mock('@shopgate/engage/category/hooks', () => ({ useCategorySettings: jest.fn() }));
