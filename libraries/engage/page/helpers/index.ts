@@ -24,11 +24,12 @@ export interface ProductsWidgetInputConfig {
    * Array of product item numbers (selected via product selector).
    */
   selectorItemNumbers: string[];
-  /**
-   * Whether to show the products that were viewed last on the device.
-   */
-  recentlyViewed: boolean;
 }
+
+/**
+ * Value of the "Products" widget input. The recently viewed products don't need further settings.
+ */
+export type ProductsWidgetInputValue = Partial<ProductsWidgetInputConfig> | 'recentlyViewed';
 
 /**
  * Return value of {@link getProductSearchParamsFromProductsInputConfig}.
@@ -40,28 +41,34 @@ export interface GetProductSearchParamsFromProductsInputConfigReturnValue {
   productsSearchType: 'searchTerm' | 'brand' | 'category' | 'productIds' | 'recentlyViewed';
   /**
    * The value to use for the product search. Can be a string or an array of strings
-   * (for product IDs). Always true for the recently viewed products.
+   * (for product IDs). Empty for the recently viewed products.
    */
-  productsSearchValue: string | string[] | boolean;
+  productsSearchValue: string | string[];
 }
 
 /**
  * Helper to extract relevant search parameters from the widget configuration of the "Products"
  * input.
  * The return value can be used to e.g. parametrize the useWidgetProducts hook.
- * @param products Config object of the "Products" input.
+ * @param products Value of the "Products" input.
  * @returns The extracted product search parameters.
  */
 export const getProductSearchParamsFromProductsInputConfig = (
-  products: Partial<ProductsWidgetInputConfig> = {}
+  products: ProductsWidgetInputValue = {}
 ): GetProductSearchParamsFromProductsInputConfigReturnValue => {
+  if (products === 'recentlyViewed') {
+    return {
+      productsSearchType: 'recentlyViewed',
+      productsSearchValue: '',
+    };
+  }
+
   const {
     brand,
     category,
     manualItemNumbers,
     selectorItemNumbers,
     searchTerm,
-    recentlyViewed,
   } = products || {};
 
   const mapping = [
@@ -70,7 +77,6 @@ export const getProductSearchParamsFromProductsInputConfig = (
     ['searchTerm', searchTerm],
     ['productIds', manualItemNumbers],
     ['productIds', selectorItemNumbers],
-    ['recentlyViewed', recentlyViewed || undefined],
   ];
 
   // Pick the first non-undefined value

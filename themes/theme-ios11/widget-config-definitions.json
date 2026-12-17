@@ -2073,8 +2073,8 @@
           "de-de": "Sortierung"
         },
         "visibilityConditions": {
-          "products.recentlyViewed": {
-            "$ne": true
+          "products": {
+            "$ne": "recentlyViewed"
           }
         },
         "required": true,
@@ -2313,8 +2313,8 @@
           "de-de": "Sortierung"
         },
         "visibilityConditions": {
-          "products.recentlyViewed": {
-            "$ne": true
+          "products": {
+            "$ne": "recentlyViewed"
           }
         },
         "required": true,
