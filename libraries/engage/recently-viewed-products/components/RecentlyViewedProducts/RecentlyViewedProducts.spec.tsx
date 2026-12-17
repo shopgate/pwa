@@ -111,6 +111,27 @@ describe('<RecentlyViewedProducts />', () => {
     expect(await screen.findByText('a')).toBeInTheDocument();
   });
 
+  it('leaves out the base product when the route shows a variant', async () => {
+    mockUseRoute.mockReturnValue({ params: { productId: '62' } });
+    setup({
+      area: 'search',
+      productIds: ['base', 'a'],
+      productsById: {
+        a: product('a'),
+        b: {
+          productData: {
+            id: 'b',
+            active: true,
+            baseProductId: 'base',
+          },
+        },
+        base: product('base'),
+      },
+    });
+
+    expect(await screen.findByText('a')).toBeInTheDocument();
+  });
+
   it('shows nothing without viewed products', () => {
     setup({ productIds: [] });
 

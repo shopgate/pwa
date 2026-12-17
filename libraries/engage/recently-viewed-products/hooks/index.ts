@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { shallowEqual, useSelector } from 'react-redux';
 import { useAppDispatch, useRoute } from '@shopgate/engage/core/hooks';
 import { hex2bin } from '@shopgate/engage/core/helpers';
+import { getBaseProductId } from '@shopgate/engage/product/selectors/product';
 import { getShowRecentlyViewedProducts } from '@shopgate/engage/settings/selectors/appSettings';
 import { fetchRecentlyViewedProducts } from '../actions';
 import { isShownByExtension } from '../helpers/extension';
@@ -81,10 +82,13 @@ export const useRecentlyViewedProductsOfArea = (
   excludedProductId: string | null = null
 ) => {
   const isSwitchedOn = useSelector(getShowRecentlyViewedProducts)[area];
-  const routeProductId = useRoute()?.params?.productId;
+  const routeParam = useRoute()?.params?.productId;
+  const routeProductId = routeParam ? hex2bin(routeParam) as string : null;
+  const routeBaseProductId = useSelector(state => (
+    getBaseProductId(state, { productId: routeProductId })
+  ));
   const { products, isLoading } = useRecentlyViewedProducts({
-    excludedProductId: excludedProductId
-      ?? (routeProductId ? hex2bin(routeProductId) as string : null),
+    excludedProductId: excludedProductId ?? routeBaseProductId ?? routeProductId,
     enabled: isSwitchedOn && !isShownByExtension(area),
   });
 
