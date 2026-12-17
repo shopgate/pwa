@@ -248,7 +248,9 @@ export const usePressedTab = (activeTab: HTMLElement | null): PressedTab => {
   }, [markTab]);
 
   const onPointerDown = useCallback<PressHandlers['onPointerDown']>((event) => {
-    if (event.button > 0) {
+    const isSecondFinger = !!pressRef.current && !event.isPrimary;
+
+    if (event.button > 0 || isSecondFinger) {
       return;
     }
 

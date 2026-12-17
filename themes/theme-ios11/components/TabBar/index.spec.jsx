@@ -505,6 +505,7 @@ describe('<TabBar />', () => {
           clientY: 620,
         });
         event.pointerId = pointerId;
+        event.isPrimary = pointerId === 1;
         fireEvent(target, event);
       };
 
@@ -617,6 +618,10 @@ describe('<TabBar />', () => {
         const [, browse, cart] = screen.getAllByRole('tab');
 
         firePointer('pointerdown', browse, 121);
+        firePointer('pointerdown', cart, 170, 2);
+        expect(browse).toHaveAttribute('data-pressed');
+        expect(cart).not.toHaveAttribute('data-pressed');
+
         firePointer('pointermove', cart, 170, 2);
         expect(getHighlight()).not.toHaveAttribute('data-dragging');
         expect(browse).toHaveAttribute('data-pressed');
