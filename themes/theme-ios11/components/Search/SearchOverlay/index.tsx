@@ -8,7 +8,7 @@ import { RouteContext } from '@shopgate/engage/core/contexts';
 import { i18n } from '@shopgate/engage/core/helpers';
 import { useKeyboardState } from '@shopgate/engage/core/hooks';
 import { UIEvents } from '@shopgate/engage/core/events';
-import { updateStatusBarBackground } from '@shopgate/engage/core/actions';
+import { coverStatusColumn, updateStatusBarBackground } from '@shopgate/engage/core/actions';
 import { SurroundPortals } from '@shopgate/engage/components';
 import { OPEN_SEARCH } from '@shopgate/engage/navigation';
 import { SEARCH_OVERLAY, SEARCH_OVERLAY_HEADER } from '@shopgate/engage/search/constants';
@@ -73,6 +73,9 @@ const useStyles = makeStyles()(theme => ({
     left: 0,
     zIndex: -1,
     background: theme.components.appBar.background,
+    'html[data-side-bar="right"] &': {
+      right: theme.layout.safeArea.right,
+    },
   },
   fieldWrapper: {
     display: 'flex',
@@ -96,6 +99,9 @@ const useStyles = makeStyles()(theme => ({
     overflow: 'hidden',
     opacity: 0,
     transition: theme.transitions.create('opacity', { duration: 150 }),
+    'html[data-side-bar="right"] &': {
+      right: theme.layout.safeArea.right,
+    },
     '&::before': {
       content: '""',
       position: 'absolute',
@@ -147,6 +153,7 @@ const syncStatusBar = (dispatch: Dispatch, isOpen: boolean) => {
   const background = !isOpen && header && 'overlay' in header.dataset
     ? 'transparent'
     : getCSSCustomProp('--sg-components-appBar-background');
+  dispatch(coverStatusColumn(isOpen) as never);
   dispatch(updateStatusBarBackground(background) as never);
 };
 
@@ -239,6 +246,12 @@ const SearchOverlay = () => {
     syncStatusBar(dispatch, true);
     animateOpen(elementsRef.current, originRef.current);
   }, [dispatch, isOpen, openCount]);
+
+  useEffect(() => {
+    if (!isOpen) {
+      dispatch(coverStatusColumn(false) as never);
+    }
+  }, [dispatch, isOpen]);
 
   useEffect(() => {
     if (!isOpen) {

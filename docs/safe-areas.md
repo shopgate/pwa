@@ -23,8 +23,16 @@ bottom bar include UIKit's bar margin, the same on both sides.
   pad with `layout.safeArea`.
 - **Full-width bleeds** inside the padded page content use `getSafeAreaBleed`: the background reaches
   the screen edges, the content stays inside the safe area.
-- **Status column:** with `data-side-bar="right"` the tab bar moves into the right column (always the
-  fixed look). Without the attribute, or with `left`, it stays at the bottom.
+- **Status column:** with `data-side-bar="right"` the tab bar moves into the right column: in the fixed
+  look with the style "Individual", as plain icons with a highlight, without labels and glass, with
+  "System standard" on iOS (`TAB_BAR_COLUMN_GLASS` brings the glass back). Both cover the column with
+  a background, and a line marks its left edge, where the page content ends. Without the attribute,
+  or with `left`, it stays at the bottom.
+- **Floating iOS bar:** the glass bar stands 21px from the screen edges, at the bottom inside the safe
+  area as in iOS. At the sides a larger clearance replaces the 21px.
+- **Reduce transparency:** newer versions of the iOS app set `data-reduce-transparency` on `<html>`
+  while the system setting is on, since iOS web views don't support `prefers-reduced-transparency`.
+  With either one the glass tab bar is opaque without blur.
 
 ## Simulating in the browser
 

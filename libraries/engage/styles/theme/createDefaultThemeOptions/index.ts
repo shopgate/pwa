@@ -1,5 +1,6 @@
 import { getCSSCustomProp } from '@shopgate/engage/styles';
 import { themeConfig } from '@shopgate/engage';
+import { fromPrimary } from '../utils/color';
 import type { ThemeOptions } from '../createTheme';
 
 const { colors, settings } = themeConfig;
@@ -198,6 +199,20 @@ export const createDefaultThemeOptions = (
             border: '#38383A',
             inactive: '#9CA3AF',
             floatingBoxShadow: '0 0 12px rgba(0, 0, 0, 0.6)',
+            iosBackground: '#1C1C1E',
+            iosBackgroundOpacity: '35%',
+            iosBackdropFilter: 'blur(5px) saturate(2) brightness(0.6)',
+            iosBorder: 'rgba(255, 255, 255, 0.12)',
+            iosEdgeLight: 'rgba(255, 255, 255, 0.4)',
+            iosHighlight: 'rgba(110, 110, 118, 0.4)',
+            iosActive: fromPrimary('max(l, 0.86) min(c, 0.1) h'),
+            iosInactive: '#FFFFFF',
+            androidBackground: fromPrimary('0.24 min(c, 0.015) h'),
+            androidHighlight: fromPrimary('0.4 min(c, 0.1) h'),
+            androidActive: fromPrimary('0.91 min(c, 0.05) h'),
+            androidInactive: fromPrimary('0.82 min(c, 0.03) h'),
+            androidBadgeBackground: '#FFB4AB',
+            androidBadgeColor: '#690005',
           },
         },
         appBar: {

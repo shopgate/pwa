@@ -1,4 +1,5 @@
 import { connect } from 'react-redux';
+import { updateStatusColumnBackground } from '@shopgate/engage/core/actions';
 import { getHistoryLocation } from '@shopgate/engage/core/selectors';
 import { getModalCount } from '@shopgate/engage/a11y/selectors';
 import {
@@ -20,5 +21,14 @@ const mapStateToProps = state => ({
   modalCount: getModalCount(state),
 });
 
-export default connect(mapStateToProps);
+/**
+ * Maps the action dispatchers to the component props.
+ * @param {Function} dispatch The redux dispatch function.
+ * @return {Object} The extended component props.
+ */
+const mapDispatchToProps = dispatch => ({
+  updateStatusColumn: color => dispatch(updateStatusColumnBackground(color)),
+});
+
+export default connect(mapStateToProps, mapDispatchToProps);
 

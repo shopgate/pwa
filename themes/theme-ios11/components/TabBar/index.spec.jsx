@@ -347,6 +347,45 @@ describe('<TabBar />', () => {
     expect(getTabList()).toHaveAttribute('aria-orientation', 'vertical');
   });
 
+  it('should report the color of the status column while it covers the column', () => {
+    document.documentElement.style.setProperty('--sg-components-tabBar-background', '#ffffff');
+    const updateStatusColumn = jest.fn();
+    useSideBar.mockReturnValue('right');
+    const { rerender } = render(<TabBar {...props} updateStatusColumn={updateStatusColumn} />);
+
+    expect(updateStatusColumn).toHaveBeenLastCalledWith('#ffffff');
+
+    rerender(<TabBar {...props} updateStatusColumn={updateStatusColumn} isVisible={false} />);
+    expect(updateStatusColumn).toHaveBeenLastCalledWith(null);
+
+    rerender(<TabBar {...props} updateStatusColumn={updateStatusColumn} />);
+    expect(updateStatusColumn).toHaveBeenLastCalledWith('#ffffff');
+
+    useSideBar.mockReturnValue(null);
+    rerender(<TabBar {...props} updateStatusColumn={updateStatusColumn} path="/other" />);
+    expect(updateStatusColumn).toHaveBeenLastCalledWith(null);
+
+    document.documentElement.style.removeProperty('--sg-components-tabBar-background');
+  });
+
+  it('should report the page background as the column color with the iOS style', () => {
+    const { style } = document.documentElement;
+    style.setProperty('--sg-components-tabBar-background', '#ffffff');
+    style.setProperty('--sg-palette-background-default', '#000000');
+    const updateStatusColumn = jest.fn();
+    useSideBar.mockReturnValue('right');
+    useTabBarSettings.mockReturnValue({
+      style: 'ios',
+      variant: 'floating',
+    });
+    render(<TabBar {...props} updateStatusColumn={updateStatusColumn} />);
+
+    expect(updateStatusColumn).toHaveBeenLastCalledWith('#000000');
+
+    style.removeProperty('--sg-components-tabBar-background');
+    style.removeProperty('--sg-palette-background-default');
+  });
+
   it('should follow the border setting of the fixed variant in a status column', () => {
     useSideBar.mockReturnValue('right');
     useTabBarSettings.mockReturnValue({ fixed: { borderEnabled: false } });
@@ -364,6 +403,426 @@ describe('<TabBar />', () => {
     expect(container.querySelector('.theme__tab-bar__container')).not.toHaveAttribute('data-border');
     expect(setCSSCustomProp).toHaveBeenLastCalledWith('--tabbar-height', '49px');
     expect(getTabList()).not.toHaveAttribute('aria-orientation');
+  });
+
+  describe('system standard', () => {
+    const TAB_WIDTH = 60;
+
+    /**
+     * Places the tabs next to each other, since jsdom has no layout.
+     * @returns {Object} The box of the element.
+     */
+    function getTestRect() {
+      const index = Array.from(document.querySelectorAll('[role="tab"]')).indexOf(this);
+      const left = 21 + Math.max(index, 0) * TAB_WIDTH;
+
+      return {
+        left,
+        top: 600,
+        right: left + TAB_WIDTH,
+        bottom: 654,
+        width: TAB_WIDTH,
+        height: 54,
+      };
+    }
+
+    /**
+     * @returns {HTMLElement|null} The highlight.
+     */
+    const getHighlight = () => getTabList().querySelector('.theme__tab-bar__highlight');
+
+    let resizeObservers;
+
+    beforeEach(() => {
+      resizeObservers = [];
+      window.ResizeObserver = jest.fn((callback) => {
+        const observer = {
+          callback,
+          observe: jest.fn(),
+          disconnect: jest.fn(),
+        };
+        resizeObservers.push(observer);
+        return observer;
+      });
+      jest.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(getTestRect);
+      useTabBarSettings.mockReturnValue({
+        style: 'ios',
+        variant: 'floating',
+        hideOnScroll: true,
+      });
+    });
+
+    afterEach(() => {
+      Element.prototype.getBoundingClientRect.mockRestore();
+      delete window.ResizeObserver;
+    });
+
+    it.each([
+      ['individual', 'fixed'],
+      ['ios', 'floating'],
+      ['android', 'fixed'],
+    ])('should expose the style "%s" with the variant "%s"', (style, variant) => {
+      useTabBarSettings.mockReturnValue({
+        style,
+        variant,
+      });
+      const { container } = render(<TabBar {...props} activeTab={TAB_HOME} />);
+
+      expect(getTabList()).toHaveAttribute('data-tab-bar-style', style);
+      expect(container.querySelector('.theme__tab-bar__container')).toHaveClass(`variant-${variant}`);
+      expect(getHighlight() !== null).toBe(style !== 'individual');
+    });
+
+    it('should move the same highlight to the active tab and remove it without one', () => {
+      const { rerender } = render(<TabBar {...props} activeTab={TAB_HOME} />);
+      const highlight = getHighlight();
+
+      expect(highlight).toHaveStyle({ transform: 'translate(0px, 0px)' });
+      expect(highlight).toHaveAttribute('aria-hidden', 'true');
+
+      rerender(<TabBar {...props} activeTab={TAB_CART} />);
+      expect(getHighlight()).toBe(highlight);
+      expect(highlight).toHaveStyle({ transform: `translate(${2 * TAB_WIDTH}px, 0px)` });
+
+      rerender(<TabBar {...props} activeTab={null} />);
+      expect(getHighlight()).not.toBeInTheDocument();
+    });
+
+    describe('pressing', () => {
+      const TAB_VAR = x => `translate(var(--tab-bar-drag-x, ${x}px), var(--tab-bar-drag-y, 0px))`;
+
+      /**
+       * Fires a pointer event. The PointerEvent of jsdom has no position.
+       * @param {string} type The event type.
+       * @param {HTMLElement} target The target.
+       * @param {number} clientX The horizontal position.
+       * @param {number} pointerId The id of the pointer.
+       */
+      const firePointer = (type, target, clientX, pointerId = 1) => {
+        const event = new MouseEvent(type, {
+          bubbles: true,
+          clientX,
+          clientY: 620,
+        });
+        event.pointerId = pointerId;
+        fireEvent(target, event);
+      };
+
+      let clicks;
+      let rerender;
+      let unmount;
+
+      beforeEach(() => {
+        jest.useFakeTimers();
+        ({ rerender, unmount } = render(<TabBar {...props} activeTab={TAB_HOME} />));
+        clicks = screen.getAllByRole('tab').map(tab => jest.spyOn(tab, 'click').mockImplementation());
+      });
+
+      afterEach(() => {
+        jest.useRealTimers();
+      });
+
+      it('should move the highlight to a pressed tab and back after the release', () => {
+        const cart = screen.getAllByRole('tab')[2];
+
+        firePointer('pointerdown', cart.firstChild, 170);
+        expect(getHighlight().style.transform).toBe(TAB_VAR(2 * TAB_WIDTH));
+        expect(cart).toHaveAttribute('data-pressed');
+
+        firePointer('pointermove', cart, 174);
+        firePointer('pointerup', cart, 174);
+        expect(getHighlight().style.transform).toBe(TAB_VAR(2 * TAB_WIDTH));
+        expect(clicks[2]).not.toHaveBeenCalled();
+
+        act(() => { jest.runAllTimers(); });
+        expect(clicks[2]).toHaveBeenCalledTimes(1);
+        expect(getHighlight()).toHaveStyle({ transform: 'translate(0px, 0px)' });
+        expect(cart).not.toHaveAttribute('data-pressed');
+      });
+
+      it('should remove the release animations when they end', () => {
+        const cart = screen.getAllByRole('tab')[2];
+
+        firePointer('pointerdown', cart, 170);
+        firePointer('pointerup', cart, 170);
+        expect(getHighlight()).toHaveAttribute('data-settling');
+
+        fireEvent.animationEnd(getHighlight());
+        expect(getHighlight()).not.toHaveAttribute('data-settling');
+        expect(getTabList()).toHaveAttribute('data-settling');
+
+        fireEvent.animationEnd(getTabList());
+        expect(getTabList()).not.toHaveAttribute('data-settling');
+      });
+
+      it.each([
+        ['stays inactive', TAB_HOME],
+        ['becomes active', TAB_CART],
+      ])('should not replay the release animations of a hidden tab bar when the tab %s', (_, activeTab) => {
+        const cart = screen.getAllByRole('tab')[2];
+
+        firePointer('pointerdown', cart, 170);
+        firePointer('pointerup', cart, 170);
+        act(() => { jest.advanceTimersByTime(300); });
+        rerender(<TabBar {...props} activeTab={activeTab} path="/other" isVisible={false} />);
+        expect(getTabList()).toHaveAttribute('data-settling');
+
+        act(() => { jest.advanceTimersByTime(2000); });
+        rerender(<TabBar {...props} activeTab={activeTab} path="/" />);
+        expect(getTabList()).not.toHaveAttribute('data-settling');
+        expect(getHighlight()).not.toHaveAttribute('data-settling');
+      });
+
+      it('should release the active tab as soon as it was opened again', () => {
+        const [home] = screen.getAllByRole('tab');
+
+        firePointer('pointerdown', home, 50);
+        firePointer('pointerup', home, 50);
+        expect(home).toHaveAttribute('data-pressed');
+
+        act(() => { jest.advanceTimersByTime(200); });
+        expect(clicks[0]).toHaveBeenCalledTimes(1);
+        expect(home).not.toHaveAttribute('data-pressed');
+        expect(getTabList()).toHaveAttribute('data-settling');
+        expect(getHighlight()).toHaveAttribute('data-settling');
+
+        rerender(<TabBar {...props} activeTab={null} path="/item/1" />);
+        expect(getHighlight()).not.toBeInTheDocument();
+      });
+
+      it('should keep the click of the browser after a press away from the tab', () => {
+        const cart = screen.getAllByRole('tab')[2];
+        const click = {
+          clientX: 170,
+          clientY: 620,
+        };
+
+        firePointer('pointerdown', cart, 170);
+        firePointer('pointerup', cart, 170);
+        fireEvent.click(cart, {
+          ...click,
+          detail: 1,
+        });
+        expect(mockNavigate).not.toHaveBeenCalled();
+
+        act(() => { jest.advanceTimersByTime(2000); });
+        fireEvent.click(cart, {
+          ...click,
+          detail: 1,
+        });
+        expect(mockNavigate).toHaveBeenCalledTimes(1);
+      });
+
+      it('should ignore a second finger during a press', () => {
+        const [, browse, cart] = screen.getAllByRole('tab');
+
+        firePointer('pointerdown', browse, 121);
+        firePointer('pointermove', cart, 170, 2);
+        expect(getHighlight()).not.toHaveAttribute('data-dragging');
+        expect(browse).toHaveAttribute('data-pressed');
+
+        firePointer('pointerup', cart, 170, 2);
+        act(() => { jest.advanceTimersByTime(500); });
+        expect(browse).toHaveAttribute('data-pressed');
+        clicks.forEach(click => expect(click).not.toHaveBeenCalled());
+
+        firePointer('pointerup', browse, 121);
+        act(() => { jest.advanceTimersByTime(500); });
+        expect(clicks[1]).toHaveBeenCalledTimes(1);
+      });
+
+      it('should only open the second tab after two quick taps', () => {
+        const [, browse, cart] = screen.getAllByRole('tab');
+
+        firePointer('pointerdown', cart, 170);
+        firePointer('pointerup', cart, 170);
+        act(() => { jest.advanceTimersByTime(100); });
+        firePointer('pointerdown', browse, 121);
+        firePointer('pointerup', browse, 121);
+        act(() => { jest.runAllTimers(); });
+
+        expect(clicks[2]).not.toHaveBeenCalled();
+        expect(clicks[1]).toHaveBeenCalledTimes(1);
+      });
+
+      it('should not open a tab after the tab bar was removed', () => {
+        const cart = screen.getAllByRole('tab')[2];
+
+        firePointer('pointerdown', cart, 170);
+        firePointer('pointerup', cart, 170);
+        unmount();
+        expect(jest.getTimerCount()).toBe(0);
+
+        act(() => { jest.runAllTimers(); });
+        expect(clicks[2]).not.toHaveBeenCalled();
+      });
+
+      it('should keep the highlight at a pressed tab until it is active', () => {
+        const cart = screen.getAllByRole('tab')[2];
+
+        firePointer('pointerdown', cart, 170);
+        firePointer('pointerup', cart, 170);
+        rerender(<TabBar {...props} activeTab={TAB_BROWSE} path="/browse" />);
+        act(() => { jest.advanceTimersByTime(1000); });
+        expect(clicks[2]).toHaveBeenCalledTimes(1);
+        expect(getHighlight().style.transform).toBe(TAB_VAR(2 * TAB_WIDTH));
+
+        rerender(<TabBar {...props} activeTab={TAB_CART} path="/cart" />);
+        expect(getHighlight()).toHaveStyle({ transform: `translate(${2 * TAB_WIDTH}px, 0px)` });
+        expect(cart).not.toHaveAttribute('data-pressed');
+      });
+
+      it('should follow the pointer and open the tab it is released on', () => {
+        const [home, browse, cart] = screen.getAllByRole('tab');
+
+        firePointer('pointerdown', home, 50);
+        firePointer('pointermove', home, 121);
+        act(() => { jest.advanceTimersByTime(500); });
+        expect(getHighlight().style.getPropertyValue('--tab-bar-drag-x')).toBe('70px');
+        expect(getHighlight().style.getPropertyValue('--tab-bar-scale')).not.toBe('1 1');
+
+        act(() => { jest.advanceTimersByTime(2000); });
+        expect(getHighlight().style.getPropertyValue('--tab-bar-scale')).toBe('1 1');
+        expect(browse).toHaveAttribute('data-pressed');
+
+        firePointer('pointermove', home, 170);
+        expect(browse).not.toHaveAttribute('data-pressed');
+        expect(cart).toHaveAttribute('data-pressed');
+
+        firePointer('pointerup', home, 170);
+        expect(getHighlight().style.getPropertyValue('--tab-bar-drag-x')).toBe('');
+        expect(getHighlight()).not.toHaveAttribute('data-dragging');
+
+        expect(fireEvent.click(home, { detail: 1 })).toBe(false);
+        expect(fireEvent.click(home)).toBe(true);
+
+        act(() => { jest.runAllTimers(); });
+        expect(clicks[2]).toHaveBeenCalledTimes(1);
+      });
+
+      it('should not open a tab when dragging is cancelled', () => {
+        const [home] = screen.getAllByRole('tab');
+
+        firePointer('pointerdown', home, 50);
+        firePointer('pointermove', home, 170);
+        firePointer('pointercancel', home, 170);
+        expect(getHighlight()).not.toHaveAttribute('data-dragging');
+        act(() => { jest.runAllTimers(); });
+
+        clicks.forEach(click => expect(click).not.toHaveBeenCalled());
+        expect(getHighlight()).toHaveStyle({ transform: 'translate(0px, 0px)' });
+      });
+    });
+
+    it('should highlight the tab of a portal extension', () => {
+      registerPortals({ [TAB_BAR_CART_AFTER]: CustomerCardPortal });
+      useTabBarItems.mockReturnValue([item('home'), item('cart')]);
+      render(<TabBar {...props} path="/card" />);
+
+      expect(getHighlight()).toHaveStyle({ transform: `translate(${2 * TAB_WIDTH}px, 0px)` });
+    });
+
+    it('should highlight the active tab of a registered action', () => {
+      mockCardActive = true;
+      useTabBarItems.mockReturnValue([item('home'), item('@shopgate/test/card')]);
+      render(<TabBar {...props} />);
+
+      expect(getHighlight()).toHaveStyle({ transform: `translate(${TAB_WIDTH}px, 0px)` });
+    });
+
+    it('should follow the active tab when an item is added before it', () => {
+      useTabBarItems.mockReturnValue([item('home'), item('cart')]);
+      const { rerender } = render(<TabBar {...props} activeTab={TAB_CART} />);
+      expect(getHighlight()).toHaveStyle({ transform: `translate(${TAB_WIDTH}px, 0px)` });
+
+      useTabBarItems.mockReturnValue([item('home'), item('browse'), item('cart')]);
+      rerender(<TabBar {...props} activeTab={TAB_CART} path="/other" />);
+      expect(getHighlight()).toHaveStyle({ transform: `translate(${2 * TAB_WIDTH}px, 0px)` });
+    });
+
+    it('should measure the active tab again when its size changes', () => {
+      render(<TabBar {...props} activeTab={TAB_HOME} />);
+      const [home] = screen.getAllByRole('tab');
+      const { callback, observe } = resizeObservers[resizeObservers.length - 1];
+
+      expect(observe).toHaveBeenCalledWith(getTabList());
+      expect(observe).toHaveBeenCalledWith(home);
+
+      Element.prototype.getBoundingClientRect.mockImplementation(() => ({
+        left: 0,
+        top: 0,
+        width: 80,
+        height: 54,
+      }));
+      act(() => { callback(); });
+
+      expect(getHighlight()).toHaveStyle({ width: '80px' });
+    });
+
+    it('should have no highlight while the tab bar is not displayed', () => {
+      Element.prototype.getBoundingClientRect.mockImplementation(() => ({
+        left: 0,
+        top: 0,
+        width: 0,
+        height: 0,
+      }));
+      render(<TabBar {...props} activeTab={TAB_HOME} />);
+
+      expect(getHighlight()).not.toBeInTheDocument();
+    });
+
+    it('should only take taps on the glass bar', () => {
+      const { container } = render(<TabBar {...props} />);
+
+      expect(getComputedStyle(container.querySelector('.theme__tab-bar__container')).pointerEvents).toBe('none');
+      expect(getComputedStyle(getTabList()).pointerEvents).toBe('auto');
+    });
+
+    it('should fade the glass bar instead of its container', () => {
+      const { container } = render(<TabBar {...props} />);
+      const tabBar = container.querySelector('.theme__tab-bar__container');
+
+      act(() => { UIEvents.emit(HIDE_TAB_BAR, { scroll: true }); });
+
+      expect(tabBar).toHaveClass('transition-hidden');
+      expect(getComputedStyle(tabBar).opacity).not.toBe('0');
+      expect(getComputedStyle(getTabList()).opacity).toBe('0');
+      expect(getComputedStyle(getTabList()).pointerEvents).toBe('none');
+    });
+
+    it('should ignore the transitions of the highlight and the tabs', () => {
+      const { container } = render(<TabBar {...props} activeTab={TAB_HOME} />);
+      const tabBar = container.querySelector('.theme__tab-bar__container');
+
+      act(() => { UIEvents.emit(HIDE_TAB_BAR, { scroll: true }); });
+      fireEvent.transitionEnd(getHighlight());
+      fireEvent.transitionEnd(screen.getAllByRole('tab', { hidden: true })[0]);
+      expect(tabBar).toHaveClass('visible');
+
+      fireEvent.transitionEnd(getTabList());
+      expect(tabBar).toHaveClass('hidden');
+    });
+
+    it('should stand upright in a status column on the right', () => {
+      useSideBar.mockReturnValue('right');
+      const { container } = render(<TabBar {...props} activeTab={TAB_HOME} />);
+      const tabBar = container.querySelector('.theme__tab-bar__container');
+
+      expect(tabBar).toHaveClass('variant-floating', 'transition-none');
+      expect(tabBar).toHaveAttribute('data-border');
+      expect(getTabList()).toHaveAttribute('aria-orientation', 'vertical');
+      expect(getHighlight()).toBeInTheDocument();
+    });
+
+    it('should not update the state after it was removed', () => {
+      const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
+      const { unmount } = render(<TabBar {...props} activeTab={TAB_HOME} />);
+
+      unmount();
+
+      expect(consoleError).not.toHaveBeenCalled();
+      consoleError.mockRestore();
+    });
   });
 
   it('should render the configured items in their order with the tab labels', () => {

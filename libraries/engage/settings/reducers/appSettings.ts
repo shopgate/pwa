@@ -205,6 +205,7 @@ export const DEFAULT_APP_SETTINGS: AppSettingsSlice = {
       },
     },
     tabBar: {
+      style: 'individual',
       variant: 'fixed',
       showLabels: true,
       hideOnScroll: false,

@@ -3,6 +3,7 @@ import React from 'react';
 import { act, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { useMediaQuery } from '@shopgate/engage/styles';
+import { useFooterBarLayout } from '../../../../components/TabBar/hooks';
 import CartContent from './index';
 
 let mockOnFocus;
@@ -49,7 +50,7 @@ jest.mock('@shopgate/engage/settings/selectors/appSettings', () => ({
   getCartPaymentBarSettings: jest.fn(),
 }));
 jest.mock('Components/AppBar/presets', () => ({ BackBar: () => null }));
-jest.mock('../../../../components/TabBar/hooks', () => ({ useFooterBarLayout: () => ({}) }));
+jest.mock('../../../../components/TabBar/hooks', () => ({ useFooterBarLayout: jest.fn(() => ({})) }));
 jest.mock('../CouponField', () => () => null);
 jest.mock('../Empty', () => () => null);
 jest.mock('../Footer', () => () => null);
@@ -89,6 +90,13 @@ describe('<CartContent />', () => {
     setWide(true);
     rerender(<CartContent cartItems={[...cartItems]} isUserLoggedIn={false} />);
     expect(screen.getByTestId('payment-bar')).toHaveTextContent('visible');
+  });
+
+  it.each([true, false])('should lay out the payment bar for the wide layout: %s', (isWide) => {
+    setWide(isWide);
+    render(<CartContent cartItems={cartItems} isUserLoggedIn={false} />);
+
+    expect(useFooterBarLayout.mock.calls.pop()[1]).toBe(isWide);
   });
 });
 
