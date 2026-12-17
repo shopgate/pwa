@@ -117,4 +117,15 @@ describe('useBackHandler', () => {
     expect(onBack).not.toHaveBeenCalled();
     expect(router.getCurrentRoute().pathname).toBe('/product');
   });
+
+  it('stays on the page when the browser goes back several pages', async () => {
+    await push('/cart');
+    render(<Overlay open />);
+    window.history.go(-2);
+    await wait();
+
+    expect(onBack).toHaveBeenCalledTimes(1);
+    expect(router.getCurrentRoute().pathname).toBe('/cart');
+    expect(window.location.pathname).toBe('/cart');
+  });
 });

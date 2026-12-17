@@ -63,6 +63,13 @@ export const useBackHandler = (enabled: boolean, onBack: () => void) => {
   }, [enabled]);
 };
 
+const isBelowCurrentRoute = (location: HistoryLocation) => {
+  const routeIds = Array.from(stack.getAll().keys());
+  const index = routeIds.indexOf(location.state?.route?.id ?? '');
+
+  return index !== -1 && index < router.routeIndex;
+};
+
 /**
  * Checks a history event for a back navigation that a back handler replaces.
  * @param location The new history location.
@@ -71,6 +78,11 @@ export const useBackHandler = (enabled: boolean, onBack: () => void) => {
  */
 export const interceptBack = (location: HistoryLocation, action: Actions) => {
   if (pendingHandler) {
+    if (isBelowCurrentRoute(location)) {
+      window.history.go(1);
+      return true;
+    }
+
     const { onBack } = pendingHandler;
     pendingHandler = null;
     onBack();

@@ -140,6 +140,7 @@ export const useSwipeToClose = (
 
         gesture.dragging = true;
         gesture.y = touch.clientY;
+        gesture.moves = [];
       }
 
       event.preventDefault();

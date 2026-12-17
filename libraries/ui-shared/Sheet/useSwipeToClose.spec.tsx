@@ -86,6 +86,16 @@ describe('Sheet swipe to close', () => {
     expect(onClose).toHaveBeenCalled();
   });
 
+  it('closes after a fast pull when the finger rested on the sheet before', () => {
+    renderSheet();
+    touch('touchStart', 0, 100);
+    touch('touchMove', 1000, 120);
+    touch('touchMove', 1020, 150);
+    touch('touchEnd', 1025);
+
+    expect(onClose).toHaveBeenCalled();
+  });
+
   it('moves back after a short and slow pull', () => {
     renderSheet();
     touch('touchStart', 0, 100);
