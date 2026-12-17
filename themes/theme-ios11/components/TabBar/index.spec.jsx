@@ -56,7 +56,7 @@ const mockNavigate = jest.fn(params => ({
 jest.mock('@shopgate/engage/components', () => ({
   SurroundPortals: jest.fn(({ children }) => children),
   I18n: { Text: ({ string }) => string },
-  Badge: ({ count }) => (count ? <span>{count}</span> : null),
+  Badge: jest.requireActual('react').forwardRef(({ count }, ref) => (count ? <span ref={ref}>{count}</span> : null)),
 }));
 jest.mock('@shopgate/engage/navigation/actions', () => ({ CORE_NAVIGATION_ACTIONS: {} }));
 jest.mock('@shopgate/engage/core/hooks', () => ({

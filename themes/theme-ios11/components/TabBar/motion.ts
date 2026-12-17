@@ -165,3 +165,25 @@ export const ANDROID = {
    */
   pressedFadeDuration: '300ms',
 };
+
+/**
+ * The pop of a badge when its number changes, the same for every tab bar.
+ */
+export const BADGE = {
+  /**
+   * Duration of the pop in ms.
+   */
+  duration: 350,
+  /**
+   * Largest size during the pop, 1 is the normal size.
+   */
+  scale: 1.25,
+  /**
+   * Share of the duration after which the largest size is reached.
+   */
+  peak: 0.4,
+  /**
+   * Curve of the growth and of the way back.
+   */
+  easing: 'ease-out',
+};
