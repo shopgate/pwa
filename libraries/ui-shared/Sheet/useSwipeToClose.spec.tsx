@@ -47,7 +47,7 @@ const touch = (
   return event;
 };
 
-const getOffset = () => screen.getByRole('dialog').style.getPropertyValue('--sheet-swipe-offset');
+const getTransform = () => screen.getByRole('dialog').style.transform;
 
 describe('Sheet swipe to close', () => {
   beforeEach(() => {
@@ -60,8 +60,7 @@ describe('Sheet swipe to close', () => {
     touch('touchMove', 100, 110);
     const move = touch('touchMove', 200, 150);
 
-    expect(getOffset()).toBe('40px');
-    expect(screen.getByRole('dialog').style.transform).toContain('--sheet-swipe-offset');
+    expect(getTransform()).toBe('translateY(40px)');
     expect(move.defaultPrevented).toBe(true);
   });
 
@@ -73,7 +72,7 @@ describe('Sheet swipe to close', () => {
     touch('touchEnd', 2000);
 
     expect(onClose).toHaveBeenCalled();
-    expect(getOffset()).toBe('130px');
+    expect(screen.getByRole('dialog').style.getPropertyValue('--sheet-swipe-offset')).toBe('130px');
     expect(screen.getByRole('dialog').className).toContain('drawerAnimOut');
   });
 
@@ -95,8 +94,7 @@ describe('Sheet swipe to close', () => {
     touch('touchEnd', 1000);
 
     expect(onClose).not.toHaveBeenCalled();
-    expect(getOffset()).toBe('');
-    expect(screen.getByRole('dialog')).toHaveStyle({ transform: 'none' });
+    expect(getTransform()).toBe('none');
   });
 
   it('leaves the touch to the content while it is scrolled', () => {
@@ -105,7 +103,7 @@ describe('Sheet swipe to close', () => {
     touch('touchStart', 0, 100);
     const move = touch('touchMove', 100, 150);
 
-    expect(getOffset()).toBe('');
+    expect(getTransform()).toBe('');
     expect(move.defaultPrevented).toBe(false);
   });
 
@@ -114,11 +112,11 @@ describe('Sheet swipe to close', () => {
     touch('touchStart', 0, 100);
     touch('touchMove', 100, 50);
     touch('touchMove', 200, 200);
-    expect(getOffset()).toBe('');
+    expect(getTransform()).toBe('');
 
     touch('touchStart', 300, 100);
     touch('touchMove', 400, 110, 40);
-    expect(getOffset()).toBe('');
+    expect(getTransform()).toBe('');
   });
 
   it('stays in place when it may not be closed', () => {
@@ -127,7 +125,7 @@ describe('Sheet swipe to close', () => {
     touch('touchMove', 100, 300);
     touch('touchEnd', 200);
 
-    expect(getOffset()).toBe('');
+    expect(getTransform()).toBe('');
     expect(onClose).not.toHaveBeenCalled();
   });
 });

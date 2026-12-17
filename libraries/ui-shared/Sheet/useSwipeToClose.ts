@@ -72,7 +72,6 @@ export const useSwipeToClose = (
         return;
       }
 
-      sheet.style.removeProperty(OFFSET_PROPERTY);
       sheet.style.transform = 'none';
 
       if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
@@ -141,7 +140,6 @@ export const useSwipeToClose = (
 
         gesture.dragging = true;
         gesture.y = touch.clientY;
-        sheet.style.transform = `translateY(${SWIPE_OFFSET})`;
       }
 
       event.preventDefault();
@@ -151,7 +149,7 @@ export const useSwipeToClose = (
         y: touch.clientY,
         time: event.timeStamp,
       }];
-      sheet.style.setProperty(OFFSET_PROPERTY, `${gesture.offset}px`);
+      sheet.style.transform = `translateY(${gesture.offset}px)`;
     };
 
     const handleTouchEnd = (event: TouchEvent) => {
@@ -168,6 +166,7 @@ export const useSwipeToClose = (
 
       if (velocity > CLOSE_VELOCITY || offset > sheet.offsetHeight * CLOSE_RATIO) {
         gesture = null;
+        sheet.style.setProperty(OFFSET_PROPERTY, `${offset}px`);
         onCloseRef.current();
         return;
       }
