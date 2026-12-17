@@ -24,6 +24,10 @@ export interface ProductsWidgetInputConfig {
    * Array of product item numbers (selected via product selector).
    */
   selectorItemNumbers: string[];
+  /**
+   * Whether to show the products that were viewed last on the device.
+   */
+  recentlyViewed: boolean;
 }
 
 /**
@@ -33,12 +37,12 @@ export interface GetProductSearchParamsFromProductsInputConfigReturnValue {
   /**
    * The type of product search to perform.
    */
-  productsSearchType: 'searchTerm' | 'brand' | 'category' | 'productIds';
+  productsSearchType: 'searchTerm' | 'brand' | 'category' | 'productIds' | 'recentlyViewed';
   /**
    * The value to use for the product search. Can be a string or an array of strings
-   * (for product IDs).
+   * (for product IDs). Always true for the recently viewed products.
    */
-  productsSearchValue: string | string[];
+  productsSearchValue: string | string[] | boolean;
 }
 
 /**
@@ -57,6 +61,7 @@ export const getProductSearchParamsFromProductsInputConfig = (
     manualItemNumbers,
     selectorItemNumbers,
     searchTerm,
+    recentlyViewed,
   } = products || {};
 
   const mapping = [
@@ -65,6 +70,7 @@ export const getProductSearchParamsFromProductsInputConfig = (
     ['searchTerm', searchTerm],
     ['productIds', manualItemNumbers],
     ['productIds', selectorItemNumbers],
+    ['recentlyViewed', recentlyViewed || undefined],
   ];
 
   // Pick the first non-undefined value
