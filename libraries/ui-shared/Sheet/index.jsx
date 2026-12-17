@@ -10,9 +10,11 @@ import throttle from 'lodash/throttle';
 import UIEvents from '@shopgate/pwa-core/emitters/ui';
 import Backdrop from '@shopgate/pwa-common/components/Backdrop';
 import Drawer from '@shopgate/pwa-common/components/Drawer';
+import { useBackHandler } from '@shopgate/pwa-common/components/Router/backHandler';
 import { makeStyles, keyframes, responsiveMediaQuery } from '@shopgate/engage/styles';
 import ProgressBar from '../ProgressBar';
 import Header from './components/Header';
+import { SWIPE_OFFSET, useSwipeToClose } from './useSwipeToClose';
 
 export const SHEET_EVENTS = {
   OPEN: 'Sheet.open',
@@ -33,7 +35,7 @@ const fadeInSheetDrawer = keyframes({
 });
 
 const slideOutSheetDrawer = keyframes({
-  '0%': { transform: 'translateY(0)' },
+  '0%': { transform: `translateY(${SWIPE_OFFSET})` },
   '100%': { transform: 'translateY(100%)' },
 });
 
@@ -117,7 +119,8 @@ const useStyles = makeStyles()(theme => ({
   },
   drawerAnimIn: {
     [responsiveMediaQuery('<=sm', { appAlways: true })]: {
-      animation: `${slideInSheetDrawer} ${duration}ms 1 both ${easing}`,
+      animation: `${slideInSheetDrawer} ${duration}ms 1 backwards ${easing}`,
+      willChange: 'transform',
     },
     [responsiveMediaQuery('>sm', { webOnly: true })]: {
       animation: `${fadeInSheetDrawer} ${duration}ms 1 both ${easing}`,
@@ -159,6 +162,10 @@ const SheetView = ({
   handleSearchInput,
 }) => {
   const { classes, cx } = useStyles();
+  const rootRef = useRef(null);
+
+  useSwipeToClose(rootRef, contentRef, isOpen && allowClose, onClose);
+  useBackHandler(isOpen && allowClose, onClose);
 
   const animation = useMemo(() => ({
     duration: durationProp,
@@ -187,6 +194,7 @@ const SheetView = ({
   return (
     // eslint-disable-next-line jsx-a11y/no-static-element-interactions
     <section
+      ref={rootRef}
       className={cx('ui-shared__sheet', {
         [classes.section]: isOpen,
       })}
