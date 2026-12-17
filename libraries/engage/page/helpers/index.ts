@@ -27,16 +27,21 @@ export interface ProductsWidgetInputConfig {
 }
 
 /**
+ * Value of the "Products" widget input. The recently viewed products don't need further settings.
+ */
+export type ProductsWidgetInputValue = Partial<ProductsWidgetInputConfig> | 'recentlyViewed';
+
+/**
  * Return value of {@link getProductSearchParamsFromProductsInputConfig}.
  */
 export interface GetProductSearchParamsFromProductsInputConfigReturnValue {
   /**
    * The type of product search to perform.
    */
-  productsSearchType: 'searchTerm' | 'brand' | 'category' | 'productIds';
+  productsSearchType: 'searchTerm' | 'brand' | 'category' | 'productIds' | 'recentlyViewed';
   /**
    * The value to use for the product search. Can be a string or an array of strings
-   * (for product IDs).
+   * (for product IDs). Empty for the recently viewed products.
    */
   productsSearchValue: string | string[];
 }
@@ -45,12 +50,19 @@ export interface GetProductSearchParamsFromProductsInputConfigReturnValue {
  * Helper to extract relevant search parameters from the widget configuration of the "Products"
  * input.
  * The return value can be used to e.g. parametrize the useWidgetProducts hook.
- * @param products Config object of the "Products" input.
+ * @param products Value of the "Products" input.
  * @returns The extracted product search parameters.
  */
 export const getProductSearchParamsFromProductsInputConfig = (
-  products: Partial<ProductsWidgetInputConfig> = {}
+  products: ProductsWidgetInputValue = {}
 ): GetProductSearchParamsFromProductsInputConfigReturnValue => {
+  if (products === 'recentlyViewed') {
+    return {
+      productsSearchType: 'recentlyViewed',
+      productsSearchValue: '',
+    };
+  }
+
   const {
     brand,
     category,

@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import LoadingIndicator from '@shopgate/pwa-ui-shared/LoadingIndicator';
 import { View } from '@shopgate/engage/components';
 import { useEmptyStateFadeIn } from '@shopgate/engage/core/hooks';
+import { RecentlyViewedProducts } from '@shopgate/engage/recently-viewed-products';
 import { BackBar } from 'Components/AppBar/presets';
 import connect from './connector';
 import EmptyFavorites from './components/EmptyFavorites';
@@ -32,7 +33,10 @@ const Favorites = ({
     <View aria-hidden={false}>
       <BackBar title="titles.favorites" />
       {favoritesCount > 0 || hasMultipleFavoritesListsSupport ? (
-        <FavoritesList />
+        <>
+          <FavoritesList />
+          {favoritesCount === 0 && <RecentlyViewedProducts area="favorites" />}
+        </>
       ) : (
         <EmptyFavorites ref={emptyStateRef} />
       )}

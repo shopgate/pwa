@@ -140,6 +140,23 @@ describe('settings / reducers / appSettings', () => {
     expect(state.product.discountBadge.showOnProductPage).toBe(true);
   });
 
+  it.each([undefined, null, { recentlyViewed: null }, { recentlyViewed: { show: 'no' } }])(
+    'keeps showing the recently viewed products for the branch %p',
+    (branch) => {
+      const state = appSettings(DEFAULT_APP_SETTINGS, receiveAppSettings({
+        cart: branch,
+        favorites: branch,
+        search: branch,
+        product: branch,
+      } as unknown as AppSettingsPayload));
+
+      expect(state.cart.recentlyViewed.show).toBe(true);
+      expect(state.favorites.recentlyViewed.show).toBe(true);
+      expect(state.search.recentlyViewed.show).toBe(true);
+      expect(state.product.recentlyViewed.show).toBe(true);
+    }
+  );
+
   it('ignores unrelated actions', () => {
     const state = appSettings(DEFAULT_APP_SETTINGS, { type: 'SOME_OTHER_ACTION' });
 
@@ -200,6 +217,7 @@ describe('settings / reducers / appSettings', () => {
           hideOnScroll: false,
         },
         showScannerIcon: false,
+        recentlyViewed: { show: false },
       },
       product: {
         grid: {
@@ -263,6 +281,7 @@ describe('settings / reducers / appSettings', () => {
           variant: 'floating',
           quantityPicker: true,
         },
+        recentlyViewed: { show: false },
       },
       category: {
         layout: 'grid',
@@ -282,6 +301,10 @@ describe('settings / reducers / appSettings', () => {
         coupon: {
           hideInput: true,
         },
+        recentlyViewed: { show: false },
+      },
+      favorites: {
+        recentlyViewed: { show: false },
       },
       cards: {
         style: 'border',

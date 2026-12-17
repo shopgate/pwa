@@ -5,12 +5,12 @@ import { getProductSearchParamsFromProductsInputConfig } from '@shopgate/engage/
 
 /**
  * @typedef {import('@shopgate/engage/page/helpers')
- * .ProductsWidgetInputConfig} ProductsWidgetInputConfig
+ * .ProductsWidgetInputValue} ProductsWidgetInputValue
  */
 
 /**
  * @typedef {Object} ProductListWidgetConfig
- * @property {ProductsWidgetInputConfig} products The products configuration for the widget.
+ * @property {ProductsWidgetInputValue} products The products configuration for the widget.
  * @property {number} productCount The number of products to display in the widget
  * @property {"relevance" | "PriceDesc" | "PriceAsc"} sort Sort order for the products
  * @property {boolean} loadMoreButton Whether to display a "Load more" button

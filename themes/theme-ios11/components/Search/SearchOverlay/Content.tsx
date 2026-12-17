@@ -1,11 +1,10 @@
 import { useRef } from 'react';
-import type { ComponentType, MouseEvent } from 'react';
+import type { MouseEvent } from 'react';
 import { i18n } from '@shopgate/engage/core/helpers';
-import {
-  SurroundPortals, Typography, NoResults as UntypedNoResults,
-} from '@shopgate/engage/components';
+import { SurroundPortals, Typography } from '@shopgate/engage/components';
 import { Button } from '@shopgate/engage/components/v2';
 import { ProductGrid } from '@shopgate/engage/product/components';
+import { RecentlyViewedProducts } from '@shopgate/engage/recently-viewed-products';
 import { makeStyles, keyframes } from '@shopgate/engage/styles';
 import {
   SEARCH_SUGGESTIONS,
@@ -17,9 +16,8 @@ import {
 } from '@shopgate/engage/search/constants';
 import { useSearchSuggestions } from '../hooks';
 import type { SearchPreview } from '../hooks';
+import NoSearchResults from '../NoSearchResults';
 import { SEARCH_MIN_CHARS } from '../constants';
-
-const NoResults = UntypedNoResults as unknown as ComponentType<Record<string, unknown>>;
 
 const STAGGER_STEP = 25;
 const STAGGER_ITEMS = 8;
@@ -204,7 +202,7 @@ const History = ({
     >
       <section aria-label={i18n.text('search.history_title')} className="theme__search-overlay__history">
         <div className={cx(classes.sectionHeader, 'theme__search-overlay__section-header')}>
-          <Typography variant="subtitle2" component="h2">
+          <Typography variant="h3" component="h2">
             {i18n.text('search.history_title')}
           </Typography>
           {!phrase && (
@@ -361,13 +359,11 @@ const Results = ({
         </div>
       )}
       {!hasProducts && !isStale && totalProductCount === 0 && (
-        <SurroundPortals portalName={SEARCH_OVERLAY_NO_RESULTS} portalProps={{ searchPhrase }}>
-          <NoResults
-            headlineText="search.no_result.heading"
-            bodyText="search.no_result.body"
-            searchPhrase={searchPhrase}
-          />
-        </SurroundPortals>
+        <NoSearchResults
+          portalName={SEARCH_OVERLAY_NO_RESULTS}
+          portalProps={{ searchPhrase }}
+          searchPhrase={searchPhrase}
+        />
       )}
       {hasProducts && (
         <SurroundPortals
@@ -423,14 +419,17 @@ interface Props {
  * @param props.onSelect Runs a search.
  * @param props.onFilter Runs a search and opens its filters.
  * @param props.onClearHistory Clears the history.
- * @returns The history, or the results from three characters on.
+ * @returns The history with the recently viewed products, or the results from three characters on.
  */
 const Content = ({
   query, searchPhrase, preview, history, onSelect, onFilter, onClearHistory,
 }: Props) => {
   if (query.trim().length < SEARCH_MIN_CHARS) {
     return (
-      <History history={history} query={query} onSelect={onSelect} onClear={onClearHistory} />
+      <>
+        <History history={history} query={query} onSelect={onSelect} onClear={onClearHistory} />
+        {!query.trim() && <RecentlyViewedProducts area="search" />}
+      </>
     );
   }
 

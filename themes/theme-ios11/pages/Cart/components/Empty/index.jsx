@@ -4,13 +4,17 @@ import Portal from '@shopgate/pwa-common/components/Portal';
 import * as portals from '@shopgate/pwa-common-commerce/cart/constants/Portals';
 import { themeConfig } from '@shopgate/engage';
 import { svgToDataUrl } from '@shopgate/engage/core/helpers';
+import {
+  RecentlyViewedProducts,
+  useRecentlyViewedProductsOfArea,
+} from '@shopgate/engage/recently-viewed-products';
 import { makeStyles } from '@shopgate/engage/styles';
 import Icon from './components/Icon';
 
 const { svgImages = {} } = themeConfig || {};
 const { emptyCart = '' } = svgImages || {};
 
-const useStyles = makeStyles()({
+const useStyles = makeStyles()(theme => ({
   wrapper: {
     display: 'flex',
     flexDirection: 'column',
@@ -32,7 +36,17 @@ const useStyles = makeStyles()({
     textAlign: 'center',
     paddingTop: 36,
   },
-});
+  compactContainer: {
+    flexGrow: 0,
+    padding: theme.spacing(2),
+  },
+  compactIcon: {
+    width: 148,
+  },
+  compactTitle: {
+    paddingTop: theme.spacing(2),
+  },
+}));
 
 /**
  * The Cart Empty component.
@@ -41,20 +55,25 @@ const useStyles = makeStyles()({
 const Empty = forwardRef((_props, ref) => {
   const { classes, cx } = useStyles();
   const imageSRC = useMemo(() => svgToDataUrl(emptyCart), []);
+  const { isVisible: isCompact } = useRecentlyViewedProductsOfArea('cart');
 
   return (
     <div ref={ref} className={classes.wrapper}>
       <Portal name={portals.CART_EMPTY_BEFORE} />
       <Portal name={portals.CART_EMPTY}>
-        <div className={classes.container}>
-          <div className={cx(classes.icon, 'empty-cart__image')}>
+        <div className={cx(classes.container, isCompact && classes.compactContainer)}>
+          <div className={cx(classes.icon, isCompact && classes.compactIcon, 'empty-cart__image')}>
             {emptyCart ? <img src={imageSRC} alt="" /> : <Icon />}
           </div>
-          <div className={classes.title} data-test-id="emptyCartPlaceHolderString">
+          <div
+            className={cx(classes.title, isCompact && classes.compactTitle)}
+            data-test-id="emptyCartPlaceHolderString"
+          >
             <I18n.Text string="cart.empty" />
           </div>
         </div>
       </Portal>
+      <RecentlyViewedProducts area="cart" />
       <Portal name={portals.CART_EMPTY_AFTER} />
     </div>
   );
