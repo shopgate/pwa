@@ -280,7 +280,8 @@ const serializePoseCss = (pose: PreviewDevicePose) => {
     .map(([name, value]) => `${name}: ${value} !important;`);
 
   return `html { ${declarations.join(' ')} }
-* { scrollbar-width: none !important; }`;
+* { scrollbar-width: none !important; }
+*::-webkit-scrollbar { display: none !important; }`;
 };
 
 /**

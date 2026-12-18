@@ -391,7 +391,8 @@ describe('FrontendSettingsPreviewBridge helpers', () => {
         '--side-bar-inset-right: 24px !important;',
         '--side-bar-width: 48px !important;',
       ].join(' ')} }
-* { scrollbar-width: none !important; }`);
+* { scrollbar-width: none !important; }
+*::-webkit-scrollbar { display: none !important; }`);
     });
 
     it('should keep one style tag and drop the side bar of the next pose', () => {
