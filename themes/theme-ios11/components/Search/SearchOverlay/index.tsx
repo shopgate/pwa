@@ -11,6 +11,7 @@ import { UIEvents } from '@shopgate/engage/core/events';
 import { coverStatusColumn, updateStatusBarBackground } from '@shopgate/engage/core/actions';
 import { SurroundPortals } from '@shopgate/engage/components';
 import { OPEN_SEARCH } from '@shopgate/engage/navigation';
+import { PREVIEW_STYLING_APPLIED_EVENT } from '@shopgate/engage/admin-preview/constants';
 import { SEARCH_OVERLAY, SEARCH_OVERLAY_HEADER } from '@shopgate/engage/search/constants';
 import { makeStyles, keyframes, getCSSCustomProp } from '@shopgate/engage/styles';
 import SearchField from '../SearchField';
@@ -23,6 +24,7 @@ import {
   useDebouncedValue, useSearchHistory, useSearchPreview, useSubmitSearch,
 } from '../hooks';
 import { SEARCH_MIN_CHARS } from '../constants';
+import { isSearchCoveringStatusBar, setSearchCoveringStatusBar } from './statusBar';
 import { focusElement } from '../../../helpers/focus';
 import { setAppInert } from '../../../helpers/inert';
 
@@ -153,6 +155,7 @@ const syncStatusBar = (dispatch: Dispatch, isOpen: boolean) => {
   const background = !isOpen && header && 'overlay' in header.dataset
     ? 'transparent'
     : getCSSCustomProp('--sg-components-appBar-background');
+  setSearchCoveringStatusBar(isOpen);
   dispatch(coverStatusColumn(isOpen) as never);
   dispatch(updateStatusBarBackground(background) as never);
 };
@@ -249,8 +252,29 @@ const SearchOverlay = () => {
 
   useEffect(() => {
     if (!isOpen) {
+      setSearchCoveringStatusBar(false);
       dispatch(coverStatusColumn(false) as never);
     }
+  }, [dispatch, isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) {
+      return undefined;
+    }
+
+    /**
+     * Reports the colors of the search header again after the theme editor changed them.
+     */
+    const handleStylingApplied = () => {
+      if (isSearchCoveringStatusBar()) {
+        syncStatusBar(dispatch, true);
+      }
+    };
+
+    UIEvents.addListener(PREVIEW_STYLING_APPLIED_EVENT, handleStylingApplied);
+    return () => {
+      UIEvents.removeListener(PREVIEW_STYLING_APPLIED_EVENT, handleStylingApplied);
+    };
   }, [dispatch, isOpen]);
 
   useEffect(() => {
@@ -268,6 +292,7 @@ const SearchOverlay = () => {
   useEffect(() => () => {
     setOriginHidden(originRef.current, false);
     setAppInert(false);
+    setSearchCoveringStatusBar(false);
   }, []);
 
   const handleSelect = useCallback((term: string) => {

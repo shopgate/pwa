@@ -1,6 +1,7 @@
 import { act, render } from '@testing-library/react';
 import { UIEvents } from '@shopgate/engage/core/events';
 import { PREVIEW_STYLING_APPLIED_EVENT } from '@shopgate/engage/admin-preview/constants';
+import { setSearchCoveringStatusBar } from '../../../Search/SearchOverlay/statusBar';
 import { useAppBarSettings } from '../../hooks';
 import DefaultBar from './index';
 
@@ -84,6 +85,10 @@ describe('AppBar / DefaultBar', () => {
     mockAppBarBackground = '#ffffff';
   });
 
+  afterEach(() => {
+    setSearchCoveringStatusBar(false);
+  });
+
   it('should report the colors of the app bar again after the theme editor changed them', () => {
     renderBar();
     expect(updateStatusBar).toHaveBeenLastCalledWith('#ffffff', true);
@@ -105,6 +110,20 @@ describe('AppBar / DefaultBar', () => {
     act(() => { UIEvents.emit(PREVIEW_STYLING_APPLIED_EVENT); });
 
     expect(updateStatusBar).toHaveBeenCalledWith('transparent', true);
+  });
+
+  it('should leave the status bar to the search while it covers the app bar', () => {
+    useAppBarSettings.mockReturnValue({
+      variant: 'floating',
+      floating: { home: true },
+    });
+    renderBar();
+    updateStatusBar.mockClear();
+    setSearchCoveringStatusBar(true);
+
+    act(() => { UIEvents.emit(PREVIEW_STYLING_APPLIED_EVENT); });
+
+    expect(updateStatusBar).not.toHaveBeenCalled();
   });
 
   it('should not report the colors of an app bar that is not visible', () => {

@@ -23,6 +23,7 @@ import { SEARCH_PATTERN } from '@shopgate/engage/search/constants';
 import ConfiguredBar from '../../components/ConfiguredBar';
 import AppBarHeadline from '../../components/AppBarHeadline';
 import SearchBar from '../../../Search/SearchBar';
+import { isSearchCoveringStatusBar } from '../../../Search/SearchOverlay/statusBar';
 import { useAppBarSettings } from '../../hooks';
 import { focusElement } from '../../../../helpers/focus';
 import {
@@ -293,10 +294,11 @@ const AppBarDefaultWithContext = ({ actionButtons, ...props }) => {
 
   useEffect(() => {
     /**
-     * Reports the colors of the app bar again after the theme editor changed them.
+     * Reports the colors of the app bar again after the theme editor changed them, unless the
+     * search covers the status bar and reports its own header.
      */
     const handleStylingApplied = () => {
-      if (route.visible) {
+      if (route.visible && !isSearchCoveringStatusBar()) {
         updateStatusBar(getStatusBarBackground(overlay), route.pathname === INDEX_PATH);
       }
     };

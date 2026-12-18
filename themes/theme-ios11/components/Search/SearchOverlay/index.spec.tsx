@@ -1,9 +1,11 @@
 import {
-  act, fireEvent, render, screen,
+  act, fireEvent, render, screen, waitFor,
 } from '@testing-library/react';
 import { UIEvents } from '@shopgate/engage/core/events';
-import { coverStatusColumn } from '@shopgate/engage/core/actions';
+import { coverStatusColumn, updateStatusBarBackground } from '@shopgate/engage/core/actions';
+import { PREVIEW_STYLING_APPLIED_EVENT } from '@shopgate/engage/admin-preview/constants';
 import { OPEN_SEARCH } from '@shopgate/engage/navigation';
+import { isSearchCoveringStatusBar } from './statusBar';
 import SearchOverlay from './index';
 
 /**
@@ -76,5 +78,41 @@ describe('<SearchOverlay />', () => {
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(coverStatusColumn).toHaveBeenLastCalledWith(false);
+    expect(isSearchCoveringStatusBar()).toBe(false);
+  });
+
+  describe('status bar', () => {
+    afterEach(() => {
+      document.documentElement.style.removeProperty('--sg-components-appBar-background');
+    });
+
+    it('should cover the status bar of the app bar while the search is open', async () => {
+      expect(isSearchCoveringStatusBar()).toBe(true);
+
+      fireEvent.click(screen.getByText('search.cancel'));
+      expect(isSearchCoveringStatusBar()).toBe(false);
+      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    });
+
+    it('should report the colors of its header again after the theme editor changed them', () => {
+      document.documentElement.style.setProperty('--sg-components-appBar-background', '#000000');
+      jest.mocked(updateStatusBarBackground).mockClear();
+
+      act(() => { UIEvents.emit(PREVIEW_STYLING_APPLIED_EVENT); });
+
+      expect(updateStatusBarBackground).toHaveBeenCalledTimes(1);
+      expect(updateStatusBarBackground).toHaveBeenCalledWith('#000000');
+    });
+
+    it('should leave the status bar to the app bar while the search closes', async () => {
+      fireEvent.click(screen.getByText('search.cancel'));
+      jest.mocked(updateStatusBarBackground).mockClear();
+
+      act(() => { UIEvents.emit(PREVIEW_STYLING_APPLIED_EVENT); });
+
+      expect(screen.getByRole('dialog')).toBeInTheDocument();
+      expect(updateStatusBarBackground).not.toHaveBeenCalled();
+      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    });
   });
 });
