@@ -13,21 +13,23 @@ const PULSE: Keyframe[] = [
   },
   { transform: 'scale(1)' },
 ];
-const PULSE_DURATION = 420;
+const PULSE_TIMING: KeyframeAnimationOptions = {
+  duration: 420,
+  easing: 'ease-out',
+};
 
 /**
  * Lets an element pulse once, e.g. an icon that was just selected.
+ * @param keyframes The keyframes of the pulse, a gentle one by default.
+ * @param timing The duration and easing of the pulse.
  * @returns A function that starts the animation.
  */
-export const usePulse = () => {
+export const usePulse = (keyframes = PULSE, timing = PULSE_TIMING) => {
   const reduceMotion = useReduceMotion();
 
   return useCallback((element?: Element | null) => {
     if (!reduceMotion) {
-      element?.animate?.(PULSE, {
-        duration: PULSE_DURATION,
-        easing: 'ease-out',
-      });
+      element?.animate?.(keyframes, timing);
     }
-  }, [reduceMotion]);
+  }, [keyframes, reduceMotion, timing]);
 };

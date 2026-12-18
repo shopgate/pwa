@@ -31,9 +31,9 @@ const setup = (initialState: State, active: boolean) => {
     action: { type: string; state?: State }
   ) => action.state ?? state ?? initialState);
 
-  const renderButton = (productId: string) => (
+  const renderButton = (productId: string, isActive = active) => (
     <Provider store={store}>
-      <FavoritesButton productId={productId} active={active} />
+      <FavoritesButton productId={productId} active={isActive} />
     </Provider>
   );
   const { rerender } = render(renderButton('boots'));
@@ -46,6 +46,7 @@ const setup = (initialState: State, active: boolean) => {
       });
     }),
     switchProduct: (productId: string) => rerender(renderButton(productId)),
+    setActive: (isActive: boolean) => rerender(renderButton('boots', isActive)),
   };
 };
 
@@ -149,6 +150,31 @@ describe('<FavoritesButton /> pulse', () => {
       productId: 'boots',
       quantity: 1,
     }]));
+
+    expect(animate).not.toHaveBeenCalled();
+  });
+});
+
+describe('<FavoritesButton /> falling heart', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+    (useReduceMotion as jest.Mock).mockReturnValue(false);
+    Element.prototype.animate = animate.mockReturnValue({});
+  });
+
+  it('lets the filled heart fall off when the tapped product is removed', () => {
+    const { setActive } = setup(createState([]), true);
+
+    fireEvent.click(screen.getByRole('button'));
+    setActive(false);
+
+    expect(animate).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not let a heart fall when the product is removed elsewhere', () => {
+    const { setActive } = setup(createState([]), true);
+
+    setActive(false);
 
     expect(animate).not.toHaveBeenCalled();
   });
