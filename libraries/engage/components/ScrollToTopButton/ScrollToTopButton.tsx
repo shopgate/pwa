@@ -7,7 +7,8 @@ import { IconButton } from '../v2';
 import { scrollViewToTop } from '../View/scrollToTop';
 import { PRODUCT_LIST_SCROLL_TO_TOP } from './constants';
 
-const BUTTON_SIZE = 36;
+const TAP_AREA_SIZE = 44;
+const CIRCLE_INSET = 4;
 
 const useStyles = makeStyles({ name: 'ScrollToTopButton' })(theme => ({
   firstScreen: {
@@ -25,8 +26,7 @@ const useStyles = makeStyles({ name: 'ScrollToTopButton' })(theme => ({
     bottom: `calc(max(var(--footer-height, 0px), ${theme.layout.safeArea.bottom}) + ${theme.spacing(2)}px)`,
     zIndex: theme.zIndex.footerBar,
     display: 'flex',
-    justifyContent: 'flex-end',
-    padding: theme.spacing(0, 2),
+    justifyContent: 'center',
     pointerEvents: 'none',
     opacity: 0,
     visibility: 'hidden',
@@ -44,11 +44,27 @@ const useStyles = makeStyles({ name: 'ScrollToTopButton' })(theme => ({
     },
   },
   button: {
-    width: BUTTON_SIZE,
-    height: BUTTON_SIZE,
+    width: TAP_AREA_SIZE,
+    height: TAP_AREA_SIZE,
+    overflow: 'visible',
     pointerEvents: 'auto',
+    '&::before': {
+      content: '""',
+      position: 'absolute',
+      top: CIRCLE_INSET,
+      right: CIRCLE_INSET,
+      bottom: CIRCLE_INSET,
+      left: CIRCLE_INSET,
+      borderRadius: '50%',
+      background: theme.components.iconButton.background,
+      boxShadow: `var(${theme.vars.components.iconButton.boxShadow}, ${theme.shadowSizes.medium})`,
+    },
+    '& > span': {
+      margin: CIRCLE_INSET,
+    },
   },
   icon: {
+    position: 'relative',
     transform: 'rotate(90deg)',
   },
 }));
@@ -88,9 +104,7 @@ const ScrollToTopButton = () => {
           }}
         >
           <IconButton
-            variant="surface"
             size="medium"
-            elevation="medium"
             className={cx(classes.button, 'engage__scroll-to-top__button')}
             aria-label={i18n.text('common.scroll_to_top')}
             onClick={scrollViewToTop}
