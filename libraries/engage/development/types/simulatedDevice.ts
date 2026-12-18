@@ -148,6 +148,32 @@ export interface SimulatedPose {
 }
 
 /**
+ * The values of a pose that the simulated status elements read, so other sources of poses fit.
+ */
+export interface SimulatedStatusPose {
+  /**
+   * Safe area insets.
+   */
+  safeArea: SimulatedSafeArea;
+  /**
+   * Top bar region.
+   */
+  topBar: SimulatedTopBar;
+  /**
+   * Side bar region, only set while the device shows its status column.
+   */
+  sideBar?: Pick<SimulatedSideBar, 'insetTop' | 'insetRight' | 'width'>;
+  /**
+   * Whether the clock and the other status elements sit left and right of a Dynamic Island.
+   */
+  hasIsland?: boolean;
+  /**
+   * Whether the camera sits above the clock in the status column.
+   */
+  hasColumnCamera?: boolean;
+}
+
+/**
  * A device the development tools can simulate.
  */
 export interface SimulatedDevice {

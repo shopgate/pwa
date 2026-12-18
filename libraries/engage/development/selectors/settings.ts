@@ -4,6 +4,7 @@ import {
   isDev as isDevelopment,
   hasSGJavaScriptBridge,
 } from '@shopgate/engage/core/helpers';
+import { isFrontendSettingsAdminPreviewActive } from '@shopgate/engage/admin-preview/helpers';
 import { SIMULATED_DEVICES } from '../constants';
 import { DEFAULT_DEVELOPMENT_SETTINGS } from '../reducers/settings';
 import type { DevelopmentSettingsState, DevelopmentState } from '../types';
@@ -55,7 +56,8 @@ export const getIsInsetHighlightVisible = createSelector(
 );
 
 /**
- * Creates a selector to check if simulated safe area insets are supposed to be injected.
+ * Creates a selector to check if simulated safe area insets are supposed to be injected. Always
+ * false in the theme editor of the admin, which simulates devices itself.
  */
 export const getAreSimulatedInsetsInjected = createSelector(
   getIsDev,
@@ -66,6 +68,10 @@ export const getAreSimulatedInsetsInjected = createSelector(
 
     // No insets injected if PWA is running inside the app
     if (hasSGJavaScriptBridge()) {
+      return false;
+    }
+
+    if (isFrontendSettingsAdminPreviewActive()) {
       return false;
     }
 

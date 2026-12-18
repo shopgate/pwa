@@ -34,6 +34,18 @@ bottom bar include UIKit's bar margin, the same on both sides.
   while the system setting is on, since iOS web views don't support `prefers-reduced-transparency`.
   With either one the glass tab bar is opaque without blur.
 
+## Device previews in the admin
+
+The theme editor of the admin shows the PWA in an iframe at the size of the picked device. The admin
+sends the device with the `setPreviewDevice` message: its platform and its pose, the insets in CSS px
+with the side bar and flags such as `hasIsland` (`PreviewDevicePose` in
+`libraries/engage/admin-preview/components/FrontendSettingsPreviewBridge/types.ts`). The PWA validates
+the pose, writes the CSS variables the app would send on `html`, sets `data-side-bar="right"` for a
+device with a status column, and draws the clock and status symbols in the color scheme of the preview
+(`SimulatedInsetTop`). `data-preview-platform="ios|android"` decides the look of the tab bar style
+"System standard". A device without safe areas sends no pose. A new device needs no PWA release unless
+it needs a new kind of drawing.
+
 ## Simulating in the browser
 
 In a development build outside the app, Ctrl+I shows the page on a simulated iPhone or iPad and

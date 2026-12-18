@@ -32,6 +32,10 @@ interface LoadOptions {
    */
   hasSGJavaScriptBridge?: boolean;
   /**
+   * Whether the app runs in the theme editor of the admin.
+   */
+  isFrontendSettingsPreview?: boolean;
+  /**
    * The operating system `mobile-detect` reports.
    */
   os?: string | null;
@@ -44,13 +48,18 @@ interface LoadOptions {
  * @returns The freshly imported selectors.
  */
 const loadSelectors = (options: LoadOptions) => {
-  const { isDev, hasSGJavaScriptBridge = false, os = null } = options;
+  const {
+    isDev, hasSGJavaScriptBridge = false, isFrontendSettingsPreview = false, os = null,
+  } = options;
   let selectors: SettingsSelectors | undefined;
 
   jest.isolateModules(() => {
     jest.doMock('@shopgate/engage/core/helpers', () => ({
       isDev,
       hasSGJavaScriptBridge: () => hasSGJavaScriptBridge,
+    }));
+    jest.doMock('@shopgate/engage/admin-preview/helpers', () => ({
+      isFrontendSettingsAdminPreviewActive: () => isFrontendSettingsPreview,
     }));
     jest.doMock('mobile-detect', () => class {
       /**
@@ -131,6 +140,16 @@ describe('development / selectors / settings', () => {
       const { getAreSimulatedInsetsInjected } = loadSelectors({
         isDev: true,
         hasSGJavaScriptBridge: true,
+        os: 'iOS',
+      });
+
+      expect(getAreSimulatedInsetsInjected(stateWith({ showInsets: true }))).toBe(false);
+    });
+
+    it('should report false in the theme editor of the admin', () => {
+      const { getAreSimulatedInsetsInjected } = loadSelectors({
+        isDev: true,
+        isFrontendSettingsPreview: true,
         os: 'iOS',
       });
 

@@ -44,6 +44,46 @@ type TabBarSettings = Omit<AppSettings['navigation']['tabBar'], 'favorites' | 'i
 };
 
 /**
+ * Reads an attribute of `<html>` and follows its changes.
+ * @param name The name of the attribute.
+ * @returns The value, null without the attribute.
+ */
+const useRootAttribute = (name: string): string | null => {
+  const [value, setValue] = useState(() => document.documentElement.getAttribute(name));
+
+  useEffect(() => {
+    const root = document.documentElement;
+    /**
+     * Takes over the current attribute value.
+     */
+    const update = () => {
+      setValue(root.getAttribute(name));
+    };
+    const observer = new MutationObserver(update);
+
+    update();
+    observer.observe(root, {
+      attributes: true,
+      attributeFilter: [name],
+    });
+
+    return () => observer.disconnect();
+  }, [name]);
+
+  return value;
+};
+
+/**
+ * Whether the tab bar takes the Android look: the platform the admin preview shows, else the OS.
+ * @returns True for the Android look.
+ */
+export const useIsAndroidStyle = (): boolean => {
+  const previewPlatform = useRootAttribute('data-preview-platform');
+
+  return previewPlatform ? previewPlatform === 'android' : isAndroidOs;
+};
+
+/**
  * Resolves the effective TabBar settings by combining the legacy widget
  * settings with the new app settings. The app settings take priority once
  * they have been hydrated from a source (admin sync / jsonp); until then the
@@ -52,7 +92,8 @@ type TabBarSettings = Omit<AppSettings['navigation']['tabBar'], 'favorites' | 'i
  * The returned settings are always complete: the legacy widget settings may be
  * empty or omit fields (`useWidgetSettings` returns `{}` when the widget is not
  * configured), so the built-in defaults are applied here. The system standard
- * decides the variant, the labels and the border by the platform.
+ * decides the variant, the labels and the border by the platform, which the admin preview can
+ * override with `data-preview-platform` on `<html>`.
  * @returns The merged TabBar settings.
  */
 export const useTabBarSettings = (): TabBarSettings => {
@@ -64,6 +105,8 @@ export const useTabBarSettings = (): TabBarSettings => {
   // New app settings system - takes priority once hydrated from a source.
   const areAppSettingsHydrated = useSelector(getAreAppSettingsHydrated);
   const tabBarSettings = useSelector(getTabBarSettings);
+
+  const isAndroidStyle = useIsAndroidStyle();
 
   return useMemo(() => {
     // Until app settings are hydrated, stick with the legacy widget settings.
@@ -90,9 +133,9 @@ export const useTabBarSettings = (): TabBarSettings => {
 
     if (tabBarSettings.style === 'system') {
       return {
-        style: isAndroidOs ? 'android' : 'ios',
+        style: isAndroidStyle ? 'android' : 'ios',
         transition: tabBarSettings.transition,
-        variant: isAndroidOs ? 'fixed' : 'floating',
+        variant: isAndroidStyle ? 'fixed' : 'floating',
         hideOnScroll: tabBarSettings.hideOnScroll,
         showLabels: true,
         fixed: { borderEnabled: false },
@@ -108,7 +151,7 @@ export const useTabBarSettings = (): TabBarSettings => {
       showLabels: tabBarSettings.showLabels,
       fixed: tabBarSettings.fixed,
     };
-  }, [areAppSettingsHydrated, tabBarSettings, widgetSettings]);
+  }, [areAppSettingsHydrated, isAndroidStyle, tabBarSettings, widgetSettings]);
 };
 
 /**
@@ -136,30 +179,7 @@ export const useTabBarScrollObserver = (isVisible: boolean) => {
  * attribute can disappear and come back while the device folds or rotates.
  * @returns The edge, null without a status column.
  */
-export const useSideBar = (): string | null => {
-  const [side, setSide] = useState(() => document.documentElement.getAttribute('data-side-bar'));
-
-  useEffect(() => {
-    const root = document.documentElement;
-    /**
-     * Takes over the current attribute value.
-     */
-    const update = () => {
-      setSide(root.getAttribute('data-side-bar'));
-    };
-    const observer = new MutationObserver(update);
-
-    update();
-    observer.observe(root, {
-      attributes: true,
-      attributeFilter: ['data-side-bar'],
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
-  return side;
-};
+export const useSideBar = (): string | null => useRootAttribute('data-side-bar');
 
 /**
  * Layout of a bar that sits on top of the tab bar.

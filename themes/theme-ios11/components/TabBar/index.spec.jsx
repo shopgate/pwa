@@ -13,6 +13,7 @@ import portalCollection from '@shopgate/pwa-common/helpers/portals/portalCollect
 import { setCSSCustomProp } from '@shopgate/engage/styles/helpers';
 import { useElementSize } from '@shopgate/engage/core/hooks';
 import { UIEvents } from '@shopgate/engage/core/events';
+import { PREVIEW_STYLING_APPLIED_EVENT } from '@shopgate/engage/admin-preview/constants';
 import { SurroundPortals } from '@shopgate/engage/components';
 import { OPEN_CATEGORY_DRAWER, registerNavigationAction } from '@shopgate/engage/navigation';
 import {
@@ -40,6 +41,7 @@ import TabBarActionComponent from './components/TabBarAction';
 import { useShowFavoritesCounter } from './components/FavoritesIconBadge/hooks';
 import { tabs } from './helpers/getTabActionComponentForType';
 import {
+  useIsAndroidStyle,
   useIsShrunkByKeyboard,
   useSideBar,
   useTabBarItems,
@@ -76,6 +78,7 @@ jest.mock('@shopgate/engage/icons/components/ThemeIcon', () => ({
 }));
 jest.mock('./connector', () => Component => Component);
 jest.mock('./hooks', () => ({
+  useIsAndroidStyle: jest.fn(),
   useTabBarSettings: jest.fn(),
   useTabBarScrollObserver: jest.fn(),
   useTabBarItems: jest.fn(),
@@ -221,6 +224,20 @@ describe('<TabBar />', () => {
     useTabBarItems.mockReturnValue(defaultItems);
     useElementSize.mockReturnValue({ height: 49 });
     useSideBar.mockReturnValue(null);
+    useIsAndroidStyle.mockReturnValue(false);
+  });
+
+  it('should give the floating bar the Android bottom margin by the platform look', () => {
+    useTabBarSettings.mockReturnValue({ variant: 'floating' });
+    const { container, rerender } = render(<TabBar {...props} />);
+    const tabBar = container.querySelector('.theme__tab-bar');
+
+    expect(tabBar.className).not.toMatch(/tabBarFloatingAndroid/);
+
+    useIsAndroidStyle.mockReturnValue(true);
+    rerender(<TabBar {...props} path="/other" />);
+
+    expect(tabBar.className).toMatch(/tabBarFloatingAndroid/);
   });
 
   it('should render when visible', () => {
@@ -366,6 +383,21 @@ describe('<TabBar />', () => {
     expect(updateStatusColumn).toHaveBeenLastCalledWith(null);
 
     document.documentElement.style.removeProperty('--sg-components-tabBar-background');
+  });
+
+  it('should report the color of the status column again after the theme editor changed it', () => {
+    const { style } = document.documentElement;
+    style.setProperty('--sg-components-tabBar-background', '#ffffff');
+    const updateStatusColumn = jest.fn();
+    useSideBar.mockReturnValue('right');
+    render(<TabBar {...props} updateStatusColumn={updateStatusColumn} />);
+    expect(updateStatusColumn).toHaveBeenLastCalledWith('#ffffff');
+
+    style.setProperty('--sg-components-tabBar-background', '#000000');
+    act(() => { UIEvents.emit(PREVIEW_STYLING_APPLIED_EVENT); });
+    expect(updateStatusColumn).toHaveBeenLastCalledWith('#000000');
+
+    style.removeProperty('--sg-components-tabBar-background');
   });
 
   it('should report the page background as the column color with the iOS style', () => {

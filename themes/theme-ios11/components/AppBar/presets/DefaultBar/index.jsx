@@ -13,6 +13,8 @@ import {
   withRoute, withApp, INDEX_PATH, router,
 } from '@shopgate/engage/core';
 import { i18n } from '@shopgate/engage/core/helpers';
+import { UIEvents } from '@shopgate/engage/core/events';
+import { PREVIEW_STYLING_APPLIED_EVENT } from '@shopgate/engage/admin-preview/constants';
 import { getCSSCustomProp, useColorScheme } from '@shopgate/engage/styles';
 import { ViewContext } from '@shopgate/engage/components/View';
 import { useSelector } from 'react-redux';
@@ -21,6 +23,7 @@ import { SEARCH_PATTERN } from '@shopgate/engage/search/constants';
 import ConfiguredBar from '../../components/ConfiguredBar';
 import AppBarHeadline from '../../components/AppBarHeadline';
 import SearchBar from '../../../Search/SearchBar';
+import { isSearchCoveringStatusBar } from '../../../Search/SearchOverlay/statusBar';
 import { useAppBarSettings } from '../../hooks';
 import { focusElement } from '../../../../helpers/focus';
 import {
@@ -284,10 +287,28 @@ const AppBarDefaultWithContext = ({ actionButtons, ...props }) => {
 
     syncedColorScheme.current = activeColorScheme;
 
-    if (route.visible) {
+    if (route.visible && !isSearchCoveringStatusBar()) {
       updateStatusBar(getStatusBarBackground(overlay), route.pathname === INDEX_PATH);
     }
   }, [activeColorScheme, overlay, route, updateStatusBar]);
+
+  useEffect(() => {
+    /**
+     * Reports the colors of the app bar again after the theme editor changed them, unless the
+     * search covers the status bar and reports its own header.
+     */
+    const handleStylingApplied = () => {
+      if (route.visible && !isSearchCoveringStatusBar()) {
+        updateStatusBar(getStatusBarBackground(overlay), route.pathname === INDEX_PATH);
+      }
+    };
+
+    UIEvents.addListener(PREVIEW_STYLING_APPLIED_EVENT, handleStylingApplied);
+
+    return () => {
+      UIEvents.removeListener(PREVIEW_STYLING_APPLIED_EVENT, handleStylingApplied);
+    };
+  }, [overlay, route, updateStatusBar]);
 
   return (
     <ViewContext.Consumer>

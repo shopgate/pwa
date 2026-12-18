@@ -4,6 +4,24 @@ import { broadcastEvent } from '@shopgate/engage/core/commands';
 import { isDev } from '@shopgate/engage/core/helpers';
 import { UIEvents } from '@shopgate/engage/core/events';
 import { isColor } from '@shopgate/engage/styles/theme/utils/color';
+
+/**
+ * Resolves the style of the status icons from the color behind them.
+ * @param {string} [statusBarBackground] The status bar color.
+ * @returns {string|undefined} The style, 'none' for a hidden status bar, undefined without a color.
+ */
+export const getStatusBarStyle = (statusBarBackground) => {
+  if (statusBarBackground === 'transparent') {
+    return 'none';
+  }
+
+  if (isColor(statusBarBackground)) {
+    return Color(statusBarBackground).isDark() ? 'light' : 'dark';
+  }
+
+  return undefined;
+};
+
 /**
  * Updates the styles of the navigation bar of iOS devices.
  * @param {Object} options Options for the status bar.
@@ -23,15 +41,7 @@ export const updateLegacyNavigationBar = (options = {}) => {
     styles.statusBarBackground = styles.background;
   }
 
-  let statusBarStyle;
-
-  if (options.statusBarStyle) {
-    ({ statusBarStyle } = options);
-  } else if (styles.statusBarBackground === 'transparent') {
-    statusBarStyle = 'none';
-  } else if (isColor(styles.statusBarBackground)) {
-    statusBarStyle = Color(styles.statusBarBackground).isDark() ? 'light' : 'dark';
-  }
+  const statusBarStyle = options.statusBarStyle || getStatusBarStyle(styles.statusBarBackground);
 
   // Status bar update via native-modules deactivated for now since it doesn't work
   // reliable when opening a page inside the In-App-Browser.

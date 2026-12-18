@@ -7,6 +7,7 @@ import { useScrollDirectionChange } from '@shopgate/engage/core/hooks';
 import {
   resolveTabBarItems,
   useFooterBarLayout,
+  useIsAndroidStyle,
   useIsShrunkByKeyboard,
   useSideBar,
   useTabBarItems,
@@ -77,6 +78,12 @@ const ScrollObserver = () => {
  */
 const SideBar = () => <span>{useSideBar() ?? 'none'}</span>;
 
+/**
+ * Renders the platform look of the tab bar as text.
+ * @returns The look.
+ */
+const AndroidStyle = () => <span>{useIsAndroidStyle() ? 'android' : 'ios'}</span>;
+
 describe('useSideBar()', () => {
   afterEach(() => {
     document.documentElement.removeAttribute('data-side-bar');
@@ -103,6 +110,33 @@ describe('useSideBar()', () => {
       onMutation();
     });
     expect(screen.getByText('right')).toBeInTheDocument();
+  });
+});
+
+describe('useIsAndroidStyle()', () => {
+  afterEach(() => {
+    document.documentElement.removeAttribute('data-preview-platform');
+    mockIsAndroidOs = false;
+  });
+
+  it.each([
+    [false, 'ios', 'android'],
+    [true, 'android', 'ios'],
+  ])('follows the previewed platform over Android %j', (isAndroid, own, previewed) => {
+    mockIsAndroidOs = isAndroid;
+    render(<AndroidStyle />);
+
+    const [[onMutation]] = (global as unknown as {
+      mutationConstructorSpy: jest.Mock;
+    }).mutationConstructorSpy.mock.calls.slice(-1);
+
+    expect(screen.getByText(own)).toBeInTheDocument();
+
+    act(() => {
+      document.documentElement.setAttribute('data-preview-platform', previewed);
+      onMutation();
+    });
+    expect(screen.getByText(previewed)).toBeInTheDocument();
   });
 });
 
@@ -151,6 +185,33 @@ describe('useTabBarSettings()', () => {
     render(<Settings />);
 
     expect(screen.getByText(expected)).toBeInTheDocument();
+  });
+
+  it.each([
+    [false, 'ios floating true false', 'android', 'android fixed true false'],
+    [true, 'android fixed true false', 'ios', 'ios floating true false'],
+  ])('lets the preview platform win over Android %j', (isAndroid, own, platform, previewed) => {
+    mockTabBarStyle = 'system';
+    mockIsAndroidOs = isAndroid;
+    render(<Settings />);
+
+    const [[onMutation]] = (global as unknown as {
+      mutationConstructorSpy: jest.Mock;
+    }).mutationConstructorSpy.mock.calls.slice(-1);
+
+    expect(screen.getByText(own)).toBeInTheDocument();
+
+    act(() => {
+      document.documentElement.setAttribute('data-preview-platform', platform);
+      onMutation();
+    });
+    expect(screen.getByText(previewed)).toBeInTheDocument();
+
+    act(() => {
+      document.documentElement.removeAttribute('data-preview-platform');
+      onMutation();
+    });
+    expect(screen.getByText(own)).toBeInTheDocument();
   });
 
   it('is individual until the app settings are hydrated', () => {

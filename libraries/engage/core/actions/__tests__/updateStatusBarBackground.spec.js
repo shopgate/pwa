@@ -1,5 +1,8 @@
 import { isIos } from '@shopgate/pwa-common/selectors/client';
 import { appSupportsInAppBrowserColors } from '@shopgate/engage/core/helpers';
+import { UIEvents } from '@shopgate/engage/core/events';
+import { isFrontendSettingsAdminPreviewActive } from '@shopgate/engage/admin-preview/helpers';
+import { PREVIEW_STATUS_BAR_STYLE_EVENT } from '@shopgate/engage/admin-preview/constants';
 import { updateLegacyNavigationBar } from '../../helpers/updateLegacyNavigationBar';
 import updateStatusBarBackground, {
   coverStatusColumn,
@@ -7,7 +10,12 @@ import updateStatusBarBackground, {
 } from '../updateStatusBarBackground';
 
 jest.mock('../../helpers/updateLegacyNavigationBar', () => ({
+  getStatusBarStyle: jest.requireActual('../../helpers/updateLegacyNavigationBar').getStatusBarStyle,
   updateLegacyNavigationBar: jest.fn(),
+}));
+
+jest.mock('@shopgate/engage/admin-preview/helpers', () => ({
+  isFrontendSettingsAdminPreviewActive: jest.fn(() => false),
 }));
 
 jest.mock('@shopgate/native-modules', () => ({
@@ -224,6 +232,72 @@ describe('engage > core > actions > updateStatusBarBackground()', () => {
 
         expect(updateLegacyNavigationBar).not.toHaveBeenCalled();
       });
+    });
+  });
+
+  describe('frontend settings preview', () => {
+    const listener = jest.fn();
+
+    /**
+     * Runs thunks like the store does.
+     * @param {Function} action The thunk.
+     * @returns {*}
+     */
+    const dispatch = action => action(dispatch, getState);
+
+    beforeEach(() => {
+      isFrontendSettingsAdminPreviewActive.mockReturnValue(true);
+      UIEvents.addListener(PREVIEW_STATUS_BAR_STYLE_EVENT, listener);
+    });
+
+    afterEach(() => {
+      isFrontendSettingsAdminPreviewActive.mockReturnValue(false);
+      UIEvents.removeListener(PREVIEW_STATUS_BAR_STYLE_EVENT, listener);
+      dispatch(coverStatusColumn(false));
+      dispatch(updateStatusColumnBackground(null));
+      document.documentElement.removeAttribute('data-side-bar');
+    });
+
+    it.each([
+      ['light', '#12264d'],
+      ['dark', '#ffffff'],
+      ['none', 'transparent'],
+    ])('should report the %s style for %s', (style, background) => {
+      dispatch(updateStatusBarBackground(background));
+
+      expect(listener).toHaveBeenLastCalledWith(style);
+    });
+
+    it('should report the style of the column while the tab bar covers it', () => {
+      dispatch(updateStatusBarBackground('#ffffff'));
+      dispatch(updateStatusColumnBackground('#000000'));
+
+      expect(listener).toHaveBeenLastCalledWith('light');
+
+      dispatch(updateStatusColumnBackground(null));
+
+      expect(listener).toHaveBeenLastCalledWith('dark');
+    });
+
+    it('should report the style without sending it to an app that would not receive it', () => {
+      isIos.mockReturnValueOnce(false);
+      dispatch(updateStatusBarBackground('#12264d'));
+
+      expect(listener).toHaveBeenLastCalledWith('light');
+      expect(updateLegacyNavigationBar).not.toHaveBeenCalled();
+    });
+
+    it('should report nothing when the status bar is reset', () => {
+      dispatch(updateStatusBarBackground());
+
+      expect(listener).not.toHaveBeenCalled();
+    });
+
+    it('should report nothing outside the preview', () => {
+      isFrontendSettingsAdminPreviewActive.mockReturnValue(false);
+      dispatch(updateStatusBarBackground('#12264d'));
+
+      expect(listener).not.toHaveBeenCalled();
     });
   });
 });

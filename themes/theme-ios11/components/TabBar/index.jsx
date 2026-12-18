@@ -4,11 +4,11 @@ import React, {
 import PropTypes from 'prop-types';
 import { SurroundPortals } from '@shopgate/engage/components';
 import { UIEvents } from '@shopgate/engage/core/events';
+import { PREVIEW_STYLING_APPLIED_EVENT } from '@shopgate/engage/admin-preview/constants';
 import {
   makeStyles, keyframes, getBarClearance, getCSSCustomProp, useColorScheme,
 } from '@shopgate/engage/styles';
 import { setCSSCustomProp } from '@shopgate/engage/styles/helpers';
-import { isAndroidOs } from '@shopgate/engage/core/helpers';
 import { useElementSize } from '@shopgate/engage/core/hooks';
 import { getActionIcon } from '../../helpers/actionIcons';
 import getTabActionComponentForType, { tabs } from './helpers/getTabActionComponentForType';
@@ -23,6 +23,7 @@ import {
 } from './constants';
 import connect from './connector';
 import {
+  useIsAndroidStyle,
   useIsShrunkByKeyboard,
   useSideBar,
   useTabBarItems,
@@ -136,9 +137,12 @@ const useStyles = makeStyles()(theme => ({
     background: theme.components.tabBar.background,
     minHeight: theme.components.tabBar.floatingMinHeight,
     padding: '4px 0',
-    marginBottom: `max(16px, calc(${theme.layout.safeArea.bottom} + ${isAndroidOs ? '8px' : '0px'}))`,
+    marginBottom: `max(16px, ${theme.layout.safeArea.bottom})`,
     borderRadius: theme.shape.borderRadius,
     boxShadow: theme.components.tabBar.floatingBoxShadow,
+  },
+  tabBarFloatingAndroid: {
+    marginBottom: `max(16px, calc(${theme.layout.safeArea.bottom} + 8px))`,
   },
   tabBarContainerIos: {
     paddingLeft: `max(21px, ${getBarClearance(theme.layout, 'bottomBar', 'left')})`,
@@ -336,6 +340,7 @@ const TabBar = ({
     hideOnScroll: hideOnScrollSetting = false,
     fixed: { borderEnabled = true } = {},
   } = useTabBarSettings();
+  const isAndroidStyle = useIsAndroidStyle();
   const isShrunkByKeyboard = useIsShrunkByKeyboard();
   const isIndividual = style === 'individual';
   const isSideBar = useSideBar() === 'right' && style !== 'android';
@@ -384,14 +389,26 @@ const TabBar = ({
 
   const { activeColorScheme } = useColorScheme();
 
-  // Effect to adapt the status icons to the column while the tab bar covers it
-  useEffect(() => {
+  const reportStatusColumn = useCallback(() => {
     const property = isIndividual
       ? '--sg-components-tabBar-background'
       : '--sg-palette-background-default';
 
     updateStatusColumn(isSideBar && isVisible ? getCSSCustomProp(property) : null);
-  }, [activeColorScheme, isIndividual, isSideBar, isVisible, updateStatusColumn]);
+  }, [isIndividual, isSideBar, isVisible, updateStatusColumn]);
+
+  // Effect to adapt the status icons to the column while the tab bar covers it
+  useEffect(() => {
+    reportStatusColumn();
+  }, [activeColorScheme, reportStatusColumn]);
+
+  useEffect(() => {
+    UIEvents.addListener(PREVIEW_STYLING_APPLIED_EVENT, reportStatusColumn);
+
+    return () => {
+      UIEvents.removeListener(PREVIEW_STYLING_APPLIED_EVENT, reportStatusColumn);
+    };
+  }, [reportStatusColumn]);
 
   /**
    * Callback for the tab bar events invoked when the tab bar is shown.
@@ -507,6 +524,7 @@ const TabBar = ({
       {
         [classes.tabBarFixed]: isIndividual && variant !== 'floating',
         [classes.tabBarFloating]: isIndividual && variant === 'floating',
+        [classes.tabBarFloatingAndroid]: isIndividual && variant === 'floating' && isAndroidStyle,
         [classes.tabBarSide]: isIndividual && isSideBar,
         [classes.tabBarIos]: style === 'ios',
         [classes.tabBarIosGlass]: style === 'ios' && (!isSideBar || TAB_BAR_COLUMN_GLASS),
@@ -534,6 +552,7 @@ const TabBar = ({
     classes.tabBarContainerAndroid,
     classes.tabBarFixed,
     classes.tabBarFloating,
+    classes.tabBarFloatingAndroid,
     classes.tabBarSide,
     classes.tabBarIos,
     classes.tabBarIosGlass,
@@ -556,6 +575,7 @@ const TabBar = ({
     borderEnabled,
     isSideBar,
     isIndividual,
+    isAndroidStyle,
     style,
     cx,
   ]);
