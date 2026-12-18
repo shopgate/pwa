@@ -1,6 +1,7 @@
 import { useSelector, useDispatch } from 'react-redux';
 import { toggleInsets } from '@shopgate/engage/development/action-creators';
 import { getAreSimulatedInsetsInjected } from '@shopgate/engage/development/selectors';
+import { turnOffSimulatedDeviceFrame } from '../../helpers/simulatedDeviceFrame';
 import { useShortcut } from './hooks';
 
 /**
@@ -11,6 +12,15 @@ const Shortcuts = () => {
   const areInsetsInjected = useSelector(getAreSimulatedInsetsInjected);
 
   useShortcut('ctrl+i', () => {
+    const isFrameTurnedOff = turnOffSimulatedDeviceFrame(() => {
+      dispatch(toggleInsets(false));
+      window.location.reload();
+    });
+
+    if (isFrameTurnedOff) {
+      return;
+    }
+
     dispatch(toggleInsets(!areInsetsInjected));
   });
 

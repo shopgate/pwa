@@ -11,6 +11,7 @@
     "show_products": "Termékek megjelenítése",
     "back": "Vissza",
     "close": "Bezárás",
+    "scroll_to_top": "Vissza a tetejére",
     "products": "Termékek",
     "error": "Váratlan hiba történt. Kérjük, próbálja meg újra.",
     "errors": {
@@ -235,6 +236,7 @@
       "insufficientstock": "Sajnos ez a termék jelenleg nem elérhető."
     },
     "description_heading": "Leírás",
+    "recently_viewed": "Legutóbb megtekintett",
     "share": "Termék megosztása",
     "media_viewer": "A termék képei és videói",
     "media_thumbnail_image": "{index}. kép megjelenítése",

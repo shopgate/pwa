@@ -7,6 +7,7 @@ import { getProductGridColumns } from '@shopgate/engage/settings/selectors/appSe
 import { SCREEN_SIZE_BREAKPOINTS } from '@shopgate/engage/settings/constants/appSettings';
 import { withWideScreenColumns } from '@shopgate/engage/product/components/ProductGrid/hooks';
 import { i18n } from '@shopgate/engage/core/helpers';
+import { useEmptyStateFadeIn } from '@shopgate/engage/core/hooks';
 import {
   ProductListTypeProvider,
   ProductProvider,
@@ -66,6 +67,7 @@ const ListContent = ({
   ));
   const { classes, cx } = useStyles({ isAccordion, columns });
   const isWide = useMediaQuery(theme => theme.breakpoints.up('md'));
+  const emptyStateRef = useEmptyStateFadeIn(items.length > 0);
 
   const listItems = (
     <>
@@ -111,7 +113,7 @@ const ListContent = ({
     <>
       <div className={classes.divider} />
       {items.length === 0 ? (
-        <span>{i18n.text('favorites.empty')}</span>
+        <span ref={emptyStateRef}>{i18n.text('favorites.empty')}</span>
       ) : null}
       <ProductListTypeProvider type="favoritesList">
         {isWide ? (

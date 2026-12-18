@@ -11,6 +11,7 @@
     "show_products": "Produkte anzeigen",
     "back": "Zurück",
     "close": "Schließen",
+    "scroll_to_top": "Nach oben",
     "products": "Produkte",
     "error": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuchen Sie es erneut.",
     "errors": {
@@ -235,6 +236,7 @@
       "insufficientstock": "Leider ist dieses Produkt derzeit nicht mehr verfügbar."
     },
     "description_heading": "Beschreibung",
+    "recently_viewed": "Zuletzt angesehen",
     "share": "Produkt teilen",
     "media_viewer": "Produktbilder und -videos",
     "media_thumbnail_image": "Bild {index} anzeigen",

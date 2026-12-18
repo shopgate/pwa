@@ -1,4 +1,4 @@
-import { makeStyles } from '@shopgate/engage/styles';
+import { makeStyles, getBarClearance } from '@shopgate/engage/styles';
 import { SurroundPortals } from '@shopgate/engage/components';
 import { CART_PAYMENT_BAR } from '@shopgate/pwa-common-commerce/cart/constants/Portals';
 import PaymentBarTotals from './PaymentBarTotals';
@@ -20,6 +20,8 @@ const useStyles = makeStyles()(theme => ({
     position: 'relative',
     zIndex: 2,
     paddingBottom: theme.layout.safeArea.bottom,
+    paddingLeft: getBarClearance(theme.layout, 'bottomBar', 'left'),
+    paddingRight: getBarClearance(theme.layout, 'bottomBar', 'right'),
   },
   checkoutButton: {
     display: 'flex',

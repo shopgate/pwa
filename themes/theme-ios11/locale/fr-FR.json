@@ -11,6 +11,7 @@
     "show_products": "Afficher les produits",
     "back": "Retour",
     "close": "Fermer",
+    "scroll_to_top": "Haut de page",
     "products": "Produits",
     "error": "Une erreur inattendue s'est produite. Veuillez réessayer.",
     "errors": {
@@ -235,6 +236,7 @@
       "insufficientstock": "Désolé, ce produit est actuellement en rupture de stock."
     },
     "description_heading": "à propos",
+    "recently_viewed": "Vus récemment",
     "share": "Partager le produit",
     "media_viewer": "Images et vidéos du produit",
     "media_thumbnail_image": "Afficher l’image {index}",

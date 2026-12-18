@@ -5,16 +5,17 @@ import ReactDOM from 'react-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { getCurrentPathname, getCurrentRoute } from '@shopgate/engage/core/selectors';
 import { RouteContext } from '@shopgate/engage/core/contexts';
-import { registerEvents } from '@shopgate/engage/core/commands';
-import { EVENT_KEYBOARD_WILL_CHANGE } from '@shopgate/engage/core/constants';
-import { event } from '@shopgate/engage/core/classes';
 import { i18n } from '@shopgate/engage/core/helpers';
+import { useKeyboardState } from '@shopgate/engage/core/hooks';
 import { UIEvents } from '@shopgate/engage/core/events';
-import { updateStatusBarBackground } from '@shopgate/engage/core/actions';
+import { coverStatusColumn, updateStatusBarBackground } from '@shopgate/engage/core/actions';
 import { SurroundPortals } from '@shopgate/engage/components';
 import { OPEN_SEARCH } from '@shopgate/engage/navigation';
+import { PREVIEW_STYLING_APPLIED_EVENT } from '@shopgate/engage/admin-preview/constants';
 import { SEARCH_OVERLAY, SEARCH_OVERLAY_HEADER } from '@shopgate/engage/search/constants';
-import { makeStyles, keyframes, getCSSCustomProp } from '@shopgate/engage/styles';
+import {
+  makeStyles, keyframes, getCSSCustomProp, useColorScheme,
+} from '@shopgate/engage/styles';
 import SearchField from '../SearchField';
 import Content from './Content';
 import {
@@ -25,6 +26,7 @@ import {
   useDebouncedValue, useSearchHistory, useSearchPreview, useSubmitSearch,
 } from '../hooks';
 import { SEARCH_MIN_CHARS } from '../constants';
+import { isSearchCoveringStatusBar, setSearchCoveringStatusBar } from './statusBar';
 import { focusElement } from '../../../helpers/focus';
 import { setAppInert } from '../../../helpers/inert';
 
@@ -63,6 +65,8 @@ const useStyles = makeStyles()(theme => ({
     overflow: 'hidden',
     padding: theme.spacing(1, 2),
     paddingTop: `calc(${theme.layout.safeArea.top} + ${theme.spacing(1)}px)`,
+    paddingLeft: `calc(${theme.spacing(2)}px + ${theme.layout.safeArea.left})`,
+    paddingRight: `calc(${theme.spacing(2)}px + ${theme.layout.safeArea.right})`,
     color: theme.components.appBar.color,
   },
   headerBackground: {
@@ -73,6 +77,9 @@ const useStyles = makeStyles()(theme => ({
     left: 0,
     zIndex: -1,
     background: theme.components.appBar.background,
+    'html[data-side-bar="right"] &': {
+      right: theme.layout.safeArea.right,
+    },
   },
   fieldWrapper: {
     display: 'flex',
@@ -96,6 +103,9 @@ const useStyles = makeStyles()(theme => ({
     overflow: 'hidden',
     opacity: 0,
     transition: theme.transitions.create('opacity', { duration: 150 }),
+    'html[data-side-bar="right"] &': {
+      right: theme.layout.safeArea.right,
+    },
     '&::before': {
       content: '""',
       position: 'absolute',
@@ -119,6 +129,13 @@ const useStyles = makeStyles()(theme => ({
     overflowX: 'hidden',
     overflowY: 'auto',
     WebkitOverflowScrolling: 'touch',
+    paddingLeft: theme.layout.safeArea.left,
+    paddingRight: theme.layout.safeArea.right,
+  },
+  // Always a little taller than the body, so iOS rubber-bands it even when the content is short,
+  // like the pages do.
+  bodyInner: {
+    minHeight: 'calc(100% + 1px)',
   },
 }));
 
@@ -140,6 +157,8 @@ const syncStatusBar = (dispatch: Dispatch, isOpen: boolean) => {
   const background = !isOpen && header && 'overlay' in header.dataset
     ? 'transparent'
     : getCSSCustomProp('--sg-components-appBar-background');
+  setSearchCoveringStatusBar(isOpen);
+  dispatch(coverStatusColumn(isOpen) as never);
   dispatch(updateStatusBarBackground(background) as never);
 };
 
@@ -158,7 +177,8 @@ const SearchOverlay = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [openCount, setOpenCount] = useState(0);
   const [query, setQuery] = useState('');
-  const [keyboardHeight, setKeyboardHeight] = useState(0);
+  const keyboard = useKeyboardState();
+  const { activeColorScheme } = useColorScheme();
   const searchPhrase = useDebouncedValue(query.trim(), openCount);
   const preview = useSearchPreview(isOpen ? searchPhrase : '');
   const inputRef = useRef<HTMLInputElement>(null);
@@ -222,20 +242,6 @@ const SearchOverlay = () => {
     };
   }, []);
 
-  useEffect(() => {
-    registerEvents([EVENT_KEYBOARD_WILL_CHANGE]);
-    /**
-     * @param payload The keyboard event payload.
-     * @param payload.overlap Height of the keyboard over the content.
-     * @returns Nothing.
-     */
-    const handleKeyboardChange = ({ overlap }: { overlap: number }) => setKeyboardHeight(overlap);
-    event.addCallback(EVENT_KEYBOARD_WILL_CHANGE, handleKeyboardChange);
-    return () => {
-      event.removeCallback(EVENT_KEYBOARD_WILL_CHANGE, handleKeyboardChange);
-    };
-  }, []);
-
   useLayoutEffect(() => {
     if (!isOpen) {
       return;
@@ -246,6 +252,39 @@ const SearchOverlay = () => {
     syncStatusBar(dispatch, true);
     animateOpen(elementsRef.current, originRef.current);
   }, [dispatch, isOpen, openCount]);
+
+  useEffect(() => {
+    if (!isOpen) {
+      setSearchCoveringStatusBar(false);
+      dispatch(coverStatusColumn(false) as never);
+    }
+  }, [dispatch, isOpen]);
+
+  useEffect(() => {
+    if (isSearchCoveringStatusBar()) {
+      syncStatusBar(dispatch, true);
+    }
+  }, [activeColorScheme, dispatch]);
+
+  useEffect(() => {
+    if (!isOpen) {
+      return undefined;
+    }
+
+    /**
+     * Reports the colors of the search header again after the theme editor changed them.
+     */
+    const handleStylingApplied = () => {
+      if (isSearchCoveringStatusBar()) {
+        syncStatusBar(dispatch, true);
+      }
+    };
+
+    UIEvents.addListener(PREVIEW_STYLING_APPLIED_EVENT, handleStylingApplied);
+    return () => {
+      UIEvents.removeListener(PREVIEW_STYLING_APPLIED_EVENT, handleStylingApplied);
+    };
+  }, [dispatch, isOpen]);
 
   useEffect(() => {
     if (!isOpen) {
@@ -262,6 +301,7 @@ const SearchOverlay = () => {
   useEffect(() => () => {
     setOriginHidden(originRef.current, false);
     setAppInert(false);
+    setSearchCoveringStatusBar(false);
   }, []);
 
   const handleSelect = useCallback((term: string) => {
@@ -382,20 +422,22 @@ const SearchOverlay = () => {
         </div>
         <div
           className={cx(classes.body, 'theme__search-overlay__body')}
-          style={{ paddingBottom: keyboardHeight }}
+          style={{ paddingBottom: keyboard.overlap }}
           ref={(node) => { elementsRef.current.body = node; }}
         >
-          <RouteContext.Provider value={route}>
-            <Content
-              query={query}
-              searchPhrase={searchPhrase}
-              preview={preview}
-              history={history}
-              onSelect={handleSelect}
-              onFilter={handleFilter}
-              onClearHistory={handleClearHistory}
-            />
-          </RouteContext.Provider>
+          <div className={classes.bodyInner}>
+            <RouteContext.Provider value={route}>
+              <Content
+                query={query}
+                searchPhrase={searchPhrase}
+                preview={preview}
+                history={history}
+                onSelect={handleSelect}
+                onFilter={handleFilter}
+                onClearHistory={handleClearHistory}
+              />
+            </RouteContext.Provider>
+          </div>
         </div>
       </div>
     </SurroundPortals>,

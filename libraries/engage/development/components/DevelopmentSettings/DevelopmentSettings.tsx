@@ -3,10 +3,17 @@ import type { UnknownAction } from 'redux';
 import { SheetDrawer } from '@shopgate/engage/components';
 import { Button } from '@shopgate/engage/components/v2';
 import { makeStyles } from '@shopgate/engage/styles';
+import { hasSGJavaScriptBridge } from '@shopgate/engage/core/helpers';
 import { getEnabledCMSVersion } from '@shopgate/engage/settings/selectors/merchantSettings';
 import { getEnableCms2ForAllShoppers } from '@shopgate/engage/settings/selectors/shopSettings';
-import { getIsCMS2PreviewEnabled, getIsColorSchemeSelectionEnabled, getIsDev } from '../../selectors';
-import { toggleCms2Preview, toggleColorSchemeSelection } from '../../action-creators';
+import {
+  getAreSimulatedInsetsInjected,
+  getIsCMS2PreviewEnabled,
+  getIsColorSchemeSelectionEnabled,
+  getIsDev,
+} from '../../selectors';
+import { toggleCms2Preview, toggleColorSchemeSelection, toggleInsets } from '../../action-creators';
+import { isInSimulatedDeviceFrame } from '../../helpers/simulatedDeviceFrame';
 
 const useStyles = makeStyles()(theme => ({
   container: {
@@ -47,6 +54,9 @@ const DevelopmentSettings = ({
   const isCMS2PreviewEnabled = useSelector(getIsCMS2PreviewEnabled);
   const isDev = useSelector(getIsDev);
   const isColorSchemeSelectionEnabled = useSelector(getIsColorSchemeSelectionEnabled);
+
+  const isDeviceSimulated = useSelector(getAreSimulatedInsetsInjected);
+  const showDeviceSimulation = isDev && !hasSGJavaScriptBridge() && !isInSimulatedDeviceFrame();
 
   // No need to show the preview toggle if CMS 2.0 is not available for the merchant or if it's
   // already enabled for all shoppers.
@@ -92,6 +102,14 @@ const DevelopmentSettings = ({
             )}
           >
             { `${isColorSchemeSelectionEnabled ? 'Disable' : 'Enable'} Color Scheme Selection`}
+          </Button>
+        )}
+        {showDeviceSimulation && (
+          <Button
+            className={classes.button}
+            onClick={() => closeAndDispatch(toggleInsets(!isDeviceSimulated))}
+          >
+            { `${isDeviceSimulated ? 'Disable' : 'Enable'} Device Simulation`}
           </Button>
         )}
       </div>

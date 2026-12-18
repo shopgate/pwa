@@ -4,6 +4,7 @@ import {
 import type { CSSProperties, ReactElement, SyntheticEvent } from 'react';
 import noop from 'lodash/noop';
 import { makeStyles } from '@shopgate/engage/styles';
+import { useImageFadeIn } from '@shopgate/engage/core/hooks/html/useImageFadeIn';
 import { getFullImageSource } from '@shopgate/engage/core/helpers';
 import { useImageServiceSettings } from '@shopgate/engage/settings/hooks';
 import type { ImageResolution } from '@shopgate/engage/settings/types/appSettings';
@@ -250,6 +251,7 @@ const Image = (props: ImageProps) => {
   const hasFailed = sources.main !== null && failedSource === sources.main;
 
   const showPlaceholder = !src || parentRendersPlaceholder || (!!placeholder && hasFailed);
+  const fadeInClassName = useImageFadeIn(imgRef, !showPlaceholder && resolutions.length === 1);
 
   // Effect to create an Intersection Observer to enable lazy loading of preview images
   useEffect(() => {
@@ -351,7 +353,7 @@ const Image = (props: ImageProps) => {
       <ImageInner
         ref={imgRef}
         src={sources.main}
-        className={cx(classNameImg)}
+        className={cx(classNameImg, fadeInClassName)}
         style={innerStyle}
         alt={alt}
         itemProp={itemProp}
@@ -375,7 +377,7 @@ const Image = (props: ImageProps) => {
         <ImageInner
           ref={imgRef}
           src={sources.main}
-          className={cx(classNameImg)}
+          className={cx(classNameImg, fadeInClassName)}
           style={innerStyle}
           alt={alt}
           itemProp={itemProp}

@@ -169,7 +169,7 @@ export interface Theme extends BaseTheme {
    */
   zIndex: ZIndex;
   /**
-   * Mappings to runtime layout CSS variables (safe-area insets).
+   * Mappings to runtime layout CSS variables (safe-area insets, bar regions of the iOS app).
    * The values are `var(--...)` references to variables updated at runtime elsewhere in the app;
    * this node does not generate any new CSS variables.
    */

@@ -205,6 +205,7 @@ export const DEFAULT_APP_SETTINGS: AppSettingsSlice = {
       },
     },
     tabBar: {
+      style: 'individual',
       variant: 'fixed',
       showLabels: true,
       hideOnScroll: false,
@@ -221,6 +222,7 @@ export const DEFAULT_APP_SETTINGS: AppSettingsSlice = {
     grid: {
       columns: {
         small: 2,
+        medium: 3,
         large: 4,
       },
     },
@@ -279,12 +281,16 @@ export const DEFAULT_APP_SETTINGS: AppSettingsSlice = {
       variant: 'fixed',
       quantityPicker: false,
     },
+    recentlyViewed: {
+      show: true,
+    },
   },
   category: {
     layout: 'list',
     grid: {
       columns: {
         small: 2,
+        medium: 3,
         large: 4,
       },
     },
@@ -302,6 +308,9 @@ export const DEFAULT_APP_SETTINGS: AppSettingsSlice = {
       hideOnScroll: true,
     },
     showScannerIcon: true,
+    recentlyViewed: {
+      show: true,
+    },
   },
   cart: {
     paymentBar: {
@@ -309,6 +318,14 @@ export const DEFAULT_APP_SETTINGS: AppSettingsSlice = {
     },
     coupon: {
       hideInput: false,
+    },
+    recentlyViewed: {
+      show: true,
+    },
+  },
+  favorites: {
+    recentlyViewed: {
+      show: true,
     },
   },
   cards: {
@@ -371,7 +388,8 @@ const appSettings: Reducer<AppSettingsSlice, AppSettingsAction> = (
 ) => {
   if (isReceiveAppSettingsAction(action)) {
     const {
-      images, typography, appearance, widgets, product, category, cart, navigation, search, icons,
+      images, typography, appearance, widgets, product, category, cart, favorites, navigation,
+      search, icons,
     } = action.settings ?? {};
     const { mediaMargins, buttonMargins } = widgets ?? {};
 
@@ -464,6 +482,10 @@ const appSettings: Reducer<AppSettingsSlice, AppSettingsAction> = (
           DEFAULT_APP_SETTINGS.product.addToCartBar,
           ADD_TO_CART_BAR_OPTIONS
         ),
+        recentlyViewed: pickValidSettings(
+          product?.recentlyViewed,
+          DEFAULT_APP_SETTINGS.product.recentlyViewed
+        ),
       },
       category: category === null ? undefined : {
         ...pickValidSettings(category, DEFAULT_APP_SETTINGS.category, CATEGORY_OPTIONS),
@@ -479,6 +501,10 @@ const appSettings: Reducer<AppSettingsSlice, AppSettingsAction> = (
           search?.persistentBar,
           DEFAULT_APP_SETTINGS.search.persistentBar
         ),
+        recentlyViewed: pickValidSettings(
+          search?.recentlyViewed,
+          DEFAULT_APP_SETTINGS.search.recentlyViewed
+        ),
       },
       cart: !isPlainObject(cart) ? undefined : {
         ...cart,
@@ -488,6 +514,16 @@ const appSettings: Reducer<AppSettingsSlice, AppSettingsAction> = (
           PAYMENT_BAR_OPTIONS
         ),
         coupon: pickValidSettings(cart?.coupon, DEFAULT_APP_SETTINGS.cart.coupon),
+        recentlyViewed: pickValidSettings(
+          cart?.recentlyViewed,
+          DEFAULT_APP_SETTINGS.cart.recentlyViewed
+        ),
+      },
+      favorites: !isPlainObject(favorites) ? undefined : {
+        recentlyViewed: pickValidSettings(
+          favorites?.recentlyViewed,
+          DEFAULT_APP_SETTINGS.favorites.recentlyViewed
+        ),
       },
       widgets: widgets === null ? undefined : {
         ...widgets,

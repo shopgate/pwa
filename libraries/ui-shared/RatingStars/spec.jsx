@@ -93,6 +93,25 @@ describe('<RatingStars />', () => {
     expect(screen.getAllByTestId('star')).toHaveLength(numEmptyStars + 1);
   });
 
+  it('pulses the selected stars after a tap, but not when the value changes by itself', () => {
+    const animate = jest.fn();
+    Element.prototype.animate = animate;
+    const { rerender } = render(<RatingStars value={0} isSelectable />);
+    const buttons = screen.getAllByRole('button');
+
+    fireEvent.click(buttons[2]);
+    expect(animate).not.toHaveBeenCalled();
+
+    rerender(<RatingStars value={60} isSelectable />);
+    expect(animate).toHaveBeenCalledTimes(6);
+    expect(buttons.map(button => animate.mock.instances.includes(button)))
+      .toEqual([true, true, true, false, false]);
+
+    animate.mockClear();
+    rerender(<RatingStars value={100} isSelectable />);
+    expect(animate).not.toHaveBeenCalled();
+  });
+
   it('should NOT call onSelection callback when component is NOT selectable', () => {
     const spy = jest.fn();
     render(<RatingStars value={100} onSelection={spy} />);

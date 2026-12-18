@@ -11,6 +11,7 @@
     "show_products": "Arată produsele",
     "back": "Înapoi",
     "close": "Închide",
+    "scroll_to_top": "Înapoi sus",
     "products": "Produse",
     "error": "A apărut o eroare neașteptată. Vă rugăm să încercați din nou.",
     "errors": {
@@ -235,6 +236,7 @@
       "insufficientstock": "Din păcate, acest produs nu mai este disponibil."
     },
     "description_heading": "Descriere",
+    "recently_viewed": "Vizualizate recent",
     "share": "Distribuiți produsul",
     "media_viewer": "Imagini și videoclipuri ale produsului",
     "media_thumbnail_image": "Afișează imaginea {index}",

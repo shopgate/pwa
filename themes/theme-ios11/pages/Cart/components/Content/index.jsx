@@ -22,8 +22,9 @@ import { MessageBar, CardList, SurroundPortals } from '@shopgate/engage/componen
 import { FulfillmentSheet } from '@shopgate/engage/locations';
 import { BackBar } from 'Components/AppBar/presets';
 import { getPageSettings } from '@shopgate/engage/core/config';
+import { useEmptyStateFadeIn, useLeavingItems } from '@shopgate/engage/core/hooks';
 import { ProductListTypeProvider } from '@shopgate/engage/product';
-import { makeStyles, useMediaQuery } from '@shopgate/engage/styles';
+import { makeStyles, useMediaQuery, getBarClearance } from '@shopgate/engage/styles';
 import { getCartPaymentBarSettings } from '@shopgate/engage/settings/selectors/appSettings';
 import { useFooterBarLayout } from '../../../../components/TabBar/hooks';
 import CouponField from '../CouponField';
@@ -51,13 +52,15 @@ const useStyles = makeStyles()(theme => ({
   },
   totals: {
     marginTop: 4,
+    paddingLeft: theme.spacing(1.5),
+    paddingRight: theme.spacing(1.5),
     paddingBottom: theme.spacing(1),
     background: theme.palette.background.surface,
   },
   bar: {
     [theme.breakpoints.up('md')]: {
       '&&[data-variant="floating"]': {
-        paddingLeft: `max(${theme.spacing(4)}px, calc(100% - ${SUMMARY_MAX_WIDTH}px - ${theme.spacing(4)}px))`,
+        paddingLeft: `max(${theme.spacing(4)}px, calc(100% - ${SUMMARY_MAX_WIDTH}px - ${theme.spacing(4)}px - ${getBarClearance(theme.layout, 'bottomBar', 'left')} - ${getBarClearance(theme.layout, 'bottomBar', 'right')}))`,
         paddingRight: theme.spacing(4),
       },
     },
@@ -68,6 +71,12 @@ const useStyles = makeStyles()(theme => ({
     alignItems: 'start',
     rowGap: theme.spacing(3),
     padding: theme.spacing(1, 4, 4),
+    // The columns already keep the content off the screen edges, so the item cards line up with
+    // the summary instead of sitting inside the side padding the card list has for phones.
+    '& .theme__cart__items > .ui-shared__card-list': {
+      paddingLeft: 0,
+      paddingRight: 0,
+    },
     [theme.breakpoints.up('lg')]: {
       gridTemplateColumns: 'minmax(0, 1fr) 320px',
       columnGap: theme.spacing(4),
@@ -93,7 +102,7 @@ function CartContent(props) {
   const { isLoading: getIsLoading } = React.useContext(LoadingContext);
   const isMountedRef = useRef(true);
   const { variant: configuredVariant } = useSelector(getCartPaymentBarSettings);
-  const paymentBarLayout = useFooterBarLayout(isWide ? 'floating' : configuredVariant);
+  const paymentBarLayout = useFooterBarLayout(configuredVariant, isWide);
 
   useEffect(() => {
     isMountedRef.current = true;
@@ -102,10 +111,18 @@ function CartContent(props) {
     };
   }, []);
 
+  // A focused field is removed without a blur when the layout changes, e.g. on rotation. So the
+  // payment bar would stay hidden.
+  useEffect(() => {
+    setIsPaymentBarVisible(true);
+  }, [isWide]);
+
   const isLoading = getIsLoading(CART_PATH);
-  const hasItems = (cartItems.length > 0);
+  const shownCartItems = useLeavingItems(cartItems);
+  const hasItems = (shownCartItems.length > 0);
+  const emptyStateRef = useEmptyStateFadeIn(hasItems);
   const hasMessages = (messages.length > 0);
-  const cartItemsSorted = sortCartItems(cartItems);
+  const cartItemsSorted = sortCartItems(shownCartItems);
   const { cartItemsDisplay = 'line' } = getPageSettings(CART_PATH);
 
   /**
@@ -216,7 +233,7 @@ function CartContent(props) {
         </>
       )}
       {(!isLoading && !hasItems) && (
-        <Empty />
+        <Empty ref={emptyStateRef} />
       )}
       <FulfillmentSheet />
     </CartContext.Provider>

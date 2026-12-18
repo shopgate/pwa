@@ -10,9 +10,13 @@ import throttle from 'lodash/throttle';
 import UIEvents from '@shopgate/pwa-core/emitters/ui';
 import Backdrop from '@shopgate/pwa-common/components/Backdrop';
 import Drawer from '@shopgate/pwa-common/components/Drawer';
+import { useKeyboardState } from '@shopgate/engage/core/hooks/events/useKeyboardState';
+import { useScrollToFocusedField } from '@shopgate/engage/core/hooks/events/useScrollToFocusedField';
+import { useBackHandler } from '@shopgate/pwa-common/components/Router/backHandler';
 import { makeStyles, keyframes, responsiveMediaQuery } from '@shopgate/engage/styles';
 import ProgressBar from '../ProgressBar';
 import Header from './components/Header';
+import { SWIPE_OFFSET, useSwipeToClose } from './useSwipeToClose';
 
 export const SHEET_EVENTS = {
   OPEN: 'Sheet.open',
@@ -20,6 +24,7 @@ export const SHEET_EVENTS = {
 };
 
 const duration = 300;
+const maxWidth = 640;
 const easing = 'cubic-bezier(0.25, 0.1, 0.25, 1)';
 
 const slideInSheetDrawer = keyframes({
@@ -33,7 +38,7 @@ const fadeInSheetDrawer = keyframes({
 });
 
 const slideOutSheetDrawer = keyframes({
-  '0%': { transform: 'translateY(0)' },
+  '0%': { transform: `translateY(${SWIPE_OFFSET})` },
   '100%': { transform: 'translateY(100%)' },
 });
 
@@ -62,12 +67,16 @@ const useStyles = makeStyles()(theme => ({
     bottom: 0,
     background: theme.palette.background.surface,
     width: '100vw',
-    [responsiveMediaQuery('<xl', { appOnly: true })]: {
-      maxWidth: 640,
-    },
     left: 0,
     right: 0,
     margin: '0 auto',
+    paddingLeft: theme.layout.safeArea.left,
+    paddingRight: theme.layout.safeArea.right,
+    [responsiveMediaQuery('<xl', { appOnly: true })]: {
+      maxWidth,
+      paddingLeft: `max(0px, calc(${theme.layout.safeArea.left} - max(0px, (100vw - ${maxWidth}px) / 2)))`,
+      paddingRight: `max(0px, calc(${theme.layout.safeArea.right} - max(0px, (100vw - ${maxWidth}px) / 2)))`,
+    },
     color: theme.palette.text.primary,
     [responsiveMediaQuery('>sm', { webOnly: true })]: {
       position: 'initial',
@@ -117,7 +126,8 @@ const useStyles = makeStyles()(theme => ({
   },
   drawerAnimIn: {
     [responsiveMediaQuery('<=sm', { appAlways: true })]: {
-      animation: `${slideInSheetDrawer} ${duration}ms 1 both ${easing}`,
+      animation: `${slideInSheetDrawer} ${duration}ms 1 backwards ${easing}`,
+      willChange: 'transform',
     },
     [responsiveMediaQuery('>sm', { webOnly: true })]: {
       animation: `${fadeInSheetDrawer} ${duration}ms 1 both ${easing}`,
@@ -159,6 +169,13 @@ const SheetView = ({
   handleSearchInput,
 }) => {
   const { classes, cx } = useStyles();
+  const { overlap } = useKeyboardState();
+  useScrollToFocusedField(contentRef, overlap);
+
+  const rootRef = useRef(null);
+
+  useSwipeToClose(rootRef, contentRef, isOpen && allowClose, onClose);
+  useBackHandler(isOpen && allowClose, onClose);
 
   const animation = useMemo(() => ({
     duration: durationProp,
@@ -187,6 +204,7 @@ const SheetView = ({
   return (
     // eslint-disable-next-line jsx-a11y/no-static-element-interactions
     <section
+      ref={rootRef}
       className={cx('ui-shared__sheet', {
         [classes.section]: isOpen,
       })}
@@ -223,6 +241,10 @@ const SheetView = ({
           ref={contentRef}
           onScroll={onScroll}
           className={contentClassNames}
+          style={overlap ? {
+            paddingBottom: overlap,
+            scrollPaddingBottom: overlap + 32,
+          } : undefined}
         >
           {children}
         </div>

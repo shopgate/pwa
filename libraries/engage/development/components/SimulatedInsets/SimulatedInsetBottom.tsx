@@ -1,22 +1,19 @@
-import { useMemo } from 'react';
 import { makeStyles } from '@shopgate/engage/styles';
 import type { SimulatedInsetProps } from './types';
 
-const useStyles = makeStyles()(theme => ({
+const useStyles = makeStyles()({
   container: {
     position: 'fixed',
     bottom: 0,
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    height: theme.layout.safeArea.bottom,
-    width: '100%',
+    left: '50%',
+    transform: 'translateX(-50%)',
+    padding: '8px 0',
+    pointerEvents: 'none',
     zIndex: 10000000,
-    pointerEvents: 'auto',
-    transition: 'background 0.2s ease',
   },
-  containerHighlight: {
-    background: 'rgba(255, 0, 0, 0.7)',
+  clickable: {
+    pointerEvents: 'auto',
+    cursor: 'pointer',
   },
   handle: {
     width: 120,
@@ -26,28 +23,20 @@ const useStyles = makeStyles()(theme => ({
     border: '1px solid rgba(255, 255, 255, 0.5)',
     boxSizing: 'content-box',
   },
-}));
+});
 
 /**
- * Renders a simulated iOS bottom inset in development.
+ * Renders a simulated iOS home indicator, in development and in the theme editor of the admin.
  */
-const SimulatedInsetBottom = ({
-  highlightInset,
-  onClick,
-  ...props
-}: SimulatedInsetProps) => {
+const SimulatedInsetBottom = (attrs: Partial<SimulatedInsetProps>) => {
   const { classes, cx } = useStyles();
-  const containerClasses = useMemo(() => cx(classes.container, {
-    [classes.containerHighlight]: highlightInset,
-  }), [highlightInset, classes.container, classes.containerHighlight, cx]);
 
   return (
     <div
       aria-hidden
       role="presentation"
-      className={containerClasses}
-      {...props}
-      onClick={onClick}
+      className={cx(classes.container, { [classes.clickable]: !!attrs.onClick })}
+      {...attrs}
     >
       <div className={classes.handle} />
     </div>

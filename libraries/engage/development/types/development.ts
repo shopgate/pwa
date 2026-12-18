@@ -1,3 +1,5 @@
+import type { SimulatedDeviceId } from './simulatedDevice';
+
 /**
  * Additional styles the app sends along with a status bar style update.
  */
@@ -36,6 +38,10 @@ export interface DevelopmentSettingsState {
    * simulated iOS devices default to showing them.
    */
   showInsets: boolean | null;
+  /**
+   * Id of the device whose insets are simulated.
+   */
+  simulatedDeviceId: SimulatedDeviceId;
   /**
    * Whether the simulated safe area insets are highlighted.
    */

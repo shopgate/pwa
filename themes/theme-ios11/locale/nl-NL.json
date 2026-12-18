@@ -11,6 +11,7 @@
     "show_products": "Toon producten",
     "back": "Terug",
     "close": "Sluiten",
+    "scroll_to_top": "Naar boven",
     "products": "Producten",
     "error": "Er is een onverwachte fout opgetreden. Probeer het alstublieft opnieuw.",
     "errors": {
@@ -235,6 +236,7 @@
       "insufficientstock": "Dit product is helaas niet meer beschikbaar."
     },
     "description_heading": "Over",
+    "recently_viewed": "Recent bekeken",
     "share": "Product delen",
     "media_viewer": "Productafbeeldingen en -video’s",
     "media_thumbnail_image": "Afbeelding {index} tonen",
