@@ -1,6 +1,11 @@
 import { act, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { logger } from '@shopgate/engage/core/helpers';
+import { UIEvents } from '@shopgate/engage/core/events';
+import {
+  PREVIEW_STATUS_BAR_STYLE_EVENT,
+  PREVIEW_STYLING_APPLIED_EVENT,
+} from '@shopgate/engage/admin-preview/constants';
 import { RECEIVE_APP_SETTINGS } from '@shopgate/engage/settings/constants/appSettings';
 import useColorScheme from '@shopgate/engage/styles/theme/hooks/useColorScheme';
 import type { AppSettingsPayload } from '@shopgate/engage/settings/types/appSettings';
@@ -339,6 +344,33 @@ describe('engage > admin-preview > FrontendSettingsPreviewBridge', () => {
       expect(screen.queryByTestId('status-elements')).not.toBeInTheDocument();
     });
 
+    it('should show the status elements in the style the app reports for their background', () => {
+      render(<FrontendSettingsPreviewBridge />);
+      sendMessage({
+        type: 'setPreviewDevice',
+        payload: {
+          platform: 'ios',
+          pose: duoPose,
+        },
+      });
+      expect(screen.getByTestId('status-elements')).toHaveTextContent('84 dark');
+
+      act(() => {
+        UIEvents.emit(PREVIEW_STATUS_BAR_STYLE_EVENT, 'light');
+      });
+      expect(screen.getByTestId('status-elements')).toHaveTextContent('84 light');
+
+      act(() => {
+        UIEvents.emit(PREVIEW_STATUS_BAR_STYLE_EVENT, 'none');
+      });
+      expect(screen.getByTestId('status-elements')).toHaveTextContent('84 none');
+
+      act(() => {
+        UIEvents.emit(PREVIEW_STATUS_BAR_STYLE_EVENT, null);
+      });
+      expect(screen.getByTestId('status-elements')).toHaveTextContent('84 dark');
+    });
+
     it('should warn about a malformed pose and treat it as none', () => {
       render(<FrontendSettingsPreviewBridge />);
       sendMessage({
@@ -401,6 +433,23 @@ describe('engage > admin-preview > FrontendSettingsPreviewBridge', () => {
 
       expect(document.getElementById(PREVIEW_STYLE_TAG_ID)?.textContent)
         .toBe('.button { background-color: red; }');
+    });
+
+    it('should ask the bars to report their colors once the styling is applied', () => {
+      const getStyleTagContent = () => document.getElementById(PREVIEW_STYLE_TAG_ID)?.textContent;
+      const listener = jest.fn(() => getStyleTagContent());
+      UIEvents.addListener(PREVIEW_STYLING_APPLIED_EVENT, listener);
+      render(<FrontendSettingsPreviewBridge />);
+      expect(listener).toHaveBeenCalledTimes(1);
+
+      sendMessage({
+        type: 'receiveFrontendSettings',
+        payload: { styling: { '.button': { backgroundColor: 'red' } } },
+      });
+
+      expect(listener).toHaveBeenCalledTimes(2);
+      expect(listener).toHaveLastReturnedWith('.button { background-color: red; }');
+      UIEvents.removeListener(PREVIEW_STYLING_APPLIED_EVENT, listener);
     });
 
     it('should add the received custom css after the styling', () => {

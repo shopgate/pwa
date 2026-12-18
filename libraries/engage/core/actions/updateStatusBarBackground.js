@@ -6,7 +6,10 @@ import {
 } from '@shopgate/engage/core/helpers';
 import { getCSSCustomProp } from '@shopgate/engage/styles/helpers/cssCustomProperties';
 import { isColor } from '@shopgate/engage/styles/theme/utils/color';
-import { updateLegacyNavigationBar } from '../helpers/updateLegacyNavigationBar';
+import { UIEvents } from '@shopgate/engage/core/events';
+import { isFrontendSettingsAdminPreviewActive } from '@shopgate/engage/admin-preview/helpers';
+import { PREVIEW_STATUS_BAR_STYLE_EVENT } from '@shopgate/engage/admin-preview/constants';
+import { getStatusBarStyle, updateLegacyNavigationBar } from '../helpers/updateLegacyNavigationBar';
 
 let currentColor = null;
 let currentColumnColor = null;
@@ -64,6 +67,7 @@ const getColumnStatusBarStyle = (color) => {
 /**
  * Updates the status bar background on iOS and Android devices that support edge-to-edge screens.
  * Apps that theme their in-app browser with the app bar colors receive the update on every device.
+ * The frontend settings preview of the admin receives the resolved style of the status icons.
  * @param {string} [color] The background color. Left out when the PWA goes into the background.
  * @param {boolean} isDefault When set, the status bar will init with the color on next app start.
  * @return {Function} A redux thunk.
@@ -74,6 +78,13 @@ export default function updateStatusBarBackground(color, isDefault = false) {
 
     const statusBarStyle = getColumnStatusBarStyle(color);
     const inAppBrowser = appSupportsInAppBrowserColors() ? getInAppBrowserColors() : null;
+
+    if (color && isFrontendSettingsAdminPreviewActive()) {
+      UIEvents.emit(
+        PREVIEW_STATUS_BAR_STYLE_EVENT,
+        statusBarStyle || getStatusBarStyle(color) || null
+      );
+    }
 
     if (!isIos(getState()) && !appSupportsAndroidEdgeToEdge() && !inAppBrowser) {
       return;

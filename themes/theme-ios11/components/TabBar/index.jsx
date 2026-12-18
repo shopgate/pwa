@@ -4,6 +4,7 @@ import React, {
 import PropTypes from 'prop-types';
 import { SurroundPortals } from '@shopgate/engage/components';
 import { UIEvents } from '@shopgate/engage/core/events';
+import { PREVIEW_STYLING_APPLIED_EVENT } from '@shopgate/engage/admin-preview/constants';
 import {
   makeStyles, keyframes, getBarClearance, getCSSCustomProp, useColorScheme,
 } from '@shopgate/engage/styles';
@@ -388,14 +389,26 @@ const TabBar = ({
 
   const { activeColorScheme } = useColorScheme();
 
-  // Effect to adapt the status icons to the column while the tab bar covers it
-  useEffect(() => {
+  const reportStatusColumn = useCallback(() => {
     const property = isIndividual
       ? '--sg-components-tabBar-background'
       : '--sg-palette-background-default';
 
     updateStatusColumn(isSideBar && isVisible ? getCSSCustomProp(property) : null);
-  }, [activeColorScheme, isIndividual, isSideBar, isVisible, updateStatusColumn]);
+  }, [isIndividual, isSideBar, isVisible, updateStatusColumn]);
+
+  // Effect to adapt the status icons to the column while the tab bar covers it
+  useEffect(() => {
+    reportStatusColumn();
+  }, [activeColorScheme, reportStatusColumn]);
+
+  useEffect(() => {
+    UIEvents.addListener(PREVIEW_STYLING_APPLIED_EVENT, reportStatusColumn);
+
+    return () => {
+      UIEvents.removeListener(PREVIEW_STYLING_APPLIED_EVENT, reportStatusColumn);
+    };
+  }, [reportStatusColumn]);
 
   /**
    * Callback for the tab bar events invoked when the tab bar is shown.

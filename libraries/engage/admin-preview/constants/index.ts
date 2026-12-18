@@ -38,3 +38,15 @@ export const PREVIEW_READY_MESSAGE = {
   type: 'frontendSettingsPreviewReady',
   payload: { features: ADMIN_PREVIEW_FEATURES },
 } as const;
+
+/**
+ * UI event that carries the style of the status elements, as the app would send it to the native
+ * app, while the frontend settings preview is active.
+ */
+export const PREVIEW_STATUS_BAR_STYLE_EVENT = 'adminPreviewStatusBarStyle';
+
+/**
+ * UI event the frontend settings preview emits after it applied styling, so the bars report the
+ * colors behind the status elements again.
+ */
+export const PREVIEW_STYLING_APPLIED_EVENT = 'adminPreviewStylingApplied';

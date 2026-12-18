@@ -13,6 +13,8 @@ import {
   withRoute, withApp, INDEX_PATH, router,
 } from '@shopgate/engage/core';
 import { i18n } from '@shopgate/engage/core/helpers';
+import { UIEvents } from '@shopgate/engage/core/events';
+import { PREVIEW_STYLING_APPLIED_EVENT } from '@shopgate/engage/admin-preview/constants';
 import { getCSSCustomProp, useColorScheme } from '@shopgate/engage/styles';
 import { ViewContext } from '@shopgate/engage/components/View';
 import { useSelector } from 'react-redux';
@@ -288,6 +290,23 @@ const AppBarDefaultWithContext = ({ actionButtons, ...props }) => {
       updateStatusBar(getStatusBarBackground(overlay), route.pathname === INDEX_PATH);
     }
   }, [activeColorScheme, overlay, route, updateStatusBar]);
+
+  useEffect(() => {
+    /**
+     * Reports the colors of the app bar again after the theme editor changed them.
+     */
+    const handleStylingApplied = () => {
+      if (route.visible) {
+        updateStatusBar(getStatusBarBackground(overlay), route.pathname === INDEX_PATH);
+      }
+    };
+
+    UIEvents.addListener(PREVIEW_STYLING_APPLIED_EVENT, handleStylingApplied);
+
+    return () => {
+      UIEvents.removeListener(PREVIEW_STYLING_APPLIED_EVENT, handleStylingApplied);
+    };
+  }, [overlay, route, updateStatusBar]);
 
   return (
     <ViewContext.Consumer>

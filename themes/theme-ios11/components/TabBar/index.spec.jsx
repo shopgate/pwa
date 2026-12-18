@@ -13,6 +13,7 @@ import portalCollection from '@shopgate/pwa-common/helpers/portals/portalCollect
 import { setCSSCustomProp } from '@shopgate/engage/styles/helpers';
 import { useElementSize } from '@shopgate/engage/core/hooks';
 import { UIEvents } from '@shopgate/engage/core/events';
+import { PREVIEW_STYLING_APPLIED_EVENT } from '@shopgate/engage/admin-preview/constants';
 import { SurroundPortals } from '@shopgate/engage/components';
 import { OPEN_CATEGORY_DRAWER, registerNavigationAction } from '@shopgate/engage/navigation';
 import {
@@ -382,6 +383,21 @@ describe('<TabBar />', () => {
     expect(updateStatusColumn).toHaveBeenLastCalledWith(null);
 
     document.documentElement.style.removeProperty('--sg-components-tabBar-background');
+  });
+
+  it('should report the color of the status column again after the theme editor changed it', () => {
+    const { style } = document.documentElement;
+    style.setProperty('--sg-components-tabBar-background', '#ffffff');
+    const updateStatusColumn = jest.fn();
+    useSideBar.mockReturnValue('right');
+    render(<TabBar {...props} updateStatusColumn={updateStatusColumn} />);
+    expect(updateStatusColumn).toHaveBeenLastCalledWith('#ffffff');
+
+    style.setProperty('--sg-components-tabBar-background', '#000000');
+    act(() => { UIEvents.emit(PREVIEW_STYLING_APPLIED_EVENT); });
+    expect(updateStatusColumn).toHaveBeenLastCalledWith('#000000');
+
+    style.removeProperty('--sg-components-tabBar-background');
   });
 
   it('should report the page background as the column color with the iOS style', () => {

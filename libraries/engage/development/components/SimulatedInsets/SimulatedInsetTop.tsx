@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react';
 import { useSelector } from 'react-redux';
 import { makeStyles } from '@shopgate/engage/styles';
 import { getStatusBarStyleStorage } from '@shopgate/engage/development/selectors';
-import type { SimulatedStatusPose } from '../../types';
+import type { SimulatedStatusPose, StatusBarStyle } from '../../types';
 import type { SimulatedInsetProps } from './types';
 
 const useStyles = makeStyles()(theme => ({
@@ -92,7 +92,7 @@ export interface SimulatedInsetTopProps extends Partial<SimulatedInsetProps> {
   /**
    * The style of the status elements, instead of the one the app last sent to the native app.
    */
-  statusBarStyle?: 'light' | 'dark';
+  statusBarStyle?: StatusBarStyle['statusBarStyle'];
 }
 
 /**
