@@ -19,6 +19,7 @@ interface ContentProps {
 }
 
 const mockDispatch = jest.fn();
+let mockColorScheme = 'light';
 
 jest.mock('react-redux', () => ({
   useDispatch: () => mockDispatch,
@@ -36,6 +37,10 @@ jest.mock('@shopgate/engage/core/hooks', () => ({ useKeyboardState: () => ({ ove
 jest.mock('@shopgate/engage/core/actions', () => ({
   coverStatusColumn: jest.fn(),
   updateStatusBarBackground: jest.fn(),
+}));
+jest.mock('@shopgate/engage/styles/theme/hooks/useColorScheme', () => ({
+  __esModule: true,
+  default: () => ({ activeColorScheme: mockColorScheme }),
 }));
 jest.mock('@shopgate/engage/components', () => ({
   SurroundPortals: ({ children }: { children: unknown }) => children,
@@ -60,9 +65,12 @@ jest.mock('../hooks', () => ({
 }));
 
 describe('<SearchOverlay />', () => {
+  let rerender: ReturnType<typeof render>['rerender'];
+
   beforeEach(() => {
     jest.clearAllMocks();
-    render(<SearchOverlay />);
+    mockColorScheme = 'light';
+    ({ rerender } = render(<SearchOverlay />));
     act(() => { UIEvents.emit(OPEN_SEARCH); });
   });
 
@@ -99,6 +107,17 @@ describe('<SearchOverlay />', () => {
       jest.mocked(updateStatusBarBackground).mockClear();
 
       act(() => { UIEvents.emit(PREVIEW_STYLING_APPLIED_EVENT); });
+
+      expect(updateStatusBarBackground).toHaveBeenCalledTimes(1);
+      expect(updateStatusBarBackground).toHaveBeenCalledWith('#000000');
+    });
+
+    it('should report the colors of its header again when the color scheme changes', () => {
+      document.documentElement.style.setProperty('--sg-components-appBar-background', '#000000');
+      jest.mocked(updateStatusBarBackground).mockClear();
+
+      mockColorScheme = 'dark';
+      rerender(<SearchOverlay />);
 
       expect(updateStatusBarBackground).toHaveBeenCalledTimes(1);
       expect(updateStatusBarBackground).toHaveBeenCalledWith('#000000');

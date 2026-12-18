@@ -287,7 +287,7 @@ const AppBarDefaultWithContext = ({ actionButtons, ...props }) => {
 
     syncedColorScheme.current = activeColorScheme;
 
-    if (route.visible) {
+    if (route.visible && !isSearchCoveringStatusBar()) {
       updateStatusBar(getStatusBarBackground(overlay), route.pathname === INDEX_PATH);
     }
   }, [activeColorScheme, overlay, route, updateStatusBar]);

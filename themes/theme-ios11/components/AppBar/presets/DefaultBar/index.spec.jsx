@@ -6,6 +6,7 @@ import { useAppBarSettings } from '../../hooks';
 import DefaultBar from './index';
 
 let mockAppBarBackground;
+let mockColorScheme;
 
 jest.mock('@shopgate/engage/core', () => ({
   withRoute: Component => Component,
@@ -18,7 +19,7 @@ jest.mock('@shopgate/engage/core/helpers', () => ({
 }));
 jest.mock('@shopgate/engage/styles', () => ({
   getCSSCustomProp: () => mockAppBarBackground,
-  useColorScheme: () => ({ activeColorScheme: 'light' }),
+  useColorScheme: () => ({ activeColorScheme: mockColorScheme }),
 }));
 jest.mock('@shopgate/engage/components/View', () => ({
   ViewContext: jest.requireActual('react').createContext({}),
@@ -55,11 +56,11 @@ describe('AppBar / DefaultBar', () => {
   const updateStatusBar = jest.fn();
 
   /**
-   * Renders the bar on the start page.
+   * Creates the bar on the start page.
    * @param {Object} props Props to override.
-   * @returns {Object} The render result.
+   * @returns {JSX.Element} The bar.
    */
-  const renderBar = (props = {}) => render((
+  const createBar = (props = {}) => (
     <DefaultBar
       app={{ isVisible: true }}
       route={{
@@ -74,7 +75,14 @@ describe('AppBar / DefaultBar', () => {
       updateStatusBar={updateStatusBar}
       {...props}
     />
-  ));
+  );
+
+  /**
+   * Renders the bar on the start page.
+   * @param {Object} props Props to override.
+   * @returns {Object} The render result.
+   */
+  const renderBar = (props = {}) => render(createBar(props));
 
   beforeEach(() => {
     jest.clearAllMocks();
@@ -83,6 +91,7 @@ describe('AppBar / DefaultBar', () => {
       floating: {},
     });
     mockAppBarBackground = '#ffffff';
+    mockColorScheme = 'light';
   });
 
   afterEach(() => {
@@ -122,6 +131,32 @@ describe('AppBar / DefaultBar', () => {
     setSearchCoveringStatusBar(true);
 
     act(() => { UIEvents.emit(PREVIEW_STYLING_APPLIED_EVENT); });
+
+    expect(updateStatusBar).not.toHaveBeenCalled();
+  });
+
+  it('should report the colors of the app bar again when the color scheme changes', () => {
+    const { rerender } = renderBar();
+    updateStatusBar.mockClear();
+
+    mockAppBarBackground = '#000000';
+    mockColorScheme = 'dark';
+    rerender(createBar());
+
+    expect(updateStatusBar).toHaveBeenCalledWith('#000000', true);
+  });
+
+  it('should leave the status bar to the search when the color scheme changes', () => {
+    useAppBarSettings.mockReturnValue({
+      variant: 'floating',
+      floating: { home: true },
+    });
+    const { rerender } = renderBar();
+    updateStatusBar.mockClear();
+    setSearchCoveringStatusBar(true);
+
+    mockColorScheme = 'dark';
+    rerender(createBar());
 
     expect(updateStatusBar).not.toHaveBeenCalled();
   });

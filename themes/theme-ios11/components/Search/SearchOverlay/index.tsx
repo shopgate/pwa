@@ -13,7 +13,9 @@ import { SurroundPortals } from '@shopgate/engage/components';
 import { OPEN_SEARCH } from '@shopgate/engage/navigation';
 import { PREVIEW_STYLING_APPLIED_EVENT } from '@shopgate/engage/admin-preview/constants';
 import { SEARCH_OVERLAY, SEARCH_OVERLAY_HEADER } from '@shopgate/engage/search/constants';
-import { makeStyles, keyframes, getCSSCustomProp } from '@shopgate/engage/styles';
+import {
+  makeStyles, keyframes, getCSSCustomProp, useColorScheme,
+} from '@shopgate/engage/styles';
 import SearchField from '../SearchField';
 import Content from './Content';
 import {
@@ -176,6 +178,7 @@ const SearchOverlay = () => {
   const [openCount, setOpenCount] = useState(0);
   const [query, setQuery] = useState('');
   const keyboard = useKeyboardState();
+  const { activeColorScheme } = useColorScheme();
   const searchPhrase = useDebouncedValue(query.trim(), openCount);
   const preview = useSearchPreview(isOpen ? searchPhrase : '');
   const inputRef = useRef<HTMLInputElement>(null);
@@ -256,6 +259,12 @@ const SearchOverlay = () => {
       dispatch(coverStatusColumn(false) as never);
     }
   }, [dispatch, isOpen]);
+
+  useEffect(() => {
+    if (isSearchCoveringStatusBar()) {
+      syncStatusBar(dispatch, true);
+    }
+  }, [activeColorScheme, dispatch]);
 
   useEffect(() => {
     if (!isOpen) {
