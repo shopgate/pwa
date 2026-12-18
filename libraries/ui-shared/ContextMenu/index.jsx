@@ -5,6 +5,7 @@ import React, {
 import PropTypes from 'prop-types';
 import { ConnectedReactPortal } from '@shopgate/engage/components';
 import Backdrop from '@shopgate/pwa-common/components/Backdrop';
+import { slideIn } from '@shopgate/pwa-common/components/Dropdown/slideIn';
 import { FocusTrap } from '@shopgate/engage/a11y/components';
 import { i18n } from '@shopgate/engage/core/helpers';
 import { makeStyles } from '@shopgate/engage/styles';
@@ -44,6 +45,7 @@ const useStyles = makeStyles()(theme => ({
     background: theme.palette.background.surface,
     borderRadius: 2,
     boxShadow: '0 2px 6px rgba(0, 0, 0, .4)',
+    ...slideIn,
   },
   scrollable: {
     maxHeight: '30vh',

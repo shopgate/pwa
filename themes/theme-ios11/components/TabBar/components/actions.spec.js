@@ -1,5 +1,6 @@
 import { historyPush } from '@shopgate/pwa-common/actions/router';
 import { getCurrentPathname } from '@shopgate/pwa-common/selectors/router';
+import { scrollViewToTop } from '@shopgate/engage/components/View/scrollToTop';
 import { navigate } from './actions';
 
 jest.mock('@shopgate/pwa-common/actions/router', () => ({
@@ -10,6 +11,9 @@ jest.mock('@shopgate/pwa-common/actions/router', () => ({
 }));
 jest.mock('@shopgate/pwa-common/selectors/router', () => ({
   getCurrentPathname: jest.fn(),
+}));
+jest.mock('@shopgate/engage/components/View/scrollToTop', () => ({
+  scrollViewToTop: jest.fn(),
 }));
 jest.mock('../helpers/isTabBarVisible', () => jest.fn(() => true));
 jest.mock('@shopgate/engage/tracking/selectors/cookieConsent', () => ({
@@ -72,6 +76,14 @@ describe('TabBar navigate()', () => {
     expect(run({ pathname: '/browse' }, {
       browse: { pathname: '/item/123' },
     }).pathname).toBe('/browse');
+    expect(scrollViewToTop).not.toHaveBeenCalled();
+  });
+
+  it('scrolls to the top when the active tab is tapped on its start page', () => {
+    navigate({ pathname: '/cart' })(jest.fn(), () => ({}));
+
+    expect(scrollViewToTop).toHaveBeenCalledTimes(1);
+    expect(historyPush).not.toHaveBeenCalled();
   });
 
   it('leaves links outside of the tabs alone', () => {

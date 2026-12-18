@@ -80,6 +80,9 @@ const useStyles = makeStyles({ name: 'VariantInlineDropdown' })(theme => ({
     },
   },
   panelInner: {
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'flex-end',
     overflow: ['hidden', 'clip'],
     minHeight: 0,
     visibility: 'hidden',
@@ -89,10 +92,12 @@ const useStyles = makeStyles({ name: 'VariantInlineDropdown' })(theme => ({
   },
   animated: {
     transition: theme.transitions.create(['grid-template-rows', 'visibility'], {
-      duration: theme.transitions.duration.shorter,
+      duration: theme.transitions.duration.standard,
+      easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
     }),
   },
   list: {
+    flexShrink: 0,
     maxHeight: 240,
     overflowY: 'auto',
     borderTop: `1px solid ${theme.components.border.light}`,

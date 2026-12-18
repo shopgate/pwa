@@ -1,4 +1,6 @@
 import { historyPush } from '@shopgate/pwa-common/actions/router';
+import { getCurrentPathname } from '@shopgate/pwa-common/selectors/router';
+import { scrollViewToTop } from '@shopgate/engage/components/View/scrollToTop';
 import isTabBarVisible from '../helpers/isTabBarVisible';
 import getTabForPathname, { TAB_ROOTS } from '../helpers/getTabForPathname';
 import { getActiveTab, getTabLastRoute } from '../selectors';
@@ -39,10 +41,16 @@ const resolveTabTarget = (state, params) => {
 };
 
 /**
+ * Opens the page of a tab, or scrolls to the top when it is already shown.
  * @param {Object} params Params for the navigate action.
  * @return {Function} A redux thunk.
  */
 export const navigate = params => (dispatch, getState) => {
+  if (params.pathname === getCurrentPathname(getState())) {
+    scrollViewToTop();
+    return;
+  }
+
   const { pattern, ...target } = resolveTabTarget(getState(), params);
   const reopensLastRoute = target.pathname !== params.pathname;
 

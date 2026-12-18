@@ -18,10 +18,13 @@ import SurroundPortals from '@shopgate/pwa-common/components/SurroundPortals';
 import { VIEW_CONTENT } from '@shopgate/pwa-common/constants/Portals';
 import { applyScrollContainer, isIOs } from '@shopgate/engage/core/helpers';
 import { makeStyles } from '@shopgate/engage/styles';
+import { UIEvents } from '@shopgate/engage/core/events';
+import { useReduceMotion } from '@shopgate/engage/a11y/hooks';
 import { isAdminPreviewActive } from '@shopgate/engage/admin-preview/helpers';
 import { ConditionalWrapper } from '../../../ConditionalWrapper';
 import Above from '../Above';
 import Below from '../Below';
+import { VIEW_SCROLL_TO_TOP } from '../../scrollToTop';
 import ParallaxProvider from './components/ParallaxProvider';
 
 const useStyles = makeStyles()({
@@ -86,6 +89,7 @@ const ViewContent = ({
   const routeContext = useContext(RouteContext);
   const scrollContainer = applyScrollContainer();
   const { classes, cx } = useStyles();
+  const reduceMotion = useReduceMotion();
 
   const ref = useRef((() => {
     if (scrollContainer) {
@@ -123,6 +127,28 @@ const ViewContent = ({
   // Restore scroll once on mount (matches former componentDidMount).
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    if (!visible) {
+      return undefined;
+    }
+
+    /**
+     * Scrolls the view to the top.
+     */
+    const handleScrollToTop = () => {
+      ref.current?.scrollTo({
+        top: 0,
+        behavior: reduceMotion ? 'auto' : 'smooth',
+      });
+    };
+
+    UIEvents.addListener(VIEW_SCROLL_TO_TOP, handleScrollToTop);
+
+    return () => {
+      UIEvents.removeListener(VIEW_SCROLL_TO_TOP, handleScrollToTop);
+    };
+  }, [reduceMotion, visible]);
 
   const handleInputFocusChange = useCallback((e) => {
     const el = e.target;

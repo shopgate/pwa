@@ -76,6 +76,15 @@ They get the prop `productIds`, last viewed first and without the product that i
 has the extension `@shopgate/recently-viewed-products`, the core leaves the cart and the product
 page to it.
 
+## Portals of the button that scrolls to the top
+
+Categories and search results show a button that scrolls to the top once the first screen is
+scrolled out. Its portal is `product-list.scroll-to-top`, with `.before` and `.after`. The portals
+sit in the bar above the tab bar and the footer bars, which is hidden at the top of the list.
+
+They get the props `visible`, whether the bar shows, and `scrollToTop`, a function that scrolls the
+page to the top. The bar lets taps through, so an own button needs `pointer-events: auto`.
+
 ## Deprecated APIs
 
 Kept only so that existing extensions keep working. Don't use them in new code; when you touch an
