@@ -11,6 +11,7 @@ import {
   SEARCH_SUGGESTIONS,
   SEARCH_SUGGESTION_ITEM,
   SEARCH_SUGGESTION_ITEM_CONTENT,
+  SEARCH_OVERLAY_IDLE,
   SEARCH_OVERLAY_HISTORY,
   SEARCH_OVERLAY_NO_RESULTS,
   SEARCH_OVERLAY_RESULTS,
@@ -423,14 +424,24 @@ interface Props {
  * @param props.onSelect Runs a search.
  * @param props.onFilter Runs a search and opens its filters.
  * @param props.onClearHistory Clears the history.
- * @returns The history, or the results from three characters on.
+ * @returns The history, or the results from three characters on. Below three characters the
+ * portal `search.overlay.idle` surrounds the history, also when there is none.
  */
 const Content = ({
   query, searchPhrase, preview, history, onSelect, onFilter, onClearHistory,
 }: Props) => {
   if (query.trim().length < SEARCH_MIN_CHARS) {
     return (
-      <History history={history} query={query} onSelect={onSelect} onClear={onClearHistory} />
+      <SurroundPortals
+        portalName={SEARCH_OVERLAY_IDLE}
+        portalProps={{
+          query,
+          history,
+          onSelect,
+        }}
+      >
+        <History history={history} query={query} onSelect={onSelect} onClear={onClearHistory} />
+      </SurroundPortals>
     );
   }
 
