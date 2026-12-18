@@ -237,7 +237,7 @@ const SimulatedInsetTop = ({
   const storage = useSelector(getStatusBarStyleStorage);
   const statusBarStyle = statusBarStyleProp ?? storage.statusBarStyle;
   const isAcrossTop = !pose.sideBar && !hasCornerStatus(pose);
-  const hasGlass = !pose.sideBar && hasCornerStatus(pose);
+  const hasGlass = !pose.sideBar && hasCornerStatus(pose) && statusBarStyle !== 'none';
 
   return (
     <div

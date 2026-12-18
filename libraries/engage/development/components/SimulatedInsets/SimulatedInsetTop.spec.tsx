@@ -55,6 +55,16 @@ describe('development / SimulatedInsetTop', () => {
     expect(screen.getByTestId('simulated-glass').className).toMatch(/glassDark/);
   });
 
+  it('should hide the glass together with the status elements', () => {
+    const top = renderTop({
+      pose: inner.portrait,
+      statusBarStyle: 'none',
+    });
+
+    expect(top).toHaveStyle({ color: 'transparent' });
+    expect(screen.queryByTestId('simulated-glass')).not.toBeInTheDocument();
+  });
+
   it.each([
     ['let clicks through without', undefined, ''],
     ['catch clicks with', jest.fn(), 'auto'],
