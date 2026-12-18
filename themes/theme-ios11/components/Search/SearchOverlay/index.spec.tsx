@@ -1,0 +1,80 @@
+import {
+  act, fireEvent, render, screen,
+} from '@testing-library/react';
+import { UIEvents } from '@shopgate/engage/core/events';
+import { coverStatusColumn } from '@shopgate/engage/core/actions';
+import { OPEN_SEARCH } from '@shopgate/engage/navigation';
+import SearchOverlay from './index';
+
+/**
+ * The props of the mocked content.
+ */
+interface ContentProps {
+  /**
+   * Selects a search term.
+   */
+  onSelect: (term: string) => void;
+}
+
+const mockDispatch = jest.fn();
+
+jest.mock('react-redux', () => ({
+  useDispatch: () => mockDispatch,
+  useSelector: (selector: () => unknown) => selector(),
+}));
+jest.mock('@shopgate/engage/core/selectors', () => ({
+  getCurrentPathname: () => '/',
+  getCurrentRoute: () => ({}),
+}));
+jest.mock('@shopgate/engage/core/contexts', () => ({
+  RouteContext: jest.requireActual('react').createContext({}),
+}));
+jest.mock('@shopgate/engage/core/helpers', () => ({ i18n: { text: (key: string) => key } }));
+jest.mock('@shopgate/engage/core/hooks', () => ({ useKeyboardState: () => ({ overlap: 0 }) }));
+jest.mock('@shopgate/engage/core/actions', () => ({
+  coverStatusColumn: jest.fn(),
+  updateStatusBarBackground: jest.fn(),
+}));
+jest.mock('@shopgate/engage/components', () => ({
+  SurroundPortals: ({ children }: { children: unknown }) => children,
+}));
+jest.mock('@shopgate/engage/navigation', () => ({ OPEN_SEARCH: 'OPEN_SEARCH' }));
+jest.mock('../SearchField', () => () => null);
+jest.mock('./Content', () => ({ onSelect }: ContentProps) => (
+  <button type="button" onClick={() => onSelect('shirt')}>shirt</button>
+));
+jest.mock('../hooks', () => ({
+  useDebouncedValue: (value: string) => value,
+  useSearchHistory: () => ({
+    history: [],
+    addTerm: jest.fn(),
+    clearHistory: jest.fn(),
+  }),
+  useSearchPreview: () => ({ isLoading: false }),
+  useSubmitSearch: () => ({
+    submit: jest.fn(),
+    submitWithFilters: jest.fn(),
+  }),
+}));
+
+describe('<SearchOverlay />', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+    render(<SearchOverlay />);
+    act(() => { UIEvents.emit(OPEN_SEARCH); });
+  });
+
+  it('should cover the status column while the search is open', () => {
+    expect(coverStatusColumn).toHaveBeenLastCalledWith(true);
+
+    fireEvent.click(screen.getByText('search.cancel'));
+    expect(coverStatusColumn).toHaveBeenLastCalledWith(false);
+  });
+
+  it('should uncover the status column when the search leaves for the results', () => {
+    fireEvent.click(screen.getByText('shirt'));
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(coverStatusColumn).toHaveBeenLastCalledWith(false);
+  });
+});

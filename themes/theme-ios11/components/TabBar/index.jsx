@@ -4,7 +4,9 @@ import React, {
 import PropTypes from 'prop-types';
 import { SurroundPortals } from '@shopgate/engage/components';
 import { UIEvents } from '@shopgate/engage/core/events';
-import { makeStyles, getBarClearance } from '@shopgate/engage/styles';
+import {
+  makeStyles, keyframes, getBarClearance, getCSSCustomProp, useColorScheme,
+} from '@shopgate/engage/styles';
 import { setCSSCustomProp } from '@shopgate/engage/styles/helpers';
 import { isAndroidOs } from '@shopgate/engage/core/helpers';
 import { useElementSize } from '@shopgate/engage/core/hooks';
@@ -14,6 +16,9 @@ import {
   TAB_BAR,
   SHOW_TAB_BAR,
   HIDE_TAB_BAR,
+  NO_RELATIVE_COLOR,
+  TAB_BAR_COLUMN_GLASS,
+  TAB_BAR_WIDE_MIN_WIDTH,
   TAB_CART,
 } from './constants';
 import connect from './connector';
@@ -26,6 +31,27 @@ import {
 } from './hooks';
 import { CORE_TAB_TYPES, getCoreTabType } from './coreTabData';
 import ExtensionAction from './components/ExtensionAction';
+import { ZOOM } from './motion';
+import TabBarHighlight from './components/TabBarHighlight';
+import { TabBarHighlightContext, useActiveTab } from './components/TabBarHighlight/context';
+import { usePressedTab } from './components/TabBarHighlight/usePressedTab';
+
+const zoomIn = keyframes({
+  from: { scale: 'var(--tab-bar-zoom, 1)' },
+  to: { scale: `${ZOOM.scale}` },
+});
+
+const zoomOut = keyframes({
+  from: {
+    scale: 'var(--tab-bar-zoom, 1)',
+    animationTimingFunction: ZOOM.outGrowEasing,
+  },
+  [ZOOM.outPeak]: {
+    scale: `${ZOOM.scale}`,
+    animationTimingFunction: ZOOM.outShrinkEasing,
+  },
+  to: { scale: '1' },
+});
 
 const useStyles = makeStyles()(theme => ({
   hidden: {
@@ -55,7 +81,7 @@ const useStyles = makeStyles()(theme => ({
     paddingLeft: `calc(16px + ${getBarClearance(theme.layout, 'bottomBar', 'left')})`,
     paddingRight: `calc(16px + ${getBarClearance(theme.layout, 'bottomBar', 'right')})`,
   },
-  // The fixed bar standing in the status column, its tabs stacked up from the region's bottom.
+  // The bar standing in the status column, its tabs stacked up from the region's bottom.
   // The right padding (2 × region right inset + region width − column width) centres them on the
   // region.
   tabBarContainerSide: {
@@ -113,6 +139,98 @@ const useStyles = makeStyles()(theme => ({
     marginBottom: `max(16px, calc(${theme.layout.safeArea.bottom} + ${isAndroidOs ? '8px' : '0px'}))`,
     borderRadius: theme.shape.borderRadius,
     boxShadow: theme.components.tabBar.floatingBoxShadow,
+  },
+  tabBarContainerIos: {
+    paddingLeft: `max(21px, ${getBarClearance(theme.layout, 'bottomBar', 'left')})`,
+    paddingRight: `max(21px, ${getBarClearance(theme.layout, 'bottomBar', 'right')})`,
+    pointerEvents: 'none',
+  },
+  tabBarContainerIosSide: {
+    alignItems: 'flex-end',
+    background: theme.palette.background.default,
+    pointerEvents: 'auto',
+    '&[data-border]': {
+      boxShadow: `inset 1px 0 0 ${theme.components.separatorLine.borderColor}`,
+    },
+  },
+  tabBarContainerAndroid: {
+    paddingLeft: getBarClearance(theme.layout, 'bottomBar', 'left'),
+    paddingRight: getBarClearance(theme.layout, 'bottomBar', 'right'),
+    background: theme.components.tabBar.androidBackground,
+    [NO_RELATIVE_COLOR]: {
+      background: theme.palette.background.emphasized,
+    },
+  },
+  tabBarIos: {
+    position: 'relative',
+    height: 62,
+    marginBottom: 21,
+    padding: '4px 14px',
+    borderRadius: 31,
+    pointerEvents: 'auto',
+    touchAction: 'none',
+    [theme.breakpoints.up(TAB_BAR_WIDE_MIN_WIDTH)]: {
+      maxWidth: 460,
+    },
+  },
+  tabBarIosGlass: {
+    background: theme.components.tabBar.iosBackground,
+    boxShadow: [
+      `inset 0 0 0 1px ${theme.components.tabBar.iosBorder}`,
+      `inset 0 1px 1px ${theme.components.tabBar.iosEdgeLight}`,
+      `inset 0 -1px 1px ${theme.components.tabBar.iosEdgeLight}`,
+      `inset 0 0 10px ${theme.components.tabBar.iosBorder}`,
+      '0 0 0 1px rgba(0, 0, 0, 0.14)',
+    ].join(', '),
+    '@supports (background: color-mix(in srgb, red 50%, transparent))': {
+      background: `color-mix(in srgb, ${theme.components.tabBar.iosBackground} ${theme.components.tabBar.iosBackgroundOpacity}, transparent)`,
+      backdropFilter: theme.components.tabBar.iosBackdropFilter,
+      WebkitBackdropFilter: theme.components.tabBar.iosBackdropFilter,
+    },
+    '@media (prefers-reduced-transparency: reduce)': {
+      background: theme.components.tabBar.iosBackground,
+      backdropFilter: 'none',
+      WebkitBackdropFilter: 'none',
+    },
+    'html[data-reduce-transparency] &': {
+      background: theme.components.tabBar.iosBackground,
+      backdropFilter: 'none',
+      WebkitBackdropFilter: 'none',
+    },
+  },
+  tabBarIosSide: {
+    flexDirection: 'column-reverse',
+    flexShrink: 0,
+    width: 48,
+    height: 'auto',
+    marginBottom: 0,
+    padding: '6px 2px',
+  },
+  tabBarIosZoom: {
+    '@media (prefers-reduced-motion: no-preference)': {
+      '&[data-settling]': {
+        animation: `${zoomOut} ${ZOOM.outDuration}`,
+      },
+    },
+  },
+  tabBarIosZoomed: {
+    '@media (prefers-reduced-motion: no-preference)': {
+      animation: `${zoomIn} ${ZOOM.inDuration} ${ZOOM.inEasing} forwards`,
+    },
+  },
+  tabBarAndroid: {
+    position: 'relative',
+    height: `calc(64px + ${theme.layout.safeArea.bottom})`,
+    paddingBottom: theme.layout.safeArea.bottom,
+    [theme.breakpoints.up(TAB_BAR_WIDE_MIN_WIDTH)]: {
+      width: 'auto',
+      maxWidth: '100%',
+    },
+  },
+  transitionSystem: {
+    '@media (prefers-reduced-motion: reduce)': {
+      transitionDuration: '0.01ms',
+    },
   },
   transitionFadeBase: {
     transition: 'opacity 0.2s ease-in-out, visibility 0.2s ease-in-out',
@@ -198,6 +316,7 @@ const renderOrphanPortals = (type, activeTab, path) => {
  * @param {string} props.activeTab The active tab.
  * @param {string} props.path The current path.
  * @param {number} props.modalCount The current modal count.
+ * @param {Function} props.updateStatusColumn Reports the color behind the status icons of the Duo.
  * @returns {JSX.Element}
  */
 const TabBar = ({
@@ -206,18 +325,21 @@ const TabBar = ({
   activeTab,
   path,
   modalCount,
+  updateStatusColumn,
 }) => {
   const { classes, cx } = useStyles();
   const items = useTabBarItems();
   const {
+    style = 'individual',
     transition = 'fade',
     variant: configuredVariant = 'fixed',
     hideOnScroll: hideOnScrollSetting = false,
     fixed: { borderEnabled = true } = {},
   } = useTabBarSettings();
   const isShrunkByKeyboard = useIsShrunkByKeyboard();
-  const isSideBar = useSideBar() === 'right';
-  const variant = isSideBar ? 'fixed' : configuredVariant;
+  const isIndividual = style === 'individual';
+  const isSideBar = useSideBar() === 'right' && style !== 'android';
+  const variant = isSideBar && isIndividual ? 'fixed' : configuredVariant;
   const hasSideBorder = isSideBar && (configuredVariant === 'floating' || borderEnabled);
   const hideOnScroll = hideOnScrollSetting && activeTab !== TAB_CART && !isSideBar;
 
@@ -229,6 +351,9 @@ const TabBar = ({
   const [transitionVisibility, setTransitionVisibility] = useState(true);
 
   const tabBarRef = useRef(null);
+  const tabListRef = useRef(null);
+  const { activeTabElement, reportActiveTab } = useActiveTab();
+  const { pressedTab, isLifted, pressHandlers } = usePressedTab(activeTabElement);
 
   const { height: tabBarHeight } = useElementSize(tabBarRef);
 
@@ -256,6 +381,17 @@ const TabBar = ({
     // Set a global css variable that indicates the current height of the TabBar
     setCSSCustomProp('--tabbar-height', `${update}px`);
   }, [isScrolledOut, isSideBar, isVisible, tabBarHeight]);
+
+  const { activeColorScheme } = useColorScheme();
+
+  // Effect to adapt the status icons to the column while the tab bar covers it
+  useEffect(() => {
+    const property = isIndividual
+      ? '--sg-components-tabBar-background'
+      : '--sg-palette-background-default';
+
+    updateStatusColumn(isSideBar && isVisible ? getCSSCustomProp(property) : null);
+  }, [activeColorScheme, isIndividual, isSideBar, isVisible, updateStatusColumn]);
 
   /**
    * Callback for the tab bar events invoked when the tab bar is shown.
@@ -311,8 +447,10 @@ const TabBar = ({
   }), [activeTab, isVisible, path, items]);
 
   // Callback invoked when the animated tab bar transition ends
-  const handleTransitionEnd = useCallback(() => {
-    setTransitionVisibility(!isScrolledOut);
+  const handleTransitionEnd = useCallback(({ target }) => {
+    if (target === tabBarRef.current || target === tabListRef.current) {
+      setTransitionVisibility(!isScrolledOut);
+    }
   }, [isScrolledOut]);
 
   const tabBarClasses = useMemo(() => {
@@ -329,13 +467,18 @@ const TabBar = ({
       },
     };
     const transitionClasses = transitionsMap[transition] || transitionsMap.fade;
+    const transitionState = [
+      transitionClasses.base,
+      isScrolledOut ? transitionClasses.out : transitionClasses.in,
+      !isIndividual && classes.transitionSystem,
+    ];
+    const isGlassFading = style === 'ios' && transitionClasses === transitionsMap.fade;
 
     const container = cx(
       'theme__tab-bar__container',
       classes.tabBarContainerBase,
-      transitionClasses.base,
+      !isGlassFading && transitionState,
       `transition-${!hideOnScroll ? 'none' : transition}`,
-      isScrolledOut ? transitionClasses.out : transitionClasses.in,
       isScrolledOut ? 'transition-hidden' : 'transition-visible',
       transitionVisibility ? 'visible' : 'hidden',
       {
@@ -344,10 +487,13 @@ const TabBar = ({
         'variant-docked': variant !== 'floating',
         'variant-fixed': variant !== 'floating',
         'variant-floating': variant === 'floating',
-        [classes.tabBarContainerFixed]: variant !== 'floating',
+        [classes.tabBarContainerFixed]: isIndividual && variant !== 'floating',
         [classes.tabBarContainerBorder]: variant !== 'floating' && borderEnabled && !isSideBar,
-        [classes.tabBarContainerFloating]: variant === 'floating',
+        [classes.tabBarContainerFloating]: isIndividual && variant === 'floating',
+        [classes.tabBarContainerIos]: style === 'ios',
+        [classes.tabBarContainerAndroid]: style === 'android',
         [classes.tabBarContainerSide]: isSideBar,
+        [classes.tabBarContainerIosSide]: isSideBar && style === 'ios',
         [classes.hidden]: !isVisible,
       }
     );
@@ -359,10 +505,16 @@ const TabBar = ({
       'common__grid',
       classes.tabBarBase,
       {
-        [classes.tabBarFixed]: variant !== 'floating',
-        [classes.tabBarFloating]: variant === 'floating',
-        [classes.tabBarSide]: isSideBar,
-      }
+        [classes.tabBarFixed]: isIndividual && variant !== 'floating',
+        [classes.tabBarFloating]: isIndividual && variant === 'floating',
+        [classes.tabBarSide]: isIndividual && isSideBar,
+        [classes.tabBarIos]: style === 'ios',
+        [classes.tabBarIosGlass]: style === 'ios' && (!isSideBar || TAB_BAR_COLUMN_GLASS),
+        [classes.tabBarIosSide]: isSideBar && style === 'ios',
+        [classes.tabBarAndroid]: style === 'android',
+      },
+      isGlassFading && transitionState,
+      style === 'ios' && classes.tabBarIosZoom
     );
 
     return {
@@ -377,9 +529,18 @@ const TabBar = ({
     classes.tabBarContainerBorder,
     classes.tabBarContainerFloating,
     classes.tabBarContainerSide,
+    classes.tabBarContainerIos,
+    classes.tabBarContainerIosSide,
+    classes.tabBarContainerAndroid,
     classes.tabBarFixed,
     classes.tabBarFloating,
     classes.tabBarSide,
+    classes.tabBarIos,
+    classes.tabBarIosGlass,
+    classes.tabBarIosSide,
+    classes.tabBarIosZoom,
+    classes.tabBarAndroid,
+    classes.transitionSystem,
     classes.transitionFadeBase,
     classes.transitionFadeIn,
     classes.transitionFadeOut,
@@ -394,6 +555,8 @@ const TabBar = ({
     variant,
     borderEnabled,
     isSideBar,
+    isIndividual,
+    style,
     cx,
   ]);
 
@@ -413,14 +576,30 @@ const TabBar = ({
           ref={tabBarRef}
         >
           <div
-            className={tabBarClasses.component}
+            className={cx(tabBarClasses.component, isLifted && classes.tabBarIosZoomed)}
             data-test-id="tabBar"
+            data-tab-bar-style={style}
+            ref={tabListRef}
             role="tablist"
             aria-orientation={isSideBar ? 'vertical' : undefined}
             aria-hidden={ariaHidden}
+            data-pressing={pressedTab ? '' : undefined}
+            {...(style === 'ios' && pressHandlers)}
           >
-            {items.map((item, index) => renderItem(item, index, activeTab, path))}
-            {orphanTabTypes.map(type => renderOrphanPortals(type, activeTab, path))}
+            {!isIndividual && (
+              <TabBarHighlight
+                key={isSideBar ? 'vertical' : 'horizontal'}
+                tabBarStyle={style}
+                tabBarRef={tabListRef}
+                activeTab={activeTabElement}
+                pressedTab={pressedTab}
+                isLifted={isLifted}
+              />
+            )}
+            <TabBarHighlightContext.Provider value={isIndividual ? null : reportActiveTab}>
+              {items.map((item, index) => renderItem(item, index, activeTab, path))}
+              {orphanTabTypes.map(type => renderOrphanPortals(type, activeTab, path))}
+            </TabBarHighlightContext.Provider>
           </div>
         </div>
       </SurroundPortals>
@@ -434,12 +613,14 @@ TabBar.propTypes = {
   activeTab: PropTypes.string,
   isEnabled: PropTypes.bool,
   isVisible: PropTypes.bool,
+  updateStatusColumn: PropTypes.func,
 };
 
 TabBar.defaultProps = {
   activeTab: null,
   isVisible: true,
   isEnabled: true,
+  updateStatusColumn: () => {},
 };
 
 const ConnectedTabBar = connect(memo(TabBar));

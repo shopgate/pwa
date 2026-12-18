@@ -11,16 +11,20 @@ import {
   useSideBar,
   useTabBarItems,
   useTabBarScrollObserver,
+  useTabBarSettings,
 } from './hooks';
 
 let mockTabBarVariant = 'fixed';
+let mockTabBarStyle: string | undefined = 'individual';
+let mockIsHydrated = true;
 let mockIsAndroidOs = false;
 let mockTabBarItems: NavigationActionSettings[] | undefined;
 
 jest.mock('react-redux', () => ({ useSelector: (selector: () => unknown) => selector() }));
 jest.mock('@shopgate/engage/settings/selectors/appSettings', () => ({
-  getAreAppSettingsHydrated: () => true,
+  getAreAppSettingsHydrated: () => mockIsHydrated,
   getTabBarSettings: () => ({
+    style: mockTabBarStyle,
     variant: mockTabBarVariant,
     transition: 'fade',
     hideOnScroll: false,
@@ -50,10 +54,11 @@ jest.mock('@shopgate/engage', () => ({ themeConfig: { variables: {} } }));
  * Renders the resolved layout as text.
  * @param props The component props.
  * @param props.variant The configured variant of the bar.
+ * @param props.isWide Whether the page has its wide layout.
  * @returns The layout.
  */
-const Layout = ({ variant }: { variant: FooterBarVariant }) => {
-  const layout = useFooterBarLayout(variant);
+const Layout = ({ variant, isWide }: { variant: FooterBarVariant; isWide?: boolean }) => {
+  const layout = useFooterBarLayout(variant, isWide);
   return <span>{`${layout.variant} ${layout.gap}`}</span>;
 };
 
@@ -111,6 +116,52 @@ describe('useTabBarScrollObserver()', () => {
   });
 });
 
+describe('useTabBarSettings()', () => {
+  /**
+   * Renders the resolved settings as text.
+   * @returns The settings.
+   */
+  const Settings = () => {
+    const {
+      style, variant, showLabels, fixed,
+    } = useTabBarSettings();
+    return <span>{[style, variant, showLabels, fixed.borderEnabled].join(' ')}</span>;
+  };
+
+  beforeEach(() => {
+    mockTabBarVariant = 'fixed';
+  });
+
+  afterEach(() => {
+    mockTabBarStyle = 'individual';
+    mockIsAndroidOs = false;
+    mockIsHydrated = true;
+  });
+
+  it.each([
+    ['individual', false, 'individual fixed true true'],
+    ['individual', true, 'individual fixed true true'],
+    ['unknown', false, 'individual fixed true true'],
+    [undefined, true, 'individual fixed true true'],
+    ['system', false, 'ios floating true false'],
+    ['system', true, 'android fixed true false'],
+  ])('resolves the style %j with Android %j to "%s"', (style, isAndroid, expected) => {
+    mockTabBarStyle = style;
+    mockIsAndroidOs = isAndroid;
+    render(<Settings />);
+
+    expect(screen.getByText(expected)).toBeInTheDocument();
+  });
+
+  it('is individual until the app settings are hydrated', () => {
+    mockTabBarStyle = 'system';
+    mockIsHydrated = false;
+    render(<Settings />);
+
+    expect(screen.getByText('individual fixed true true')).toBeInTheDocument();
+  });
+});
+
 describe('useFooterBarLayout()', () => {
   it('keeps the configured variant above a fixed tab bar', () => {
     mockTabBarVariant = 'fixed';
@@ -126,6 +177,34 @@ describe('useFooterBarLayout()', () => {
     render(<Layout variant="fixed" />);
 
     expect(screen.getByText('floating 8')).toBeInTheDocument();
+  });
+
+  it.each([
+    [false, 'fixed', 'floating 8'],
+    [true, 'floating', 'fixed 16'],
+  ])('follows the system standard with Android %j instead of the variant "%s"', (isAndroid, tabBarVariant, expected) => {
+    mockTabBarStyle = 'system';
+    mockTabBarVariant = tabBarVariant;
+    mockIsAndroidOs = isAndroid;
+    render(<Layout variant="fixed" />);
+    mockTabBarStyle = 'individual';
+    mockIsAndroidOs = false;
+
+    expect(screen.getByText(expected)).toBeInTheDocument();
+  });
+
+  it('ignores a configured floating variant on Android, except in the wide layout', () => {
+    mockTabBarStyle = 'system';
+    mockIsAndroidOs = true;
+    const { rerender } = render(<Layout variant="floating" />);
+    const narrow = screen.queryByText('fixed 16');
+
+    rerender(<Layout variant="fixed" isWide />);
+    mockTabBarStyle = 'individual';
+    mockIsAndroidOs = false;
+
+    expect(narrow).not.toBeNull();
+    expect(screen.getByText('floating 16')).toBeInTheDocument();
   });
 });
 

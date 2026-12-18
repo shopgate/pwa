@@ -102,7 +102,7 @@ function CartContent(props) {
   const { isLoading: getIsLoading } = React.useContext(LoadingContext);
   const isMountedRef = useRef(true);
   const { variant: configuredVariant } = useSelector(getCartPaymentBarSettings);
-  const paymentBarLayout = useFooterBarLayout(isWide ? 'floating' : configuredVariant);
+  const paymentBarLayout = useFooterBarLayout(configuredVariant, isWide);
 
   useEffect(() => {
     isMountedRef.current = true;

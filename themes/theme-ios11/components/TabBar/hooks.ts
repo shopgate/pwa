@@ -27,11 +27,21 @@ const { variables: { scroll: { offset = 100 } = {} } } = themeConfig || {};
 const MIN_VISIBLE_RATIO_WITHOUT_KEYBOARD = 0.8;
 
 /**
+ * The look of the tab bar: the merchant's own or the standard of an operating system.
+ */
+export type TabBarStyle = 'individual' | 'ios' | 'android';
+
+/**
  * The effective TabBar settings, resolved from either the legacy widget
  * settings or the new app settings. Mirrors the app-settings tab bar shape
  * except `favorites`, which is resolved by `useShowFavoritesCounter`.
  */
-type TabBarSettings = Omit<AppSettings['navigation']['tabBar'], 'favorites' | 'items'>;
+type TabBarSettings = Omit<AppSettings['navigation']['tabBar'], 'favorites' | 'items' | 'style'> & {
+  /**
+   * The resolved look.
+   */
+  style: TabBarStyle;
+};
 
 /**
  * Resolves the effective TabBar settings by combining the legacy widget
@@ -41,7 +51,8 @@ type TabBarSettings = Omit<AppSettings['navigation']['tabBar'], 'favorites' | 'i
  *
  * The returned settings are always complete: the legacy widget settings may be
  * empty or omit fields (`useWidgetSettings` returns `{}` when the widget is not
- * configured), so the built-in defaults are applied here.
+ * configured), so the built-in defaults are applied here. The system standard
+ * decides the variant, the labels and the border by the platform.
  * @returns The merged TabBar settings.
  */
 export const useTabBarSettings = (): TabBarSettings => {
@@ -68,6 +79,7 @@ export const useTabBarSettings = (): TabBarSettings => {
       } = widgetSettings;
 
       return {
+        style: 'individual',
         transition,
         variant: variant === 'floating' ? 'floating' : 'fixed',
         hideOnScroll,
@@ -76,8 +88,20 @@ export const useTabBarSettings = (): TabBarSettings => {
       };
     }
 
+    if (tabBarSettings.style === 'system') {
+      return {
+        style: isAndroidOs ? 'android' : 'ios',
+        transition: tabBarSettings.transition,
+        variant: isAndroidOs ? 'fixed' : 'floating',
+        hideOnScroll: tabBarSettings.hideOnScroll,
+        showLabels: true,
+        fixed: { borderEnabled: false },
+      };
+    }
+
     // Once hydrated, the app settings cover every field the TabBar reads.
     return {
+      style: 'individual',
       transition: tabBarSettings.transition,
       variant: tabBarSettings.variant,
       hideOnScroll: tabBarSettings.hideOnScroll,
@@ -148,12 +172,17 @@ export interface FooterBarLayout {
 
 /**
  * Resolves how a bar at the bottom of a page is laid out. A floating tab bar makes it float as
- * well, otherwise the configured variant applies.
+ * well, the system standard on Android makes it fixed, otherwise the configured variant applies.
  * @param variant The configured variant of the bar.
+ * @param isWide Whether the page has its wide layout, where the bar always floats.
  * @returns The layout.
  */
-export const useFooterBarLayout = (variant: FooterBarVariant): FooterBarLayout => {
-  const { variant: tabBarVariant } = useTabBarSettings();
+export const useFooterBarLayout = (
+  variant: FooterBarVariant,
+  isWide = false
+): FooterBarLayout => {
+  const { style, variant: tabBarVariant } = useTabBarSettings();
+  const isFloating = isWide || (variant === 'floating' && style !== 'android');
 
   return useMemo<FooterBarLayout>(() => (tabBarVariant === 'floating'
     ? {
@@ -161,9 +190,9 @@ export const useFooterBarLayout = (variant: FooterBarVariant): FooterBarLayout =
       gap: 8,
     }
     : {
-      variant: variant === 'floating' ? 'floating' : 'fixed',
+      variant: isFloating ? 'floating' : 'fixed',
       gap: 16,
-    }), [tabBarVariant, variant]);
+    }), [tabBarVariant, isFloating]);
 };
 
 /**

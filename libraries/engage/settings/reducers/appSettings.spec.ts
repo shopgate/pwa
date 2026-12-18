@@ -194,6 +194,7 @@ describe('settings / reducers / appSettings', () => {
           },
         },
         tabBar: {
+          style: 'system',
           variant: 'floating',
           transition: 'slide',
           showLabels: false,
@@ -805,6 +806,7 @@ describe('settings / reducers / appSettings', () => {
 
     expect(state.isHydrated).toBe(true);
     expect(state.navigation.tabBar).toEqual({
+      style: 'individual',
       variant: 'floating',
       transition: DEFAULT_APP_SETTINGS.navigation.tabBar.transition,
       showLabels: DEFAULT_APP_SETTINGS.navigation.tabBar.showLabels,
