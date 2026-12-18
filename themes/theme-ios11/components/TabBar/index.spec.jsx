@@ -40,6 +40,7 @@ import TabBarActionComponent from './components/TabBarAction';
 import { useShowFavoritesCounter } from './components/FavoritesIconBadge/hooks';
 import { tabs } from './helpers/getTabActionComponentForType';
 import {
+  useIsAndroidStyle,
   useIsShrunkByKeyboard,
   useSideBar,
   useTabBarItems,
@@ -76,6 +77,7 @@ jest.mock('@shopgate/engage/icons/components/ThemeIcon', () => ({
 }));
 jest.mock('./connector', () => Component => Component);
 jest.mock('./hooks', () => ({
+  useIsAndroidStyle: jest.fn(),
   useTabBarSettings: jest.fn(),
   useTabBarScrollObserver: jest.fn(),
   useTabBarItems: jest.fn(),
@@ -221,6 +223,20 @@ describe('<TabBar />', () => {
     useTabBarItems.mockReturnValue(defaultItems);
     useElementSize.mockReturnValue({ height: 49 });
     useSideBar.mockReturnValue(null);
+    useIsAndroidStyle.mockReturnValue(false);
+  });
+
+  it('should give the floating bar the Android bottom margin by the platform look', () => {
+    useTabBarSettings.mockReturnValue({ variant: 'floating' });
+    const { container, rerender } = render(<TabBar {...props} />);
+    const tabBar = container.querySelector('.theme__tab-bar');
+
+    expect(tabBar.className).not.toMatch(/tabBarFloatingAndroid/);
+
+    useIsAndroidStyle.mockReturnValue(true);
+    rerender(<TabBar {...props} path="/other" />);
+
+    expect(tabBar.className).toMatch(/tabBarFloatingAndroid/);
   });
 
   it('should render when visible', () => {

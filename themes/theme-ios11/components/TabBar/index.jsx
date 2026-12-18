@@ -8,7 +8,6 @@ import {
   makeStyles, keyframes, getBarClearance, getCSSCustomProp, useColorScheme,
 } from '@shopgate/engage/styles';
 import { setCSSCustomProp } from '@shopgate/engage/styles/helpers';
-import { isAndroidOs } from '@shopgate/engage/core/helpers';
 import { useElementSize } from '@shopgate/engage/core/hooks';
 import { getActionIcon } from '../../helpers/actionIcons';
 import getTabActionComponentForType, { tabs } from './helpers/getTabActionComponentForType';
@@ -23,6 +22,7 @@ import {
 } from './constants';
 import connect from './connector';
 import {
+  useIsAndroidStyle,
   useIsShrunkByKeyboard,
   useSideBar,
   useTabBarItems,
@@ -136,9 +136,12 @@ const useStyles = makeStyles()(theme => ({
     background: theme.components.tabBar.background,
     minHeight: theme.components.tabBar.floatingMinHeight,
     padding: '4px 0',
-    marginBottom: `max(16px, calc(${theme.layout.safeArea.bottom} + ${isAndroidOs ? '8px' : '0px'}))`,
+    marginBottom: `max(16px, ${theme.layout.safeArea.bottom})`,
     borderRadius: theme.shape.borderRadius,
     boxShadow: theme.components.tabBar.floatingBoxShadow,
+  },
+  tabBarFloatingAndroid: {
+    marginBottom: `max(16px, calc(${theme.layout.safeArea.bottom} + 8px))`,
   },
   tabBarContainerIos: {
     paddingLeft: `max(21px, ${getBarClearance(theme.layout, 'bottomBar', 'left')})`,
@@ -336,6 +339,7 @@ const TabBar = ({
     hideOnScroll: hideOnScrollSetting = false,
     fixed: { borderEnabled = true } = {},
   } = useTabBarSettings();
+  const isAndroidStyle = useIsAndroidStyle();
   const isShrunkByKeyboard = useIsShrunkByKeyboard();
   const isIndividual = style === 'individual';
   const isSideBar = useSideBar() === 'right' && style !== 'android';
@@ -507,6 +511,7 @@ const TabBar = ({
       {
         [classes.tabBarFixed]: isIndividual && variant !== 'floating',
         [classes.tabBarFloating]: isIndividual && variant === 'floating',
+        [classes.tabBarFloatingAndroid]: isIndividual && variant === 'floating' && isAndroidStyle,
         [classes.tabBarSide]: isIndividual && isSideBar,
         [classes.tabBarIos]: style === 'ios',
         [classes.tabBarIosGlass]: style === 'ios' && (!isSideBar || TAB_BAR_COLUMN_GLASS),
@@ -534,6 +539,7 @@ const TabBar = ({
     classes.tabBarContainerAndroid,
     classes.tabBarFixed,
     classes.tabBarFloating,
+    classes.tabBarFloatingAndroid,
     classes.tabBarSide,
     classes.tabBarIos,
     classes.tabBarIosGlass,
@@ -556,6 +562,7 @@ const TabBar = ({
     borderEnabled,
     isSideBar,
     isIndividual,
+    isAndroidStyle,
     style,
     cx,
   ]);
