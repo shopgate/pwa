@@ -23,9 +23,11 @@ import { mutable } from '../../helpers/redux';
  * @param {Object|boolean} [redirect] The redirect params, e.g. `{ location }` of the page to open
  * when logged in. When set to `false` the user stays on the current page.
  * @param {string} [strategy] basic or facebook, amazon, etc
+ * @param {string[]} [errorBlacklist] Further error codes the caller handles itself instead of the
+ * default error handling.
  * @return {Function} A redux thunk.
  */
-function login(parameters, redirect, strategy = DEFAULT_LOGIN_STRATEGY) {
+function login(parameters, redirect, strategy = DEFAULT_LOGIN_STRATEGY, errorBlacklist = []) {
   return async (dispatch) => {
     dispatch(requestLogin(parameters.login, parameters.password, strategy));
 
@@ -38,6 +40,7 @@ function login(parameters, redirect, strategy = DEFAULT_LOGIN_STRATEGY) {
         EINVALIDCALL,
         ELEGACYSGCONNECT,
         EINCOMPLETELOGIN,
+        ...errorBlacklist,
       ])
       .setInput({
         strategy,

@@ -2,7 +2,12 @@ import React, {
   useCallback, useEffect, useRef, useState,
 } from 'react';
 import PropTypes from 'prop-types';
+import { useDispatch } from 'react-redux';
+import { EINVALIDCREDENTIALS } from '@shopgate/engage/core/constants';
 import { LoadingContext } from '@shopgate/pwa-common/providers/';
+import showModal from '@shopgate/pwa-common/actions/modal/showModal';
+import { MODAL_PIPELINE_ERROR } from '@shopgate/pwa-common/constants/ModalTypes';
+import { SHOPGATE_USER_LOGIN_USER } from '@shopgate/pwa-common/constants/Pipelines';
 import {
   LOGIN_PATH,
   REGISTER_PATH,
@@ -30,6 +35,7 @@ import {
 } from '@shopgate/pwa-common/constants/Portals';
 import { CloseBar } from 'Components/AppBar/presets';
 import connect from './connector';
+import { openForgotPassword } from './actions';
 import ForgotPassword from './components/ForgotPassword';
 
 const defaultFormState = {
@@ -134,14 +140,17 @@ const Login = ({
   validate: validateProp,
 }) => {
   const { classes, cx } = useStyles();
+  const dispatch = useDispatch();
   const [state, setState] = useState(defaultFormState);
   const userFieldRef = useRef(null);
   const passwordFieldRef = useRef(null);
   const prevVisibleRef = useRef(visible);
+  const failedLoginsRef = useRef(0);
 
   useEffect(() => {
     if (prevVisibleRef.current && !visible) {
       setState(defaultFormState);
+      failedLoginsRef.current = 0;
     }
     prevVisibleRef.current = visible;
   }, [visible]);
@@ -189,8 +198,32 @@ const Login = ({
       return;
     }
 
-    loginAction(state, redirect || {});
-  }, [validateProp, state, loginAction, redirect]);
+    loginAction(state, redirect || {}).catch(async ({ code, message }) => {
+      if (code !== EINVALIDCREDENTIALS) {
+        return;
+      }
+
+      failedLoginsRef.current += 1;
+      const offerForgotPassword = failedLoginsRef.current > 1;
+
+      const confirmed = await dispatch(showModal({
+        type: MODAL_PIPELINE_ERROR,
+        title: null,
+        message: 'login.error',
+        confirm: offerForgotPassword ? 'login.forgot_password' : 'modal.ok',
+        dismiss: offerForgotPassword ? 'modal.ok' : null,
+        params: {
+          pipeline: SHOPGATE_USER_LOGIN_USER,
+          code,
+          message,
+        },
+      }));
+
+      if (offerForgotPassword && confirmed) {
+        dispatch(openForgotPassword());
+      }
+    });
+  }, [validateProp, state, loginAction, redirect, dispatch]);
 
   const togglePasswordVisibility = useCallback(() => {
     setState(prev => ({

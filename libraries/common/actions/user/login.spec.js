@@ -67,6 +67,17 @@ describe('User - actions - login', () => {
     });
   });
 
+  it('should leave further error codes to the caller', async () => {
+    await login(parameters, redirect, 'basic', ['EINVALIDCREDENTIALS'])(dispatch);
+
+    expect(mockedRequest.errorBlacklist).toEqual([
+      'EINVALIDCALL',
+      'ELEGACYSGCONNECT',
+      'EINCOMPLETELOGIN',
+      'EINVALIDCREDENTIALS',
+    ]);
+  });
+
   it('should add a reCAPTCHA token without waiting for the script', async () => {
     getRecaptchaToken.mockResolvedValueOnce('token');
 
