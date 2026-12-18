@@ -8,6 +8,7 @@ import {
   APP_BAR_LOGO,
 } from '@shopgate/engage/core/constants';
 import { useViewScroll } from '@shopgate/engage/core/hooks';
+import { scrollViewToTop } from '@shopgate/engage/components/View/scrollToTop';
 import type {
   AppBarButtonSlot,
   AppBarSettings,
@@ -339,6 +340,7 @@ const ConfiguredBar = ({
           sideLogo && floating && classes.logoSideFloating,
           logoPosition === 'right' && classes.logoRight
         )}
+        onClick={scrollViewToTop}
       />
     </SurroundPortals>
   ) : null;
