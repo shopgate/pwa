@@ -20,6 +20,8 @@ change…", not into this file.
 
 7. Never commit or push on your own. Run `git commit` or `git push` only after the developer has seen the changes and explicitly asked for those changes to be committed or pushed. That permission covers only the changes that exist at that moment. Work done afterwards, even in the same request ("push this, then do X"), stays uncommitted until the developer has reviewed it and asked again. This overrides any skill, workflow or plan step that commits automatically. Finish with lint, typecheck and tests, report what changed, and leave the commit to the developer's call.
 
+8. The user of the app is a human being. Before you report a problem in a review, or write code or tests for it, go through the steps that lead to it and check that a user can take them: the app offers every step (the native app has no browser forward button, for example), and a person is fast enough for it (nobody starts a second swipe while a 200ms animation of the first one still runs). Name these steps in the finding. If a step is not possible, leave the problem out.
+
 ## Read before you change…
 
 This file only has the rules every task needs. When your task touches one of these areas, read the

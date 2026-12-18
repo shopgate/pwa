@@ -6551,6 +6551,47 @@
               "themed": false
             }
           ]
+        },
+        {
+          "code": "searchRecentlyViewed",
+          "marker": {
+            "variant": "new",
+            "version": "7.36.0",
+            "until": "2027-04-01"
+          },
+          "name": {
+            "de-de": "Geöffnete Suche und keine Treffer",
+            "en-us": "Opened search and no results"
+          },
+          "description": {
+            "de-de": "Inhalte der geöffneten Suche und der Suche ohne Treffer.",
+            "en-us": "Content of the opened search and of a search without results."
+          },
+          "configInputs": [
+            {
+              "code": "search.recentlyViewed.show",
+              "label": {
+                "de-de": "Zuletzt angesehene Produkte anzeigen",
+                "en-us": "Show recently viewed products"
+              },
+              "required": false,
+              "type": "boolean",
+              "description": {
+                "de-de": "Zeigt die zuletzt angesehenen Produkte unter den letzten Suchanfragen, solange das Suchfeld leer ist, und bei einer Suche ohne Treffer.",
+                "en-us": "Shows the recently viewed products below the recent searches while the search field is empty, and when a search has no results."
+              },
+              "visibilityConditions": null,
+              "typeSpecificSettings": {},
+              "defaultValue": true,
+              "destination": {
+                "type": "appSetting",
+                "path": "search.recentlyViewed.show",
+                "property": null
+              },
+              "permissions": [],
+              "themed": false
+            }
+          ]
         }
       ]
     },
@@ -8125,8 +8166,8 @@
             "en-us": "Other"
           },
           "description": {
-            "de-de": "Bewertungen, Hersteller und Rabatt-Badge.",
-            "en-us": "Ratings, reviews, manufacturer and discount badge."
+            "de-de": "Bewertungen, Hersteller, Rabatt-Badge und zuletzt angesehene Produkte.",
+            "en-us": "Ratings, reviews, manufacturer, discount badge and recently viewed products."
           },
           "configInputs": [
             {
@@ -8279,6 +8320,41 @@
                   "en-us": "Discount badge"
                 }
               }
+            },
+            {
+              "code": "product.recentlyViewed.show",
+              "label": {
+                "de-de": "Zuletzt angesehene Produkte anzeigen",
+                "en-us": "Show recently viewed products"
+              },
+              "required": false,
+              "type": "boolean",
+              "description": {
+                "de-de": "Zeigt die zuletzt angesehenen Produkte auf der Produktdetailseite zwischen den Eigenschaften und den Bewertungen.",
+                "en-us": "Shows the recently viewed products on the product detail page between the properties and the reviews."
+              },
+              "visibilityConditions": null,
+              "typeSpecificSettings": {},
+              "defaultValue": true,
+              "destination": {
+                "type": "appSetting",
+                "path": "product.recentlyViewed.show",
+                "property": null
+              },
+              "permissions": [],
+              "themed": false,
+              "marker": {
+                "variant": "new",
+                "version": "7.36.0",
+                "until": "2027-04-01"
+              },
+              "layout": {
+                "group": "recentlyViewed",
+                "groupLabel": {
+                  "de-de": "Zuletzt angesehen",
+                  "en-us": "Recently viewed"
+                }
+              }
             }
           ]
         }
@@ -8385,6 +8461,101 @@
               "destination": {
                 "type": "appSetting",
                 "path": "cart.coupon.hideInput",
+                "property": null
+              },
+              "permissions": [],
+              "themed": false
+            }
+          ]
+        },
+        {
+          "code": "cartEmpty",
+          "marker": {
+            "variant": "new",
+            "version": "7.36.0",
+            "until": "2027-04-01"
+          },
+          "name": {
+            "de-de": "Leerer Warenkorb",
+            "en-us": "Empty cart"
+          },
+          "description": {
+            "de-de": "Inhalte des leeren Warenkorbs.",
+            "en-us": "Content of the empty cart."
+          },
+          "configInputs": [
+            {
+              "code": "cart.recentlyViewed.show",
+              "label": {
+                "de-de": "Zuletzt angesehene Produkte anzeigen",
+                "en-us": "Show recently viewed products"
+              },
+              "required": false,
+              "type": "boolean",
+              "description": {
+                "de-de": "Zeigt die zuletzt angesehenen Produkte im leeren Warenkorb unter dem Text.",
+                "en-us": "Shows the recently viewed products below the text in the empty cart."
+              },
+              "visibilityConditions": null,
+              "typeSpecificSettings": {},
+              "defaultValue": true,
+              "destination": {
+                "type": "appSetting",
+                "path": "cart.recentlyViewed.show",
+                "property": null
+              },
+              "permissions": [],
+              "themed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "favorites",
+      "marker": {
+        "variant": "new",
+        "version": "7.36.0",
+        "until": "2027-04-01"
+      },
+      "name": {
+        "de-de": "Merkliste",
+        "en-us": "Favorites"
+      },
+      "description": {
+        "de-de": "Konfigurationsoptionen für die Merkliste der App.",
+        "en-us": "Configuration options for the app's favorites."
+      },
+      "subSections": [
+        {
+          "code": "favoritesEmpty",
+          "name": {
+            "de-de": "Leere Merkliste",
+            "en-us": "Empty favorites"
+          },
+          "description": {
+            "de-de": "Inhalte der leeren Merkliste.",
+            "en-us": "Content of the empty favorites."
+          },
+          "configInputs": [
+            {
+              "code": "favorites.recentlyViewed.show",
+              "label": {
+                "de-de": "Zuletzt angesehene Produkte anzeigen",
+                "en-us": "Show recently viewed products"
+              },
+              "required": false,
+              "type": "boolean",
+              "description": {
+                "de-de": "Zeigt die zuletzt angesehenen Produkte in der leeren Merkliste unter dem Text.",
+                "en-us": "Shows the recently viewed products below the text in the empty favorites."
+              },
+              "visibilityConditions": null,
+              "typeSpecificSettings": {},
+              "defaultValue": true,
+              "destination": {
+                "type": "appSetting",
+                "path": "favorites.recentlyViewed.show",
                 "property": null
               },
               "permissions": [],

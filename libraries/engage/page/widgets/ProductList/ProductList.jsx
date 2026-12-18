@@ -43,7 +43,7 @@ const ProductListWidget = () => {
   } = useProductListWidget();
 
   const {
-    fetchNext, hasNext, isFetching, isLoading, results,
+    fetchNext, hasNext, isFetching, isLoading, results, totalResultCount,
   } = useWidgetProducts({
     type: productsSearchType,
     value: productsSearchValue,
@@ -69,7 +69,11 @@ const ProductListWidget = () => {
         <WidgetHeadline headline={headline} />
       ) : null}
       {isLoading ? (
-        <ProductGridPlaceholder count={productCount} flags={flags} className={classes.grid} />
+        <ProductGridPlaceholder
+          count={Math.min(productCount, totalResultCount || productCount)}
+          flags={flags}
+          className={classes.grid}
+        />
       ) : (
         <ProductGrid
           products={results}

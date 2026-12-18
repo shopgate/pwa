@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import PropTypes from 'prop-types';
+import { useSlideOut } from '@shopgate/engage/core/hooks';
 import { makeStyles } from '@shopgate/engage/styles';
 import Item from '../Item';
 
@@ -40,9 +41,11 @@ const ListItemWrapper = ({
   index,
 }) => {
   const { classes } = useStyles();
+  const rowRef = useRef(null);
+  const slideOut = useSlideOut();
 
   return (
-    <div className={classes.root}>
+    <div ref={rowRef} className={classes.root}>
       <Item
         product={product}
         notes={notes}
@@ -63,6 +66,7 @@ const ListItemWrapper = ({
         remove={(e) => {
           e.preventDefault();
           e.stopPropagation();
+          slideOut(rowRef.current);
           removeItem(product.id);
         }}
       />

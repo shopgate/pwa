@@ -22,6 +22,7 @@ import { MessageBar, CardList, SurroundPortals } from '@shopgate/engage/componen
 import { FulfillmentSheet } from '@shopgate/engage/locations';
 import { BackBar } from 'Components/AppBar/presets';
 import { getPageSettings } from '@shopgate/engage/core/config';
+import { useEmptyStateFadeIn, useLeavingItems } from '@shopgate/engage/core/hooks';
 import { ProductListTypeProvider } from '@shopgate/engage/product';
 import { makeStyles, useMediaQuery, getBarClearance } from '@shopgate/engage/styles';
 import { getCartPaymentBarSettings } from '@shopgate/engage/settings/selectors/appSettings';
@@ -117,9 +118,11 @@ function CartContent(props) {
   }, [isWide]);
 
   const isLoading = getIsLoading(CART_PATH);
-  const hasItems = (cartItems.length > 0);
+  const shownCartItems = useLeavingItems(cartItems);
+  const hasItems = (shownCartItems.length > 0);
+  const emptyStateRef = useEmptyStateFadeIn(hasItems);
   const hasMessages = (messages.length > 0);
-  const cartItemsSorted = sortCartItems(cartItems);
+  const cartItemsSorted = sortCartItems(shownCartItems);
   const { cartItemsDisplay = 'line' } = getPageSettings(CART_PATH);
 
   /**
@@ -230,7 +233,7 @@ function CartContent(props) {
         </>
       )}
       {(!isLoading && !hasItems) && (
-        <Empty />
+        <Empty ref={emptyStateRef} />
       )}
       <FulfillmentSheet />
     </CartContext.Provider>

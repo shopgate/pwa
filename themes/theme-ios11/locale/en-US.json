@@ -235,6 +235,7 @@
       "insufficientstock": "Sorry, this product is currently out of stock."
     },
     "description_heading": "About",
+    "recently_viewed": "Recently viewed",
     "share": "Share product",
     "media_viewer": "Product images and videos",
     "media_thumbnail_image": "Show image {index}",

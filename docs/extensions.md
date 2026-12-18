@@ -59,6 +59,23 @@ release pushes to) and develop extensions in `extensions/*/frontend`.
   (`engines`, warning only). Raising a requirement affects external developers with the next theme
   release; mention it in the release notes.
 
+## Portals of the recently viewed products
+
+The core shows the products that were viewed last (`@shopgate/engage/recently-viewed-products`).
+Every place has its own portals, each also with `.before` and `.after`. They render even when the
+place has no products or the merchant switched it off:
+
+| Portal | Place |
+|---|---|
+| `cart.recently-viewed-products` | Empty cart, between `cart.empty` and `cart.empty.after` |
+| `favorites.recently-viewed-products` | Empty favorites, after `favorites.empty.after` |
+| `search.recently-viewed-products` | Opened search with an empty field, below the recent searches; search without results, after `search.overlay.no-results.after` or `no-results.content.after` |
+| `product.recently-viewed-products` | Product page, after the properties and before the reviews |
+
+They get the prop `productIds`, last viewed first and without the product that is open. While a shop
+has the extension `@shopgate/recently-viewed-products`, the core leaves the cart and the product
+page to it.
+
 ## Deprecated APIs
 
 Kept only so that existing extensions keep working. Don't use them in new code; when you touch an

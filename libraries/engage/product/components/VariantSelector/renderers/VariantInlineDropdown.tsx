@@ -6,6 +6,7 @@ import { ArrowDropIcon } from '@shopgate/engage/components';
 import { i18n } from '@shopgate/engage/core/helpers';
 import { makeStyles } from '@shopgate/engage/styles';
 import { VisuallyHidden } from '@shopgate/engage/a11y/components';
+import { useReduceMotion } from '@shopgate/engage/a11y/hooks';
 import { getValueStateText } from './valueState';
 import useRadioGroupKeys from './useRadioGroupKeys';
 import transition from '../../Characteristics/transition';
@@ -71,6 +72,26 @@ const useStyles = makeStyles({ name: 'VariantInlineDropdown' })(theme => ({
       transform: 'rotate(180deg)',
     },
   },
+  panel: {
+    display: 'grid',
+    gridTemplateRows: '0fr',
+    '&[data-expanded]': {
+      gridTemplateRows: '1fr',
+    },
+  },
+  panelInner: {
+    overflow: ['hidden', 'clip'],
+    minHeight: 0,
+    visibility: 'hidden',
+    '[data-expanded] > &': {
+      visibility: 'visible',
+    },
+  },
+  animated: {
+    transition: theme.transitions.create(['grid-template-rows', 'visibility'], {
+      duration: theme.transitions.duration.shorter,
+    }),
+  },
   list: {
     maxHeight: 240,
     overflowY: 'auto',
@@ -120,6 +141,7 @@ const VariantInlineDropdown = ({
   select,
 }: VariantRendererProps) => {
   const { classes, cx } = useStyles();
+  const reduceMotion = useReduceMotion();
   const [expanded, setExpanded] = useState(false);
   const [highlight, setHighlight] = useState(false);
   const listId = `variant-inline-dropdown-${domId}`;
@@ -209,43 +231,48 @@ const VariantInlineDropdown = ({
           </button>
         )}
       </Transition>
-      {expanded && (
-        // eslint-disable-next-line jsx-a11y/interactive-supports-focus
-        <div
-          id={listId}
-          ref={groupRef}
-          role="radiogroup"
-          aria-labelledby={labelId}
-          className={cx(classes.list, 'engage__variant-selector__inline-dropdown__list')}
-          onKeyDown={(event) => {
-            handleKeyDown(event);
-            onKeyDown(event);
-          }}
-        >
-          {values.map(value => (
-            <button
-              key={value.id}
-              type="button"
-              role="radio"
-              aria-checked={value.selected}
-              aria-disabled={!value.selectable}
-              className={cx(classes.option, 'engage__variant-selector__inline-dropdown__option')}
-              data-unavailable={value.available === false ? true : undefined}
-              data-sold-out={value.soldOut ? true : undefined}
-              data-value-id={value.id}
-              tabIndex={getTabIndex(value.id)}
-              onClick={() => {
-                if (value.selectable) {
-                  handleSelect(value.id);
-                }
-              }}
-            >
-              {value.label}
-              {getValueStateText(value) && <VisuallyHidden>{`, ${getValueStateText(value)}`}</VisuallyHidden>}
-            </button>
-          ))}
+      <div
+        className={cx(classes.panel, { [classes.animated]: !reduceMotion }, 'engage__variant-selector__inline-dropdown__panel')}
+        data-expanded={expanded ? true : undefined}
+      >
+        <div className={cx(classes.panelInner, { [classes.animated]: !reduceMotion && !expanded })}>
+          {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus */}
+          <div
+            id={listId}
+            ref={groupRef}
+            role="radiogroup"
+            aria-labelledby={labelId}
+            className={cx(classes.list, 'engage__variant-selector__inline-dropdown__list')}
+            onKeyDown={(event) => {
+              handleKeyDown(event);
+              onKeyDown(event);
+            }}
+          >
+            {values.map(value => (
+              <button
+                key={value.id}
+                type="button"
+                role="radio"
+                aria-checked={value.selected}
+                aria-disabled={!value.selectable}
+                className={cx(classes.option, 'engage__variant-selector__inline-dropdown__option')}
+                data-unavailable={value.available === false ? true : undefined}
+                data-sold-out={value.soldOut ? true : undefined}
+                data-value-id={value.id}
+                tabIndex={getTabIndex(value.id)}
+                onClick={() => {
+                  if (value.selectable) {
+                    handleSelect(value.id);
+                  }
+                }}
+              >
+                {value.label}
+                {getValueStateText(value) && <VisuallyHidden>{`, ${getValueStateText(value)}`}</VisuallyHidden>}
+              </button>
+            ))}
+          </div>
         </div>
-      )}
+      </div>
     </div>
   );
 };

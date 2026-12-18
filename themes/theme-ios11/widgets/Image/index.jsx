@@ -2,13 +2,10 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Link from '@shopgate/pwa-common/components/Link';
 import { makeStyles } from '@shopgate/engage/styles';
+import WidgetImage from '../../components/WidgetImage';
 
 const useStyles = makeStyles()({
   link: {
-    width: '100%',
-  },
-  image: {
-    display: 'block',
     width: '100%',
   },
 });
@@ -22,7 +19,7 @@ const ImageWidget = ({ settings }) => {
   const { classes } = useStyles();
 
   const content = (
-    <img src={settings.image} alt={settings.alt} className={classes.image} data-test-id={`imageWidget: ${settings.link}`} />
+    <WidgetImage src={settings.image} alt={settings.alt} data-test-id={`imageWidget: ${settings.link}`} />
   );
 
   // Wrap a Link around the Image if needed.

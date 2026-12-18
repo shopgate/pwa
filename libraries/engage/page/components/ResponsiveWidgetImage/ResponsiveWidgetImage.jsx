@@ -2,8 +2,9 @@ import React, { useMemo, useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { makeStyles, useResponsiveValue } from '@shopgate/engage/styles';
 import { useParallax } from 'react-scroll-parallax';
+import { useImageFadeIn } from '@shopgate/engage/core/hooks/html/useImageFadeIn';
 import { isAdminPreviewActive } from '@shopgate/engage/admin-preview/helpers';
-import { parseImageUrl } from '../../helpers';
+import { isInFirstImageWidget, parseImageUrl } from '../../helpers';
 
 /**
  * @callback OnImageRatioChange
@@ -89,6 +90,7 @@ const ResponsiveWidgetImage = ({
     translateY: [`-${parallaxPercent}`, `${parallaxPercent}`],
     disabled: !enableParallax,
   });
+  const fadeInClassName = useImageFadeIn(parallax.ref, true, isInFirstImageWidget);
 
   /**
    * Handles the image load event
@@ -148,7 +150,7 @@ const ResponsiveWidgetImage = ({
         // height 0 until a resize forces the browser to re-evaluate. Load eagerly there; keep lazy
         // loading for the live app.
         loading={isAdminPreviewActive() ? 'eager' : 'lazy'}
-        className={cx(classes.preventSave, classes.image, {
+        className={cx(classes.preventSave, classes.image, fadeInClassName, {
           [classes.banner]: isBanner,
         }, className)}
         onLoad={handleImageLoad}
