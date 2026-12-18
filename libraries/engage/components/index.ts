@@ -190,6 +190,7 @@ export { default as Toggle } from './Toggle';
 export { Form } from './Form';
 export { FormBuilder } from './Form';
 export { Footer } from './Footer';
+export { ScrollToTopButton } from './ScrollToTopButton';
 export { FooterBar } from './FooterBar';
 export type { FooterBarProps } from './FooterBar';
 export { SideNavigation } from './SideNavigation';

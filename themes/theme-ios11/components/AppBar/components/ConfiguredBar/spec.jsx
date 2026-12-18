@@ -1,5 +1,8 @@
-import { render, screen, within } from '@testing-library/react';
+import {
+  render, screen, within, fireEvent,
+} from '@testing-library/react';
 import '@testing-library/jest-dom';
+import { scrollViewToTop } from '@shopgate/engage/components/View/scrollToTop';
 import ConfiguredBar from './index';
 
 let mockScroll = {
@@ -28,10 +31,14 @@ jest.mock('@shopgate/engage/components', () => {
   /* eslint-enable react/prop-types */
   return {
     AppBarIOS: AppBar,
-    Logo: () => <span>logo</span>,
+    // eslint-disable-next-line react/prop-types
+    Logo: ({ onClick }) => <button type="button" onClick={onClick}>logo</button>,
     SurroundPortals: ({ children }) => children,
   };
 });
+jest.mock('@shopgate/engage/components/View/scrollToTop', () => ({
+  scrollViewToTop: jest.fn(),
+}));
 jest.mock('../ActionButton', () => {
   // eslint-disable-next-line react/prop-types
   const ActionButton = ({ settings }) => <span>{`action:${settings.action}`}</span>;
@@ -121,6 +128,14 @@ describe('<ConfiguredBar />', () => {
     });
 
     expect(within(screen.getByTestId(testId)).getByText('logo')).toBeInTheDocument();
+  });
+
+  it('scrolls the page to the top on a tap on the logo', () => {
+    renderBar({ logo: true });
+
+    fireEvent.click(screen.getByText('logo'));
+
+    expect(scrollViewToTop).toHaveBeenCalledTimes(1);
   });
 
   it('leaves the logo out when it is switched off', () => {

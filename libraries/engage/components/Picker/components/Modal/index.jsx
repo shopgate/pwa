@@ -4,8 +4,8 @@ import React, {
 import PropTypes from 'prop-types';
 import { makeStyles, keyframes } from '@shopgate/engage/styles';
 
-const FADE_DURATION = 150;
-const SLIDE_DURATION = 150;
+const FADE_DURATION = 300;
+const SLIDE_DURATION = 300;
 const EASING = 'cubic-bezier(0.25, 0.1, 0.25, 1)';
 const DURATION = Math.max(SLIDE_DURATION, FADE_DURATION);
 
