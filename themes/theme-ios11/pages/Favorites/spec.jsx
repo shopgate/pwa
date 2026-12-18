@@ -18,6 +18,9 @@ jest.mock('@shopgate/pwa-common-commerce/favorites/selectors', () => ({
 jest.mock('@shopgate/engage/components', () => ({
   View: ({ children }) => children,
 }));
+jest.mock('@shopgate/engage/recently-viewed-products', () => ({
+  RecentlyViewedProducts: () => <div>RecentlyViewedProducts</div>,
+}));
 jest.mock('@shopgate/pwa-ui-shared/LoadingIndicator', () => () => <div>LoadingIndicator</div>);
 jest.mock('Components/AppBar/presets', () => ({
   BackBar: ({ title }) => <h1>{title}</h1>,
@@ -78,6 +81,7 @@ describe('<Favorites> page', () => {
 
       expect(screen.getByRole('heading', { name: 'titles.favorites' })).toBeInTheDocument();
       expect(screen.getByText('FavoritesList')).toBeInTheDocument();
+      expect(screen.queryByText('RecentlyViewedProducts')).not.toBeInTheDocument();
       expect(screen.queryByText('LoadingIndicator')).not.toBeInTheDocument();
       expect(screen.queryByText('EmptyFavorites')).not.toBeInTheDocument();
       expect(getFavoritesCount).toHaveBeenCalledWith(state);
@@ -89,6 +93,7 @@ describe('<Favorites> page', () => {
       renderComponent();
 
       expect(screen.getByText('FavoritesList')).toBeInTheDocument();
+      expect(screen.getByText('RecentlyViewedProducts')).toBeInTheDocument();
       expect(screen.queryByText('EmptyFavorites')).not.toBeInTheDocument();
       expect(getHasMultipleFavoritesListsSupport).toHaveBeenCalledWith(state);
     });

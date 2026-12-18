@@ -8,6 +8,7 @@ import { CATEGORY_ALL_PATTERN } from '@shopgate/engage/category/constants';
 import { BackBar } from 'Components/AppBar/presets';
 import { ProductFilters } from '@shopgate/engage/product/components';
 import { VIEW_CONTENT } from '@shopgate/engage/core';
+import NoSearchResults from '../../../../components/Search/NoSearchResults';
 import Products from '../Products';
 import connect from './connector';
 
@@ -66,21 +67,16 @@ class SearchContent extends Component {
                   routeId={routeId}
                 />
               )}
-              {showNoResults && (
-              <SurroundPortals portalName={NO_RESULTS_CONTENT}>
-                <NoResults
-                  headlineText="search.no_result.heading"
-                  bodyText="search.no_result.body"
-                  {...pattern !== CATEGORY_ALL_PATTERN ? {
-                    headlineText: 'search.no_result.heading',
-                    bodyText: 'search.no_result.body',
-                    searchPhrase,
-                  } : {
-                    headlineText: 'category.no_result.heading',
-                    bodyText: 'category.no_result.body',
-                  }}
-                />
-              </SurroundPortals>
+              {showNoResults && pattern === CATEGORY_ALL_PATTERN && (
+                <SurroundPortals portalName={NO_RESULTS_CONTENT}>
+                  <NoResults
+                    headlineText="category.no_result.heading"
+                    bodyText="category.no_result.body"
+                  />
+                </SurroundPortals>
+              )}
+              {showNoResults && pattern !== CATEGORY_ALL_PATTERN && (
+                <NoSearchResults portalName={NO_RESULTS_CONTENT} searchPhrase={searchPhrase} />
               )}
             </SurroundPortals>
           </>

@@ -235,6 +235,7 @@
       "insufficientstock": "Lamentamos, este produto não está disponível no momento."
     },
     "description_heading": "Sobre",
+    "recently_viewed": "Vistos recentemente",
     "share": "Partilhar produto",
     "media_viewer": "Imagens e vídeos do produto",
     "media_thumbnail_image": "Mostrar imagem {index}",

@@ -27,16 +27,21 @@ export interface ProductsWidgetInputConfig {
 }
 
 /**
+ * Value of the "Products" widget input. The recently viewed products don't need further settings.
+ */
+export type ProductsWidgetInputValue = Partial<ProductsWidgetInputConfig> | 'recentlyViewed';
+
+/**
  * Return value of {@link getProductSearchParamsFromProductsInputConfig}.
  */
 export interface GetProductSearchParamsFromProductsInputConfigReturnValue {
   /**
    * The type of product search to perform.
    */
-  productsSearchType: 'searchTerm' | 'brand' | 'category' | 'productIds';
+  productsSearchType: 'searchTerm' | 'brand' | 'category' | 'productIds' | 'recentlyViewed';
   /**
    * The value to use for the product search. Can be a string or an array of strings
-   * (for product IDs).
+   * (for product IDs). Empty for the recently viewed products.
    */
   productsSearchValue: string | string[];
 }
@@ -45,12 +50,19 @@ export interface GetProductSearchParamsFromProductsInputConfigReturnValue {
  * Helper to extract relevant search parameters from the widget configuration of the "Products"
  * input.
  * The return value can be used to e.g. parametrize the useWidgetProducts hook.
- * @param products Config object of the "Products" input.
+ * @param products Value of the "Products" input.
  * @returns The extracted product search parameters.
  */
 export const getProductSearchParamsFromProductsInputConfig = (
-  products: Partial<ProductsWidgetInputConfig> = {}
+  products: ProductsWidgetInputValue = {}
 ): GetProductSearchParamsFromProductsInputConfigReturnValue => {
+  if (products === 'recentlyViewed') {
+    return {
+      productsSearchType: 'recentlyViewed',
+      productsSearchValue: '',
+    };
+  }
+
   const {
     brand,
     category,
@@ -91,6 +103,18 @@ export const parseImageUrl = (url: string, useHighRes?: boolean): string => {
   const match = url.match(/^(.*)\.([^./]+)$/);
 
   return !match ? url : `${match[1]}@2x.${match[2]}`;
+};
+
+/**
+ * Checks whether an image belongs to the first widget of the page that shows an image.
+ * @param image The image.
+ * @returns Whether the image is in the first widget with an image.
+ */
+export const isInFirstImageWidget = (image: HTMLImageElement): boolean => {
+  const widget = image.closest('[data-widget-name], .common__widgets > *');
+  const firstImage = image.closest('.engage__widgets, .common__widgets')?.querySelector('img');
+
+  return !!firstImage && !!widget?.contains(firstImage);
 };
 
 /**

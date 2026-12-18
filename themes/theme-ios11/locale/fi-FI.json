@@ -235,6 +235,7 @@
       "insufficientstock": "Valitettavasti tämä tuote ei ole tällä hetkellä saatavilla."
     },
     "description_heading": "Kuvaus",
+    "recently_viewed": "Viimeksi katsotut",
     "share": "Jaa tuote",
     "media_viewer": "Tuotteen kuvat ja videot",
     "media_thumbnail_image": "Näytä kuva {index}",

@@ -235,6 +235,7 @@
       "insufficientstock": "Tyvärr är denna produkt för tillfället inte tillgänglig."
     },
     "description_heading": "Beskrivning",
+    "recently_viewed": "Senast visade",
     "share": "Dela produkt",
     "media_viewer": "Produktbilder och videor",
     "media_thumbnail_image": "Visa bild {index}",

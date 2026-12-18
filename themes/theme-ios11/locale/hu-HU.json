@@ -235,6 +235,7 @@
       "insufficientstock": "Sajnos ez a termék jelenleg nem elérhető."
     },
     "description_heading": "Leírás",
+    "recently_viewed": "Legutóbb megtekintett",
     "share": "Termék megosztása",
     "media_viewer": "A termék képei és videói",
     "media_thumbnail_image": "{index}. kép megjelenítése",

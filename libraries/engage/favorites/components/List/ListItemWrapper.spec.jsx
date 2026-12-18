@@ -3,8 +3,9 @@ import '@testing-library/jest-dom';
 import ListItemWrapper from './ListItemWrapper';
 
 // eslint-disable-next-line react/prop-types
-jest.mock('../Item', () => ({ addToCart }) => (
+jest.mock('../Item', () => ({ addToCart, remove }) => (
   <>
+    <button type="button" onClick={remove}>remove</button>
     <button type="button" onClick={e => addToCart(e)}>base</button>
     <button type="button" onClick={() => addToCart(null, { id: 'variant-1' })}>variant</button>
     <button
@@ -27,14 +28,16 @@ const product = {
 /**
  * Renders the wrapper.
  * @param {Function} addToCart The add to cart handler.
+ * @param {Function} removeItem The remove handler.
+ * @returns {Object}
  */
-const renderWrapper = addToCart => render(
+const renderWrapper = (addToCart, removeItem = jest.fn()) => render(
   <ListItemWrapper
     listId="list"
     product={product}
     quantity={2}
     addToCart={addToCart}
-    removeItem={jest.fn()}
+    removeItem={removeItem}
     items={[product]}
     index={0}
   />
@@ -73,5 +76,17 @@ describe('<ListItemWrapper />', () => {
       2,
       'base-1'
     );
+  });
+
+  it('removes the product right away while its row slides out', () => {
+    const animate = jest.fn();
+    Element.prototype.animate = animate;
+    const removeItem = jest.fn();
+    const { container } = renderWrapper(jest.fn(), removeItem);
+
+    fireEvent.click(screen.getByRole('button', { name: 'remove' }));
+
+    expect(removeItem).toHaveBeenCalledWith('base-1');
+    expect(animate.mock.instances).toEqual([container.firstChild]);
   });
 });

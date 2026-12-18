@@ -35,6 +35,10 @@ jest.mock('@shopgate/engage/components', () => ({
 }));
 jest.mock('@shopgate/engage/locations', () => ({ FulfillmentSheet: () => null }));
 jest.mock('@shopgate/engage/core/config', () => ({ getPageSettings: () => ({}) }));
+jest.mock('@shopgate/engage/core/hooks', () => ({
+  useLeavingItems: items => items,
+  useEmptyStateFadeIn: () => undefined,
+}));
 jest.mock('@shopgate/engage/product', () => ({
   ProductListTypeProvider: ({ children }) => children,
 }));
