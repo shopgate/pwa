@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react';
+import { render, waitFor } from '@testing-library/react';
 import { useSelector } from 'react-redux';
 import useLocalStorage from '@shopgate/engage/core/hooks/useLocalStorage';
 import { logger } from '@shopgate/engage/core/helpers';
@@ -67,10 +67,26 @@ jest.mock('@shopgate/engage/admin-preview/helpers', () => ({
   isFrontendSettingsAdminPreviewActive: jest.fn(() => false),
 }));
 
-jest.mock('@shopgate/engage/admin-preview/components/FrontendSettingsPreviewBridge', () => ({
-  __esModule: true,
-  default: () => null,
-}));
+const mockedBridge = jest.fn();
+
+jest.mock('@shopgate/engage/admin-preview/components/FrontendSettingsPreviewBridge', () => {
+  const { useContext } = jest.requireActual('react');
+  const { ThemeContext } = jest.requireActual('./ThemeContext');
+
+  /**
+   * Reports the theme it receives.
+   * @returns Nothing renderable.
+   */
+  const Bridge = () => {
+    mockedBridge(useContext(ThemeContext));
+    return null;
+  };
+
+  return {
+    __esModule: true,
+    default: Bridge,
+  };
+});
 
 jest.mock('./ActiveBreakpointProvider', () => ({
   __esModule: true,
@@ -320,6 +336,16 @@ describe('engage > styles > theme > providers > ThemeProvider', () => {
       renderProvider('dark', 'light');
 
       expect(mockedSetActiveColorScheme).toHaveBeenCalledWith('dark');
+    });
+
+    it('should give the frontend settings preview the theme', async () => {
+      (isFrontendSettingsAdminPreviewActive as jest.Mock).mockReturnValue(true);
+
+      renderProvider(null);
+
+      await waitFor(() => expect(mockedBridge).toHaveBeenCalledWith(
+        expect.objectContaining({ generateStyleSheets: themeStub.generateStyleSheets })
+      ));
     });
   });
 

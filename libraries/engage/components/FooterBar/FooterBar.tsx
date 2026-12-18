@@ -7,7 +7,7 @@ import { useSelector } from 'react-redux';
 import KeyboardConsumer from '@shopgate/pwa-common/components/KeyboardConsumer';
 import { useElementSize } from '@shopgate/engage/core/hooks';
 import { getModalCount } from '@shopgate/engage/a11y/selectors';
-import { makeStyles } from '@shopgate/engage/styles';
+import { makeStyles, getBarClearance } from '@shopgate/engage/styles';
 import type { Theme } from '@shopgate/engage/styles';
 import { setCSSCustomProp } from '@shopgate/engage/styles/helpers';
 import type { FooterBarVariant } from '@shopgate/engage/settings/types/appSettings';
@@ -23,14 +23,29 @@ export interface FooterBarProps {
 
 const TAB_BAR_HEIGHT = 'var(--tabbar-height, 0px)';
 
-const heights = new Map<object, string>();
+/**
+ * Distances of a mounted bar from the bottom of the screen.
+ */
+interface BarPosition {
+  /**
+   * Distance to the top of the bar.
+   */
+  top: string;
+  /**
+   * Distance to the vertical center of the bar.
+   */
+  center: string;
+}
+
+const positions = new Map<object, BarPosition>();
 
 /**
- * Publishes the height of the mounted footer bars, so page content and snack bars keep clear.
+ * Publishes the height and the vertical center of the mounted footer bars.
  */
-const syncHeights = () => {
-  const values = Array.from(heights.values());
-  setCSSCustomProp('--footer-bar-height', values.length ? `max(${values.join(', ')})` : '0px');
+const syncPositions = () => {
+  const values = Array.from(positions.values());
+  setCSSCustomProp('--footer-bar-height', values.length ? `max(${values.map(({ top }) => top).join(', ')})` : '0px');
+  setCSSCustomProp('--footer-bar-center', values.length ? `max(${values.map(({ center }) => center).join(', ')})` : '0px');
 };
 
 /**
@@ -64,7 +79,8 @@ const useStyles = makeStyles({ name: 'FooterBar' })(theme => ({
       paddingBottom: TAB_BAR_HEIGHT,
     },
     '&[data-variant="floating"]': {
-      padding: `0 ${theme.spacing(2)}px`,
+      paddingLeft: theme.spacing(2),
+      paddingRight: theme.spacing(2),
       paddingBottom: 'var(--footer-bar-offset)',
     },
     '&[data-empty]': {
@@ -87,9 +103,19 @@ const useStyles = makeStyles({ name: 'FooterBar' })(theme => ({
       overflowY: 'auto',
     },
     '[data-variant="floating"] > &': {
+      // Margins, because iOS keeps the old width after a rotation when the safe area changes in a
+      // padding.
+      marginLeft: getBarClearance(theme.layout, 'bottomBar', 'left'),
+      marginRight: getBarClearance(theme.layout, 'bottomBar', 'right'),
       borderRadius: theme.shape.borderRadius,
       boxShadow: theme.components.tabBar.floatingBoxShadow,
       overflow: 'hidden',
+    },
+  },
+  content: {
+    '[data-variant="fixed"] > * > &': {
+      marginLeft: getBarClearance(theme.layout, 'bottomBar', 'left'),
+      marginRight: getBarClearance(theme.layout, 'bottomBar', 'right'),
     },
   },
 }));
@@ -97,7 +123,7 @@ const useStyles = makeStyles({ name: 'FooterBar' })(theme => ({
 /**
  * A bar at the bottom of a page. It renders into the app footer in front of the tab bar and sits
  * on top of it, either spanning the full width or floating as a pill. Its height is published to
- * the page via `--footer-bar-height`.
+ * the page via `--footer-bar-height`, its center via `--footer-bar-center`.
  * @returns The bar.
  */
 const FooterBar = ({
@@ -117,16 +143,19 @@ const FooterBar = ({
     const key = keyRef.current;
 
     if (height > 0) {
-      heights.set(key, `calc(${height}px + ${offset})`);
+      positions.set(key, {
+        top: `calc(${height}px + ${offset})`,
+        center: `calc(${height / 2}px + ${offset})`,
+      });
     } else {
-      heights.delete(key);
+      positions.delete(key);
     }
 
-    syncHeights();
+    syncPositions();
 
     return () => {
-      heights.delete(key);
-      syncHeights();
+      positions.delete(key);
+      syncPositions();
     };
   }, [height, offset]);
 
@@ -148,13 +177,15 @@ const FooterBar = ({
           aria-hidden={hasOpenModal || undefined}
           style={{
             '--footer-bar-offset': offset,
-            bottom: hasFocus && keyboard.overlap > 0 ? keyboard.overlap : undefined,
+            bottom: hasFocus && keyboard.overlap > 0
+              ? `max(0px, calc(${keyboard.overlap}px - ${TAB_BAR_HEIGHT}))`
+              : undefined,
           } as CSSProperties}
           onFocus={handleFocus}
           onBlur={handleBlur}
         >
           <div className={cx(classes.surface, 'engage__footer-bar__surface')}>
-            <div ref={contentRef}>
+            <div ref={contentRef} className={classes.content}>
               {children}
             </div>
           </div>

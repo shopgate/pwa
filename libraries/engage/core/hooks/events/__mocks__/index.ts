@@ -7,5 +7,10 @@ export const useViewScroll = () => ({
   scrolled: false,
   scrollingDown: false,
 });
+export const useKeyboardState = () => ({
+  open: false,
+  overlap: 0,
+  duration: 0,
+});
 
 /* eslint-enable jsdoc/require-jsdoc, @typescript-eslint/no-empty-function */

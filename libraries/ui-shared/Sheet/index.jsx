@@ -10,6 +10,8 @@ import throttle from 'lodash/throttle';
 import UIEvents from '@shopgate/pwa-core/emitters/ui';
 import Backdrop from '@shopgate/pwa-common/components/Backdrop';
 import Drawer from '@shopgate/pwa-common/components/Drawer';
+import { useKeyboardState } from '@shopgate/engage/core/hooks/events/useKeyboardState';
+import { useScrollToFocusedField } from '@shopgate/engage/core/hooks/events/useScrollToFocusedField';
 import { useBackHandler } from '@shopgate/pwa-common/components/Router/backHandler';
 import { makeStyles, keyframes, responsiveMediaQuery } from '@shopgate/engage/styles';
 import ProgressBar from '../ProgressBar';
@@ -22,6 +24,7 @@ export const SHEET_EVENTS = {
 };
 
 const duration = 300;
+const maxWidth = 640;
 const easing = 'cubic-bezier(0.25, 0.1, 0.25, 1)';
 
 const slideInSheetDrawer = keyframes({
@@ -64,12 +67,16 @@ const useStyles = makeStyles()(theme => ({
     bottom: 0,
     background: theme.palette.background.surface,
     width: '100vw',
-    [responsiveMediaQuery('<xl', { appOnly: true })]: {
-      maxWidth: 640,
-    },
     left: 0,
     right: 0,
     margin: '0 auto',
+    paddingLeft: theme.layout.safeArea.left,
+    paddingRight: theme.layout.safeArea.right,
+    [responsiveMediaQuery('<xl', { appOnly: true })]: {
+      maxWidth,
+      paddingLeft: `max(0px, calc(${theme.layout.safeArea.left} - max(0px, (100vw - ${maxWidth}px) / 2)))`,
+      paddingRight: `max(0px, calc(${theme.layout.safeArea.right} - max(0px, (100vw - ${maxWidth}px) / 2)))`,
+    },
     color: theme.palette.text.primary,
     [responsiveMediaQuery('>sm', { webOnly: true })]: {
       position: 'initial',
@@ -162,6 +169,9 @@ const SheetView = ({
   handleSearchInput,
 }) => {
   const { classes, cx } = useStyles();
+  const { overlap } = useKeyboardState();
+  useScrollToFocusedField(contentRef, overlap);
+
   const rootRef = useRef(null);
 
   useSwipeToClose(rootRef, contentRef, isOpen && allowClose, onClose);
@@ -231,6 +241,10 @@ const SheetView = ({
           ref={contentRef}
           onScroll={onScroll}
           className={contentClassNames}
+          style={overlap ? {
+            paddingBottom: overlap,
+            scrollPaddingBottom: overlap + 32,
+          } : undefined}
         >
           {children}
         </div>

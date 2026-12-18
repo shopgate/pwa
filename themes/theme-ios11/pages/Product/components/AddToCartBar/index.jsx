@@ -72,7 +72,7 @@ const AddToCartBar = (props) => {
     quantityPicker,
   } = useSelector(getProductAddToCartBarSettings);
   const twoColumns = useMediaQuery(theme => theme.breakpoints.up('md'));
-  const layout = useFooterBarLayout(twoColumns ? 'floating' : configuredVariant);
+  const layout = useFooterBarLayout(configuredVariant, twoColumns);
   const stock = useSelector(state => getProductStock(state, { productId }));
   const minQuantity = stock?.minOrderQuantity > 0 ? stock.minOrderQuantity : 1;
   const maxQuantity = stock?.maxOrderQuantity > 0

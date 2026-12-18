@@ -35,6 +35,8 @@ const useStyles = makeStyles()(theme => ({
     left: 0,
     position: 'absolute',
     width: '100%',
+    paddingLeft: theme.layout.safeArea.left,
+    paddingRight: theme.layout.safeArea.right,
     zIndex: 6,
   },
   box: {

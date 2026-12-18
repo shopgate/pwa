@@ -194,6 +194,7 @@ describe('settings / reducers / appSettings', () => {
           },
         },
         tabBar: {
+          style: 'system',
           variant: 'floating',
           transition: 'slide',
           showLabels: false,
@@ -223,6 +224,7 @@ describe('settings / reducers / appSettings', () => {
         grid: {
           columns: {
             small: 1,
+            medium: 2,
             large: 3,
           },
         },
@@ -288,6 +290,7 @@ describe('settings / reducers / appSettings', () => {
         grid: {
           columns: {
             small: 3,
+            medium: 4,
             large: 6,
           },
         },
@@ -652,6 +655,7 @@ describe('settings / reducers / appSettings', () => {
       grid: {
         columns: {
           small: 2,
+          medium: 3,
           large: 5,
         },
       },
@@ -802,6 +806,7 @@ describe('settings / reducers / appSettings', () => {
 
     expect(state.isHydrated).toBe(true);
     expect(state.navigation.tabBar).toEqual({
+      style: 'individual',
       variant: 'floating',
       transition: DEFAULT_APP_SETTINGS.navigation.tabBar.transition,
       showLabels: DEFAULT_APP_SETTINGS.navigation.tabBar.showLabels,

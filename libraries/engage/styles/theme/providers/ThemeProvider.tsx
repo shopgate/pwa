@@ -136,12 +136,12 @@ const ThemeProvider = ({
 
   return (
     <ColorSchemeContext.Provider value={colorSchemeContextValue}>
-      {isFrontendSettingsAdminPreviewActive() && (
-        <Suspense fallback={null}>
-          <FrontendSettingsPreviewBridge />
-        </Suspense>
-      )}
       <ThemeContext.Provider value={theme}>
+        {isFrontendSettingsAdminPreviewActive() && (
+          <Suspense fallback={null}>
+            <FrontendSettingsPreviewBridge />
+          </Suspense>
+        )}
         <ActiveBreakpointProvider>
           {children}
         </ActiveBreakpointProvider>

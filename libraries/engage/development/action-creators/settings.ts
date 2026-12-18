@@ -4,15 +4,21 @@ import {
   DEVELOPMENT_TOOLS_TOGGLE_CMS2_PREVIEW,
   DEVELOPMENT_TOOLS_TOGGLE_COLOR_SCHEME_SELECTION,
 } from '../constants';
+import type { SimulatedDeviceId } from '../types';
 
 /**
  * Toggles the simulation of iOS safe area insets.
  * @param visible Whether the insets should be visible or not.
+ * @param deviceId Id of the device to simulate. Without it the last simulated device stays.
  * @returns The action object.
  */
-export const toggleInsets = (visible = true) => ({
+export const toggleInsets = (
+  visible = true,
+  deviceId: SimulatedDeviceId | undefined = undefined
+) => ({
   type: DEVELOPMENT_TOOLS_TOGGLE_INSETS,
   visible,
+  deviceId,
 } as const);
 
 export type ToggleInsetsAction = ReturnType<typeof toggleInsets>;
