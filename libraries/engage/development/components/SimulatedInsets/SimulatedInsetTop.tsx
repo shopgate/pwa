@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react';
 import { useSelector } from 'react-redux';
 import { makeStyles } from '@shopgate/engage/styles';
 import { getStatusBarStyleStorage } from '@shopgate/engage/development/selectors';
-import type { SimulatedPose } from '../../types';
+import type { SimulatedStatusPose } from '../../types';
 import type { SimulatedInsetProps } from './types';
 
 const useStyles = makeStyles()(theme => ({
@@ -14,14 +14,16 @@ const useStyles = makeStyles()(theme => ({
     justifyContent: 'center',
     zIndex: 10000000,
     pointerEvents: 'none',
-    '& > *': {
-      pointerEvents: 'auto',
-      cursor: 'pointer',
-    },
     fontFamily: 'system-ui, -apple-system, sans-serif',
     fontSize: 15.5,
     fontWeight: 600,
     lineHeight: '20px',
+  },
+  clickable: {
+    '& > *': {
+      pointerEvents: 'auto',
+      cursor: 'pointer',
+    },
   },
   styleLight: {
     color: 'white',
@@ -33,6 +35,7 @@ const useStyles = makeStyles()(theme => ({
     color: 'transparent',
   },
   label: {
+    position: 'relative',
     minWidth: 48,
     textAlign: 'center',
     whiteSpace: 'nowrap',
@@ -46,12 +49,27 @@ const useStyles = makeStyles()(theme => ({
     borderRadius: '50%',
   },
   ring: {
+    position: 'relative',
     flexShrink: 0,
     width: 40,
     height: 40,
   },
   gap: {
     flexGrow: 1,
+  },
+  glass: {
+    position: 'absolute',
+    top: -2,
+    right: 19,
+    width: 111,
+    height: 53,
+    borderRadius: 27,
+    backgroundColor: 'rgba(255, 255, 255, 0.5)',
+    backdropFilter: 'blur(8px)',
+    WebkitBackdropFilter: 'blur(8px)',
+  },
+  glassDark: {
+    backgroundColor: 'rgba(58, 58, 60, 0.5)',
   },
   island: {
     background: 'black',
@@ -66,11 +84,15 @@ const useStyles = makeStyles()(theme => ({
 /**
  * Props for the SimulatedInsetTop component.
  */
-export interface SimulatedInsetTopProps extends SimulatedInsetProps {
+export interface SimulatedInsetTopProps extends Partial<SimulatedInsetProps> {
   /**
    * The simulated pose.
    */
-  pose: SimulatedPose;
+  pose: SimulatedStatusPose;
+  /**
+   * The style of the status elements, instead of the one the app last sent to the native app.
+   */
+  statusBarStyle?: 'light' | 'dark';
 }
 
 /**
@@ -92,14 +114,16 @@ const getTime = () => {
  * @param pose The simulated pose.
  * @returns Whether the status elements are in the top right corner.
  */
-const hasCornerStatus = (pose: SimulatedPose) => pose.topBar.insetRight > pose.topBar.insetLeft;
+const hasCornerStatus = (pose: SimulatedStatusPose) => (
+  pose.topBar.insetRight > pose.topBar.insetLeft
+);
 
 /**
  * Determines where a pose shows its status elements.
  * @param pose The simulated pose.
  * @returns The styles of the container around the status elements.
  */
-const getPosition = (pose: SimulatedPose): CSSProperties => {
+const getPosition = (pose: SimulatedStatusPose): CSSProperties => {
   const { safeArea, topBar, sideBar } = pose;
 
   if (sideBar) {
@@ -190,10 +214,11 @@ const WifiRing = ({ className }: WifiRingProps) => (
 );
 
 /**
- * Renders the simulated iOS status elements in development.
+ * Renders the simulated iOS status elements, in development and in the theme editor of the admin.
  */
 const SimulatedInsetTop = ({
   pose,
+  statusBarStyle: statusBarStyleProp,
   ...attrs
 }: SimulatedInsetTopProps) => {
   const { classes, cx } = useStyles();
@@ -209,14 +234,17 @@ const SimulatedInsetTop = ({
     return () => clearInterval(interval);
   }, []);
 
-  const { statusBarStyle } = useSelector(getStatusBarStyleStorage);
+  const storage = useSelector(getStatusBarStyleStorage);
+  const statusBarStyle = statusBarStyleProp ?? storage.statusBarStyle;
   const isAcrossTop = !pose.sideBar && !hasCornerStatus(pose);
+  const hasGlass = !pose.sideBar && hasCornerStatus(pose);
 
   return (
     <div
       aria-hidden
       role="presentation"
       className={cx(classes.container, {
+        [classes.clickable]: !!attrs.onClick,
         [classes.styleDark]: statusBarStyle === 'dark',
         [classes.styleLight]: statusBarStyle === 'light',
         [classes.styleNone]: statusBarStyle === 'none',
@@ -224,6 +252,12 @@ const SimulatedInsetTop = ({
       style={getPosition(pose)}
       {...attrs}
     >
+      {hasGlass && (
+        <div
+          className={cx(classes.glass, { [classes.glassDark]: statusBarStyle === 'light' })}
+          data-testid="simulated-glass"
+        />
+      )}
       {pose.hasColumnCamera && <div className={classes.camera} />}
       <div className={classes.label}>{time}</div>
       {isAcrossTop && <div className={pose.hasIsland ? classes.island : classes.gap} />}

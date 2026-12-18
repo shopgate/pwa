@@ -12,6 +12,7 @@ export type {
   SimulatedPose,
   SimulatedSafeArea,
   SimulatedSideBar,
+  SimulatedStatusPose,
   SimulatedTopBar,
   SimulatedViewport,
 } from './simulatedDevice';

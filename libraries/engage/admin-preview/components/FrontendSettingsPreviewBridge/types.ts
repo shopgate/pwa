@@ -12,6 +12,142 @@ export type AdminPreviewFeature = typeof ADMIN_PREVIEW_FEATURES[number];
 export type CSSDeclarationValue = string | number;
 export type FrontendSettingsStyling = Record<string, Record<string, CSSDeclarationValue>>;
 
+/**
+ * Safe area insets of a previewed device in CSS px.
+ */
+export interface PreviewSafeArea {
+  /**
+   * Inset at the top edge.
+   */
+  top: number;
+  /**
+   * Inset at the right edge.
+   */
+  right: number;
+  /**
+   * Inset at the bottom edge.
+   */
+  bottom: number;
+  /**
+   * Inset at the left edge.
+   */
+  left: number;
+}
+
+/**
+ * Top bar region of a previewed device in CSS px.
+ */
+export interface PreviewTopBar {
+  /**
+   * Top of the region.
+   */
+  insetTop: number;
+  /**
+   * Left inset including the bar margin.
+   */
+  insetLeft: number;
+  /**
+   * Right inset including the bar margin.
+   */
+  insetRight: number;
+  /**
+   * Height of the bar row.
+   */
+  height: number;
+}
+
+/**
+ * Bottom bar region of a previewed device in CSS px.
+ */
+export interface PreviewBottomBar {
+  /**
+   * Bottom inset of the region.
+   */
+  insetBottom: number;
+  /**
+   * Left inset including the bar margin.
+   */
+  insetLeft: number;
+  /**
+   * Right inset including the bar margin.
+   */
+  insetRight: number;
+}
+
+/**
+ * Side bar region of a previewed device in CSS px, below the status elements in the column.
+ */
+export interface PreviewSideBar {
+  /**
+   * Edge the status column is on.
+   */
+  edge: 'right';
+  /**
+   * Top of the region.
+   */
+  insetTop: number;
+  /**
+   * Bottom inset of the region.
+   */
+  insetBottom: number;
+  /**
+   * Right inset of the region.
+   */
+  insetRight: number;
+  /**
+   * Width of the region.
+   */
+  width: number;
+}
+
+/**
+ * Insets and status elements of the device the admin previews, as the app would report them.
+ */
+export interface PreviewDevicePose {
+  /**
+   * Safe area insets.
+   */
+  safeArea: PreviewSafeArea;
+  /**
+   * Top bar region.
+   */
+  topBar: PreviewTopBar;
+  /**
+   * Bottom bar region.
+   */
+  bottomBar: PreviewBottomBar;
+  /**
+   * Side bar region, only set while the device shows a status column.
+   */
+  sideBar?: PreviewSideBar;
+  /**
+   * Whether the clock and the other status elements sit left and right of a Dynamic Island.
+   */
+  hasIsland?: boolean;
+  /**
+   * Whether the camera sits above the clock in the status column.
+   */
+  hasColumnCamera?: boolean;
+  /**
+   * Whether the device shows a home indicator at the bottom.
+   */
+  hasHomeIndicator?: boolean;
+}
+
+/**
+ * The device the admin simulates around the preview.
+ */
+export interface PreviewDevice {
+  /**
+   * The operating system whose look the "System standard" style takes on.
+   */
+  platform: 'ios' | 'android';
+  /**
+   * Insets and status elements of the device, null for a device without safe areas.
+   */
+  pose?: PreviewDevicePose | null;
+}
+
 export type FrontendSettingsPreviewBridgeMessage =
   | {
     type: 'receiveFrontendSettings';
@@ -74,6 +210,16 @@ export type FrontendSettingsPreviewBridgeMessage =
      */
     type: 'navigationCatalog';
     payload: NavigationCatalog;
+  }
+  | {
+    /**
+     * Inbound. Switches the simulated device, with its insets and status elements.
+     */
+    type: 'setPreviewDevice';
+    /**
+     * The device to simulate.
+     */
+    payload: PreviewDevice;
   }
   | {
     /**

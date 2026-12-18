@@ -8,8 +8,12 @@ const useStyles = makeStyles()({
     left: '50%',
     transform: 'translateX(-50%)',
     padding: '8px 0',
-    cursor: 'pointer',
+    pointerEvents: 'none',
     zIndex: 10000000,
+  },
+  clickable: {
+    pointerEvents: 'auto',
+    cursor: 'pointer',
   },
   handle: {
     width: 120,
@@ -22,16 +26,16 @@ const useStyles = makeStyles()({
 });
 
 /**
- * Renders a simulated iOS home indicator in development.
+ * Renders a simulated iOS home indicator, in development and in the theme editor of the admin.
  */
-const SimulatedInsetBottom = (attrs: SimulatedInsetProps) => {
-  const { classes } = useStyles();
+const SimulatedInsetBottom = (attrs: Partial<SimulatedInsetProps>) => {
+  const { classes, cx } = useStyles();
 
   return (
     <div
       aria-hidden
       role="presentation"
-      className={classes.container}
+      className={cx(classes.container, { [classes.clickable]: !!attrs.onClick })}
       {...attrs}
     >
       <div className={classes.handle} />
