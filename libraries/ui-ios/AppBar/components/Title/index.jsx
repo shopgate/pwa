@@ -24,9 +24,11 @@ const useStyles = makeStyles()((theme) => {
 
 /**
  * The AppBarTitle component.
- * @type {React.ForwardRefExoticComponent<{ title: string } & React.RefAttributes<HTMLElement>>}
+ * @type {React.ForwardRefExoticComponent<{
+ *   title: string, onClick?: React.MouseEventHandler<HTMLElement>
+ * } & React.RefAttributes<HTMLElement>>}
  */
-const AppBarTitle = forwardRef(({ title }, ref) => {
+const AppBarTitle = forwardRef(({ onClick, title }, ref) => {
   const { classes, cx } = useStyles();
   // Titles can contain HTML entities (e.g. product names). They are decoded to plain text, since
   // titles might originate from untrusted sources like URL parameters and must not render as HTML.
@@ -50,6 +52,7 @@ const AppBarTitle = forwardRef(({ title }, ref) => {
       aria-live="polite"
       tabIndex={-1}
       data-test-id={`title: ${text}`}
+      onClick={onClick}
     >
       {text}
     </Typography>
@@ -58,6 +61,11 @@ const AppBarTitle = forwardRef(({ title }, ref) => {
 
 AppBarTitle.propTypes = {
   title: PropTypes.string.isRequired,
+  onClick: PropTypes.func,
+};
+
+AppBarTitle.defaultProps = {
+  onClick: undefined,
 };
 
 export default AppBarTitle;

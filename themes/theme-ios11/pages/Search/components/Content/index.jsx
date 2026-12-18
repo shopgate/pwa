@@ -2,7 +2,7 @@ import React, { Component, Fragment } from 'react';
 import PropTypes from 'prop-types';
 import { DEFAULT_SORT } from '@shopgate/pwa-common/constants/DisplayOptions';
 import { RouteContext } from '@shopgate/pwa-common/context';
-import { SurroundPortals, NoResults } from '@shopgate/engage/components';
+import { ScrollToTopButton, SurroundPortals, NoResults } from '@shopgate/engage/components';
 import { NO_RESULTS_CONTENT } from '@shopgate/pwa-common/constants/Portals';
 import { CATEGORY_ALL_PATTERN } from '@shopgate/engage/category/constants';
 import { BackBar } from 'Components/AppBar/presets';
@@ -79,6 +79,7 @@ class SearchContent extends Component {
                 <NoSearchResults portalName={NO_RESULTS_CONTENT} searchPhrase={searchPhrase} />
               )}
             </SurroundPortals>
+            {!showNoResults && <ScrollToTopButton />}
           </>
         )}
       </RouteContext.Consumer>

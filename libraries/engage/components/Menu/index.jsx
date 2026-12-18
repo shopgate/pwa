@@ -5,6 +5,7 @@ import PropTypes from 'prop-types';
 import { makeStyles } from '@shopgate/engage/styles';
 import { ConnectedReactPortal } from '@shopgate/engage/components';
 import Backdrop from '@shopgate/pwa-common/components/Backdrop';
+import { slideIn } from '@shopgate/pwa-common/components/Dropdown/slideIn';
 import Position from './components/Position';
 import Item from './components/Item';
 
@@ -28,6 +29,7 @@ const useStyles = makeStyles()(theme => ({
     background: theme.palette.background.surface,
     borderRadius: theme.shape.borderRadius,
     boxShadow: theme.shadowSizes.medium,
+    ...slideIn,
   },
 }));
 

@@ -220,7 +220,7 @@ class AppBarDefault extends PureComponent {
           />
         )}
         {barProps.below}
-        <ProgressBar />
+        {!overlay && <ProgressBar />}
       </Fragment>
     );
 
