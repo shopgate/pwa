@@ -1,5 +1,17 @@
 # Changelog
 
+## [v7.36.0](https://github.com/shopgate/pwa/compare/v7.35.2...v7.36.0) (2026-12-22)
+
+#### :rocket: Enhancement
+* [#1596](https://github.com/shopgate/pwa/pull/1596) Offer "Forgot password" in the login error pop-up after the second failed attempt ([@AylinUenal](https://github.com/AylinUenal))
+* [#1579](https://github.com/shopgate/pwa/pull/1579) Support the iPhone Duo and handle the iOS keyboard in the PWA ([@fkloes](https://github.com/fkloes))
+* [#1594](https://github.com/shopgate/pwa/pull/1594) Add scroll to top and slide dropdowns open ([@AylinUenal](https://github.com/AylinUenal))
+* [#1593](https://github.com/shopgate/pwa/pull/1593) Add a system standard style for the tab bar ([@fkloes](https://github.com/fkloes))
+* [#1592](https://github.com/shopgate/pwa/pull/1592) Recently viewed products in the core ([@AylinUenal](https://github.com/AylinUenal))
+* [#1591](https://github.com/shopgate/pwa/pull/1591) Close sheets by pulling them down ([@AylinUenal](https://github.com/AylinUenal))
+* [#1589](https://github.com/shopgate/pwa/pull/1589) Add heart pulse and small animations ([@AylinUenal](https://github.com/AylinUenal))
+
+
 ## [v7.35.1](https://github.com/shopgate/pwa/compare/v7.35.0...v7.35.1) (2026-12-15)
 
 #### :rocket: Enhancement
