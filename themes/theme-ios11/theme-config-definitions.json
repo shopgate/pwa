@@ -470,7 +470,9 @@
                 "de-de": "Hintergrundfarbe des Hauptmenüs am unteren Bildschirmrand.",
                 "en-us": "Background color of the main menu at the bottom of the screen."
               },
-              "visibilityConditions": null,
+              "visibilityConditions": {
+                "navigation.tabBar.style": "individual"
+              },
               "typeSpecificSettings": {},
               "defaultValue": {
                 "light": {
@@ -509,7 +511,9 @@
                 "de-de": "Farbe von Icon und Label für den aktiven Eintrag der unteren Navigation.",
                 "en-us": "Color of icon and label for the active item in the bottom navigation."
               },
-              "visibilityConditions": null,
+              "visibilityConditions": {
+                "navigation.tabBar.style": "individual"
+              },
               "typeSpecificSettings": {},
               "defaultValue": {
                 "light": {
@@ -544,7 +548,9 @@
                 "de-de": "Farbe von Icon und Label für inaktive Einträge der unteren Navigation.",
                 "en-us": "Color of icon and label for inactive items in the bottom navigation."
               },
-              "visibilityConditions": null,
+              "visibilityConditions": {
+                "navigation.tabBar.style": "individual"
+              },
               "typeSpecificSettings": {},
               "defaultValue": {
                 "light": {
@@ -5964,6 +5970,51 @@
           },
           "configInputs": [
             {
+              "code": "navigation.tabBar.style",
+              "label": {
+                "de-de": "Stil",
+                "en-us": "Style"
+              },
+              "required": false,
+              "type": "select",
+              "description": {
+                "de-de": "Individuell: Darstellung und Farben sind frei einstellbar. Systemstandard: Die Hauptnavigation sieht auf iOS und Android so aus, wie es auf dem System üblich ist.",
+                "en-us": "Individual: display type and colors can be set freely. System standard: the main navigation follows the usual look of iOS and Android."
+              },
+              "visibilityConditions": null,
+              "typeSpecificSettings": {
+                "options": [
+                  {
+                    "value": "individual",
+                    "label": {
+                      "de-de": "Individuell",
+                      "en-us": "Individual"
+                    }
+                  },
+                  {
+                    "value": "system",
+                    "label": {
+                      "de-de": "Systemstandard",
+                      "en-us": "System standard"
+                    }
+                  }
+                ]
+              },
+              "defaultValue": "individual",
+              "destination": {
+                "type": "appSetting",
+                "path": "navigation.tabBar.style",
+                "property": null
+              },
+              "permissions": [],
+              "themed": false,
+              "marker": {
+                "variant": "new",
+                "version": "7.36.0",
+                "until": "2027-04-01"
+              }
+            },
+            {
               "code": "navigation.tabBar.variant",
               "label": {
                 "de-de": "Darstellung",
@@ -5975,7 +6026,9 @@
                 "en-us": "Defines how the main navigation is rendered in the app.",
                 "de-de": "Legt fest, wie die Hauptnavigation in der App dargestellt wird."
               },
-              "visibilityConditions": null,
+              "visibilityConditions": {
+                "navigation.tabBar.style": "individual"
+              },
               "typeSpecificSettings": {
                 "options": [
                   {
@@ -6015,7 +6068,9 @@
                 "en-us": "Controls whether text labels are shown together with navigation icons.",
                 "de-de": "Steuert, ob Text-Labels zusammen mit den Navigationsicons angezeigt werden."
               },
-              "visibilityConditions": null,
+              "visibilityConditions": {
+                "navigation.tabBar.style": "individual"
+              },
               "typeSpecificSettings": {},
               "defaultValue": true,
               "destination": {
@@ -6038,11 +6093,7 @@
                 "en-us": "Hides the main navigation while scrolling down and shows it again when scrolling up.",
                 "de-de": "Blendet die Hauptnavigation beim Herunterscrollen aus und beim Hochscrollen wieder ein."
               },
-              "visibilityConditions": {
-                "navigation.tabBar.variant": {
-                  "$ne": "drawer"
-                }
-              },
+              "visibilityConditions": null,
               "typeSpecificSettings": {},
               "defaultValue": false,
               "destination": {
@@ -6066,9 +6117,6 @@
                 "de-de": "Legt die Animation fest, mit der die Navigationsleiste beim Scrollen ein- und ausgeblendet wird."
               },
               "visibilityConditions": {
-                "navigation.tabBar.variant": {
-                  "$ne": "drawer"
-                },
                 "navigation.tabBar.hideOnScroll": true
               },
               "typeSpecificSettings": {
@@ -6134,6 +6182,7 @@
                 "de-de": "Zeigt einen oberen Rahmen für die fixe Navigationsleiste an."
               },
               "visibilityConditions": {
+                "navigation.tabBar.style": "individual",
                 "navigation.tabBar.variant": "fixed"
               },
               "typeSpecificSettings": {},
@@ -6170,6 +6219,7 @@
                 "de-de": "Rahmenfarbe für die fixe Navigationsleiste."
               },
               "visibilityConditions": {
+                "navigation.tabBar.style": "individual",
                 "navigation.tabBar.variant": "fixed",
                 "navigation.tabBar.fixed.border.enabled": true
               },
@@ -6181,7 +6231,7 @@
                 },
                 "dark": {
                   "type": "static",
-                  "value": "#374151"
+                  "value": "#38383A"
                 }
               },
               "destination": {
@@ -6641,6 +6691,40 @@
                   "en-us": "Columns",
                   "de-de": "Spalten"
                 },
+                "row": "categoryGridColumns",
+                "verticalAlign": "top"
+              }
+            },
+            {
+              "code": "category.grid.columns.medium",
+              "label": {
+                "en-us": "Small tablet",
+                "de-de": "Kleines Tablet"
+              },
+              "required": false,
+              "type": "number",
+              "description": {
+                "en-us": "Number of categories side by side on small tablets and unfolded foldables.",
+                "de-de": "Anzahl Kategorien nebeneinander auf kleinen Tablets und aufgeklappten Foldables."
+              },
+              "visibilityConditions": {
+                "category.layout": "grid"
+              },
+              "typeSpecificSettings": {
+                "validationMinValue": 1,
+                "validationMaxValue": 6,
+                "maxNumberOfDecimals": 0
+              },
+              "defaultValue": 3,
+              "destination": {
+                "type": "appSetting",
+                "path": "category.grid.columns.medium",
+                "property": null
+              },
+              "permissions": [],
+              "themed": false,
+              "layout": {
+                "group": "categoryGridColumns",
                 "row": "categoryGridColumns",
                 "verticalAlign": "top"
               }
@@ -7390,6 +7474,7 @@
                 "en-us": "Fixed: the bar sits directly on the navigation bar. Floating: the bar is displayed with spacing and rounded corners."
               },
               "visibilityConditions": {
+                "navigation.tabBar.style": "individual",
                 "navigation.tabBar.variant": "fixed"
               },
               "typeSpecificSettings": {
@@ -7878,6 +7963,53 @@
               "themed": false
             },
             {
+              "code": "product.grid.columns.medium",
+              "label": {
+                "en-us": "Products per row (medium screen width)",
+                "de-de": "Produkte pro Reihe (mittlere Bildschirmbreite)"
+              },
+              "required": false,
+              "type": "select",
+              "description": {
+                "en-us": "Number of products shown side by side in each grid row on medium screens.",
+                "de-de": "Anzahl der Produkte, die auf mittleren Bildschirmen nebeneinander in einer Rasterzeile angezeigt werden."
+              },
+              "visibilityConditions": null,
+              "typeSpecificSettings": {
+                "options": [
+                  {
+                    "value": 2,
+                    "label": {
+                      "en-us": "2 products",
+                      "de-de": "2 Produkte"
+                    }
+                  },
+                  {
+                    "value": 3,
+                    "label": {
+                      "en-us": "3 products",
+                      "de-de": "3 Produkte"
+                    }
+                  },
+                  {
+                    "value": 4,
+                    "label": {
+                      "en-us": "4 products",
+                      "de-de": "4 Produkte"
+                    }
+                  }
+                ]
+              },
+              "defaultValue": 3,
+              "destination": {
+                "type": "appSetting",
+                "path": "product.grid.columns.medium",
+                "property": null
+              },
+              "permissions": [],
+              "themed": false
+            },
+            {
               "code": "product.grid.columns.large",
               "label": {
                 "en-us": "Products per row (large screen width)",
@@ -8263,6 +8395,7 @@
                 "en-us": "Fixed: totals and checkout button sit in a bar above the navigation bar. Floating: the totals are part of the cart, the checkout button floats and shows the grand total."
               },
               "visibilityConditions": {
+                "navigation.tabBar.style": "individual",
                 "navigation.tabBar.variant": "fixed"
               },
               "typeSpecificSettings": {

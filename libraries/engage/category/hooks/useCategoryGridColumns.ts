@@ -3,6 +3,7 @@ import { useResponsiveValue } from '@shopgate/engage/styles';
 import type { Breakpoint } from '@shopgate/engage/styles/theme';
 import { SCREEN_SIZE_BREAKPOINTS } from '@shopgate/engage/settings/constants/appSettings';
 import type { ScreenSize } from '@shopgate/engage/settings/types/appSettings';
+import { keepMediumInRange } from '@shopgate/engage/settings/helpers';
 import useCategorySettings from './useCategorySettings';
 
 const MIN_COLUMNS = 1;
@@ -16,7 +17,7 @@ const useCategoryGridColumns = (): number => {
   const { grid: { columns } } = useCategorySettings();
 
   const breakpoints = useMemo(
-    () => (Object.entries(columns) as [ScreenSize, number][]).reduce(
+    () => (Object.entries(keepMediumInRange(columns)) as [ScreenSize, number][]).reduce(
       (acc, [size, value]) => {
         acc[SCREEN_SIZE_BREAKPOINTS[size]] = value;
         return acc;

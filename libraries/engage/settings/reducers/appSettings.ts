@@ -205,6 +205,7 @@ export const DEFAULT_APP_SETTINGS: AppSettingsSlice = {
       },
     },
     tabBar: {
+      style: 'individual',
       variant: 'fixed',
       showLabels: true,
       hideOnScroll: false,
@@ -221,6 +222,7 @@ export const DEFAULT_APP_SETTINGS: AppSettingsSlice = {
     grid: {
       columns: {
         small: 2,
+        medium: 3,
         large: 4,
       },
     },
@@ -288,6 +290,7 @@ export const DEFAULT_APP_SETTINGS: AppSettingsSlice = {
     grid: {
       columns: {
         small: 2,
+        medium: 3,
         large: 4,
       },
     },

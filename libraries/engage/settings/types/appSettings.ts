@@ -565,6 +565,10 @@ export interface AppSettings {
   navigation: {
     appBar: AppBarSettings;
     tabBar: {
+      /**
+       * Whether the tab bar follows the settings below or the look of the operating system.
+       */
+      style: 'individual' | 'system';
       variant: 'fixed' | 'floating'
       transition: 'fade' | 'slide';
       showLabels: boolean;

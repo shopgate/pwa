@@ -4,6 +4,7 @@ import React, {
 import classNames from 'classnames';
 import { i18n } from '@shopgate/engage/core/helpers';
 import { usePulse } from '@shopgate/engage/core/hooks/html/usePulse';
+import { useFallOff } from '@shopgate/engage/core/hooks/html/useFallOff';
 import { IconButton } from '@shopgate/engage/components/v2';
 import type { IconButtonSize } from '@shopgate/engage/components/v2';
 import HeartIcon from '../icons/HeartIcon';
@@ -11,6 +12,39 @@ import HeartOutlineIcon from '../icons/HeartOutlineIcon';
 import HeartPlusOutlineIcon from '../icons/HeartPlusOutlineIcon';
 import HeartPlus from '../icons/HeartPlusIcon';
 import connect from './connector';
+
+const HEART_POP: Keyframe[] = [
+  {
+    transform: 'scale(1)',
+    easing: 'ease-in',
+  },
+  {
+    transform: 'scale(0.7)',
+    offset: 0.1,
+    easing: 'cubic-bezier(.2, .8, .3, 1.2)',
+  },
+  {
+    transform: 'scale(1.4)',
+    offset: 0.3,
+  },
+  {
+    transform: 'scale(1.4)',
+    offset: 0.5,
+    easing: 'ease-in-out',
+  },
+  {
+    transform: 'scale(0.9)',
+    offset: 0.7,
+    easing: 'ease-in-out',
+  },
+  {
+    transform: 'scale(1.08)',
+    offset: 0.85,
+    easing: 'ease-in-out',
+  },
+  { transform: 'scale(1)' },
+];
+const HEART_POP_TIMING: KeyframeAnimationOptions = { duration: 1000 };
 
 /**
  * Renders the button. Exported through `FavoritesButtonComponent`, which carries the public docs.
@@ -30,20 +64,28 @@ const FavoritesButton = ({
   size = 'small',
   wishlistItemQuantityEnabled = false,
 }: FavoritesButtonProps) => {
-  const pulse = usePulse();
+  const pulse = usePulse(HEART_POP, HEART_POP_TIMING);
+  const fallOff = useFallOff();
   const clickedOnceRef = useRef(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const tapRef = useRef<{ productId: string; savedQuantity: number } | null>(null);
+  const tapRef = useRef<{
+    productId: string;
+    savedQuantity: number;
+    filledHeart?: SVGElement;
+  } | null>(null);
 
   useEffect(() => {
     const tap = tapRef.current;
-    const isSaved = tap?.productId === productId && savedQuantity > tap.savedQuantity;
+    const isSameProduct = tap?.productId === productId;
+    const icon = buttonRef.current?.querySelector('svg');
     tapRef.current = null;
 
-    if (isSaved) {
-      pulse(buttonRef.current?.querySelector('svg'));
+    if (isSameProduct && savedQuantity > tap.savedQuantity) {
+      pulse(icon);
+    } else if (isSameProduct && tap.filledHeart && !active) {
+      fallOff(icon, tap.filledHeart);
     }
-  }, [productId, pulse, savedQuantity]);
+  }, [active, fallOff, productId, pulse, savedQuantity]);
 
   const handleClick = useCallback((event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
@@ -67,6 +109,8 @@ const FavoritesButton = ({
     if (!active || wishlistItemQuantityEnabled) {
       addFavorites?.(productId);
     } else {
+      tapRef.current.filledHeart = buttonRef.current?.querySelector('svg')
+        ?.cloneNode(true) as SVGElement | undefined;
       setTimeout(() => {
         removeFavorites?.(productId, removeWithRelatives);
       }, removeThrottle);

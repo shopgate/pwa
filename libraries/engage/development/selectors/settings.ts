@@ -4,6 +4,8 @@ import {
   isDev as isDevelopment,
   hasSGJavaScriptBridge,
 } from '@shopgate/engage/core/helpers';
+import { isFrontendSettingsAdminPreviewActive } from '@shopgate/engage/admin-preview/helpers';
+import { SIMULATED_DEVICES } from '../constants';
 import { DEFAULT_DEVELOPMENT_SETTINGS } from '../reducers/settings';
 import type { DevelopmentSettingsState, DevelopmentState } from '../types';
 
@@ -54,7 +56,8 @@ export const getIsInsetHighlightVisible = createSelector(
 );
 
 /**
- * Creates a selector to check if simulated safe area insets are supposed to be injected.
+ * Creates a selector to check if simulated safe area insets are supposed to be injected. Always
+ * false in the theme editor of the admin, which simulates devices itself.
  */
 export const getAreSimulatedInsetsInjected = createSelector(
   getIsDev,
@@ -68,6 +71,10 @@ export const getAreSimulatedInsetsInjected = createSelector(
       return false;
     }
 
+    if (isFrontendSettingsAdminPreviewActive()) {
+      return false;
+    }
+
     // If the state contains a bool value, respect is.
     if (typeof insetsVisible === 'boolean') {
       return insetsVisible;
@@ -76,6 +83,16 @@ export const getAreSimulatedInsetsInjected = createSelector(
     // Show insets on simulated iOS devices by default if insets decision is not set.
     return insetsVisible === null && md.os() === 'iOS';
   }
+);
+
+/**
+ * Creates a selector that returns the device whose insets are simulated. Persisted settings can
+ * lack the id or hold one that no longer exists, which falls back to the first device.
+ */
+export const getSimulatedDevice = createSelector(
+  getState,
+  ({ simulatedDeviceId }) => SIMULATED_DEVICES.find(({ id }) => id === simulatedDeviceId)
+    ?? SIMULATED_DEVICES[0]
 );
 
 /**

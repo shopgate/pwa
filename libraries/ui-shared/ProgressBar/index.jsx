@@ -120,6 +120,7 @@ const ProgressBar = memo(({ isVisible }) => {
           style={{
             position: 'absolute',
             bottom: 0,
+            left: 0,
             background: theme.alpha(theme.palette.secondary.main, 0.6),
             width: '100%',
             height: progressBarHeight,
