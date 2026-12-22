@@ -42,7 +42,16 @@ const useStyles = makeStyles()(theme => ({
   },
   compactContainer: {
     flexGrow: 0,
-    paddingBottom: theme.spacing(2),
+    paddingTop: '6vh',
+    paddingBottom: `calc(6vh - ${theme.spacing(2)}px)`,
+    '@media (orientation: portrait)': {
+      paddingTop: '8vh',
+      paddingBottom: '5vh',
+    },
+    [`${theme.breakpoints.up('md')} and (orientation: portrait)`]: {
+      paddingTop: '15vh',
+      paddingBottom: '10vh',
+    },
     '& .empty-favorites__image > svg, & .empty-favorites__image > img': {
       width: 148,
     },

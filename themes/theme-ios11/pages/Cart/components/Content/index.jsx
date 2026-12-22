@@ -33,6 +33,8 @@ import Footer from '../Footer';
 import Summary, { SUMMARY_MAX_WIDTH } from '../Summary';
 import connect from './connector';
 
+const SIDEBAR_MIN_WIDTH = 1180;
+
 const useStyles = makeStyles()(theme => ({
   cardList: {
     marginTop: 4,
@@ -77,7 +79,7 @@ const useStyles = makeStyles()(theme => ({
       paddingLeft: 0,
       paddingRight: 0,
     },
-    [theme.breakpoints.up('lg')]: {
+    [theme.breakpoints.up(SIDEBAR_MIN_WIDTH)]: {
       gridTemplateColumns: 'minmax(0, 1fr) 320px',
       columnGap: theme.spacing(4),
     },
@@ -97,7 +99,7 @@ function CartContent(props) {
   } = props;
   const { classes, cx } = useStyles();
   const isWide = useMediaQuery(theme => theme.breakpoints.up('md'));
-  const hasSidebar = useMediaQuery(theme => theme.breakpoints.up('lg'));
+  const hasSidebar = useMediaQuery(theme => theme.breakpoints.up(SIDEBAR_MIN_WIDTH));
   const [isPaymentBarVisible, setIsPaymentBarVisible] = React.useState(true);
   const { isLoading: getIsLoading } = React.useContext(LoadingContext);
   const isMountedRef = useRef(true);

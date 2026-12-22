@@ -36,7 +36,7 @@ const useStyles = makeStyles()((theme, _params, classes) => ({
     flexDirection: 'row-reverse',
     [theme.breakpoints.up('md')]: {
       display: 'grid',
-      gridTemplateColumns: `${leftColumnWidthWide}px minmax(0, 2fr) minmax(max-content, 1fr) auto auto`,
+      gridTemplateColumns: `${leftColumnWidthWide}px minmax(0, 2fr) minmax(min-content, 1fr) auto auto`,
       gridTemplateRows: '1fr auto auto 1fr',
       gridTemplateAreas: `
         "image . price stepper menu"
@@ -72,6 +72,7 @@ const useStyles = makeStyles()((theme, _params, classes) => ({
   },
   stepper: {
     gridArea: 'stepper',
+    marginLeft: theme.spacing(1),
   },
   content: {
     display: 'flex',
@@ -114,8 +115,6 @@ const useStyles = makeStyles()((theme, _params, classes) => ({
     [theme.breakpoints.up('md')]: {
       gridArea: 'price',
       marginLeft: 0,
-      alignItems: 'center',
-      textAlign: 'center',
     },
   },
   properties: {
