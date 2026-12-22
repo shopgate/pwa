@@ -30,8 +30,9 @@ git merge --no-ff origin/<base>
 
 - Base: the branch the feature branch was created from. Ask if that isn't clear.
 - Title: short, without the ticket prefix. Assign the developer: `--assignee @me` when `gh` is logged in as them.
+- Label: always exactly one, matching the type of change in the body. Usually `enhancement`, otherwise `bug`, `breaking`, `polish` or `internal`.
 - Body: fill in `.github/PULL_REQUEST_TEMPLATE.md` (description, type of change, how to test it) and name the ticket (`CURB-1234`). Write it to a file and pass `--body-file`.
 
 ```bash
-gh pr create --base <base> --head <feature> --title "<title>" --assignee @me --body-file <file>
+gh pr create --base <base> --head <feature> --title "<title>" --assignee @me --label enhancement --body-file <file>
 ```
