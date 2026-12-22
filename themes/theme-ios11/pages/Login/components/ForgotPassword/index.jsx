@@ -23,13 +23,13 @@ const useStyles = makeStyles()(theme => ({
  * @param {Object} props The component properties.
  * @returns {JSX}
  */
-const ForgotPassword = ({ showForgotPasswordPopup }) => {
+const ForgotPassword = ({ email, showForgotPasswordPopup }) => {
   const { classes } = useStyles();
   const forgotPasswordString = 'login.forgot_password';
 
   if (forgotPasswordUrl) {
     return (
-      <Link href={forgotPasswordUrl} className={classes.root}>
+      <Link href={forgotPasswordUrl} state={{ email }} className={classes.root}>
         <I18n.Text string={forgotPasswordString} />
       </Link>
     );
@@ -49,6 +49,11 @@ const ForgotPassword = ({ showForgotPasswordPopup }) => {
 
 ForgotPassword.propTypes = {
   showForgotPasswordPopup: PropTypes.func.isRequired,
+  email: PropTypes.string,
+};
+
+ForgotPassword.defaultProps = {
+  email: '',
 };
 
 export default connect(ForgotPassword);

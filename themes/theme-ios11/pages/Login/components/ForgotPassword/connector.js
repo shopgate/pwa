@@ -1,5 +1,5 @@
 import { connect } from 'react-redux';
-import showModal from '@shopgate/pwa-common/actions/modal/showModal';
+import { openForgotPassword } from '../../actions';
 
 /**
  * Connects the dispatch function to a callable function in the props.
@@ -7,12 +7,7 @@ import showModal from '@shopgate/pwa-common/actions/modal/showModal';
  * @return {Object} The extended component props.
  */
 const mapDispatchToProps = dispatch => ({
-  showForgotPasswordPopup: () => dispatch(showModal({
-    confirm: 'modal.ok',
-    dismiss: null,
-    title: null,
-    message: 'login.forgot_password_popup',
-  })),
+  showForgotPasswordPopup: () => dispatch(openForgotPassword()),
 });
 
 export default connect(null, mapDispatchToProps);

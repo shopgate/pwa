@@ -129,3 +129,4 @@ Requires the external `sgconnect` CLI (not installed by `npm install`).
 
 - Commit messages always start with the ticket prefix (`CURB-1234 Fix …`).
 - Pull requests get a concise title without the ticket prefix (no `CURB-1234`), and are assigned to the developer you work on the ticket with (`gh pr create --assignee <their login>`, or `@me` when `gh` is logged in as them).
+- Every pull request gets exactly one label that matches its type of change (`gh pr create --label <label>`): usually `enhancement`, otherwise `bug`, `breaking`, `polish` or `internal`.
