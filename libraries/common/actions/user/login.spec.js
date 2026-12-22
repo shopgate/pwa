@@ -30,6 +30,16 @@ jest.mock('@shopgate/engage/core/classes', () => {
         this.trusted = true;
         return this;
       }
+
+      /**
+       * Sets the response behavior.
+       * @param {Object} behavior The behavior.
+       * @returns {MockedPipelineRequest}
+       */
+      setResponseBehavior(behavior) {
+        this.responseBehavior = behavior;
+        return this;
+      }
     },
   };
 });
@@ -67,15 +77,12 @@ describe('User - actions - login', () => {
     });
   });
 
-  it('should leave further error codes to the caller', async () => {
-    await login(parameters, redirect, 'basic', ['EINVALIDCREDENTIALS'])(dispatch);
+  it('should let the caller show the error', async () => {
+    const errorBehavior = jest.fn();
 
-    expect(mockedRequest.errorBlacklist).toEqual([
-      'EINVALIDCALL',
-      'ELEGACYSGCONNECT',
-      'EINCOMPLETELOGIN',
-      'EINVALIDCREDENTIALS',
-    ]);
+    await login(parameters, redirect, 'basic', errorBehavior)(dispatch);
+
+    expect(mockedRequest.responseBehavior).toEqual({ error: errorBehavior });
   });
 
   it('should add a reCAPTCHA token without waiting for the script', async () => {

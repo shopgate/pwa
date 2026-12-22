@@ -1,6 +1,7 @@
 import {
   fireEvent, render, screen, waitFor,
 } from '@testing-library/react';
+import { stack } from '@virtuous/conductor';
 import { LoadingContext } from '@shopgate/pwa-common/providers/';
 import { RouteContext } from '@shopgate/pwa-common/context';
 import showModal from '@shopgate/pwa-common/actions/modal/showModal';
@@ -25,33 +26,51 @@ jest.mock('./actions', () => ({
 }));
 jest.mock('@shopgate/pwa-common/actions/modal/showModal', () => jest.fn(options => options));
 
-const renderLogin = (visible = true) => (
+const renderLogin = () => render((
   <LoadingContext.Provider value={{ isLoading: () => false }}>
-    <RouteContext.Provider value={{
-      state: {},
-      visible,
-    }}
-    >
+    <RouteContext.Provider value={stack.get('login')}>
       <Login />
     </RouteContext.Provider>
   </LoadingContext.Provider>
-);
+));
 
+const enterCredentials = () => {
+  fireEvent.change(screen.getByRole('textbox'), { target: { value: 'user@example.com' } });
+  fireEvent.change(document.querySelector('input[name="password"]'), { target: { value: 'secret' } });
+};
+const failLoginWith = (error = {}, meta = {}) => {
+  mockLogin.mockImplementation((credentials, redirect, errorBehavior) => errorBehavior({
+    error: {
+      code: 'EINVALIDCREDENTIALS',
+      context: 'shopgate.user.loginUser',
+      message: 'login.error',
+      ...error,
+      meta: {
+        input: { strategy: 'basic' },
+        message: 'Invalid credentials',
+        ...meta,
+      },
+    },
+  }));
+};
 const submit = () => fireEvent.click(screen.getByRole('button', { name: 'login.button' }));
 
 describe('<Login />', () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    mockLogin.mockRejectedValue({
-      code: 'EINVALIDCREDENTIALS',
-      message: 'Invalid credentials',
+    stack.add('login', {
+      id: 'login',
+      state: {},
+      visible: true,
     });
+    failLoginWith();
     mockDispatch.mockResolvedValue(true);
   });
 
   it('should offer only OK after the first failed login', async () => {
-    render(renderLogin());
+    renderLogin();
 
+    enterCredentials();
     submit();
 
     await waitFor(() => expect(showModal).toHaveBeenCalledWith({
@@ -62,21 +81,24 @@ describe('<Login />', () => {
       dismiss: null,
       params: {
         pipeline: 'shopgate.user.loginUser',
+        request: { strategy: 'basic' },
         code: 'EINVALIDCREDENTIALS',
         message: 'Invalid credentials',
+        translated: false,
       },
     }));
     expect(openForgotPassword).not.toHaveBeenCalled();
   });
 
   it('should offer Forgot password after the second failed login and open it', async () => {
-    render(renderLogin());
+    renderLogin();
 
+    enterCredentials();
     submit();
     await waitFor(() => expect(showModal).toHaveBeenCalledTimes(1));
     submit();
 
-    await waitFor(() => expect(openForgotPassword).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(openForgotPassword).toHaveBeenCalledWith('user@example.com'));
     expect(showModal).toHaveBeenLastCalledWith(expect.objectContaining({
       confirm: 'login.forgot_password',
       dismiss: 'modal.ok',
@@ -85,12 +107,14 @@ describe('<Login />', () => {
   });
 
   it('should count again from the start after leaving the page', async () => {
-    const { rerender } = render(renderLogin());
+    const { unmount } = renderLogin();
 
+    enterCredentials();
     submit();
     await waitFor(() => expect(showModal).toHaveBeenCalledTimes(1));
-    rerender(renderLogin(false));
-    rerender(renderLogin(true));
+    unmount();
+    renderLogin();
+    enterCredentials();
     submit();
 
     await waitFor(() => expect(showModal).toHaveBeenCalledTimes(2));
@@ -100,13 +124,49 @@ describe('<Login />', () => {
     }));
   });
 
-  it('should leave other errors to the default error handling', async () => {
-    mockLogin.mockRejectedValue({ code: 'ETIMEOUT' });
-    render(renderLogin());
+  it('should keep only the email address after returning from another page', () => {
+    const { unmount } = renderLogin();
 
+    enterCredentials();
+    unmount();
+    renderLogin();
+
+    expect(screen.getByRole('textbox')).toHaveValue('user@example.com');
+    expect(document.querySelector('input[name="password"]')).toHaveValue('');
+  });
+
+  it('should show the text of the shop when it is already translated', () => {
+    failLoginWith({}, {
+      message: 'Bitte nutzen Sie Ihre Kundennummer.',
+      translated: true,
+    });
+    renderLogin();
+
+    enterCredentials();
     submit();
 
-    await waitFor(() => expect(mockLogin).toHaveBeenCalledTimes(1));
-    expect(showModal).not.toHaveBeenCalled();
+    expect(showModal).toHaveBeenCalledWith(expect.objectContaining({
+      message: 'Bitte nutzen Sie Ihre Kundennummer.',
+      params: expect.objectContaining({ translated: true }),
+    }));
+  });
+
+  it('should never offer Forgot password for other errors', async () => {
+    failLoginWith({
+      code: 'EACCOUNTBLOCKED',
+      message: 'login.blocked',
+    });
+    renderLogin();
+
+    enterCredentials();
+    submit();
+    submit();
+
+    await waitFor(() => expect(showModal).toHaveBeenCalledTimes(2));
+    expect(showModal).toHaveBeenLastCalledWith(expect.objectContaining({
+      message: 'login.blocked',
+      confirm: 'modal.ok',
+      dismiss: null,
+    }));
   });
 });

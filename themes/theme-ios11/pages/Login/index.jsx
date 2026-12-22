@@ -3,11 +3,12 @@ import React, {
 } from 'react';
 import PropTypes from 'prop-types';
 import { useDispatch } from 'react-redux';
+import { router } from '@virtuous/conductor';
 import { EINVALIDCREDENTIALS } from '@shopgate/engage/core/constants';
 import { LoadingContext } from '@shopgate/pwa-common/providers/';
 import showModal from '@shopgate/pwa-common/actions/modal/showModal';
 import { MODAL_PIPELINE_ERROR } from '@shopgate/pwa-common/constants/ModalTypes';
-import { SHOPGATE_USER_LOGIN_USER } from '@shopgate/pwa-common/constants/Pipelines';
+import { getDisplayErrorMessage } from '@shopgate/pwa-common/subscriptions/helpers/pipeline';
 import {
   LOGIN_PATH,
   REGISTER_PATH,
@@ -18,7 +19,7 @@ import {
   PersonIcon, LockIcon, VisibilityIcon, VisibilityOffIcon, Typography,
 } from '@shopgate/engage/components';
 import { Button } from '@shopgate/engage/components/v2';
-import { validate, i18n } from '@shopgate/engage/core';
+import { validate, i18n, useRoute } from '@shopgate/engage/core';
 import { makeStyles } from '@shopgate/engage/styles';
 import { RouteContext } from '@shopgate/pwa-common/context';
 import {
@@ -141,7 +142,11 @@ const Login = ({
 }) => {
   const { classes, cx } = useStyles();
   const dispatch = useDispatch();
-  const [state, setState] = useState(defaultFormState);
+  const { id: routeId, state: routeState } = useRoute();
+  const [state, setState] = useState({
+    ...defaultFormState,
+    login: routeState.email || '',
+  });
   const userFieldRef = useRef(null);
   const passwordFieldRef = useRef(null);
   const prevVisibleRef = useRef(visible);
@@ -164,6 +169,7 @@ const Login = ({
   }, []);
 
   const handleEmailChange = useCallback((loginVal) => {
+    router.update(routeId, { email: loginVal }, false);
     setState((prev) => {
       const { valid } = validate({ login: loginVal }, loginConstraints);
       return {
@@ -172,7 +178,7 @@ const Login = ({
         loginError: !valid ? 'validation.email' : '',
       };
     });
-  }, []);
+  }, [routeId]);
 
   const handlePasswordChange = useCallback((passwordVal) => {
     setState((prev) => {
@@ -184,6 +190,37 @@ const Login = ({
       };
     });
   }, []);
+
+  const showLoginError = useCallback(async ({ error }) => {
+    const { code, context, meta } = error;
+    const { message, translated } = getDisplayErrorMessage(error, 'modal.body_error');
+
+    if (code === EINVALIDCREDENTIALS) {
+      failedLoginsRef.current += 1;
+    }
+
+    const offerForgotPassword = code === EINVALIDCREDENTIALS && failedLoginsRef.current > 1;
+
+    const confirmed = await dispatch(showModal({
+      type: MODAL_PIPELINE_ERROR,
+      title: null,
+      message,
+      confirm: offerForgotPassword ? 'login.forgot_password' : 'modal.ok',
+      dismiss: offerForgotPassword ? 'modal.ok' : null,
+      params: {
+        pipeline: context,
+        request: meta.input,
+        message: meta.message,
+        code,
+        translated,
+        messageParams: meta.additionalParams,
+      },
+    }));
+
+    if (offerForgotPassword && confirmed) {
+      dispatch(openForgotPassword(state.login));
+    }
+  }, [dispatch, state.login]);
 
   const handleSubmitForm = useCallback((event) => {
     event.preventDefault();
@@ -198,32 +235,8 @@ const Login = ({
       return;
     }
 
-    loginAction(state, redirect || {}).catch(async ({ code, message }) => {
-      if (code !== EINVALIDCREDENTIALS) {
-        return;
-      }
-
-      failedLoginsRef.current += 1;
-      const offerForgotPassword = failedLoginsRef.current > 1;
-
-      const confirmed = await dispatch(showModal({
-        type: MODAL_PIPELINE_ERROR,
-        title: null,
-        message: 'login.error',
-        confirm: offerForgotPassword ? 'login.forgot_password' : 'modal.ok',
-        dismiss: offerForgotPassword ? 'modal.ok' : null,
-        params: {
-          pipeline: SHOPGATE_USER_LOGIN_USER,
-          code,
-          message,
-        },
-      }));
-
-      if (offerForgotPassword && confirmed) {
-        dispatch(openForgotPassword());
-      }
-    });
-  }, [validateProp, state, loginAction, redirect, dispatch]);
+    loginAction(state, redirect || {}, showLoginError);
+  }, [validateProp, state, loginAction, redirect, showLoginError]);
 
   const togglePasswordVisibility = useCallback(() => {
     setState(prev => ({
@@ -310,7 +323,7 @@ const Login = ({
                 )}
               />
               <Typography variant="caption" align="right" component="div" className={classes.forgotWrapper}>
-                <ForgotPassword />
+                <ForgotPassword email={login} />
               </Typography>
               <SurroundPortals portalName={PAGE_LOGIN_FORM_SUBMIT}>
                 <div className={classes.buttonWrapper} data-test-id="LoginButton">

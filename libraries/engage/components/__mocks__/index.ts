@@ -85,7 +85,7 @@ export const TimeIcon = () => null;
 export const ProgressBar = () => null;
 export const MessageBar = () => null;
 export const Input = () => null;
-export const TextField = () => null;
+export { default as TextField } from '@shopgate/pwa-ui-shared/Form/TextField';
 export const Checkbox = ({ label }) => label;
 export const Link = ({ children }) => children;
 export const Ellipsis = ({ children }) => children;

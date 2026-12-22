@@ -1,5 +1,4 @@
 import { connect } from 'react-redux';
-import { EINVALIDCREDENTIALS } from '@shopgate/engage/core/constants';
 import login from '@shopgate/pwa-common/actions/user/login';
 import { DEFAULT_LOGIN_STRATEGY } from '@shopgate/pwa-common/constants/user';
 
@@ -9,8 +8,8 @@ import { DEFAULT_LOGIN_STRATEGY } from '@shopgate/pwa-common/constants/user';
  * @return {Object} The extended component props.
  */
 const mapDispatchToProps = dispatch => ({
-  login: (credentials, redirect) => dispatch(
-    login(credentials, redirect, DEFAULT_LOGIN_STRATEGY, [EINVALIDCREDENTIALS])
+  login: (credentials, redirect, errorBehavior) => dispatch(
+    login(credentials, redirect, DEFAULT_LOGIN_STRATEGY, errorBehavior)
   ),
 });
 
