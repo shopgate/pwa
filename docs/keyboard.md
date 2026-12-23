@@ -39,7 +39,6 @@ What happens when the keyboard opens depends on the system:
 | In the page content | The tab bar hides, footer bars stay | Both stay in place behind the keyboard |
 | Inside a footer bar | The tab bar hides, the footer bar stands above the keyboard | The footer bar moves above the keyboard, the tab bar stays behind it |
 | Coupon or quantity in the cart | The tab bar and the checkout bar hide | The checkout bar hides, the tab bar stays behind the keyboard |
-| Quantity in the favorites (`toggleTabBarOnFocus`) | The tab bar hides | The tab bar hides, but not with the stepper of the wide layout |
 
 The tab bar handles Android on its own, for every page. Don't add code for it to a page.
 

@@ -1,12 +1,10 @@
 /* eslint-disable react/prop-types */
-import React from 'react';
 import { act, render, screen } from '@testing-library/react';
-import '@testing-library/jest-dom';
-import { useMediaQuery } from '@shopgate/engage/styles';
-import { useFooterBarLayout } from '../../../../components/TabBar/hooks';
+import { useSideBar } from '../../../../components/TabBar/hooks';
 import CartContent from './index';
 
 let mockOnFocus;
+let mockWidth = 400;
 
 jest.mock('react-redux', () => ({
   useSelector: jest.fn(() => ({})),
@@ -19,25 +17,25 @@ jest.mock('@shopgate/engage/cart', () => ({
   getCartConfig: () => ({}),
   sortCartItems: items => items,
   CART_PATH: '/cart',
-  PaymentBar: ({ visible }) => <div data-testid="payment-bar">{visible ? 'visible' : 'hidden'}</div>,
-  PaymentBarTotals: () => null,
+  PaymentBar: ({ visible, minBottomSpace }) => (
+    <div data-testid="payment-bar" data-space={minBottomSpace}>{visible ? 'visible' : 'hidden'}</div>
+  ),
   // eslint-disable-next-line global-require
   CartContext: require('react').createContext(),
-  CartItemGroup: ({ children }) => children,
-  CartItem: ({ onFocus }) => {
+}));
+jest.mock('@shopgate/engage/cart/components/CartCard', () => ({
+  CartCard: ({ item, onFocus }) => {
     mockOnFocus = onFocus;
-    return null;
+    return <li>{item.id}</li>;
   },
 }));
 jest.mock('@shopgate/engage/components', () => ({
+  EntryList: ({ children }) => <ul>{children}</ul>,
   MessageBar: () => null,
-  CardList: ({ children }) => children,
   SurroundPortals: ({ children }) => children,
 }));
-jest.mock('@shopgate/engage/locations', () => ({ FulfillmentSheet: () => null }));
-jest.mock('@shopgate/engage/core/config', () => ({ getPageSettings: () => ({}) }));
 jest.mock('@shopgate/engage/core/hooks', () => ({
-  useLeavingItems: items => items,
+  useElementSize: () => ({ width: mockWidth }),
   useEmptyStateFadeIn: () => undefined,
 }));
 jest.mock('@shopgate/engage/product', () => ({
@@ -48,34 +46,45 @@ jest.mock('@shopgate/engage/styles', () => ({
     classes: {},
     cx: () => '',
   }),
-  useMediaQuery: jest.fn(),
 }));
 jest.mock('@shopgate/engage/settings/selectors/appSettings', () => ({
   getCartPaymentBarSettings: jest.fn(),
 }));
 jest.mock('Components/AppBar/presets', () => ({ BackBar: () => null }));
-jest.mock('../../../../components/TabBar/hooks', () => ({ useFooterBarLayout: jest.fn(() => ({})) }));
-jest.mock('../CouponField', () => () => null);
-jest.mock('../Empty', () => () => null);
+jest.mock('../../../../components/TabBar/hooks', () => ({
+  useFooterBarLayout: () => ({}),
+  useSideBar: jest.fn(() => null),
+}));
+jest.mock('../Empty', () => () => <p>empty</p>);
 jest.mock('../Footer', () => () => null);
-jest.mock('../Summary', () => () => null);
+jest.mock('../Summary', () => ({ sidebar }) => <aside>{sidebar ? 'next to' : 'below'}</aside>);
 jest.mock('./connector', () => Component => Component);
-
-/**
- * Makes the media query of the wide layout match or not.
- * @param {boolean} isWide Whether the wide layout is active.
- */
-const setWide = (isWide) => {
-  useMediaQuery.mockImplementation(
-    query => query({ breakpoints: { up: key => key } }) === 'md' && isWide
-  );
-};
+jest.mock('./useSummaryButton', () => ({ useSummaryButton: () => null }));
 
 describe('<CartContent />', () => {
-  const cartItems = [{ id: 'item-1' }];
+  const cartItems = [{ id: 'item-1' }, { id: 'item-2' }];
+
+  beforeEach(() => {
+    mockWidth = 400;
+  });
+
+  it('should show the products, the summary below them and the payment bar', () => {
+    render(<CartContent cartItems={cartItems} isUserLoggedIn={false} />);
+
+    expect(screen.getAllByRole('listitem')).toHaveLength(2);
+    expect(screen.getByRole('complementary')).toHaveTextContent('below');
+    expect(screen.getByTestId('payment-bar')).toBeInTheDocument();
+  });
+
+  it('should show the summary next to the products instead of the payment bar on wide screens', () => {
+    mockWidth = 1180;
+    render(<CartContent cartItems={cartItems} isUserLoggedIn={false} />);
+
+    expect(screen.getByRole('complementary')).toHaveTextContent('next to');
+    expect(screen.queryByTestId('payment-bar')).not.toBeInTheDocument();
+  });
 
   it('should hide the payment bar while a field is focused', () => {
-    setWide(false);
     render(<CartContent cartItems={cartItems} isUserLoggedIn={false} />);
     expect(screen.getByTestId('payment-bar')).toHaveTextContent('visible');
 
@@ -86,21 +95,18 @@ describe('<CartContent />', () => {
     expect(screen.getByTestId('payment-bar')).toHaveTextContent('visible');
   });
 
-  it('should show the payment bar again when the layout changes while a field is focused', () => {
-    setWide(false);
-    const { rerender } = render(<CartContent cartItems={cartItems} isUserLoggedIn={false} />);
-    act(() => mockOnFocus(true));
-
-    setWide(true);
-    rerender(<CartContent cartItems={[...cartItems]} isUserLoggedIn={false} />);
-    expect(screen.getByTestId('payment-bar')).toHaveTextContent('visible');
-  });
-
-  it.each([true, false])('should lay out the payment bar for the wide layout: %s', (isWide) => {
-    setWide(isWide);
+  it('should keep space below the payment bar when the tab bar is at the side', () => {
+    useSideBar.mockReturnValueOnce('left');
     render(<CartContent cartItems={cartItems} isUserLoggedIn={false} />);
 
-    expect(useFooterBarLayout.mock.calls.pop()[1]).toBe(isWide);
+    expect(screen.getByTestId('payment-bar')).toHaveAttribute('data-space', '24');
+  });
+
+  it('should show the empty state without products', () => {
+    render(<CartContent cartItems={[]} isUserLoggedIn={false} />);
+
+    expect(screen.getByText('empty')).toBeInTheDocument();
+    expect(screen.queryByTestId('payment-bar')).not.toBeInTheDocument();
   });
 });
 

@@ -23,6 +23,8 @@ const PROPERTIES = 'properties';
 const PRICE = 'price';
 const PRICE_STRIKED = 'price-striked';
 const COUPON_CODE = 'coupon-code';
+const SUMMARY = 'summary';
+const SUMMARY_BUTTON = 'summary-button';
 const EMPTY = 'empty';
 
 const BEFORE = 'before';
@@ -108,3 +110,11 @@ export const NAV_MENU_CART_AFTER = `${NAV_MENU}.${CART}.${AFTER}`;
 export const CART_CHECKOUT_BUTTON = `${CART}.${CHECKOUT_BUTTON}`;
 export const CART_CHECKOUT_BUTTON_BEFORE = `${CART}.${CHECKOUT_BUTTON}.${BEFORE}`;
 export const CART_CHECKOUT_BUTTON_AFTER = `${CART}.${CHECKOUT_BUTTON}.${AFTER}`;
+
+export const CART_SUMMARY_BEFORE = `${CART}.${SUMMARY}.${BEFORE}`;
+export const CART_SUMMARY = `${CART}.${SUMMARY}`;
+export const CART_SUMMARY_AFTER = `${CART}.${SUMMARY}.${AFTER}`;
+
+export const CART_SUMMARY_BUTTON_BEFORE = `${CART}.${SUMMARY_BUTTON}.${BEFORE}`;
+export const CART_SUMMARY_BUTTON = `${CART}.${SUMMARY_BUTTON}`;
+export const CART_SUMMARY_BUTTON_AFTER = `${CART}.${SUMMARY_BUTTON}.${AFTER}`;

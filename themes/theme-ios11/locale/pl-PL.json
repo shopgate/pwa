@@ -5,7 +5,7 @@
     "cancel": "Anuluj",
     "apply": "Zastosuj",
     "submit": "Wyślij",
-    "undo": "Undo",
+    "undo": "Cofnij",
     "required": "Wymagane*",
     "please_choose": "Proszę wybrać",
     "show_products": "Pokaż produkty",
@@ -159,7 +159,6 @@
     },
     "comments": {
       "add": "Dodaj komentarz",
-      "notes": "Komentarz",
       "edit": "Edytuj",
       "delete": "Usuń",
       "added": "Komentarz dodany",
@@ -460,6 +459,10 @@
     "login": "Zaloguj się"
   },
   "cart": {
+    "go_to_summary": "Przejdź do podsumowania",
+    "item_removed": "Produkt usunięty",
+    "coupon_removed": "Kupon usunięty",
+    "undo_failed": "Nie udało się przywrócić. Dodaj ponownie.",
     "grand_total": "Suma",
     "current_total": "Suma",
     "items": "Produkty",

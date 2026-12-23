@@ -6,7 +6,7 @@ import { SUCCESS_ADD_FAVORITES_LIST } from '../constants';
 /**
  * Adds a new favorite list.
  * @param {string} name Name of the wishlist.
- * @returns {Function} A redux thunk.
+ * @returns {Function} A redux thunk that resolves with the id of the new list.
  */
 function addFavoritesList(name) {
   return async (dispatch) => {
@@ -22,8 +22,10 @@ function addFavoritesList(name) {
         listId: id,
         name,
       });
+      return id;
     } catch (_) {
       // Fail silently
+      return undefined;
     }
   };
 }

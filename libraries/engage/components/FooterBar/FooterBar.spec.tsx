@@ -36,7 +36,7 @@ describe('<FooterBar />', () => {
     expect(screen.getByText('content')).toBeInTheDocument();
     expect(bar()).toHaveAttribute('data-variant', 'fixed');
     expect(footerBarHeight()).toBe(
-      'max(calc(62px + max(var(--tabbar-height, 0px), var(--safe-area-inset-bottom))))'
+      'max(calc(62px + max(var(--tabbar-height, 0px), 0px, var(--safe-area-inset-bottom))))'
     );
 
     unmount();

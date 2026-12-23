@@ -159,7 +159,6 @@
     },
     "comments": {
       "add": "Lägg till kommentar",
-      "notes": "Kommentar",
       "edit": "Redigera",
       "delete": "Ta bort",
       "added": "Kommentar tillagd",
@@ -460,6 +459,10 @@
     "login": "Logga in"
   },
   "cart": {
+    "go_to_summary": "Gå till sammanfattningen",
+    "item_removed": "Artikeln har tagits bort",
+    "coupon_removed": "Kupongen har tagits bort",
+    "undo_failed": "Det gick inte att återställa. Lägg till igen.",
     "grand_total": "Totalsumma",
     "current_total": "Aktuell summa",
     "items": "Produkter",

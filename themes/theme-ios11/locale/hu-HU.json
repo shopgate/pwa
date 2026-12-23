@@ -5,7 +5,7 @@
     "cancel": "Mégsem",
     "apply": "Alkalmaz",
     "submit": "Elküldés",
-    "undo": "Éso",
+    "undo": "Visszavonás",
     "required": "Kötelező *",
     "please_choose": "Kérjük, válasszon",
     "show_products": "Termékek megjelenítése",
@@ -159,7 +159,6 @@
     },
     "comments": {
       "add": "Megjegyzés hozzáadása",
-      "notes": "Megjegyzés",
       "edit": "Szerkesztés",
       "delete": "Törlés",
       "added": "Megjegyzés hozzáadva",
@@ -461,6 +460,10 @@
     "login": "Bejelentkezés"
   },
   "cart": {
+    "go_to_summary": "Ugrás az összesítőhöz",
+    "item_removed": "Termék eltávolítva",
+    "coupon_removed": "Kupon eltávolítva",
+    "undo_failed": "Nem sikerült visszaállítani. Kérjük, adja hozzá újra.",
     "grand_total": "Összeg",
     "current_total": "Jelenlegi összeg",
     "items": "Termékek",

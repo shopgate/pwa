@@ -74,11 +74,12 @@ describe('<SearchOverlay />', () => {
     act(() => { UIEvents.emit(OPEN_SEARCH); });
   });
 
-  it('should cover the status column while the search is open', () => {
+  it('should cover the status column while the search is open', async () => {
     expect(coverStatusColumn).toHaveBeenLastCalledWith(true);
 
     fireEvent.click(screen.getByText('search.cancel'));
     expect(coverStatusColumn).toHaveBeenLastCalledWith(false);
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   });
 
   it('should uncover the status column when the search leaves for the results', () => {

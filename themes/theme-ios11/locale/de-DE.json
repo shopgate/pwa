@@ -159,7 +159,6 @@
     },
     "comments": {
       "add": "Kommentar hinzufügen",
-      "notes": "Kommentar",
       "edit": "Bearbeiten",
       "delete": "Löschen",
       "added": "Kommentar hinzugefügt",
@@ -461,6 +460,10 @@
     "login": "Anmelden"
   },
   "cart": {
+    "go_to_summary": "Zur Zusammenfassung",
+    "item_removed": "Artikel entfernt",
+    "coupon_removed": "Gutschein entfernt",
+    "undo_failed": "Das konnte nicht wiederhergestellt werden. Bitte erneut hinzufügen.",
     "grand_total": "Summe",
     "current_total": "Summe",
     "items": "Produkte",

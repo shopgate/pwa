@@ -159,7 +159,6 @@
     },
     "comments": {
       "add": "Ajouter un commentaire",
-      "notes": "Commentaire",
       "edit": "Éditer",
       "delete": "Supprimer",
       "added": "Commentaire ajouté",
@@ -461,6 +460,10 @@
     "login": "Connexion"
   },
   "cart": {
+    "go_to_summary": "Aller au récapitulatif",
+    "item_removed": "Article supprimé",
+    "coupon_removed": "Bon de réduction supprimé",
+    "undo_failed": "La restauration a échoué. Veuillez l'ajouter à nouveau.",
     "grand_total": "Total",
     "current_total": "Total",
     "items": "Produits",

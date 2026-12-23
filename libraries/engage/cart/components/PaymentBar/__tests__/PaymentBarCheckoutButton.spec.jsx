@@ -1,5 +1,5 @@
 import React from 'react';
-import { render } from '@testing-library/react';
+import { fireEvent, render } from '@testing-library/react';
 import { getOrderableStatus } from '@shopgate/pwa-common-commerce/cart/selectors';
 import PaymentBarCheckoutButton from '../PaymentBarCheckoutButton';
 import { CartContext } from '../../../cart.context';
@@ -11,6 +11,7 @@ function mockFactories() {
 const mockText = jest.fn(() => <div data-testid="text" />);
 
 jest.mock('@shopgate/engage/components', () => ({
+  ChevronIcon: () => null,
   SurroundPortals: mockFactories().createSurroundPortalsMock(),
   I18n: {
     Text: props => mockText(props),
@@ -103,5 +104,18 @@ describe('<PaymentBarCheckoutButton />', () => {
     );
 
     expect(queryByTestId('price')).not.toBeInTheDocument();
+  });
+
+  it('should lead to the summary instead of the checkout while the total is out of view', () => {
+    const onShowSummary = jest.fn();
+    const { getByRole } = renderWithCartContext(
+      <PaymentBarCheckoutButton onShowSummary={onShowSummary} />
+    );
+
+    fireEvent.click(getByRole('button'));
+
+    expect(mockText).toHaveBeenCalledWith(expect.objectContaining({ string: 'cart.go_to_summary' }));
+    expect(getByRole('button')).not.toHaveAttribute('data-href');
+    expect(onShowSummary).toHaveBeenCalledTimes(1);
   });
 });

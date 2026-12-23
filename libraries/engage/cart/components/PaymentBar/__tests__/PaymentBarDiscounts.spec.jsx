@@ -10,6 +10,7 @@ jest.mock('react-redux', () => ({
   useSelector: selector => selector(),
 }));
 jest.mock('@shopgate/pwa-common-commerce/cart/selectors', () => ({ getDiscounts: jest.fn() }));
+jest.mock('@shopgate/engage/core/hooks', () => ({ useIsShown: () => ({ current: false }) }));
 jest.mock('@shopgate/engage/components', () => ({
   get CartTotalLine() {
     return jest.requireActual('@shopgate/pwa-ui-shared/CartTotalLine').default;
@@ -37,6 +38,25 @@ describe('<PaymentBarDiscounts />', () => {
       {ui}
     </CartContext.Provider>
   );
+
+  it('should keep the line of a discount when another one is removed', () => {
+    const summer = {
+      label: 'Summer',
+      amount: 10,
+    };
+    const winter = {
+      label: 'Winter',
+      amount: 5,
+    };
+    getDiscounts.mockReturnValue([summer, winter]);
+    const { container, rerender } = render(<PaymentBarDiscounts />);
+    const line = container.querySelectorAll('[data-test-id="discountCartTotal"]')[1];
+
+    getDiscounts.mockReturnValue([winter]);
+    rerender(<PaymentBarDiscounts className="updated" />);
+
+    expect(container.querySelector('[data-test-id="discountCartTotal"]')).toBe(line);
+  });
 
   it('should render discount labels and signed amounts', () => {
     getDiscounts.mockReturnValue([

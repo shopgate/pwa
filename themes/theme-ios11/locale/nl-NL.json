@@ -159,7 +159,6 @@
     },
     "comments": {
       "add": "Opmerking toevoegen",
-      "notes": "Opmerking",
       "edit": "Bewerken",
       "delete": "Verwijderen",
       "added": "Opmerking toegevoegd",
@@ -461,6 +460,10 @@
     "login": "Inloggen"
   },
   "cart": {
+    "go_to_summary": "Naar overzicht",
+    "item_removed": "Artikel verwijderd",
+    "coupon_removed": "Kortingsbon verwijderd",
+    "undo_failed": "Herstellen is niet gelukt. Voeg het opnieuw toe.",
     "grand_total": "Totaal",
     "current_total": "Totaal",
     "items": "Producten",

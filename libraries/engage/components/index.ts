@@ -211,6 +211,8 @@ export { default as Paper } from './Paper';
 export type { PaperProps, PaperVariant } from './Paper';
 export { default as Card } from './Card';
 export type { CardProps, CardVariant } from './Card';
+export { EntryCard, EntryList } from './EntryCard';
+export type { EntryCardHandle, EntryCardProps, EntryListProps } from './EntryCard';
 export { default as SafeHtml } from './SafeHtml';
 export type { SafeHtmlProps } from './SafeHtml';
 

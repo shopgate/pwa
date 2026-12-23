@@ -11,6 +11,7 @@ import {
   PRODUCT_ADD_TO_CART_BAR_QUANTITY_PICKER,
 } from '@shopgate/engage/product/constants';
 import { QuantityStepper } from '@shopgate/engage/product/components';
+import { AddToCartButton } from '@shopgate/engage/product/components/AddToCartButton';
 import { getProductStock } from '@shopgate/pwa-common-commerce/product/selectors/product';
 import { getProductAddToCartBarSettings } from '@shopgate/engage/settings/selectors/appSettings';
 import { broadcastLiveMessage, Section } from '@shopgate/engage/a11y';
@@ -20,7 +21,6 @@ import { makeStyles, useMediaQuery } from '@shopgate/engage/styles';
 import { useAddToCartFeedback } from '@shopgate/engage/product/hooks/useAddToCartFeedback';
 import { useFooterBarLayout } from '../../../../components/TabBar/hooks';
 import * as constants from './constants';
-import AddToCartButton from './components/AddToCartButton';
 import { MEDIA_COLUMN_WIDTH } from '../Layout';
 import connect from './connector';
 
@@ -39,6 +39,9 @@ const useStyles = makeStyles()(theme => ({
     flexWrap: 'wrap',
     gap: theme.spacing(1),
     padding: theme.spacing(1),
+  },
+  button: {
+    flex: '1 1 auto',
   },
 }));
 
@@ -248,6 +251,8 @@ const AddToCartBar = (props) => {
               disabled={disabled && addState === 'idle'}
               state={addState}
               onClick={handleAddToCart}
+              className={cx(classes.button, 'theme__product__add-to-cart-bar__add-to-cart-button')}
+              testId="addToCartBarButton"
             />
           </Section>
         </SurroundPortals>

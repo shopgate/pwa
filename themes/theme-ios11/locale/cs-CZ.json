@@ -159,7 +159,6 @@
     },
     "comments": {
       "add": "Přidat komentář",
-      "notes": "Komentář",
       "edit": "Upravit",
       "delete": "Smazat",
       "added": "Komentář byl přidán",
@@ -461,6 +460,10 @@
     "login": "Přihlásit se"
   },
   "cart": {
+    "go_to_summary": "Přejít na souhrn",
+    "item_removed": "Položka odebrána",
+    "coupon_removed": "Kupón odebrán",
+    "undo_failed": "Obnovení se nezdařilo. Přidejte položku znovu.",
     "grand_total": "Celková suma",
     "current_total": "Celková suma",
     "items": "Produkty",

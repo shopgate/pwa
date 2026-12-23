@@ -1,9 +1,9 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import AddToCartButton from './index';
+import { AddToCartButton } from './index';
 
 jest.mock('@shopgate/engage/core/helpers', () => ({ i18n: { text: key => key } }));
-jest.mock('@shopgate/engage/product/components/AddedTick', () => ({
+jest.mock('../AddedTick', () => ({
   AddedTick: () => <span>tick</span>,
 }));
 jest.mock('@shopgate/engage/components/v2', () => ({

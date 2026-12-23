@@ -4,6 +4,7 @@ import { useCartItemProduct } from '../CartItem.hooks';
 
 const mockDeleteProduct = jest.fn();
 const mockUpdateProduct = jest.fn();
+const mockRemoveCard = jest.fn();
 
 jest.mock('@shopgate/engage/cart', () => ({
   CART_ITEM_TYPE_PRODUCT: 'product',
@@ -23,61 +24,59 @@ const cartItem = {
  * @returns {JSX.Element}
  */
 const Row = () => {
-  const { cartItemRef, handleRemove, handleUpdate } = useCartItemProduct();
+  const { handleRemove, handleUpdate } = useCartItemProduct();
 
   return (
-    <li data-testid="row">
-      <div ref={cartItemRef}>
-        <button type="button" onClick={handleRemove}>Remove</button>
-        <button type="button" onClick={() => handleUpdate(0)}>Set to 0</button>
-        <button type="button" onClick={() => handleUpdate(2)}>Set to 2</button>
-      </div>
-    </li>
+    <>
+      <button type="button" onClick={handleRemove}>Remove</button>
+      <button type="button" onClick={() => handleUpdate(0)}>Set to 0</button>
+      <button type="button" onClick={() => handleUpdate(2)}>Set to 2</button>
+    </>
   );
 };
 
-const row = (
-  <CartItemProductProvider cartItem={cartItem}>
-    <Row />
-  </CartItemProductProvider>
-);
+/**
+ * @returns {JSX.Element}
+ */
+const CardRow = () => {
+  const { cardRef } = useCartItemProduct();
+  cardRef.current = { remove: mockRemoveCard };
 
-const animate = jest.fn();
+  return <Row />;
+};
 
 describe('<CartItemProductProvider />', () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    Element.prototype.animate = animate;
   });
 
-  it('removes the product right away while its row slides out', () => {
-    render(<ul>{row}</ul>);
+  it('removes the product right away outside of a card', () => {
+    render(<CartItemProductProvider cartItem={cartItem}><Row /></CartItemProductProvider>);
     fireEvent.click(screen.getByRole('button', { name: 'Remove' }));
 
     expect(mockDeleteProduct).toHaveBeenCalledWith('item-1');
-    expect(animate.mock.instances).toEqual([screen.getByTestId('row')]);
   });
 
-  it('slides out the whole card when the row is inside of one', () => {
-    render(<ul><li data-testid="card"><ul>{row}</ul></li></ul>);
+  it('lets the card move out before the product is removed', () => {
+    render(<CartItemProductProvider cartItem={cartItem}><CardRow /></CartItemProductProvider>);
     fireEvent.click(screen.getByRole('button', { name: 'Remove' }));
 
-    expect(animate.mock.instances).toEqual([screen.getByTestId('card')]);
+    expect(mockRemoveCard).toHaveBeenCalledTimes(1);
+    expect(mockDeleteProduct).not.toHaveBeenCalled();
   });
 
-  it('slides out when the quantity is set to 0', () => {
-    render(<ul>{row}</ul>);
+  it('removes the product when the quantity is set to 0', () => {
+    render(<CartItemProductProvider cartItem={cartItem}><Row /></CartItemProductProvider>);
     fireEvent.click(screen.getByRole('button', { name: 'Set to 0' }));
 
-    expect(mockUpdateProduct).toHaveBeenCalledWith('item-1', 0);
-    expect(animate).toHaveBeenCalledTimes(1);
+    expect(mockDeleteProduct).toHaveBeenCalledWith('item-1');
+    expect(mockUpdateProduct).not.toHaveBeenCalled();
   });
 
-  it('stays in place when the quantity changes', () => {
-    render(<ul>{row}</ul>);
+  it('updates the product when the quantity changes', () => {
+    render(<CartItemProductProvider cartItem={cartItem}><Row /></CartItemProductProvider>);
     fireEvent.click(screen.getByRole('button', { name: 'Set to 2' }));
 
     expect(mockUpdateProduct).toHaveBeenCalledWith('item-1', 2);
-    expect(animate).not.toHaveBeenCalled();
   });
 });

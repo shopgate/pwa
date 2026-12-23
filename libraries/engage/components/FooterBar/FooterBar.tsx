@@ -17,6 +17,8 @@ export interface FooterBarProps {
   variant: FooterBarVariant;
   /** Space in px between a floating bar and a visible tab bar. */
   gap?: number;
+  /** Smallest space in px between the bar or its content and the bottom of the screen. */
+  minBottomSpace?: number;
   className?: string;
   children: ReactNode;
 }
@@ -53,13 +55,21 @@ const syncPositions = () => {
  * @param theme The theme.
  * @param variant The bar variant.
  * @param gap The gap above a visible tab bar.
+ * @param minBottomSpace The smallest space to the bottom of the screen.
  * @returns The CSS offset between the bottom of the screen and the bar surface.
  */
-const getBottomOffset = (theme: Theme, variant: FooterBarVariant, gap: number) => (
-  variant === 'floating'
-    ? `max(calc(${TAB_BAR_HEIGHT} + ${gap}px), ${theme.spacing(2)}px, ${theme.layout.safeArea.bottom})`
-    : `max(${TAB_BAR_HEIGHT}, ${theme.layout.safeArea.bottom})`
-);
+const getBottomOffset = (
+  theme: Theme,
+  variant: FooterBarVariant,
+  gap: number,
+  minBottomSpace: number
+) => {
+  if (variant === 'floating') {
+    return `max(calc(${TAB_BAR_HEIGHT} + ${gap}px), ${Math.max(theme.spacing(2), minBottomSpace)}px, ${theme.layout.safeArea.bottom})`;
+  }
+
+  return `max(${TAB_BAR_HEIGHT}, ${minBottomSpace}px, ${theme.layout.safeArea.bottom})`;
+};
 
 const useStyles = makeStyles({ name: 'FooterBar' })(theme => ({
   root: {
@@ -98,7 +108,7 @@ const useStyles = makeStyles({ name: 'FooterBar' })(theme => ({
     },
     '[data-variant="fixed"] > &': {
       boxShadow: `0 -4px 5px -2px rgb(from ${theme.palette.shadow} r g b / 0.1)`,
-      paddingBottom: `max(0px, calc(${theme.layout.safeArea.bottom} - ${TAB_BAR_HEIGHT}))`,
+      paddingBottom: `max(0px, calc(var(--footer-bar-offset) - ${TAB_BAR_HEIGHT}))`,
       maxHeight: '50vh',
       overflowY: 'auto',
     },
@@ -127,13 +137,13 @@ const useStyles = makeStyles({ name: 'FooterBar' })(theme => ({
  * @returns The bar.
  */
 const FooterBar = ({
-  variant, gap = 8, className, children,
+  variant, gap = 8, minBottomSpace = 0, className, children,
 }: FooterBarProps) => {
   const { classes, cx, theme } = useStyles();
   const contentRef = useRef<HTMLDivElement>(null);
   const keyRef = useRef({});
   const { height } = useElementSize(contentRef);
-  const offset = getBottomOffset(theme, variant, gap);
+  const offset = getBottomOffset(theme, variant, gap, minBottomSpace);
   const hasOpenModal = useSelector(getModalCount) > 0;
   const [hasFocus, setHasFocus] = useState(false);
   const handleFocus = useCallback(() => setHasFocus(true), []);

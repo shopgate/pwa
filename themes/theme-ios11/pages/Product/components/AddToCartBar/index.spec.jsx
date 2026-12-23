@@ -56,9 +56,11 @@ jest.mock('../../../../components/TabBar/hooks', () => ({
     gap: 16,
   }),
 }));
-jest.mock('./components/AddToCartButton', () => ({ state, onClick, disabled }) => (
-  <button type="button" data-state={state} disabled={disabled} onClick={onClick}>add</button>
-));
+jest.mock('@shopgate/engage/product/components/AddToCartButton', () => ({
+  AddToCartButton: ({ state, onClick, disabled }) => (
+    <button type="button" data-state={state} disabled={disabled} onClick={onClick}>add</button>
+  ),
+}));
 
 /* eslint-enable react/prop-types */
 

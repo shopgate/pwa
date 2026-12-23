@@ -159,7 +159,6 @@
     },
     "comments": {
       "add": "Add Comment",
-      "notes": "Comment",
       "edit": "Edit",
       "delete": "Delete",
       "added": "Comment added",
@@ -461,6 +460,10 @@
     "login": "Login"
   },
   "cart": {
+    "go_to_summary": "Go to summary",
+    "item_removed": "Item removed",
+    "coupon_removed": "Coupon removed",
+    "undo_failed": "This could not be restored. Please add it again.",
     "grand_total": "Grand Total",
     "current_total": "Current Total",
     "items": "Items",
