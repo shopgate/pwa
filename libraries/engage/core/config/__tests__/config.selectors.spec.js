@@ -18,11 +18,11 @@ describe('engage > core > config > selectors', () => {
       getMerchantSettings = makeGetMerchantSettings();
     });
 
-    it('should return empty array', () => {
+    it('should return an empty object without a config', () => {
       expect(getMerchantSettings({})).toEqual({});
     });
 
-    it('should return two products', () => {
+    it('should return the merchant settings', () => {
       expect(getMerchantSettings(mockedState)).toEqual({
         ...mockedState.settings.config.merchantSettings,
       });

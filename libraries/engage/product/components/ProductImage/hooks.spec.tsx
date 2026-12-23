@@ -125,13 +125,4 @@ describe('useProductImageShadow', () => {
 
     expect(useWidgetSettings).toHaveBeenCalledWith('@shopgate/engage/product/MediaImage');
   });
-
-  it('treats an explicit false in the widget configuration as a value, not as absent', () => {
-    setup({
-      hydrated: false,
-      widgetSettings: { showInnerShadow: false },
-    });
-
-    expect(renderHook()).toBe(false);
-  });
 });

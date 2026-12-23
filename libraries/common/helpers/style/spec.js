@@ -2,7 +2,7 @@ import { rem, physicalPixelSize } from './index';
 
 describe('style helper', () => {
   describe('rem helper with 16px rootSize', () => {
-    it('should output 0.875rem for 16px input', () => {
+    it('should output 1rem for 16px input', () => {
       expect(rem(16)).toBe('1rem');
     });
 

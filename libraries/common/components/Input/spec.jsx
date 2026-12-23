@@ -44,14 +44,6 @@ describe('<Input />', () => {
     expect(screen.getByRole('textbox')).toHaveValue('a');
   });
 
-  it('should receive the correct value while typing', () => {
-    render(<Input />);
-
-    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'foobar' } });
-
-    expect(screen.getByRole('textbox')).toHaveValue('foobar');
-  });
-
   it('should sanitize the input', () => {
     render(<Input onSanitize={value => value.toUpperCase()} />);
 

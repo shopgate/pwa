@@ -1,5 +1,5 @@
 import React from 'react';
-import { render } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import Section from '../index';
 
 const mockTranslate = jest.fn();
@@ -55,19 +55,16 @@ describe('<Section />', () => {
       sectionElement = rendered.container.querySelector('section');
     });
 
-    it('should create an observer instance', () => {
-      expect(global.mutationConstructorSpy).toHaveBeenCalledTimes(1);
-      expect(global.mutationConstructorSpy).toHaveBeenCalledWith(expect.any(Function));
-    });
+    it('should add the headline when content is rendered later', () => {
+      const [[onMutation]] = global.mutationConstructorSpy.mock.calls;
 
-    it('should observe with the correct initialization', () => {
-      expect(global.mutationObserveSpy).toHaveBeenCalledTimes(1);
-      expect(global.mutationObserveSpy).toHaveBeenCalledWith(
-        sectionElement,
-        {
-          childList: true,
-        }
-      );
+      expect(global.mutationObserveSpy).toHaveBeenCalledWith(sectionElement, { childList: true });
+
+      rendered.rerender(<Section title={title}><div>Products</div></Section>);
+      expect(screen.queryByRole('heading')).not.toBeInTheDocument();
+
+      act(() => onMutation());
+      expect(screen.getByRole('heading', { name: title })).toBeInTheDocument();
     });
 
     it('should call disconnect on unmount', () => {

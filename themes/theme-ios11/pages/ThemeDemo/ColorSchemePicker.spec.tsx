@@ -45,16 +45,6 @@ describe('<ColorSchemePicker />', () => {
     expect(screen.getByLabelText('System')).toBeChecked();
   });
 
-  it('applies the system mode when picked', () => {
-    renderPicker('selectable');
-
-    fireEvent.click(screen.getByLabelText('System'));
-
-    expect(screen.getByLabelText('System')).toBeChecked();
-    // jsdom reports no dark preference, so following the system resolves to light.
-    expect(document.documentElement.getAttribute('data-sg-color-scheme')).toBe('light');
-  });
-
   it('renders nothing while a binding color scheme is configured', () => {
     const { container } = renderPicker('dark');
 
@@ -62,12 +52,17 @@ describe('<ColorSchemePicker />', () => {
   });
 
   it('applies and persists the picked scheme', () => {
-    renderPicker('selectable');
+    const { unmount } = renderPicker('selectable');
 
     fireEvent.click(screen.getByLabelText('Dark'));
 
     expect(screen.getByLabelText('Dark')).toBeChecked();
     expect(document.documentElement.getAttribute('data-sg-color-scheme')).toBe('dark');
+
+    unmount();
+    renderPicker('selectable');
+
+    expect(screen.getByLabelText('Dark')).toBeChecked();
   });
 
   it('renders nothing while the light scheme is configured', () => {

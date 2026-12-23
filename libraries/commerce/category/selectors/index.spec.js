@@ -204,7 +204,7 @@ describe('Category page selectors', () => {
     });
 
     it('should return FALSE for a category without children', () => {
-      expect(hasCategoryChildren(mockState, { categoryId: 'c4' })).toBe(false);
+      expect(hasCategoryChildren(mockState, { categoryId: 'c3' })).toBe(false);
     });
 
     it('should return FALSE for an invalid category', () => {
@@ -279,7 +279,7 @@ describe('Category page selectors', () => {
     });
 
     it('should return FALSE for a category without products', () => {
-      expect(hasCategoryProducts(mockState, { categoryId: 'c4' })).toBe(false);
+      expect(hasCategoryProducts(mockState, { categoryId: 'c3' })).toBe(false);
     });
 
     it('should return FALSE for an invalid category', () => {

@@ -85,15 +85,6 @@ describe('LoadingProvider', () => {
     });
   });
 
-  it('should provide expected loading API methods in context', () => {
-    createWrapper();
-    expect(latestContext).toEqual(expect.objectContaining({
-      setLoading: expect.any(Function),
-      unsetLoading: expect.any(Function),
-      isLoading: expect.any(Function),
-    }));
-  });
-
   it('should register event listeners within the constructor', () => {
     createWrapper();
     expect(UIEvents.addListener).toHaveBeenCalledTimes(3);

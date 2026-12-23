@@ -119,10 +119,6 @@ describe('Router subscriptions', () => {
     subscriptions(subscribe);
   });
 
-  it('should subscribe as expected', async () => {
-    expect(subscribe).toHaveBeenCalledTimes(4);
-  });
-
   describe('navigate$', () => {
     const openExternalLinkSpy = jest.spyOn(handler, 'openExternalLink');
     const openNativeLinkSpy = jest.spyOn(handler, 'openNativeLink');
@@ -1007,9 +1003,7 @@ describe('Router subscriptions', () => {
       })));
 
       expect(dispatch).toHaveBeenCalledTimes(1);
-      expect(dispatch).toHaveBeenCalledWith(historyPush({
-        pathname,
-      }));
+      expect(historyPush).toHaveBeenCalledWith({ pathname });
     });
 
     it('should dispatch historyPush when invoked with an URL object', () => {

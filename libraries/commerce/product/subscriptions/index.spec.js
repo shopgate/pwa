@@ -5,20 +5,31 @@ import { historyPop } from '@shopgate/engage/core';
 import expireProductById from '../action-creators/expireProductById';
 import subscription from './index';
 import errorProduct from '../action-creators/errorProduct';
+import fetchProductsById from '../actions/fetchProductsById';
+import fetchProduct from '../actions/fetchProduct';
 import fetchProductImages from '../actions/fetchProductImages';
 import fetchProductVariants from '../actions/fetchProductVariants';
-import { galleryWillEnter$, productRelationsReceived$ } from '../streams';
+import { fetchProductsRequested$, galleryWillEnter$, productRelationsReceived$ } from '../streams';
+import { checkoutSucceeded$ } from '../../checkout/streams';
 
-const mockedGetProductsById = jest.fn();
-jest.mock('@shopgate/pwa-common/actions/modal/showModal', () => jest.fn());
+jest.mock('@shopgate/pwa-common/actions/modal/showModal', () => (
+  jest.fn(params => ({ type: 'SHOW_MODAL', params }))
+));
 jest.mock('@shopgate/engage/core', () => ({
-  historyPop: jest.fn(),
+  historyPop: jest.fn(() => ({ type: 'HISTORY_POP' })),
 }));
-jest.mock('../actions/fetchProductsById', () => (...args) => mockedGetProductsById(...args));
-jest.mock('../action-creators/expireProductById', () => jest.fn());
-jest.mock('../actions/fetchProductImages', () => jest.fn());
-jest.mock('../actions/fetchProductVariants', () => jest.fn());
-jest.mock('../actions/fetchProduct', () => jest.fn());
+jest.mock('../actions/fetchProductsById', () => (
+  jest.fn(productIds => ({ type: 'FETCH_PRODUCTS', productIds }))
+));
+jest.mock('../actions/fetchProductImages', () => (
+  jest.fn(productId => ({ type: 'FETCH_IMAGES', productId }))
+));
+jest.mock('../actions/fetchProductVariants', () => (
+  jest.fn(productId => ({ type: 'FETCH_VARIANTS', productId }))
+));
+jest.mock('../actions/fetchProduct', () => (
+  jest.fn(productId => ({ type: 'FETCH_PRODUCT', productId }))
+));
 jest.mock('@shopgate/engage/account', () => ({}));
 
 describe('Product subscription', () => {
@@ -30,8 +41,8 @@ describe('Product subscription', () => {
     subscription(subscribe);
   });
 
-  it('should subscribe', () => {
-    expect(subscribe).toHaveBeenCalledTimes(10);
+  beforeEach(() => {
+    dispatch.mockClear();
   });
 
   describe('fetchPDPData$', () => {
@@ -57,14 +68,15 @@ describe('Product subscription', () => {
 
       callback({ dispatch, getState, action });
 
-      expect(fetchProductVariants).toHaveBeenCalledWith('1337');
+      expect(dispatch).toHaveBeenCalledWith(fetchProductVariants('1337'));
     });
 
-    it('should wait for the product when it is unknown', () => {
+    it('should load the product but not yet its variants when it is unknown', () => {
       getState.mockReturnValueOnce({ product: { productsById: {} } });
 
       callback({ dispatch, getState, action });
 
+      expect(dispatch).toHaveBeenCalledWith(fetchProduct('1337'));
       expect(fetchProductVariants).not.toHaveBeenCalled();
     });
   });
@@ -92,7 +104,7 @@ describe('Product subscription', () => {
         action,
       });
 
-      expect(fetchProductImages).toHaveBeenCalledWith('1337');
+      expect(dispatch).toHaveBeenCalledWith(fetchProductImages('1337'));
     });
   });
 
@@ -123,7 +135,33 @@ describe('Product subscription', () => {
         getState,
         action,
       });
-      expect(mockedGetProductsById).toHaveBeenCalledWith(result);
+      expect(dispatch).toHaveBeenCalledWith(fetchProductsById(result));
+    });
+  });
+
+  describe('checkoutSucceeded$', () => {
+    it('should expire and refetch the ordered products', () => {
+      const [, callback] = subscribe.mock.calls.find(([stream]) => stream === checkoutSucceeded$);
+
+      callback({
+        dispatch,
+        action: { products: [{ product: { id: 'SG1' } }, { product: { id: 'SG2' } }] },
+      });
+
+      expect(dispatch).toHaveBeenCalledWith(expireProductById('SG1'));
+      expect(dispatch).toHaveBeenCalledWith(expireProductById('SG2'));
+      expect(dispatch).toHaveBeenCalledWith(fetchProductsById(['SG1', 'SG2']));
+    });
+  });
+
+  describe('fetchProductsRequested$', () => {
+    it('should fetch the requested products', () => {
+      const [, callback] = subscribe.mock.calls
+        .find(([stream]) => stream === fetchProductsRequested$);
+
+      callback({ dispatch, action: { productId: ['SG3', 'SG4'] } });
+
+      expect(dispatch).toHaveBeenCalledWith(fetchProductsById(['SG3', 'SG4']));
     });
   });
 
@@ -141,7 +179,7 @@ describe('Product subscription', () => {
         { dispatch, action: { productData: { id: 'SG100', name: 'SG100 name' } } },
       ]);
 
-      expect(showModal).toHaveBeenCalledWith({
+      expect(dispatch).toHaveBeenCalledWith(showModal({
         confirm: null,
         dismiss: 'modal.ok',
         title: 'modal.title_error',
@@ -149,9 +187,9 @@ describe('Product subscription', () => {
         params: {
           name: 'SG100 name',
         },
-      });
-      expect(historyPop).toBeCalledTimes(1);
-      expect(expireProductById).toHaveBeenCalledWith('SG100');
+      }));
+      expect(dispatch).toHaveBeenCalledWith(historyPop());
+      expect(dispatch).toHaveBeenCalledWith(expireProductById('SG100'));
     });
 
     it('should show modal with product id', () => {
@@ -160,7 +198,7 @@ describe('Product subscription', () => {
         { dispatch, action: { productData: { id: 'SG200', name: 'SG200 name' } } },
       ]);
 
-      expect(showModal).toHaveBeenCalledWith({
+      expect(dispatch).toHaveBeenCalledWith(showModal({
         confirm: null,
         dismiss: 'modal.ok',
         title: 'modal.title_error',
@@ -168,7 +206,7 @@ describe('Product subscription', () => {
         params: {
           name: 'SG100',
         },
-      });
+      }));
     });
   });
 });

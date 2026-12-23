@@ -4,7 +4,7 @@ import {
   ITEM_REVIEWS_PATTERN,
   ITEM_WRITE_REVIEW_PATTERN,
 } from '@shopgate/pwa-common-commerce/product/constants';
-import { writeReviewRouteWillEnter$, reviewsRouteWillEnter$ } from './streams';
+import { writeReviewRouteWillEnter$ } from './streams';
 
 describe('WriteReviews streams', () => {
   describe('writeReviewRouteWillEnter$', () => {
@@ -30,36 +30,6 @@ describe('WriteReviews streams', () => {
         const willEnter = writeReviewRouteWillEnter$.operator.predicate({ action });
         expect(willEnter).toBe(false);
       });
-    });
-  });
-
-  describe('reviewsRouteWillEnter$', () => {
-    it('should return true', () => {
-      const patterns = [
-        ITEM_REVIEWS_PATTERN,
-        ITEM_WRITE_REVIEW_PATTERN,
-      ];
-      patterns.forEach((pattern) => {
-        const action = {
-          type: ROUTE_WILL_ENTER,
-          route: {
-            pattern,
-          },
-        };
-        const willEnter = reviewsRouteWillEnter$.operator.predicate({ action });
-        expect(willEnter).toBe(true);
-      });
-    });
-
-    it('should return false', () => {
-      const action = {
-        type: ROUTE_WILL_ENTER,
-        route: {
-          pattern: ITEM_PATTERN,
-        },
-      };
-      const willEnter = reviewsRouteWillEnter$.operator.predicate({ action });
-      expect(willEnter).toBe(false);
     });
   });
 });

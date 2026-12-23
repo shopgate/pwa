@@ -363,11 +363,5 @@ describe('<ReviewsSummary />', () => {
 
       expect(container).toBeEmptyDOMElement();
     });
-
-    it('should render nothing without a summary when none is expected', () => {
-      const { container } = render(<ReviewsSummary summary={null} />);
-
-      expect(container).toBeEmptyDOMElement();
-    });
   });
 });

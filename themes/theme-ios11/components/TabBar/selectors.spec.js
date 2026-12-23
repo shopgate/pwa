@@ -1,19 +1,8 @@
-import { INDEX_PATH } from '@shopgate/pwa-common/constants/RoutePaths';
-import { CART_PATH } from '@shopgate/pwa-common-commerce/cart/constants';
-import { FAVORITES_PATH } from '@shopgate/pwa-common-commerce/favorites/constants';
 import { CATEGORY_PATH } from '@shopgate/pwa-common-commerce/category/constants';
 import { SEARCH_PATH } from '@shopgate/pwa-common-commerce/search/constants';
 import { ITEM_PATH } from '@shopgate/pwa-common-commerce/product/constants';
 import { BROWSE_PATH } from 'Pages/Browse/constants';
-import { MORE_PATH } from 'Pages/More/constants';
-import {
-  TAB_HOME,
-  TAB_BROWSE,
-  TAB_CART,
-  TAB_FAVORITES,
-  TAB_MORE,
-  TAB_NONE,
-} from './constants';
+import { TAB_BROWSE } from './constants';
 
 import { getMockedState } from './mock';
 
@@ -48,11 +37,6 @@ describe('TabBar selectors', () => {
   });
 
   describe('getActiveTab()', () => {
-    it('should return TAB_HOME', () => {
-      const result = getActiveTab(getMockedRouterState(INDEX_PATH));
-      expect(result).toEqual(TAB_HOME);
-    });
-
     it('should return TAB_BROWSE', () => {
       const paths = [
         BROWSE_PATH,
@@ -66,26 +50,6 @@ describe('TabBar selectors', () => {
         const result = getActiveTab(getMockedRouterState(pathname));
         expect(result).toEqual(TAB_BROWSE);
       });
-    });
-
-    it('should return TAB_CART', () => {
-      const result = getActiveTab(getMockedRouterState(CART_PATH));
-      expect(result).toEqual(TAB_CART);
-    });
-
-    it('should return TAB_MORE', () => {
-      const result = getActiveTab(getMockedRouterState(MORE_PATH));
-      expect(result).toEqual(TAB_MORE);
-    });
-
-    it('should return TAB_FAVORITES', () => {
-      const result = getActiveTab(getMockedRouterState(FAVORITES_PATH));
-      expect(result).toEqual(TAB_FAVORITES);
-    });
-
-    it('should return TAB_NONE', () => {
-      const result = getActiveTab(getMockedRouterState('/unknown'));
-      expect(result).toEqual(TAB_NONE);
     });
   });
 

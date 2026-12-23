@@ -1,8 +1,8 @@
 import {
-  REQUEST_CLIENT_INFORMATION,
-  RECEIVE_CLIENT_INFORMATION,
-  ERROR_CLIENT_INFORMATION,
-} from '../../constants/ActionTypes';
+  requestClientInformation,
+  receiveClientInformation,
+  errorClientInformation,
+} from '../../action-creators/client';
 import reducer from './info';
 
 const mockState = {
@@ -37,12 +37,7 @@ describe('Client information reducer', () => {
       isFetching: true,
     };
 
-    const state = reducer(previous, {
-      type: REQUEST_CLIENT_INFORMATION,
-      data: {
-        libVersion: '17.0',
-      },
-    });
+    const state = reducer(previous, requestClientInformation());
 
     expect(state).toEqual(expected);
   });
@@ -57,12 +52,7 @@ describe('Client information reducer', () => {
       isFetching: false,
     };
 
-    const state = reducer(previous, {
-      type: RECEIVE_CLIENT_INFORMATION,
-      data: {
-        libVersion: '21.0',
-      },
-    });
+    const state = reducer(previous, receiveClientInformation({ libVersion: '21.0' }));
 
     expect(state).toEqual(expected);
   });
@@ -77,12 +67,7 @@ describe('Client information reducer', () => {
       isFetching: false,
     };
 
-    const state = reducer(previous, {
-      type: ERROR_CLIENT_INFORMATION,
-      data: {
-        libVersion: '21.0',
-      },
-    });
+    const state = reducer(previous, errorClientInformation());
 
     expect(state).toEqual(expected);
   });

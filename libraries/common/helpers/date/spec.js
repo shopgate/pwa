@@ -87,7 +87,7 @@ describe('helpers/date', () => {
 
     it('should add 0sec', () => {
       addDuration(date, 'PT0S');
-      expect(date).toEqual(date);
+      expect(date).toEqual(new Date(dateStub));
     });
     it('should add 1 hour', () => {
       addDuration(date, 'PT1H');

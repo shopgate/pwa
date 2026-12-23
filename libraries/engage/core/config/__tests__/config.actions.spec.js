@@ -53,12 +53,12 @@ describe('engage > core > config > actions', () => {
     });
   });
 
-  it('should return cached config', () => {
+  it('should return cached config', async () => {
     shouldFetchData.mockReturnValueOnce(false);
 
     const result = fetchConfigThunk(dispatch, getState);
 
-    expect(result).resolves.toEqual({ foo: 'bar' });
+    await expect(result).resolves.toEqual({ foo: 'bar' });
     expect(spyPipelineRequest).toHaveBeenCalledTimes(0);
   });
 });

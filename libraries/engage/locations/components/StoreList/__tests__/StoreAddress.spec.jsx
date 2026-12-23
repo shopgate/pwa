@@ -35,7 +35,7 @@ const store = {
   address,
 };
 
-describe.skip('<StoreAddress />', () => {
+describe('<StoreAddress />', () => {
   it('should not render if no address is passed', () => {
     const { container } = render((
       <FulfillmentContext.Provider value={{ product: null }}>

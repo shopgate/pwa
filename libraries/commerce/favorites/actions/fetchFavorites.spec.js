@@ -1,87 +1,106 @@
-import { mockedPipelineRequestFactory } from '@shopgate/pwa-core/classes/PipelineRequest/mock';
+/* eslint-disable extra-rules/no-single-line-objects */
+import { hasNewServices } from '@shopgate/engage/core/helpers';
 import fetchFavorites from './fetchFavorites';
 import {
-  mockedList,
-  mockedGetState,
-} from '../mock';
-import {
+  ERROR_FETCH_FAVORITES,
   RECEIVE_FAVORITES,
   REQUEST_FAVORITES,
-  ERROR_FETCH_FAVORITES,
 } from '../constants';
-import { SHOPGATE_USER_GET_FAVORITES } from '../constants/Pipelines';
 
-let mockedResolver;
-jest.mock(
-  '@shopgate/pwa-core/classes/PipelineRequest',
-  () => (
-    mockedPipelineRequestFactory((mockInstance, resolve, reject) => {
-      mockedResolver(mockInstance, resolve, reject);
-    })
-  )
-);
-
-// Prevent console output on pipeline error test scenario
-jest.mock('@shopgate/pwa-core/helpers', () => ({
-  logger: {
-    error: jest.fn(),
-  },
+const mockSetVersion = jest.fn().mockReturnThis();
+const mockSetInput = jest.fn().mockReturnThis();
+const mockDispatchRequest = jest.fn();
+jest.mock('@shopgate/pwa-core/classes/PipelineRequest', () => jest.fn(() => ({
+  setVersion: mockSetVersion,
+  setInput: mockSetInput,
+  setErrorBlacklist: jest.fn().mockReturnThis(),
+  dispatch: mockDispatchRequest,
+})));
+jest.mock('@shopgate/engage/core/helpers', () => ({
+  hasNewServices: jest.fn(),
 }));
+jest.mock('../../product', () => ({
+  getProducts: jest.fn(),
+  getProductId: jest.fn(),
+  getKnownRelatives: jest.fn(),
+}));
+jest.mock('../../product/action-creators/receiveProducts', () => jest.fn(({ products }) => ({
+  type: 'RECEIVE_PRODUCTS',
+  products,
+})));
 
-describe.skip('fetchFavorites()', () => {
-  it('should call appropriate actions on *resolved* pipeline request', async (done) => {
-    mockedResolver = (mockInstance, resolve) => {
-      resolve({
-        ...mockedList,
-        mockInstance,
-      });
-    };
+/**
+ * @param {Object} list The stored favorites list.
+ * @returns {Function}
+ */
+const createGetState = (list = {}) => () => ({
+  favorites: {
+    products: {
+      byList: { DEFAULT: list },
+    },
+  },
+});
 
-    const mockedDispatch = jest.fn();
+describe('fetchFavorites()', () => {
+  let dispatch;
 
-    try {
-      const result = await fetchFavorites()(mockedDispatch, mockedGetState('then'));
-
-      expect(result.mockInstance.name).toBe(SHOPGATE_USER_GET_FAVORITES);
-      expect(mockedDispatch).toHaveBeenCalledTimes(2);
-      expect(mockedDispatch.mock.calls[0][0].type).toBe(REQUEST_FAVORITES);
-      expect(mockedDispatch.mock.calls[1][0].type).toBe(RECEIVE_FAVORITES);
-      done();
-    } catch (err) {
-      done(err);
-    }
+  beforeEach(() => {
+    jest.clearAllMocks();
+    dispatch = jest.fn();
+    hasNewServices.mockReturnValue(true);
   });
 
-  it('should call appropriate action on *rejected* pipeline request', async (done) => {
-    mockedResolver = (mockInstance, resolve, reject) => {
-      reject({
-        ...mockedList,
-        mockInstance,
-      });
-    };
+  it('should load the requested list and store its products with their quantity and note', async () => {
+    const items = [{ product: { id: 'shoe' }, quantity: 2, notes: 'Size 42' }];
+    mockDispatchRequest.mockResolvedValue({ items });
 
-    const mockedDispatch = jest.fn();
+    await fetchFavorites(false, 'DEFAULT')(dispatch, createGetState());
 
-    try {
-      const result = await fetchFavorites()(mockedDispatch, mockedGetState('then'));
-
-      expect(result.mockInstance.name).toBe(SHOPGATE_USER_GET_FAVORITES);
-      expect(mockedDispatch).toHaveBeenCalledTimes(2);
-      expect(mockedDispatch.mock.calls[0][0].type).toBe(REQUEST_FAVORITES);
-      expect(mockedDispatch.mock.calls[1][0].type).toBe(ERROR_FETCH_FAVORITES);
-      done();
-    } catch (err) {
-      done(err);
-    }
+    expect(mockSetVersion).toHaveBeenCalledWith(2);
+    expect(mockSetInput).toHaveBeenCalledWith({ favoritesListId: 'DEFAULT' });
+    expect(dispatch).toHaveBeenCalledWith(expect.objectContaining({ type: REQUEST_FAVORITES, listId: 'DEFAULT' }));
+    expect(dispatch).toHaveBeenCalledWith({ type: 'RECEIVE_PRODUCTS', products: [{ id: 'shoe' }] });
+    expect(dispatch).toHaveBeenCalledWith(expect.objectContaining({
+      type: RECEIVE_FAVORITES,
+      listId: 'DEFAULT',
+      items,
+    }));
   });
 
-  it('should not call pipeline when data is cached and valid', (done) => {
-    const mockedDispatch = jest.fn();
-    const promise = fetchFavorites()(mockedDispatch, mockedGetState('then', { validCache: true }));
-    promise.then((result) => {
-      expect(result).toBe(null);
-      expect(mockedDispatch.mock.calls.length).toBe(0);
-      done();
+  it('should convert the products of the old services to favorites', async () => {
+    hasNewServices.mockReturnValue(false);
+    mockDispatchRequest.mockResolvedValue({ products: [{ id: 'shoe' }] });
+
+    await fetchFavorites(false, 'DEFAULT')(dispatch, createGetState());
+
+    expect(mockSetVersion).toHaveBeenCalledWith(1);
+    expect(dispatch).toHaveBeenCalledWith(expect.objectContaining({
+      type: RECEIVE_FAVORITES,
+      items: [{ product: { id: 'shoe' }, note: null, quantity: 1 }],
+    }));
+  });
+
+  it('should store the error when the favorites can not be loaded', async () => {
+    const error = new Error('EUNKNOWN');
+    mockDispatchRequest.mockRejectedValue(error);
+
+    await fetchFavorites(false, 'DEFAULT')(dispatch, createGetState());
+
+    expect(dispatch).toHaveBeenCalledTimes(2);
+    expect(dispatch).toHaveBeenLastCalledWith({
+      type: ERROR_FETCH_FAVORITES,
+      error,
+      listId: 'DEFAULT',
     });
   });
+
+  it('should not load the favorites again while the stored ones are valid', async () => {
+    const getState = createGetState({ expires: Date.now() + 60000, items: [] });
+
+    await fetchFavorites(false, 'DEFAULT')(dispatch, getState);
+
+    expect(dispatch).not.toHaveBeenCalled();
+    expect(mockDispatchRequest).not.toHaveBeenCalled();
+  });
 });
+/* eslint-enable extra-rules/no-single-line-objects */

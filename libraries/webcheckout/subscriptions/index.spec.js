@@ -1,4 +1,7 @@
 import { historyRedirect } from '@shopgate/pwa-common/actions/router';
+import { requestLogout } from '@shopgate/pwa-common/action-creators/user';
+import { createMockStore } from '@shopgate/pwa-common/store';
+import logout from '../actions/logout';
 import subscriptions from './index';
 
 jest.mock('@shopgate/pwa-common/actions/router', () => ({
@@ -48,5 +51,15 @@ describe('webcheckout > subscriptions', () => {
 
     expect(historyRedirect).not.toHaveBeenCalled();
     expect(dispatch).not.toHaveBeenCalled();
+  });
+
+  it('should log out of the web checkout when the user logs out', () => {
+    const webCheckoutLogout = jest.fn();
+    logout.mockReturnValueOnce(webCheckoutLogout);
+    const store = createMockStore(undefined, [subscriptions]);
+
+    store.dispatch(requestLogout());
+
+    expect(webCheckoutLogout).toHaveBeenCalledTimes(1);
   });
 });

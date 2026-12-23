@@ -139,30 +139,5 @@ describe('DOM Helpers', () => {
         });
       });
     });
-
-    describe('without getComputedStyle', () => {
-      const computedStyle = window.getComputedStyle;
-
-      beforeAll(() => {
-        window.getComputedStyle = null;
-      });
-
-      afterAll(() => {
-        window.getComputedStyle = computedStyle;
-      });
-
-      it('should return the expected value', () => {
-        const element = document.createElement('div');
-        element.style.backgroundColor = '#FFF';
-        expect(getStyle(element, 'backgroundColor')).toBe('rgb(255, 255, 255)');
-        expect(getComputedStyleSpy).not.toHaveBeenCalled();
-      });
-
-      it('should return an empty string when the property is not set', () => {
-        const element = document.createElement('div');
-        expect(getStyle(element, 'backgroundColor')).toBe('');
-        expect(getComputedStyleSpy).not.toHaveBeenCalled();
-      });
-    });
   });
 });

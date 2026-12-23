@@ -107,7 +107,7 @@ function Label(props) {
   function handleChangeMin({ target }) {
     setMinValue(target.value);
     if (target.value) {
-      onChange([parseInt(target.value, 10) * 100, parseInt(maxValue, 10) * 100]);
+      onChange([parseInt(target.value, 10) * 100, parseInt(maxValue || priceMax, 10) * 100]);
     }
   }
 
@@ -118,7 +118,7 @@ function Label(props) {
   function handleChangeMax({ target }) {
     setMaxValue(target.value);
     if (target.value) {
-      onChange([parseInt(minValue, 10) * 100, parseInt(target.value, 10) * 100]);
+      onChange([parseInt(minValue || priceMin, 10) * 100, parseInt(target.value, 10) * 100]);
     }
   }
 

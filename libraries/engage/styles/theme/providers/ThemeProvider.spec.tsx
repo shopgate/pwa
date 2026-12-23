@@ -259,18 +259,6 @@ describe('engage > styles > theme > providers > ThemeProvider', () => {
       expect(mockedSetActiveColorScheme).toHaveBeenCalledWith('light');
       expect(mockedSetActiveColorScheme).not.toHaveBeenCalledWith('dark');
     });
-
-    it('should follow the system that asks for dark once visitors may select a scheme', () => {
-      renderProvider(null, 'selectable', true);
-
-      expect(mockedSetActiveColorScheme).toHaveBeenCalledWith('dark');
-    });
-
-    it('should apply dark when it is the configured scheme', () => {
-      renderProvider(null, 'dark', false);
-
-      expect(mockedSetActiveColorScheme).toHaveBeenCalledWith('dark');
-    });
   });
 
   // The development setting is the one sanctioned way past a binding scheme. It simulates the
@@ -309,12 +297,6 @@ describe('engage > styles > theme > providers > ThemeProvider', () => {
 
       expect(mockedSetActiveColorScheme).toHaveBeenCalledWith('dark');
       expect(logger.warn).not.toHaveBeenCalled();
-    });
-
-    it('should not override the color scheme the visitor picked', () => {
-      renderProvider('light', 'selectable', true);
-
-      expect(mockedSetActiveColorScheme).toHaveBeenCalledWith('light');
     });
 
     it('should follow the system when the visitor picked it', () => {

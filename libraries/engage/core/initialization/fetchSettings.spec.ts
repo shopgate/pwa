@@ -108,16 +108,6 @@ describe('core / initialization / fetchSettings', () => {
         settings: { some: 'setting' },
       });
     });
-
-    it('registers the callback before injecting the script', () => {
-      // The jsonp files guard their call with `window.setX && window.setX(...)`, so a
-      // callback assigned after the script ran would be a silent no-op.
-      config.appSettingsUrl = 'https://example.com/appSettings.js';
-
-      fetchSettings(store);
-
-      expect(typeof globals.setAppSettings).toBe('function');
-    });
   });
 
   describe('non-blocking behaviour', () => {

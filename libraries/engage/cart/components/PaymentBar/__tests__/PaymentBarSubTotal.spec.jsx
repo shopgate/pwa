@@ -1,5 +1,6 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
+import { getSubTotal } from '@shopgate/pwa-common-commerce/cart/selectors';
 import PaymentBarSubTotal from '../PaymentBarSubTotal';
 import { CartContext } from '../../../cart.context';
 
@@ -11,7 +12,9 @@ jest.mock('react-redux', () => ({
   ...jest.requireActual('react-redux'),
   useSelector: selector => selector(),
 }));
-jest.mock('@shopgate/pwa-common-commerce/cart/selectors', () => ({ getSubTotal: () => 10 }));
+jest.mock('@shopgate/pwa-common-commerce/cart/selectors', () => ({
+  getSubTotal: jest.fn(() => 10),
+}));
 jest.mock('@shopgate/engage/components', () => ({
   SurroundPortals: mockFactories().createSurroundPortalsMock(),
   CartTotalLine: mockFactories().createCartTotalLineMock(),
@@ -40,7 +43,13 @@ describe('<PaymentBarSubTotal>', () => {
     renderWithCartContext(<PaymentBarSubTotal />);
     expect(screen.getByTestId('surround-portals')).toBeTruthy();
     expect(screen.getByTestId('cart-total-line')).toBeTruthy();
-    expect(screen.getByTestId('cart-total-line-label')).toBeTruthy();
-    expect(screen.getByTestId('cart-total-line-amount')).toBeTruthy();
+    expect(screen.getByTestId('cart-total-line-label')).toHaveTextContent('cart.subtotal');
+    expect(screen.getByTestId('cart-total-line-amount')).toHaveTextContent('10 EUR');
+  });
+
+  it('should render nothing when the subtotal is zero', () => {
+    getSubTotal.mockReturnValueOnce(0);
+    renderWithCartContext(<PaymentBarSubTotal />);
+    expect(screen.getByTestId('surround-portals')).toBeEmptyDOMElement();
   });
 });

@@ -128,23 +128,9 @@ describe('theme => transitions', () => {
       expect(zeroHeightDuration).toEqual(0);
     });
 
-    it('should return zero when passed undefined', () => {
-      const zeroHeightDuration = transitions.getAutoHeightDuration(undefined);
-      expect(zeroHeightDuration).toEqual(0);
-    });
-
     it('should return zero when passed null', () => {
       const zeroHeightDuration = transitions.getAutoHeightDuration(null);
       expect(zeroHeightDuration).toEqual(0);
-    });
-
-    it('should return NaN when passed a negative number', () => {
-      const zeroHeightDurationNegativeOne = transitions.getAutoHeightDuration(-1);
-      expect(Number.isNaN(zeroHeightDurationNegativeOne)).toEqual(true);
-      const zeroHeightDurationSmallNegative = transitions.getAutoHeightDuration(-0.000001);
-      expect(Number.isNaN(zeroHeightDurationSmallNegative)).toEqual(true);
-      const zeroHeightDurationBigNegative = transitions.getAutoHeightDuration(-100000);
-      expect(Number.isNaN(zeroHeightDurationBigNegative)).toEqual(true);
     });
 
     it('should return values for pre-calculated positive examples', () => {

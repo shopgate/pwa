@@ -162,7 +162,7 @@ describe('handleLinks helpers', () => {
       expect(openPage).not.toBeCalled();
     });
 
-    it('should call window.open when the SGJavascriptBridge is active', () => {
+    it('should call window.open when the SGJavascriptBridge is not active', () => {
       hasSGJavaScriptBridge.mockReturnValueOnce(false);
       openExternalLink(
         location,
