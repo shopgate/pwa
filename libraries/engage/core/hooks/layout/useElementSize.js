@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useLayoutEffect, useRef } from 'react';
 import throttle from 'lodash/throttle';
 
 /** @typedef {import('./useElementSize').ElementSize} ElementSize */
@@ -29,7 +29,7 @@ export default function useElementSize(ref, options = {}) {
    */
   const sizeRef = useRef(size);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const element = ref.current;
     if (!element) return undefined;
 

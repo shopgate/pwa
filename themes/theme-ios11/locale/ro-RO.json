@@ -5,7 +5,7 @@
     "cancel": "Anulează",
     "apply": "Aplică",
     "submit": "Trimite",
-    "undo": "Undo",
+    "undo": "Anulează",
     "required": "Obligatoriu *",
     "please_choose": "Vă rugăm să alegeți",
     "show_products": "Arată produsele",
@@ -159,7 +159,6 @@
     },
     "comments": {
       "add": "Adăugați un comentariu",
-      "notes": "Comentariu",
       "edit": "Editați",
       "delete": "Ștergeți",
       "added": "Comentariu adăugat",
@@ -461,6 +460,10 @@
     "login": "Autentificare"
   },
   "cart": {
+    "go_to_summary": "Mergi la sumar",
+    "item_removed": "Articol eliminat",
+    "coupon_removed": "Cupon eliminat",
+    "undo_failed": "Nu a putut fi restaurat. Adăugați din nou.",
     "grand_total": "Total general",
     "current_total": "Total actual",
     "items": "Produse",

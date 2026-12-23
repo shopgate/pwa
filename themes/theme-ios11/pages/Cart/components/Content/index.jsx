@@ -9,82 +9,72 @@ import {
   sortCartItems,
   CART_PATH,
   CART_ITEM_LIST,
-  CART_COUPON_FIELD,
   PaymentBar,
-  PaymentBarTotals,
   CartContext,
-  FLAG_MULTI_LINE_RESERVE,
-  CartItemGroup,
-  CartItems,
-  CartItem,
 } from '@shopgate/engage/cart';
-import { MessageBar, CardList, SurroundPortals } from '@shopgate/engage/components';
-import { FulfillmentSheet } from '@shopgate/engage/locations';
+import { CartCard } from '@shopgate/engage/cart/components/CartCard';
+import { EntryList, MessageBar, SurroundPortals } from '@shopgate/engage/components';
 import { BackBar } from 'Components/AppBar/presets';
-import { getPageSettings } from '@shopgate/engage/core/config';
-import { useEmptyStateFadeIn, useLeavingItems } from '@shopgate/engage/core/hooks';
+import { useElementSize, useEmptyStateFadeIn } from '@shopgate/engage/core/hooks';
 import { ProductListTypeProvider } from '@shopgate/engage/product';
-import { makeStyles, useMediaQuery, getBarClearance } from '@shopgate/engage/styles';
+import { makeStyles, getBarClearance } from '@shopgate/engage/styles';
 import { getCartPaymentBarSettings } from '@shopgate/engage/settings/selectors/appSettings';
-import { useFooterBarLayout } from '../../../../components/TabBar/hooks';
-import CouponField from '../CouponField';
+import { useFooterBarLayout, useSideBar } from '../../../../components/TabBar/hooks';
 import Empty from '../Empty';
 import Footer from '../Footer';
-import Summary, { SUMMARY_MAX_WIDTH } from '../Summary';
+import Summary, { SUMMARY_WIDTH } from '../Summary';
 import connect from './connector';
+import { useSummaryButton } from './useSummaryButton';
 
-const SIDEBAR_MIN_WIDTH = 1180;
+const WIDE_MIN_WIDTH = 600;
+const SIDEBAR_MIN_WIDTH = 840;
+const SIDEBAR_WIDTH = 300;
+const SIDE_BAR_BOTTOM_SPACE = 24;
 
-const useStyles = makeStyles()(theme => ({
-  cardList: {
-    marginTop: 4,
-  },
-  list: {
-    '& > li': {
-      position: 'relative',
-    },
-    '& > li + li::before': {
-      content: '""',
-      position: 'absolute',
-      top: 0,
-      left: theme.spacing(2),
-      right: theme.spacing(2),
-      borderTop: `1px solid ${theme.components.separatorLine.borderColor}`,
-    },
-  },
-  totals: {
-    marginTop: 4,
-    paddingLeft: theme.spacing(1.5),
-    paddingRight: theme.spacing(1.5),
-    paddingBottom: theme.spacing(1),
-    background: theme.palette.background.surface,
-  },
-  bar: {
-    [theme.breakpoints.up('md')]: {
-      '&&[data-variant="floating"]': {
-        paddingLeft: `max(${theme.spacing(4)}px, calc(100% - ${SUMMARY_MAX_WIDTH}px - ${theme.spacing(4)}px - ${getBarClearance(theme.layout, 'bottomBar', 'left')} - ${getBarClearance(theme.layout, 'bottomBar', 'right')}))`,
-        paddingRight: theme.spacing(4),
+const useStyles = makeStyles()((theme) => {
+  const summaryOffset = `calc(100% - ${SUMMARY_WIDTH}px - ${theme.spacing(2)}px)`;
+
+  return {
+    columns: {
+      display: 'grid',
+      gridTemplateColumns: 'minmax(0, 1fr)',
+      alignItems: 'start',
+      rowGap: theme.spacing(1.5),
+      padding: theme.spacing(1.5, 2, 3),
+      overflowAnchor: 'none',
+      '&[data-layout="wide"] > .theme__cart__summary': {
+        maxWidth: SUMMARY_WIDTH,
+        justifySelf: 'end',
+      },
+      '&[data-layout="sidebar"]': {
+        gridTemplateColumns: `minmax(0, 1fr) ${SIDEBAR_WIDTH}px`,
+        columnGap: theme.spacing(3),
       },
     },
-  },
-  columns: {
-    display: 'grid',
-    gridTemplateColumns: 'minmax(0, 1fr)',
-    alignItems: 'start',
-    rowGap: theme.spacing(3),
-    padding: theme.spacing(1, 4, 4),
-    // The columns already keep the content off the screen edges, so the item cards line up with
-    // the summary instead of sitting inside the side padding the card list has for phones.
-    '& .theme__cart__items > .ui-shared__card-list': {
-      paddingLeft: 0,
-      paddingRight: 0,
+    wideBar: {
+      '&&[data-variant="floating"]': {
+        paddingLeft: `max(${theme.spacing(2)}px, calc(${summaryOffset} - ${getBarClearance(theme.layout, 'bottomBar', 'left')} - ${getBarClearance(theme.layout, 'bottomBar', 'right')}))`,
+      },
+      '&&[data-variant="fixed"] .theme__cart__payment-bar': {
+        paddingLeft: `calc(${summaryOffset} - ${theme.spacing(1)}px)`,
+        paddingRight: theme.spacing(1),
+      },
     },
-    [theme.breakpoints.up(SIDEBAR_MIN_WIDTH)]: {
-      gridTemplateColumns: 'minmax(0, 1fr) 320px',
-      columnGap: theme.spacing(4),
-    },
-  },
-}));
+  };
+});
+
+/**
+ * Finds the layout for the available width.
+ * @param {number} width The width of the page content in px.
+ * @returns {"narrow"|"wide"|"sidebar"}
+ */
+const getLayout = (width) => {
+  if (width >= SIDEBAR_MIN_WIDTH) {
+    return 'sidebar';
+  }
+
+  return width >= WIDE_MIN_WIDTH ? 'wide' : 'narrow';
+};
 
 const config = getCartConfig();
 
@@ -98,13 +88,20 @@ function CartContent(props) {
     cartItems, messages, isUserLoggedIn, currency, flags, hasPromotionCoupons, isDirectShipOnly,
   } = props;
   const { classes, cx } = useStyles();
-  const isWide = useMediaQuery(theme => theme.breakpoints.up('md'));
-  const hasSidebar = useMediaQuery(theme => theme.breakpoints.up(SIDEBAR_MIN_WIDTH));
+  const contentRef = useRef(null);
+  const { width: contentWidth } = useElementSize(contentRef, { includeWidth: true });
+  const layout = getLayout(contentWidth);
+  const hasSidebar = layout === 'sidebar';
   const [isPaymentBarVisible, setIsPaymentBarVisible] = React.useState(true);
   const { isLoading: getIsLoading } = React.useContext(LoadingContext);
   const isMountedRef = useRef(true);
+  const cartRef = useRef(null);
+  const totalsRef = useRef(null);
+  const headlineRef = useRef(null);
+  const barRef = useRef(null);
   const { variant: configuredVariant } = useSelector(getCartPaymentBarSettings);
-  const paymentBarLayout = useFooterBarLayout(configuredVariant, isWide);
+  const paymentBarLayout = useFooterBarLayout(configuredVariant);
+  const hasSideTabBar = !!useSideBar();
 
   useEffect(() => {
     isMountedRef.current = true;
@@ -113,19 +110,18 @@ function CartContent(props) {
     };
   }, []);
 
-  // A focused field is removed without a blur when the layout changes, e.g. on rotation. So the
-  // payment bar would stay hidden.
-  useEffect(() => {
-    setIsPaymentBarVisible(true);
-  }, [isWide]);
-
   const isLoading = getIsLoading(CART_PATH);
-  const shownCartItems = useLeavingItems(cartItems);
-  const hasItems = (shownCartItems.length > 0);
+  const hasItems = (cartItems.length > 0);
   const emptyStateRef = useEmptyStateFadeIn(hasItems);
   const hasMessages = (messages.length > 0);
-  const cartItemsSorted = sortCartItems(shownCartItems);
-  const { cartItemsDisplay = 'line' } = getPageSettings(CART_PATH);
+  const cartItemsSorted = useMemo(() => sortCartItems(cartItems), [cartItems]);
+  const showSummary = useSummaryButton({
+    cartRef,
+    totalsRef,
+    headlineRef,
+    barRef,
+    enabled: hasItems && !hasSidebar && isPaymentBarVisible,
+  });
 
   /**
    * Toggles the visibility of the payment bar.
@@ -149,95 +145,55 @@ function CartContent(props) {
     isDirectShipOnly,
   }), [currency, isUserLoggedIn, isLoading, flags, hasPromotionCoupons, isDirectShipOnly]);
 
-  /**
-   * Renders a cart item within its fulfillment group.
-   * @param {Object} cartItem The cart item.
-   * @returns {JSX.Element}
-   */
-  const renderCartItem = cartItem => (
-    <CartItemGroup
-      key={cartItem.id}
-      fulfillmentLocationId={cartItem.fulfillmentLocationId}
-      multiLineReservation={flags[FLAG_MULTI_LINE_RESERVE]}
-    >
-      <CartItem
-        item={cartItem}
-        key={cartItem.id}
-        onFocus={togglePaymentBar}
-      />
-    </CartItemGroup>
-  );
-
-  const itemList = (
-    <ProductListTypeProvider type="cart">
-      <SurroundPortals portalName={CART_ITEM_LIST}>
-        {(cartItemsDisplay === 'line') && isWide && (
-        <ul className={cx(classes.list, 'theme__cart__item-list')}>
-          {cartItemsSorted.map(renderCartItem)}
-        </ul>
-        )}
-        {(cartItemsDisplay === 'line') && !isWide && (
-        <CardList className={classes.cardList}>
-          {cartItemsSorted.map(renderCartItem)}
-          <SurroundPortals portalName={CART_COUPON_FIELD}>
-            <CouponField onFocus={togglePaymentBar} />
-          </SurroundPortals>
-        </CardList>
-        )}
-        {(cartItemsDisplay === 'card') && (
-        <>
-          <CartItems
-            cartItems={cartItemsSorted}
-            multiLineReservation={flags[FLAG_MULTI_LINE_RESERVE]}
-            onFocus={togglePaymentBar}
-          />
-          {!isWide && (
-            <SurroundPortals portalName={CART_COUPON_FIELD}>
-              <CouponField onFocus={togglePaymentBar} />
-            </SurroundPortals>
-          )}
-        </>
-        )}
-      </SurroundPortals>
-    </ProductListTypeProvider>
-  );
-
   return (
     <CartContext.Provider value={contextValue}>
       <BackBar title="titles.cart" />
-      {(hasItems || hasMessages) && (
-        <>
-          {hasMessages && (
-            <MessageBar messages={messages} />
-          )}
-          {hasItems && (
-            <>
-              {isWide ? (
-                <div className={cx(classes.columns, 'theme__cart__columns')}>
-                  <div className="theme__cart__items">{itemList}</div>
-                  <Summary sidebar={hasSidebar} onCouponFocus={togglePaymentBar} />
-                </div>
-              ) : itemList}
-              {!isWide && paymentBarLayout.variant === 'floating' && (
-                <PaymentBarTotals className={classes.totals} showSeparator={false} />
-              )}
-              {!hasSidebar && (
-                <PaymentBar
-                  visible={isPaymentBarVisible}
-                  variant={paymentBarLayout.variant}
-                  gap={paymentBarLayout.gap}
-                  className={classes.bar}
-                />
-              )}
-            </>
-          )}
-          {!(isWide && hasItems) && <Footer />}
-        </>
-      )}
+      <div ref={contentRef} />
+      <div>
+        {hasMessages && (
+          <MessageBar messages={messages} />
+        )}
+        {hasItems && (
+          <div
+            ref={cartRef}
+            className={cx(classes.columns, 'theme__cart__columns')}
+            data-layout={layout}
+          >
+            <div className="theme__cart__items">
+              <ProductListTypeProvider type="cart">
+                <SurroundPortals portalName={CART_ITEM_LIST}>
+                  <EntryList className="theme__cart__item-list" largeImages={layout !== 'narrow'}>
+                    {cartItemsSorted.map(cartItem => (
+                      <CartCard key={cartItem.id} item={cartItem} onFocus={togglePaymentBar} />
+                    ))}
+                  </EntryList>
+                </SurroundPortals>
+              </ProductListTypeProvider>
+            </div>
+            <Summary
+              sidebar={hasSidebar}
+              headlineRef={headlineRef}
+              totalsRef={totalsRef}
+              onCouponFocus={togglePaymentBar}
+            />
+          </div>
+        )}
+        {hasItems && !hasSidebar && (
+          <PaymentBar
+            visible={isPaymentBarVisible}
+            variant={paymentBarLayout.variant}
+            gap={paymentBarLayout.gap}
+            minBottomSpace={hasSideTabBar ? SIDE_BAR_BOTTOM_SPACE : undefined}
+            className={layout === 'wide' ? classes.wideBar : undefined}
+            contentRef={barRef}
+            onShowSummary={showSummary}
+          />
+        )}
+        {hasMessages && !hasItems && <Footer />}
+      </div>
       {(!isLoading && !hasItems) && (
         <Empty ref={emptyStateRef} />
       )}
-      <FulfillmentSheet />
     </CartContext.Provider>
   );
 }

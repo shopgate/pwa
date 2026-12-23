@@ -1,14 +1,16 @@
 import { render, screen } from '@testing-library/react';
 import Layout from './index';
 
-jest.mock('@shopgate/engage/core', () => ({
-  i18n: { text: (key: string) => key },
-  usePageSettings: () => ({ cartItemsDisplay: 'line' }),
+jest.mock('@shopgate/engage/core/helpers', () => ({ i18n: { text: (key: string) => key } }));
+jest.mock('@shopgate/engage/components/v2', () => ({
+  ButtonBase: 'button',
+  CircularProgress: () => <span>loading</span>,
 }));
 jest.mock('@shopgate/engage/components', () => ({
   TextField: () => <input />,
   Typography: 'span',
 }));
+jest.mock('./components/CouponSuccess', () => () => <p role="status">success</p>);
 
 describe('<CouponField /> Layout', () => {
   it('should render the coupon input by default', () => {
@@ -23,5 +25,18 @@ describe('<CouponField /> Layout', () => {
 
     expect(screen.getByText('cart.coupons_redeemable_at_checkout')).toBeInTheDocument();
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
+  });
+
+  it('should show a loading indicator instead of the button while the code is checked', () => {
+    render(<Layout isLoading />);
+
+    expect(screen.getByText('loading')).toBeInTheDocument();
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+  });
+
+  it('should confirm that the coupon was added', () => {
+    render(<Layout isSuccessful />);
+
+    expect(screen.getByRole('status')).toHaveTextContent('success');
   });
 });

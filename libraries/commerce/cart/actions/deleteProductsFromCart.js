@@ -12,7 +12,7 @@ import { messagesHaveErrors, createErrorMessageList } from '../helpers';
 /**
  * Deletes products from the cart.
  * @param {Array} cartItemIds The IDs of the items to remove from the cart.
- * @return {Function} A redux thunk.
+ * @return {function(Function): Promise<{messages: (Array|undefined)}>} A redux thunk.
  */
 function deleteProductsFromCart(cartItemIds) {
   return (dispatch) => {

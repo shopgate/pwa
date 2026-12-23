@@ -1,2 +1,2 @@
-export { default as QuantityStepper } from './QuantityStepper';
+export { default as QuantityStepper, SignIcon } from './QuantityStepper';
 export type { QuantityStepperProps } from './QuantityStepper';

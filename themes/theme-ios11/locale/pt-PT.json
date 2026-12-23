@@ -159,7 +159,6 @@
     },
     "comments": {
       "add": "Adicionar comentário",
-      "notes": "Comentário",
       "edit": "Editar",
       "delete": "Eliminar",
       "added": "Comentário adicionado",
@@ -461,6 +460,10 @@
     "login": "Iniciar sessão"
   },
   "cart": {
+    "go_to_summary": "Ir para o resumo",
+    "item_removed": "Artigo removido",
+    "coupon_removed": "Cupão removido",
+    "undo_failed": "Não foi possível restaurar. Adicione novamente.",
     "grand_total": "Total",
     "current_total": "Total",
     "items": "Produtos",

@@ -159,7 +159,6 @@
     },
     "comments": {
       "add": "Lisää kommentti",
-      "notes": "Kommentti",
       "edit": "Muokkaa",
       "delete": "Poista",
       "added": "Kommentti lisätty",
@@ -461,6 +460,10 @@
     "login": "Kirjaudu sisään"
   },
   "cart": {
+    "go_to_summary": "Siirry yhteenvetoon",
+    "item_removed": "Tuote poistettu",
+    "coupon_removed": "Kuponki poistettu",
+    "undo_failed": "Palauttaminen epäonnistui. Lisää se uudelleen.",
     "grand_total": "Yhteensä",
     "current_total": "Yhteensä",
     "items": "Tuotteet",

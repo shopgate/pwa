@@ -159,7 +159,6 @@
     },
     "comments": {
       "add": "Aggiungi commento",
-      "notes": "Commento",
       "edit": "Modifica",
       "delete": "Elimina",
       "added": "Commento aggiunto",
@@ -461,6 +460,10 @@
     "login": "Accedi"
   },
   "cart": {
+    "go_to_summary": "Vai al riepilogo",
+    "item_removed": "Articolo rimosso",
+    "coupon_removed": "Buono rimosso",
+    "undo_failed": "Ripristino non riuscito. Aggiungilo di nuovo.",
     "grand_total": "Totale",
     "current_total": "Totale",
     "items": "Prodotti",

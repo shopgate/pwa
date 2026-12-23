@@ -138,6 +138,15 @@ describe('Favorites streams', () => {
       expect(subscriber).toHaveBeenCalledTimes(1);
     });
 
+    it('should call subscribers for each product that is removed at the same time', () => {
+      jest.useFakeTimers();
+      removeProductFromFavoritesDebounced$.subscribe(subscriber);
+      mainSubject.next({ action: removeProductFromFavorites('product1', true) });
+      mainSubject.next({ action: removeProductFromFavorites('product2', true) });
+      jest.advanceTimersByTime(FAVORITE_BUTTON_DEBOUNCE_TIME);
+      expect(subscriber).toHaveBeenCalledTimes(2);
+    });
+
     it('should call subscribers twice, when debounce time has passed', () => {
       jest.useFakeTimers();
       removeProductFromFavoritesDebounced$.subscribe(subscriber);

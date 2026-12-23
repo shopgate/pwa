@@ -1,13 +1,23 @@
-import PropTypes from 'prop-types';
+import type { MouseEvent } from 'react';
 import { Button, CircularProgress } from '@shopgate/engage/components/v2';
-import { AddedTick } from '@shopgate/engage/product/components/AddedTick';
 import { i18n } from '@shopgate/engage/core/helpers';
 import { makeStyles } from '@shopgate/engage/styles';
+import { AddedTick } from '../AddedTick';
+import type { AddToCartFeedbackState } from '../../hooks/useAddToCartFeedback';
 
-const useStyles = makeStyles()(theme => ({
-  button: {
+export interface AddToCartButtonProps {
+  onClick: (event: MouseEvent<HTMLButtonElement>) => void;
+  state: AddToCartFeedbackState;
+  className?: string;
+  disabled?: boolean;
+  fullWidth?: boolean;
+  testId?: string;
+  'aria-label'?: string;
+}
+
+const useStyles = makeStyles({ name: 'AddToCartButton' })(theme => ({
+  root: {
     position: 'relative',
-    flex: '1 1 auto',
     minHeight: 46,
     paddingLeft: theme.spacing(1),
     paddingRight: theme.spacing(1),
@@ -20,7 +30,10 @@ const useStyles = makeStyles()(theme => ({
   },
   overlay: {
     position: 'absolute',
-    inset: 0,
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -31,12 +44,13 @@ const useStyles = makeStyles()(theme => ({
 }));
 
 /**
- * The add to cart button of the add to cart bar. While the product is added it shows a spinner,
- * after success a tick, then its label again.
- * @param {Object} props The component props.
- * @returns {JSX.Element}
+ * The large add to cart button of the product page and the favorites. While the product is added
+ * it shows a spinner, after success a tick, then its label again.
+ * @returns The button.
  */
-const AddToCartButton = ({ disabled, state, onClick }) => {
+const AddToCartButton = ({
+  onClick, state, className, disabled = false, fullWidth = false, testId, 'aria-label': ariaLabel,
+}: AddToCartButtonProps) => {
   const { classes, cx } = useStyles();
   const pending = state === 'pending';
   const added = state === 'added';
@@ -44,12 +58,14 @@ const AddToCartButton = ({ disabled, state, onClick }) => {
   return (
     <Button
       color="cta"
-      className={cx(classes.button, 'theme__product__add-to-cart-bar__add-to-cart-button')}
+      className={cx(classes.root, 'engage__add-to-cart-button', className)}
       onClick={onClick}
       disabled={disabled}
+      fullWidth={fullWidth}
       aria-busy={pending || undefined}
+      aria-label={ariaLabel}
       data-state={state}
-      testId="addToCartBarButton"
+      testId={testId}
     >
       <span className={classes.label} data-hidden={pending || added ? 'true' : undefined}>
         {i18n.text('product.add_to_cart')}
@@ -64,12 +80,6 @@ const AddToCartButton = ({ disabled, state, onClick }) => {
       )}
     </Button>
   );
-};
-
-AddToCartButton.propTypes = {
-  disabled: PropTypes.bool.isRequired,
-  onClick: PropTypes.func.isRequired,
-  state: PropTypes.oneOf(['idle', 'pending', 'added']).isRequired,
 };
 
 export default AddToCartButton;

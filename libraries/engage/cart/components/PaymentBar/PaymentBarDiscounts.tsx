@@ -1,10 +1,12 @@
 import { useContext } from 'react';
 import { useSelector } from 'react-redux';
 import { SurroundPortals, CartTotalLine } from '@shopgate/engage/components';
+import { useIsShown } from '@shopgate/engage/core/hooks';
 import { makeStyles } from '@shopgate/engage/styles';
 import { CART_PAYMENT_BAR_TOTALS_DISCOUNTS } from '@shopgate/pwa-common-commerce/cart';
 import { getDiscounts } from '@shopgate/pwa-common-commerce/cart/selectors';
 import { CartContext } from '../../cart.context';
+import { AnimatedTotalLine } from './AnimatedTotalLine';
 
 export interface PaymentBarDiscountsProps {
   showSeparator?: boolean;
@@ -32,6 +34,7 @@ function PaymentBarDiscounts({ showSeparator = true, className = null }: Payment
   const { classes } = useStyles();
   const discounts: Discount[] | null = useSelector(getDiscounts);
   const { currency, isLoading, hasPromotionCoupons } = useContext(CartContext);
+  const isShown = useIsShown();
 
   if (!discounts) {
     return null;
@@ -39,9 +42,10 @@ function PaymentBarDiscounts({ showSeparator = true, className = null }: Payment
 
   return (
     <SurroundPortals portalName={CART_PAYMENT_BAR_TOTALS_DISCOUNTS}>
-      {discounts.map(({ label, amount }) => (
-        <CartTotalLine
-          key={`discount-${label}-${amount}`}
+      {discounts.map(({ label, amount }, index) => (
+        <AnimatedTotalLine
+          key={`discount-${label}-${discounts.slice(0, index).filter(entry => entry.label === label).length}`}
+          isListShown={isShown}
           type="discount"
           isDisabled={isLoading}
           className={className}
@@ -55,7 +59,7 @@ function PaymentBarDiscounts({ showSeparator = true, className = null }: Payment
           {hasPromotionCoupons && (
             <CartTotalLine.Spacer className={classes.spacer} />
           )}
-        </CartTotalLine>
+        </AnimatedTotalLine>
       ))}
     </SurroundPortals>
   );

@@ -22,7 +22,7 @@ import { handleFulfillmentSlots } from '../helpers/fulfillmentSlots';
 /**
  * Adds products to the cart.
  * @param {Array} data The options for the products to be added.
- * @return {Function} A redux thunk.
+ * @return {function(Function, Function): Promise<{messages: (Array|undefined)}>} A redux thunk.
  */
 function addToCart(data) {
   return async (dispatch, getState) => {
