@@ -1,4 +1,5 @@
 import { UIEvents } from '@shopgate/pwa-core';
+import { getProductDataById } from '@shopgate/engage/product/selectors/product';
 import addCouponsToCart from '@shopgate/pwa-common-commerce/cart/actions/addCouponsToCart';
 import addProductsToCart from '@shopgate/pwa-common-commerce/cart/actions/addProductsToCart';
 import deleteCouponsFromCart from '@shopgate/pwa-common-commerce/cart/actions/deleteCouponsFromCart';
@@ -8,6 +9,7 @@ import { getRawProductOptions, hasProductOptions } from '@shopgate/pwa-common-co
 import { getSelectedOptions, removeCartCoupon, removeCartProduct } from './removeWithUndo';
 
 jest.mock('@shopgate/pwa-core', () => ({ UIEvents: { emit: jest.fn() } }));
+jest.mock('@shopgate/engage/product/selectors/product', () => ({ getProductDataById: jest.fn() }));
 jest.mock('@shopgate/pwa-common/providers', () => ({ ToastProvider: { ADD: 'toast_add' } }));
 jest.mock('@shopgate/pwa-common-commerce/cart/helpers', () => ({
   messagesHaveErrors: (messages: { type: string }[] = []) => messages.some(({ type }) => type === 'error'),
@@ -56,6 +58,7 @@ describe('removeWithUndo', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     (getCartItemById as unknown as jest.Mock).mockReturnValue(cartItem);
+    (getProductDataById as unknown as jest.Mock).mockReturnValue({ id: 'shirt' });
     (hasProductOptions as unknown as jest.Mock).mockReturnValue(false);
   });
 
@@ -77,6 +80,15 @@ describe('removeWithUndo', () => {
       productId: 'shirt',
       quantity: 3,
     }]);
+  });
+
+  it('should bring back the product only once when undo is tapped twice', async () => {
+    dispatch(removeCartProduct('item-1'));
+    const [, toast] = (UIEvents.emit as jest.Mock).mock.calls[0];
+    toast.action();
+    await undo();
+
+    expect(addProductsToCart).toHaveBeenCalledTimes(1);
   });
 
   it('should bring back the selected store', async () => {
@@ -154,6 +166,29 @@ describe('removeWithUndo', () => {
         value: 'l',
       }],
     }]);
+  });
+
+  it('should bring back the selected options when the product is not loaded yet', async () => {
+    (getProductDataById as unknown as jest.Mock).mockReturnValue(undefined);
+    (getRawProductOptions as unknown as jest.Mock).mockReturnValue([{
+      id: 'size',
+      label: 'Size',
+      type: 'select',
+      values: [{
+        id: 'l',
+        label: 'Large',
+      }],
+    }]);
+    dispatch(removeCartProduct('item-1'));
+    await undo();
+
+    expect(addProductsToCart).toHaveBeenCalledWith([expect.objectContaining({
+      options: [{
+        id: 'size',
+        type: 'select',
+        value: 'l',
+      }],
+    })]);
   });
 
   it('should show a message when the options can not be found again', async () => {

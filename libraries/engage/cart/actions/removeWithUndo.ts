@@ -1,3 +1,5 @@
+import once from 'lodash/once';
+import { getProductDataById } from '@shopgate/engage/product/selectors/product';
 import addCouponsToCart from '@shopgate/pwa-common-commerce/cart/actions/addCouponsToCart';
 import addProductsToCart from '@shopgate/pwa-common-commerce/cart/actions/addProductsToCart';
 import deleteCouponsFromCart from '@shopgate/pwa-common-commerce/cart/actions/deleteCouponsFromCart';
@@ -104,7 +106,7 @@ const showToast = (toast: Record<string, unknown>) => {
 
 /**
  * Offers to undo a removal. Undoing waits for the removal, since the product would be deleted
- * again otherwise, and does nothing when the removal failed.
+ * again otherwise, and does nothing when the removal failed. A second tap on undo is ignored.
  * @param message The message of the notice.
  * @param request The running removal.
  * @param restore Brings back what was removed.
@@ -114,17 +116,18 @@ const offerUndo = (message: string, request: Promise<CartResult>, restore: () =>
     id: UNDO_TOAST_ID,
     message,
     actionLabel: 'common.undo',
-    action: () => request.then((result) => {
+    action: once(() => request.then((result) => {
       if (!messagesHaveErrors(result?.messages)) {
         restore();
       }
-    }, () => undefined),
+    }, () => undefined)),
   });
 };
 
 /**
- * Adds a removed product to the cart again. The subscription id is also set for a single purchase,
- * as undefined, so that extensions don't choose a subscription for it.
+ * Adds a removed product to the cart again. The options are also requested when the product is not
+ * loaded yet, since it is unknown then whether it has any. The subscription id is also set for a
+ * single purchase, as undefined, so that extensions don't choose a subscription for it.
  * @param cartItem The removed cart item.
  * @returns A redux thunk.
  */
@@ -137,7 +140,10 @@ const restoreProduct = (
   const { id: productId, properties } = product;
   let options: AddToCartOption[] | null = [];
 
-  if (hasProductOptions(getState(), { productId })) {
+  if (
+    !getProductDataById(getState(), { productId })
+    || hasProductOptions(getState(), { productId })
+  ) {
     await dispatch(fetchProductOptions(productId)).catch(() => undefined);
     const productOptions: ProductOption[] | null = getRawProductOptions(getState(), { productId });
     options = productOptions && getSelectedOptions(properties ?? [], productOptions);
