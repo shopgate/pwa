@@ -14,19 +14,11 @@ describe('App Features', () => {
     jest.clearAllMocks();
   });
 
+  afterEach(() => {
+    delete window.SGAppInfo;
+  });
+
   describe('appSupportsPushOptIn()', () => {
-    /**
-     * Creates a mocked SGAppInfo object
-     * @param {Object} value The value for the object
-     */
-    const createAppInfo = (value) => {
-      Object.defineProperty(window, 'SGAppInfo', value);
-    };
-
-    beforeEach(() => {
-
-    });
-
     it('should return true in development', () => {
       hasSGJavaScriptBridge.mockReturnValueOnce(false);
 
@@ -37,17 +29,18 @@ describe('App Features', () => {
       expect(appSupportsPushOptIn()).toBe(false);
     });
 
-    it('should return false when SGAppInfo object does contain feature flags', () => {
-      createAppInfo({
+    it('should return false when SGAppInfo object does not contain feature flags', () => {
+      window.SGAppInfo = {
         moduleInfo: {
           Push: [1],
         },
-      });
+      };
+
       expect(appSupportsPushOptIn()).toBe(false);
     });
 
     it('should return false when the push feature flags do not contain the optIn flag', () => {
-      createAppInfo({
+      window.SGAppInfo = {
         featureFlags: {
           Push: {
             1: {
@@ -55,12 +48,13 @@ describe('App Features', () => {
             },
           },
         },
-      });
+      };
+
       expect(appSupportsPushOptIn()).toBe(false);
     });
 
     it('should return true when the push feature flags contain the optIn flag', () => {
-      createAppInfo({
+      window.SGAppInfo = {
         featureFlags: {
           Push: {
             1: {
@@ -68,8 +62,9 @@ describe('App Features', () => {
             },
           },
         },
-      });
-      expect(appSupportsPushOptIn()).toBe(false);
+      };
+
+      expect(appSupportsPushOptIn()).toBe(true);
     });
   });
 });

@@ -57,13 +57,6 @@ describe('YouTube media provider', () => {
     instance.responsify = jest.fn();
   });
 
-  describe('.constructor()', () => {
-    it('should construct as expected', () => {
-      expect(instance.containers).toBeInstanceOf(Map);
-      expect(instance.containers.size).toBe(0);
-    });
-  });
-
   describe('.getMediaContainers()', () => {
     it('should return all YouTube iframes', () => {
       const container = createContainer([videos[0], videos[3], 'random/url']);
@@ -119,25 +112,24 @@ describe('YouTube media provider', () => {
     });
   });
 
-  describe.skip('.stop()', () => {
-    it('should stop the videos within multiple containers', () => {
-      const postMessageMock = jest.fn();
-      const containerOne = createContainer([videos[0]]);
-      const containerTwo = createContainer([videos[1], videos[2]]);
-
-      instance.add(containerOne);
-      instance.add(containerTwo);
-
-      const iframesOne = containerOne.querySelectorAll('iframe');
-      const iframesTwo = containerTwo.querySelectorAll('iframe');
-      iframesOne[0].contentWindow.postMessage = postMessageMock;
-      iframesTwo[0].contentWindow.postMessage = postMessageMock;
-      iframesTwo[1].contentWindow.postMessage = postMessageMock;
+  describe('.stop()', () => {
+    it('should stop all YouTube videos of the current page', () => {
+      document.body.innerHTML = `
+        <iframe src="https://youtube.com/fooo"></iframe>
+        <iframe src="https://youtube-nocookie.com/fooo"></iframe>
+        <iframe src="https://example.com/map"></iframe>
+      `;
+      const [youtube, youtubeNoCookie, map] = Array.from(document.querySelectorAll('iframe'));
+      jest.spyOn(youtube.contentWindow, 'postMessage').mockImplementation(() => {});
+      jest.spyOn(youtubeNoCookie.contentWindow, 'postMessage').mockImplementation(() => {});
+      jest.spyOn(map.contentWindow, 'postMessage').mockImplementation(() => {});
 
       instance.stop();
 
-      expect(postMessageMock).toHaveBeenCalledTimes(3);
-      expect(postMessageMock).toHaveBeenCalledWith('{"event":"command","func":"stopVideo","args":""}', '*');
+      const stopCommand = '{"event":"command","func":"stopVideo","args":[]}';
+      expect(youtube.contentWindow.postMessage).toHaveBeenCalledWith(stopCommand, '*');
+      expect(youtubeNoCookie.contentWindow.postMessage).toHaveBeenCalledWith(stopCommand, '*');
+      expect(map.contentWindow.postMessage).not.toHaveBeenCalled();
     });
   });
 
@@ -145,13 +137,13 @@ describe('YouTube media provider', () => {
     it('should optimize multiple containers', () => {
       const document = createMockedDocument([videos[0], videos[1]]);
 
-      const iframesOne = document.querySelectorAll('iframe');
-      const iframesTwo = document.querySelectorAll('iframe');
+      const iframes = document.querySelectorAll('iframe');
 
       instance.applyIframeOptimizations(document);
 
-      expect(instance.responsify).toHaveBeenCalledWith(iframesOne[0]);
-      expect(instance.responsify).toHaveBeenCalledWith(iframesTwo[0]);
+      expect(instance.responsify).toHaveBeenCalledTimes(2);
+      expect(instance.responsify).toHaveBeenNthCalledWith(1, iframes[0]);
+      expect(instance.responsify).toHaveBeenNthCalledWith(2, iframes[1]);
     });
 
     it('should optimize different types of YouTube videos', () => {

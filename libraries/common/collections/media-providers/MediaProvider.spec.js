@@ -29,14 +29,6 @@ describe('MediaProvider', () => {
     jest.clearAllMocks();
   });
 
-  describe('.constructor()', () => {
-    it('should construct as expected', () => {
-      const instance = new MediaProvider();
-      expect(instance.containers).toBeInstanceOf(Map);
-      expect(Array.from(instance.containers)).toHaveLength(0);
-    });
-  });
-
   describe('.getMediaContainers()', () => {
     it('should log an error when it is not overwritten', () => {
       const instance = new MediaProvider();

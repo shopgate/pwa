@@ -22,10 +22,6 @@ describe('handleLink()', () => {
     jest.clearAllMocks();
   });
 
-  it('should return a redux thunk', () => {
-    expect(handleLink()).toBeInstanceOf(Function);
-  });
-
   it('should do nothing when the link is empty', () => {
     handleLink({})(dispatch);
     expect(dispatch).not.toHaveBeenCalled();

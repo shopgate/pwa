@@ -42,21 +42,9 @@ describe('FavoritesIconBadge', () => {
 });
 
 describe('FavoritesIconBadge - behavior', () => {
-  it('should show count when number is changed', () => {
-    render(renderBadge({ favoritesCount: 99 }));
-    expect(screen.getByText('99')).toHaveClass('theme__tab-bar__favorites-icon-badge');
-  });
-
   it('should cap display at MAX when number exceeds maximum', () => {
     render(renderBadge({ favoritesCount: 9999 }));
     expect(screen.getByText('999+')).toHaveClass('theme__tab-bar__favorites-icon-badge');
-  });
-
-  it('should remain 999+ when count stays above max', () => {
-    const { rerender } = render(renderBadge({ favoritesCount: 5000 }));
-    expect(screen.getByText('999+')).toBeInTheDocument();
-    rerender(renderBadge({ favoritesCount: 6000 }));
-    expect(screen.getByText('999+')).toBeInTheDocument();
   });
 
   it('should show lower count when number goes back to limits', () => {

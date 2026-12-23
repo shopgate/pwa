@@ -24,11 +24,11 @@ const mockedState = {
 
 describe('Modal selectors', () => {
   describe('getModalState()', () => {
-    it('should return an empty object if the modal state is not ready yet', () => {
+    it('should return an empty array if the modal state is not ready yet', () => {
       const result = getModalState({ });
       expect(result).toEqual([]);
     });
-    it('should return an empty object if the modal state is empty', () => {
+    it('should return an empty array if the modal state is empty', () => {
       const result = getModalState({ modal: [] });
       expect(result).toEqual([]);
     });

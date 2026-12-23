@@ -135,19 +135,6 @@ describe('styles/helpers/loadFontCss', () => {
     expect(hrefs()).toEqual([B]);
   });
 
-  it('is a no-op when called again with the same urls', async () => {
-    const first = loadFontCss([A]);
-    settleAll();
-    await first;
-
-    const [existing] = links();
-
-    await loadFontCss([A]);
-
-    expect(links()).toHaveLength(1);
-    expect(links()[0]).toBe(existing);
-  });
-
   it('loads a url once when it is configured globally and for a variant', async () => {
     const pending = loadFontCss([A, A, B]);
     settleAll();

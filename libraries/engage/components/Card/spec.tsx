@@ -20,7 +20,7 @@ Object.defineProperty(window, 'matchMedia', {
 
 const theme = createTheme();
 
-const styleText = () => Array.from(document.styleSheets)
+const styleTextFor = (element: Element) => Array.from(document.styleSheets)
   .flatMap((sheet) => {
     try {
       return Array.from(sheet.cssRules);
@@ -28,6 +28,8 @@ const styleText = () => Array.from(document.styleSheets)
       return [];
     }
   })
+  .filter((rule): rule is CSSStyleRule => rule instanceof CSSStyleRule
+    && element.matches(rule.selectorText))
   .map(rule => rule.cssText)
   .join('');
 
@@ -72,7 +74,7 @@ describe('<Card />', () => {
       shadow: { size: 'medium' },
     });
 
-    expect(styleText()).toContain('var(--sg-palette-shadow)');
+    expect(styleTextFor(screen.getByTestId('card'))).toContain('var(--sg-palette-shadow)');
   });
 
   it('draws the card border for the configured border style', () => {
@@ -81,7 +83,7 @@ describe('<Card />', () => {
       shadow: { size: 'none' },
     });
 
-    expect(styleText()).toContain('var(--sg-components-cards-border)');
+    expect(styleTextFor(screen.getByTestId('card'))).toContain('var(--sg-components-cards-border)');
   });
 
   it('lets an explicit variant override the configured appearance', () => {
@@ -93,7 +95,7 @@ describe('<Card />', () => {
       }
     );
 
-    expect(styleText()).toContain('var(--sg-components-cards-border)');
+    expect(styleTextFor(screen.getByTestId('card'))).toContain('var(--sg-components-cards-border)');
   });
 
   it('forwards a ref to the rendered element', () => {
@@ -105,10 +107,14 @@ describe('<Card />', () => {
   });
 
   it('renders the plain variant', () => {
-    renderCard(<Card variant="plain" data-testid="card">x</Card>);
-    const el = screen.getByTestId('card');
+    renderCard(<Card variant="plain" data-testid="card">x</Card>, {
+      style: 'border',
+      shadow: { size: 'none' },
+    });
+    const css = styleTextFor(screen.getByTestId('card'));
 
-    expect(el).toHaveClass('engage__card');
-    expect(el).toHaveClass('engage__paper');
+    expect(css).toContain('background-color: transparent');
+    expect(css).toContain('box-shadow: none');
+    expect(css).not.toContain('var(--sg-components-cards-border)');
   });
 });

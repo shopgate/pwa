@@ -1,8 +1,5 @@
 import { getProductPriceData } from '@shopgate/pwa-common-commerce/product';
-import {
-  makeGetProductPriceData,
-  makeGetProductMapPrice,
-} from '../price';
+import { makeGetProductMapPrice } from '../price';
 import { wrapMemoizedSelector } from '../helpers';
 
 jest.mock('@shopgate/pwa-common-commerce/product', () => ({
@@ -10,27 +7,6 @@ jest.mock('@shopgate/pwa-common-commerce/product', () => ({
 }));
 
 describe('engage > product > selectors > price', () => {
-  describe('makeGetProductPriceData()', () => {
-    let getProductPriceDataWrapped;
-    beforeEach(() => {
-      getProductPriceDataWrapped = wrapMemoizedSelector(makeGetProductPriceData());
-    });
-
-    it('should return null', () => {
-      getProductPriceData.mockReturnValueOnce(null);
-      expect(getProductPriceDataWrapped()).toEqual(null);
-    });
-
-    it('should return price data', () => {
-      getProductPriceData.mockReturnValueOnce({
-        unitAmount: 10,
-      });
-      expect(getProductPriceDataWrapped({}, {})).toEqual({
-        unitAmount: 10,
-      });
-    });
-  });
-
   describe('makeGetProductMapPrice()', () => {
     let getProductMapPricing;
     beforeEach(() => {

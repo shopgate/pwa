@@ -118,16 +118,22 @@ describe('biometricLogin()', () => {
   });
 
   it('should show the loading state of the current page while the login runs', async () => {
-    login.mockImplementationOnce(() => {
-      expect(LoadingProvider.setLoading).toHaveBeenCalledWith('/more');
-      expect(LoadingProvider.unsetLoading).not.toHaveBeenCalled();
+    let finishLogin: (response: unknown) => void = () => undefined;
+    login.mockReturnValueOnce(new Promise((resolve) => {
+      finishLogin = resolve;
+    }));
 
-      return Promise.resolve({ pipelineResponse: { success: true } });
-    });
+    const result = biometricLogin()(dispatch, getState);
+    await new Promise((resolve) => { setTimeout(resolve); });
 
-    await biometricLogin()(dispatch, getState);
-
+    expect(login).toHaveBeenCalledTimes(1);
     expect(LoadingProvider.setLoading).toHaveBeenCalledTimes(1);
+    expect(LoadingProvider.setLoading).toHaveBeenCalledWith('/more');
+    expect(LoadingProvider.unsetLoading).not.toHaveBeenCalled();
+
+    finishLogin({ pipelineResponse: { success: true } });
+    await result;
+
     expect(LoadingProvider.unsetLoading).toHaveBeenCalledWith('/more');
   });
 

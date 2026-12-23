@@ -1,13 +1,17 @@
+import { UIEvents } from '@shopgate/pwa-core';
 import { getCurrentRoute } from '@shopgate/pwa-common/selectors/router';
 import { LoadingProvider } from '@shopgate/pwa-common/providers';
 import { createMockStore } from '@shopgate/pwa-common/store';
 import requestSubmitReview from '@shopgate/pwa-common-commerce/reviews/action-creators/requestSubmitReview';
+import receiveSubmitReview from '@shopgate/pwa-common-commerce/reviews/action-creators/receiveSubmitReview';
+import errorSubmitReview from '@shopgate/pwa-common-commerce/reviews/action-creators/errorSubmitReview';
 import fetchUserReview from '@shopgate/pwa-common-commerce/reviews/actions/fetchUserReview';
 import { bin2hex } from '@shopgate/engage/core/helpers';
 import { writeReviewRouteWillEnter$ } from './streams';
 import subscriber from './subscriptions';
 
 const store = createMockStore(() => { }, subscriber);
+const mockHistoryPop = jest.fn();
 
 jest.mock('@shopgate/engage/core', () => ({
   persistedReducers: {
@@ -19,6 +23,10 @@ jest.mock('@shopgate/engage/core', () => ({
 }));
 
 jest.mock('@shopgate/pwa-common-commerce/reviews/actions/fetchUserReview', () => jest.fn(() => 'fetchUserReview'));
+
+jest.mock('@shopgate/pwa-common/actions/router', () => ({
+  historyPop: () => () => mockHistoryPop(),
+}));
 
 jest.mock('@shopgate/pwa-common/selectors/router', () => ({
   getCurrentRoute: jest.fn(),
@@ -33,11 +41,33 @@ describe('WriteReview Subscriptions', () => {
     });
 
     jest.spyOn(LoadingProvider, 'setLoading');
+    jest.spyOn(LoadingProvider, 'unsetLoading');
+  });
+
+  beforeEach(() => {
+    jest.clearAllMocks();
   });
 
   it('should subscribe to when reviews were requested', () => {
     store.dispatch(requestSubmitReview({ productId: 123 }));
     expect(LoadingProvider.setLoading).toHaveBeenCalledWith(pathname);
+  });
+
+  it('should leave the page with a message when the review was submitted', () => {
+    store.dispatch(receiveSubmitReview({ productId: 123 }));
+
+    expect(LoadingProvider.unsetLoading).toHaveBeenCalledWith(pathname);
+    expect(mockHistoryPop).toHaveBeenCalledTimes(1);
+    expect(UIEvents.emit).toHaveBeenCalledWith(expect.any(String), expect.objectContaining({
+      message: 'reviews.success_message',
+    }));
+  });
+
+  it('should stay on the page when the review could not be submitted', () => {
+    store.dispatch(errorSubmitReview(123));
+
+    expect(LoadingProvider.unsetLoading).toHaveBeenCalledWith(pathname);
+    expect(mockHistoryPop).not.toHaveBeenCalled();
   });
 
   describe('own review', () => {
@@ -68,16 +98,9 @@ describe('WriteReview Subscriptions', () => {
     });
 
     beforeEach(() => {
-      jest.clearAllMocks();
       subscriber(subscribe);
       [[, writeReviewRouteCallback]] = subscribe.mock.calls
         .filter(([stream]) => stream === writeReviewRouteWillEnter$);
-    });
-
-    it('should only subscribe the own review fetch to the write review route', () => {
-      const ownReviewSubscriptions = subscribe.mock.calls
-        .filter(([stream]) => stream === writeReviewRouteWillEnter$);
-      expect(ownReviewSubscriptions).toHaveLength(1);
     });
 
     it('should fetch the own review for a logged in user', () => {

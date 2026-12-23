@@ -43,7 +43,7 @@ describe('<RatingStars />', () => {
       .toHaveLength(0);
   });
 
-  it('should change rating on click', () => {
+  it('should fill the selectable stars according to the value', () => {
     const { rerender } = render(<RatingStars value={100} isSelectable />);
 
     expect(screen.queryByRole('img')).not.toBeInTheDocument();

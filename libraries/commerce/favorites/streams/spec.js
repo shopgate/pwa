@@ -117,8 +117,10 @@ describe('Favorites streams', () => {
     });
 
     it('should not call subscribers when the action does not match', () => {
+      jest.useFakeTimers();
       addProductToFavoritesDebounced$.subscribe(subscriber);
       mainSubject.next({ action: { type: DUMMY_ACTION } });
+      jest.advanceTimersByTime(FAVORITE_BUTTON_DEBOUNCE_TIME);
       expect(subscriber).toHaveBeenCalledTimes(0);
     });
   });
@@ -159,8 +161,10 @@ describe('Favorites streams', () => {
     });
 
     it('should not call subscribers when the action does not match', () => {
+      jest.useFakeTimers();
       removeProductFromFavoritesDebounced$.subscribe(subscriber);
       mainSubject.next({ action: { type: DUMMY_ACTION } });
+      jest.advanceTimersByTime(FAVORITE_BUTTON_DEBOUNCE_TIME);
       expect(subscriber).toHaveBeenCalledTimes(0);
     });
   });
@@ -225,7 +229,7 @@ describe('Favorites streams', () => {
       expect(subscriber).toHaveBeenCalledTimes(2);
     });
 
-    it('should call subscribers on any other action', () => {
+    it('should not call subscribers on any other action', () => {
       shouldFetchFavorites$.subscribe(subscriber);
       mainSubject.next({ action: { type: DUMMY_ACTION } });
       expect(subscriber).toHaveBeenCalledTimes(0);
@@ -240,7 +244,7 @@ describe('Favorites streams', () => {
       expect(subscriber).toHaveBeenCalledTimes(2);
     });
 
-    it('should call subscribers on any other action', () => {
+    it('should not call subscribers on any other action', () => {
       shouldFetchFreshFavorites$.subscribe(subscriber);
       mainSubject.next({ action: { type: DUMMY_ACTION } });
       expect(subscriber).toHaveBeenCalledTimes(0);
@@ -378,8 +382,10 @@ describe('Favorites streams', () => {
     });
 
     it('should not call subscribers when the action does not match', () => {
+      jest.useFakeTimers();
       refreshFavorites$.subscribe(subscriber);
       mainSubject.next({ action: { type: DUMMY_ACTION } });
+      jest.advanceTimersByTime(FAVORITE_BUTTON_DEBOUNCE_TIME);
       expect(subscriber).toHaveBeenCalledTimes(0);
     });
   });
@@ -469,9 +475,13 @@ describe('Favorites streams', () => {
     });
 
     it('should not call subscribers when the action does not match', () => {
+      jest.useFakeTimers();
       didReceiveFlushFavoritesBuffer$.subscribe(subscriber);
       mainSubject.next({ action: { type: DUMMY_ACTION } });
+      jest.advanceTimersByTime(FAVORITE_ACTION_BUFFER_TIME);
       expect(subscriber).toHaveBeenCalledTimes(0);
+
+      jest.useRealTimers();
     });
   });
 });

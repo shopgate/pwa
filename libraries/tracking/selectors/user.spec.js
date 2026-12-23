@@ -44,10 +44,6 @@ describe('User selectors', () => {
       getUser = makeGetUser();
     });
 
-    it('should return different selector instances', () => {
-      expect(getUser).not.toBe(makeGetUser());
-    });
-
     it('should return NULL when the user is not logged in', () => {
       isUserLoggedIn.mockReturnValueOnce(false);
       expect(getUser({})).toBeNull();

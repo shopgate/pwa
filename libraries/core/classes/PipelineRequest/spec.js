@@ -36,36 +36,19 @@ describe('PipelineRequest', () => {
     }
   });
 
-  it('should be instanciatable', () => {
-    expect(request instanceof PipelineRequest).toBe(true);
-  });
-
-  it('has a default version', () => {
-    expect(request.version).toEqual(DEFAULT_VERSION);
-  });
-
-  it('has a default input', () => {
-    expect(request.input).toEqual(DEFAULT_INPUT);
+  it('should start with the default settings', () => {
+    expect(request).toMatchObject({
+      version: 1,
+      input: {},
+      retries: 3,
+      timeout: 20000,
+      process: 'PROCESS_ALWAYS',
+      handleErrors: 'DEFAULT',
+    });
   });
 
   it('has trusted set to false by default', () => {
     expect(request.trusted).toEqual(false);
-  });
-
-  it('has a default retries', () => {
-    expect(request.retries).toEqual(DEFAULT_RETRIES);
-  });
-
-  it('has a default timeout', () => {
-    expect(request.timeout).toEqual(DEFAULT_TIMEOUT);
-  });
-
-  it('has a default process handling', () => {
-    expect(request.process).toEqual(DEFAULT_PROCESSED);
-  });
-
-  it('has a default error handling', () => {
-    expect(request.handleErrors).toEqual(DEFAULT_HANDLE_ERROR);
   });
 
   describe('setVersion()', () => {
@@ -158,10 +141,6 @@ describe('PipelineRequest', () => {
   });
 
   describe('setTrusted()', () => {
-    it('is false by default', () => {
-      expect(request.trusted).toEqual(false);
-    });
-
     it('should set it to true', () => {
       request.setTrusted();
       expect(request.trusted).toEqual(true);

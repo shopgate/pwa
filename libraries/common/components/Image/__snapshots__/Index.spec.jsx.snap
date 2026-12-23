@@ -5,17 +5,3 @@ exports[`<Image /> should render placeholders if forced to 1`] = `
   class="sg-nx1wh0-container common__image__container"
 />
 `;
-
-exports[`<Image /> should render placeholders if src is null 1`] = `
-<div
-  class="sg-nx1wh0-container common__image__container"
->
-  <img
-    aria-hidden="true"
-    class="common__image sg-telyn1-image-waiting"
-    data-test-id="image"
-    loading="lazy"
-    src="foo/bar"
-  />
-</div>
-`;

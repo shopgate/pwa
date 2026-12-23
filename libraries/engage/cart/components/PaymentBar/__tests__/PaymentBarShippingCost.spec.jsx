@@ -44,12 +44,13 @@ describe('<PaymentBarShippingCost>', () => {
 
   it('should render shipping line', () => {
     const shippingCost = {
-      amount: 10,
+      amount: 8,
       label: 'Label',
     };
     const shippingLine = {
       label: 'My label',
       amount: 10,
+      hint: 'My hint',
     };
     getShippingCost.mockReturnValue(shippingCost);
     getShippingLine.mockReturnValue(shippingLine);
@@ -67,9 +68,9 @@ describe('<PaymentBarShippingCost>', () => {
       shippingCost
     );
     expect(screen.getByTestId('cart-total-line')).toBeTruthy();
-    expect(screen.getByTestId('cart-total-line-label')).toBeTruthy();
-    expect(screen.getByTestId('cart-total-line-amount')).toBeTruthy();
-    expect(screen.getByTestId('cart-total-line-hint')).toBeTruthy();
+    expect(screen.getByTestId('cart-total-line-label')).toHaveTextContent('My label');
+    expect(screen.getByTestId('cart-total-line-amount')).toHaveTextContent('10 EUR');
+    expect(screen.getByTestId('cart-total-line-hint')).toHaveTextContent('My hint');
   });
   it('should not render shipping line', () => {
     getShippingLine.mockReturnValue(null);

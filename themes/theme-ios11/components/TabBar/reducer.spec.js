@@ -1,11 +1,11 @@
 import reducer from './reducer';
 import {
-  ENABLE_TAB_BAR,
-  DISABLE_TAB_BAR,
-  SHOW_TAB_BAR,
-  HIDE_TAB_BAR,
-  SET_TAB_LAST_ROUTE,
-} from './constants';
+  enableTabBar,
+  disableTabBar,
+  showTabBar,
+  hideTabBar,
+  setTabLastRoute,
+} from './actions';
 
 describe('TabBar reducer', () => {
   const initialState = {
@@ -21,7 +21,10 @@ describe('TabBar reducer', () => {
 
   describe('ENABLE_TAB_BAR', () => {
     it('should set the enabled state to true', () => {
-      const result = reducer(initialState, { type: ENABLE_TAB_BAR });
+      const result = reducer({
+        ...initialState,
+        enabled: false,
+      }, enableTabBar());
 
       expect(result).toEqual({
         ...initialState,
@@ -32,7 +35,7 @@ describe('TabBar reducer', () => {
 
   describe('DISABLE_TAB_BAR', () => {
     it('should set the enabled state to false', () => {
-      const result = reducer(initialState, { type: DISABLE_TAB_BAR });
+      const result = reducer(initialState, disableTabBar());
 
       expect(result).toEqual({
         ...initialState,
@@ -43,7 +46,10 @@ describe('TabBar reducer', () => {
 
   describe('SHOW_TAB_BAR', () => {
     it('should set the visible state to true', () => {
-      const result = reducer(initialState, { type: SHOW_TAB_BAR });
+      const result = reducer({
+        ...initialState,
+        visible: false,
+      }, showTabBar());
 
       expect(result).toEqual({
         ...initialState,
@@ -54,7 +60,7 @@ describe('TabBar reducer', () => {
 
   describe('HIDE_TAB_BAR', () => {
     it('should set the visible state to false', () => {
-      const result = reducer(initialState, { type: HIDE_TAB_BAR });
+      const result = reducer(initialState, hideTabBar());
 
       expect(result).toEqual({
         ...initialState,
@@ -65,19 +71,16 @@ describe('TabBar reducer', () => {
 
   describe('SET_TAB_LAST_ROUTE', () => {
     it('should store the route per tab', () => {
-      const first = reducer(initialState, {
-        type: SET_TAB_LAST_ROUTE,
-        tab: 'browse',
-        route: { pathname: '/item/1' },
-      });
-      const second = reducer(first, {
-        type: SET_TAB_LAST_ROUTE,
-        tab: 'cart',
-        route: { pathname: '/cart' },
-      });
+      const productRoute = {
+        pathname: '/item/1',
+        pattern: '/item/:productId',
+        state: { title: 'Jacket' },
+      };
+      const first = reducer(initialState, setTabLastRoute('browse', productRoute));
+      const second = reducer(first, setTabLastRoute('cart', { pathname: '/cart' }));
 
       expect(second.lastRoutes).toEqual({
-        browse: { pathname: '/item/1' },
+        browse: productRoute,
         cart: { pathname: '/cart' },
       });
     });

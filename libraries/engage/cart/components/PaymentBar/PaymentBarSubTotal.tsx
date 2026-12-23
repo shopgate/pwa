@@ -35,7 +35,7 @@ const PaymentBarSubTotal = ({
 
   return (
     <SurroundPortals portalName={CART_PAYMENT_BAR_TOTALS_SUB_TOTAL}>
-      {amount && (
+      {!!amount && (
         <CartTotalLine isDisabled={isLoading} type="subTotal" className={className}>
           <CartTotalLine.Label label={label} showSeparator={showSeparator} />
           <CartTotalLine.Amount amount={amount} currency={currency} />

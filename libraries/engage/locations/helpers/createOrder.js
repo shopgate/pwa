@@ -55,10 +55,10 @@ function getProductImage(product, getState) {
   let image = product.featuredImageBaseUrl || product.featuredImageUrl;
 
   if (!image && product.baseProductId) {
-    const baseProduct = getProductDataById(getState(), { productId: product.id });
+    const baseProduct = getProductDataById(getState(), { productId: product.baseProductId });
 
     if (baseProduct) {
-      image = product.featuredImageBaseUrl || baseProduct.featuredImageUrl;
+      image = baseProduct.featuredImageBaseUrl || baseProduct.featuredImageUrl;
     }
   }
 

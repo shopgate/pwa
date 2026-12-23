@@ -23,25 +23,25 @@ import handleSearch from './handleSearch';
 import handleNoResults from './handleNoResults';
 
 jest.mock('@shopgate/engage/core/actions', () => ({
-  historyReplace: jest.fn(),
-  historyPop: jest.fn(),
-  historyPush: jest.fn(),
+  historyReplace: jest.fn(params => ({ type: 'HISTORY_REPLACE', params })),
+  historyPop: jest.fn(() => ({ type: 'HISTORY_POP' })),
+  historyPush: jest.fn(params => ({ type: 'HISTORY_PUSH', params })),
 }));
 jest.mock('@shopgate/engage/page/actions', () => ({
-  fetchPageConfig: jest.fn().mockResolvedValue(null),
+  fetchPageConfig: jest.fn(pageId => ({ type: 'FETCH_PAGE', pageId })),
 }));
 jest.mock('@shopgate/engage/page/selectors', () => ({
   makeGetUnifiedCMSPageData: jest.fn(() => () => null),
 }));
 
 jest.mock('@shopgate/engage/product', () => ({
-  fetchProductsById: jest.fn().mockResolvedValue(null),
+  fetchProductsById: jest.fn(productIds => ({ type: 'FETCH_PRODUCTS', productIds })),
 }));
 jest.mock('@shopgate/engage/product/selectors/product', () => ({
   getProductById: jest.fn(),
 }));
 jest.mock('@shopgate/engage/category/actions', () => ({
-  fetchCategory: jest.fn().mockResolvedValue(null),
+  fetchCategory: jest.fn(categoryId => ({ type: 'FETCH_CATEGORY', categoryId })),
 }));
 jest.mock('@shopgate/engage/category/selectors', () => ({
   getCategory: jest.fn(),
@@ -97,9 +97,9 @@ describe('handleQrCode', () => {
     it('should navigate to homepage', () => {
       parse2dsQrCode.mockReturnValue({ type: QR_CODE_TYPE_HOMEPAGE, link: '/' });
       handleQrCode({ scope, format, payload })(dispatch);
-      expect(historyReplace).toHaveBeenCalledWith({
+      expect(dispatch).toHaveBeenCalledWith(historyReplace({
         pathname: '/',
-      });
+      }));
       expect(dispatch).toHaveBeenCalledWith(successHandleScanner(scope, format, payload));
     });
 
@@ -114,7 +114,7 @@ describe('handleQrCode', () => {
       });
       const event = { scope, format, payload };
       await handleQrCode(event)(dispatch, getState);
-      expect(dispatch).toHaveBeenCalledWith(handleSearch(data.searchPhrase));
+      expect(handleSearch).toHaveBeenCalledWith('Food');
     });
 
     it('should perform a search and handle it accordingly when something was found', async () => {
@@ -153,10 +153,10 @@ describe('handleQrCode', () => {
     it('should navigate to add coupon page', () => {
       parse2dsQrCode.mockReturnValue({ type: QR_CODE_TYPE_COUPON, link: '/add_coupon/code' });
       handleQrCode({ scope, format, payload })(dispatch);
-      expect(historyReplace).toHaveBeenCalledWith({
+      expect(dispatch).toHaveBeenCalledWith(historyReplace({
         pathname: '/add_coupon/code',
-      });
-      expect(historyPop).toHaveBeenCalledWith();
+      }));
+      expect(dispatch).toHaveBeenCalledWith(historyPop());
       expect(dispatch).toHaveBeenCalledWith(successHandleScanner(scope, format, payload));
     });
   });
@@ -168,7 +168,7 @@ describe('handleQrCode', () => {
 
     it('fetch product and getState is called with productId', async () => {
       await handleQrCode({ scope, format, payload })(dispatch, getState);
-      expect(fetchProductsById).toHaveBeenCalledWith(['SG1']);
+      expect(dispatch).toHaveBeenCalledWith(fetchProductsById(['SG1']));
       expect(getState).toHaveBeenCalledTimes(1);
     });
 
@@ -182,9 +182,9 @@ describe('handleQrCode', () => {
     it('should navigate to PDP when product exists', async () => {
       getProductById.mockReturnValue(true);
       await handleQrCode({ scope, format, payload })(dispatch, getState);
-      expect(historyReplace).toHaveBeenCalledWith({
+      expect(dispatch).toHaveBeenCalledWith(historyReplace({
         pathname: '/item/SG1',
-      });
+      }));
       expect(dispatch).toHaveBeenCalledWith(successHandleScanner(scope, format, payload));
     });
   });
@@ -196,7 +196,7 @@ describe('handleQrCode', () => {
 
     it('fetch category and getState is called with categoryId', async () => {
       await handleQrCode({ scope, format, payload })(dispatch, getState);
-      expect(fetchCategory).toHaveBeenCalledWith('SG2');
+      expect(dispatch).toHaveBeenCalledWith(fetchCategory('SG2'));
       expect(getState).toHaveBeenCalledTimes(1);
     });
 
@@ -210,9 +210,9 @@ describe('handleQrCode', () => {
     it('should navigate to PLP when category exists', async () => {
       getCategory.mockReturnValue(true);
       await handleQrCode({ scope, format, payload })(dispatch, getState);
-      expect(historyReplace).toHaveBeenCalledWith({
+      expect(dispatch).toHaveBeenCalledWith(historyReplace({
         pathname: '/category/SG2',
-      });
+      }));
       expect(dispatch).toHaveBeenCalledWith(successHandleScanner(scope, format, payload));
     });
   });
@@ -224,7 +224,7 @@ describe('handleQrCode', () => {
 
     it('fetch page and getState is called with pageId', async () => {
       await handleQrCode({ scope, format, payload })(dispatch, getState);
-      expect(fetchPageConfig).toHaveBeenCalledWith('SG3');
+      expect(dispatch).toHaveBeenCalledWith(fetchPageConfig('SG3'));
       expect(getState).toHaveBeenCalledTimes(1);
     });
 
@@ -238,9 +238,9 @@ describe('handleQrCode', () => {
     it('should navigate to CMS when page exists', async () => {
       makeGetUnifiedCMSPageData.mockReturnValue(() => true);
       await handleQrCode({ scope, format, payload })(dispatch, getState);
-      expect(historyReplace).toHaveBeenCalledWith({
+      expect(dispatch).toHaveBeenCalledWith(historyReplace({
         pathname: '/page/SG3',
-      });
+      }));
       expect(dispatch).toHaveBeenCalledWith(successHandleScanner(scope, format, payload));
     });
   });
@@ -256,11 +256,11 @@ describe('handleQrCode', () => {
       getAllowedQrCodeLink.mockReturnValue(normalizedLink);
       await handleQrCode({ scope, format, payload: externalLink })(dispatch, getState);
       expect(getAllowedQrCodeLink).toHaveBeenCalledWith(externalLink);
-      expect(historyPush).toHaveBeenCalledWith({
+      expect(dispatch).toHaveBeenCalledWith(historyPush({
         pathname: normalizedLink,
-      });
+      }));
       expect(dispatch).toHaveBeenCalledWith(successHandleScanner(scope, format, externalLink));
-      expect(historyPop).toHaveBeenCalledWith();
+      expect(dispatch).toHaveBeenCalledWith(historyPop());
     });
 
     it('should trigger "no result" handling when the domain of the https url is not allowed', async () => {

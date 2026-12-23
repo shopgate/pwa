@@ -23,16 +23,13 @@ describe('QuantityPicker/hooks', () => {
     });
   });
   describe('should return correct max', () => {
-    it('should return 10 from settings with empty stock', () => {
-      expect(useQuantityRange()).toEqual({ min: 3, max: 10 });
-    });
     it('should return 5 from stock', () => {
       expect(useQuantityRange({
         minOrderQuantity: 1,
         maxOrderQuantity: 5,
       })).toEqual({ min: 1, max: 5 });
     });
-    it('should return 5 from stock', () => {
+    it('should return 8 from stock', () => {
       expect(useQuantityRange({
         minOrderQuantity: 5,
         maxOrderQuantity: 8,

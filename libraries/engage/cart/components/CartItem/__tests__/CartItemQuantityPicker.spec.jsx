@@ -2,84 +2,29 @@ import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { CartItemQuantityPicker } from '../CartItemQuantityPicker';
 
-jest.mock('@shopgate/engage/components/QuantityInput', () => {
-  const ReactActual = jest.requireActual('react');
-
-  return ReactActual.forwardRef((props, ref) => {
-    const {
-      value,
-      onClick,
-      onFocus,
-      onBlur,
-      unit,
-      maxDecimals,
-      disabled,
-      className,
-      ariaLabel,
-    } = props;
-    const [internalValue, setInternalValue] = ReactActual.useState(String(value));
-
-    ReactActual.useEffect(() => {
-      setInternalValue(String(value));
-    }, [value]);
-
-    return (
-      <input
-        ref={ref}
-        type="text"
-        value={internalValue}
-        onClick={onClick}
-        onFocus={onFocus}
-        onChange={event => setInternalValue(event.target.value)}
-        onBlur={event => onBlur(event, Number(internalValue))}
-        data-testid="quantity-input"
-        data-unit={unit || ''}
-        data-max-decimals={String(maxDecimals)}
-        disabled={disabled}
-        className={className}
-        aria-label={ariaLabel}
-      />
-    );
-  });
-});
-
 describe('<CartItemQuantityPicker />', () => {
   it('should have an amount of 1 by default', () => {
     render(<CartItemQuantityPicker />);
 
-    expect(screen.getByTestId('quantity-input')).toHaveValue('1');
+    expect(screen.getByRole('textbox')).toHaveValue('1');
   });
 
   it('should have an amount of 3 via prop', () => {
     render(<CartItemQuantityPicker quantity={3} />);
 
-    expect(screen.getByTestId('quantity-input')).toHaveValue('3');
+    expect(screen.getByRole('textbox')).toHaveValue('3');
   });
 
   it('should have an amount of 0, if 0 is supplied', () => {
     render(<CartItemQuantityPicker quantity={0} />);
 
-    expect(screen.getByTestId('quantity-input')).toHaveValue('0');
-  });
-
-  it.skip('should reset the amount to 1 if set to lower than 0', () => {
-    render(<CartItemQuantityPicker quantity={-1} />);
-
-    expect(screen.getByTestId('quantity-input')).toHaveValue('1');
-  });
-
-  it.skip('should fall back to the previous value when the last value was invalid', () => {
-    render(<CartItemQuantityPicker quantity={124} />);
-    const input = screen.getByTestId('quantity-input');
-    fireEvent.change(input, { target: { value: '124.5' } });
-
-    expect(input).toHaveValue('124');
+    expect(screen.getByRole('textbox')).toHaveValue('0');
   });
 
   describe('Given editMode prop is handled correctly', () => {
     it('should focus the input, if the editMode is enabled via prop', () => {
       const { rerender } = render(<CartItemQuantityPicker />);
-      const inputNode = screen.getByTestId('quantity-input');
+      const inputNode = screen.getByRole('textbox');
       jest.spyOn(inputNode, 'focus');
 
       rerender(<CartItemQuantityPicker editMode />);
@@ -89,7 +34,7 @@ describe('<CartItemQuantityPicker />', () => {
 
     it('should not call focus when editMode is false', () => {
       const { rerender } = render(<CartItemQuantityPicker />);
-      const inputNode = screen.getByTestId('quantity-input');
+      const inputNode = screen.getByRole('textbox');
       jest.spyOn(inputNode, 'focus');
 
       rerender(<CartItemQuantityPicker editMode={false} />);
@@ -106,7 +51,7 @@ describe('<CartItemQuantityPicker />', () => {
       onChangeMock = jest.fn();
 
       render(<CartItemQuantityPicker quantity={2} onChange={onChangeMock} />);
-      input = screen.getByTestId('quantity-input');
+      input = screen.getByRole('textbox');
     });
 
     it('should trigger the callback when the input changed', () => {
@@ -135,7 +80,7 @@ describe('<CartItemQuantityPicker />', () => {
       onToggleEditModeMock = jest.fn();
 
       render(<CartItemQuantityPicker onToggleEditMode={onToggleEditModeMock} />);
-      input = screen.getByTestId('quantity-input');
+      input = screen.getByRole('textbox');
     });
 
     it('should trigger the callback when the input was focused', () => {
@@ -148,6 +93,15 @@ describe('<CartItemQuantityPicker />', () => {
       fireEvent.focus(input);
       fireEvent.blur(input);
 
+      expect(onToggleEditModeMock).lastCalledWith(false);
+    });
+
+    it('should restore the quantity and end the edit mode when the emptied input was blurred', () => {
+      fireEvent.focus(input);
+      fireEvent.change(input, { target: { value: '' } });
+      fireEvent.blur(input);
+
+      expect(input).toHaveValue('1');
       expect(onToggleEditModeMock).lastCalledWith(false);
     });
   });

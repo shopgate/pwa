@@ -19,7 +19,7 @@ jest.mock('@shopgate/pwa-common-commerce/cart', () => ({
   getTaxLine: jest.fn(() => ({
     label: 'Tax',
     amount: 10,
-    hint: null,
+    hint: 'My hint',
   })),
 }));
 jest.mock('@shopgate/engage/components', () => ({
@@ -49,7 +49,7 @@ describe('<PaymentBarTax />', () => {
 
   it('should render when taxData is provided', () => {
     // eslint-disable-next-line extra-rules/no-single-line-objects
-    const taxData = { label: 'Tax', amount: 10 };
+    const taxData = { label: 'Tax', amount: 8 };
     getTax.mockReturnValue(taxData);
     renderWithCartContext(<PaymentBarTax />);
     expect(getTaxLine).toHaveBeenCalledWith(
@@ -63,9 +63,9 @@ describe('<PaymentBarTax />', () => {
       taxData
     );
     expect(screen.getByTestId('cart-total-line')).toBeTruthy();
-    expect(screen.getByTestId('cart-total-line-label')).toBeTruthy();
-    expect(screen.getByTestId('cart-total-line-amount')).toBeTruthy();
-    expect(screen.getByTestId('cart-total-line-hint')).toBeTruthy();
+    expect(screen.getByTestId('cart-total-line-label')).toHaveTextContent('Tax');
+    expect(screen.getByTestId('cart-total-line-amount')).toHaveTextContent('10 EUR');
+    expect(screen.getByTestId('cart-total-line-hint')).toHaveTextContent('My hint');
   });
   it('should not render when taxData is null', () => {
     getTax.mockReturnValue(null);

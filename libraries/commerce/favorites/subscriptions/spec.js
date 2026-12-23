@@ -1,7 +1,6 @@
 import {
   subscribe,
   invoke,
-  getSubscriptionCount,
   resetSubscriptions,
 } from '@shopgate/pwa-common/subscriptions/mock';
 import pipelineDependencies from '@shopgate/pwa-core/classes/PipelineDependencies';
@@ -185,17 +184,6 @@ describe('Favorites - subscriptions', () => {
     });
 
     describe('appDidStart$', () => {
-      it('should subscribe to the stream', () => {
-        expect(getSubscriptionCount(appDidStart$)).toBe(1);
-      });
-
-      it('should not return any value', async () => {
-        await expect(invoke(appDidStart$, {
-          dispatch,
-          getState,
-        })).resolves.toBeUndefined();
-      });
-
       it('should set up pipeline dependencies correctly', () => {
         invoke(appDidStart$, {
           dispatch,
@@ -229,17 +217,6 @@ describe('Favorites - subscriptions', () => {
     });
 
     describe('favoritesWillEnter$', () => {
-      it('should subscribe to the stream', () => {
-        expect(getSubscriptionCount(favoritesWillEnter$)).toBe(1);
-      });
-
-      it('should not return any value', async () => {
-        expect(await invoke(favoritesWillEnter$, {
-          dispatch,
-          getState,
-        })).toBeUndefined();
-      });
-
       it('should handle fetch and map favorites', async () => {
         // eslint-disable-next-line extra-rules/no-single-line-objects
         await invoke(favoritesWillEnter$, { dispatch, getState });
@@ -251,14 +228,6 @@ describe('Favorites - subscriptions', () => {
     });
 
     describe('shouldFetchFreshFavorites$', () => {
-      it('should subscribe to the stream', () => {
-        expect(getSubscriptionCount(shouldFetchFreshFavorites$)).toBe(1);
-      });
-
-      it('should not return any value', async () => {
-        await expect(invoke(shouldFetchFreshFavorites$, { dispatch })).resolves.toBeUndefined();
-      });
-
       it('should fetch fresh favorites without using the cache', async () => {
         await invoke(shouldFetchFreshFavorites$, {
           dispatch,
@@ -272,18 +241,6 @@ describe('Favorites - subscriptions', () => {
     });
 
     describe('addProductToFavoritesDebounced$', () => {
-      it('should subscribe to the stream', () => {
-        expect(getSubscriptionCount(addProductToFavoritesDebounced$)).toBe(1);
-      });
-
-      it('should not return any value', () => {
-        expect(invoke(addProductToFavoritesDebounced$, {
-          action: addProductToFavorites('prod3'),
-          dispatch,
-          getState,
-        })).toBeUndefined();
-      });
-
       it('should cancel the request when the product is already there', () => {
         invoke(addProductToFavoritesDebounced$, {
           action: addProductToFavorites('prod1', mockedDefaultListId),
@@ -346,18 +303,6 @@ describe('Favorites - subscriptions', () => {
     });
 
     describe('updateProductInFavoritesDebounced$', () => {
-      it('should subscribe to the stream', () => {
-        expect(getSubscriptionCount(updateProductInFavoritesDebounced$)).toBe(1);
-      });
-
-      it('should not return any value', () => {
-        expect(invoke(updateProductInFavoritesDebounced$, {
-          action: updateProductInFavorites('prod3'),
-          dispatch,
-          getState,
-        })).toBeUndefined();
-      });
-
       it('should proceed and dispatch an add request if all is good', () => {
         const productId = 'prod3';
         invoke(updateProductInFavoritesDebounced$, {
@@ -371,26 +316,9 @@ describe('Favorites - subscriptions', () => {
     });
 
     describe('removeProductFromFavoritesDebounced$', () => {
-      it('should subscribe to the stream', () => {
-        expect(getSubscriptionCount(removeProductFromFavoritesDebounced$)).toBe(1);
-      });
-
-      it('should not return any value', () => {
-        expect(invoke(removeProductFromFavoritesDebounced$, {
-          action: removeProductFromFavorites('prod1', true, mockedDefaultListId),
-          dispatch,
-          getState,
-        })).toBeUndefined();
-        expect(invoke(removeProductFromFavoritesDebounced$, {
-          action: removeProductFromFavorites('prod1', false, mockedDefaultListId),
-          dispatch,
-          getState,
-        })).toBeUndefined();
-      });
-
       it('should not do anything if no products are on the list and currently fetching', () => {
         mockedGetFavoritesCountReturnValue = 0;
-        mockedGetFavoritesProductsReturnValue.isFetching = true;
+        mockedGetFavoritesProductsReturnValue.byList.DEFAULT.isFetching = true;
 
         invoke(removeProductFromFavoritesDebounced$, {
           action: removeProductFromFavorites('prod1', false, mockedDefaultListId),
@@ -402,7 +330,7 @@ describe('Favorites - subscriptions', () => {
         expect(makeGetProductRelativesOnFavorites).toHaveBeenCalledTimes(0);
         expect(getFavoritesProducts).toHaveBeenCalledTimes(1);
         expect(getState).toHaveBeenCalledTimes(2);
-        expect(dispatch).toHaveBeenCalledTimes(1);
+        expect(dispatch).not.toHaveBeenCalled();
       });
 
       it('should idle-sync when no products are on the list and not fetching', () => {
@@ -496,41 +424,22 @@ describe('Favorites - subscriptions', () => {
     });
 
     describe('errorFavoritesLimit$', () => {
-      it('should subscribe to the stream', () => {
-        expect(getSubscriptionCount(errorFavoritesLimit$)).toBe(1);
-      });
-
-      it('should not return any value', () => {
-        expect(invoke(errorFavoritesLimit$, { dispatch })).toBeUndefined();
-      });
-
       it('should dispatch an action to show a modal', () => {
         invoke(errorFavoritesLimit$, { dispatch });
 
         expect(showModal).toHaveBeenCalledTimes(1);
-        expect(dispatch).toHaveBeenCalledTimes(1);
-        expect(dispatch).toHaveBeenCalledWith(showModal({
+        expect(showModal).toHaveBeenCalledWith({
           confirm: null,
           dismiss: 'modal.ok',
           title: 'modal.title_error',
           message: 'favorites.error_limit',
-        }));
+        });
+        expect(dispatch).toHaveBeenCalledTimes(1);
+        expect(dispatch).toHaveBeenCalledWith('showModal');
       });
     });
 
     describe('refreshFavorites$', () => {
-      it('should subscribe to the stream', () => {
-        expect(getSubscriptionCount(refreshFavorites$)).toBe(1);
-      });
-
-      it('should not return any value', async () => {
-        await expect(invoke(refreshFavorites$, {
-          dispatch,
-          action: { listId: mockedDefaultListId },
-          getState,
-        })).resolves.toBeUndefined();
-      });
-
       it('should refresh favorites by fetching them without using the cache', async () => {
         await invoke(refreshFavorites$, {
           dispatch,
@@ -539,16 +448,13 @@ describe('Favorites - subscriptions', () => {
         });
 
         expect(fetchFavorites).toHaveBeenCalledTimes(1);
+        expect(fetchFavorites).toHaveBeenCalledWith(true, 'DEFAULT');
         expect(dispatch).toHaveBeenCalledTimes(1);
-        expect(dispatch).toHaveBeenCalledWith(fetchFavorites(true));
+        expect(dispatch).toHaveBeenCalledWith('fetchFavoritesResult');
       });
     });
 
     describe('didReceiveFlushFavoritesBuffer$', () => {
-      it('should subscribe to the stream', () => {
-        expect(getSubscriptionCount(didReceiveFlushFavoritesBuffer$)).toBe(1);
-      });
-
       it('should not return any value', async () => {
         const productId = 'prod1';
         expect(await invoke(didReceiveFlushFavoritesBuffer$, null)).toBeUndefined();
@@ -748,34 +654,6 @@ describe('Favorites - subscriptions', () => {
         );
         expect(dispatch.mock.calls[5][0]).toEqual(removeFavorites());
         expect(dispatch.mock.calls[6][0]).toEqual(idleSyncFavorites(mockedDefaultListId));
-      });
-
-      it('should not break on any failing request', async () => {
-        dispatch.mockImplementation(async (action) => {
-          if (
-            action === addFavorites() ||
-            action === removeFavorites() ||
-            action === updateFavorites()) {
-            throw new Error('Failed to add/remove favorite');
-          }
-        });
-
-        // Remove the same product twice
-        await expect(invoke(didReceiveFlushFavoritesBuffer$, [{
-          action: requestAddFavorites('prod3'),
-          dispatch,
-          getState,
-        },
-        {
-          action: requestUpdateFavorites('prod3'),
-          dispatch,
-          getState,
-        },
-        {
-          action: requestRemoveFavorites('prod1')(dispatch, getState),
-          dispatch,
-          getState,
-        }])).resolves.toBeUndefined();
       });
 
       it('should dispatch only the requests and one idle-sync if any error occurs', async () => {

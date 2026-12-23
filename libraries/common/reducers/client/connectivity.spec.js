@@ -1,4 +1,4 @@
-import { RECEIVE_CLIENT_CONNECTIVITY } from '../../constants/ActionTypes';
+import { receiveClientConnectivity } from '../../action-creators/client';
 import {
   CONNECTIVITY_NETWORK_UNKNOWN,
   CONNECTIVITY_TYPE_UNKNOWN,
@@ -43,12 +43,7 @@ describe('Client connectivity reducer', () => {
       type: CONNECTIVITY_TYPE_WIFI,
     };
 
-    const state = reducer(previous, {
-      data: {
-        ...updated,
-      },
-      type: RECEIVE_CLIENT_CONNECTIVITY,
-    });
+    const state = reducer(previous, receiveClientConnectivity(updated));
 
     expect(state).toEqual(updated);
   });
@@ -66,12 +61,7 @@ describe('Client connectivity reducer', () => {
       type: CONNECTIVITY_TYPE_UNKNOWN,
     };
 
-    const state = reducer(previous, {
-      data: {
-        connected: false,
-      },
-      type: RECEIVE_CLIENT_CONNECTIVITY,
-    });
+    const state = reducer(previous, receiveClientConnectivity({ connected: false }));
 
     expect(state).toEqual(expected);
   });
