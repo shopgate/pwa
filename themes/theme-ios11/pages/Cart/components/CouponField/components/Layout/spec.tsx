@@ -1,9 +1,10 @@
+import type { ReactNode } from 'react';
 import { render, screen } from '@testing-library/react';
 import Layout from './index';
 
 jest.mock('@shopgate/engage/core/helpers', () => ({ i18n: { text: (key: string) => key } }));
 jest.mock('@shopgate/engage/components/v2', () => ({
-  ButtonBase: 'button',
+  ButtonBase: ({ children }: { children: ReactNode }) => <button type="submit">{children}</button>,
   CircularProgress: () => <span>loading</span>,
 }));
 jest.mock('@shopgate/engage/components', () => ({

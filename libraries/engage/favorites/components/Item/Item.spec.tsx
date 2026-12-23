@@ -59,7 +59,7 @@ jest.mock('@shopgate/engage/components/v2', () => ({
   IconButton: 'button',
 }));
 jest.mock('@shopgate/engage/components', () => {
-  const { forwardRef, useImperativeHandle } = jest.requireActual('react');
+  const { Children, forwardRef, useImperativeHandle } = jest.requireActual('react');
 
   return {
     ChevronIcon: () => null,
@@ -71,7 +71,9 @@ jest.mock('@shopgate/engage/components', () => {
     TrashOutlineIcon: () => null,
     EntryCard: forwardRef((props: Record<string, unknown>, ref: unknown) => {
       useImperativeHandle(ref, () => ({ remove: props.onDelete }));
-      return [props.children, props.action, props.quantity, props.price, props.button, props.note];
+      return Children.toArray([
+        props.children, props.action, props.quantity, props.price, props.button, props.note,
+      ]);
     }),
   };
 });

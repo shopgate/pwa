@@ -25,7 +25,7 @@ jest.mock('@shopgate/pwa-ui-shared/LoadingIndicator', () => () => <div>LoadingIn
 jest.mock('Components/AppBar/presets', () => ({
   BackBar: ({ title }) => <h1>{title}</h1>,
 }));
-jest.mock('./components/EmptyFavorites', () => () => <div>EmptyFavorites</div>);
+jest.mock('./components/EmptyFavorites', () => jest.requireActual('react').forwardRef(() => <div>EmptyFavorites</div>));
 jest.mock('./components/FavoritesList', () => () => <div>FavoritesList</div>);
 
 const state = {};

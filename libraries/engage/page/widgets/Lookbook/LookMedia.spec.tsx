@@ -33,6 +33,10 @@ beforeAll(() => {
   }) as unknown as typeof IntersectionObserver;
 });
 
+Object.defineProperty(window.HTMLMediaElement.prototype, 'muted', {
+  value: false,
+  writable: true,
+});
 const play = jest.spyOn(window.HTMLMediaElement.prototype, 'play').mockResolvedValue();
 const pause = jest.spyOn(window.HTMLMediaElement.prototype, 'pause').mockReturnValue();
 
