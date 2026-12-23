@@ -194,6 +194,21 @@ export const getHideCartCouponInput = createSelector(
 );
 
 /**
+ * Selects whether each place of the app shows the recently viewed products.
+ */
+export const getShowRecentlyViewedProducts = createSelector(
+  getAppSettingsState,
+  ({
+    cart, favorites, search, product,
+  }) => ({
+    cart: cart.recentlyViewed.show,
+    favorites: favorites.recentlyViewed.show,
+    search: search.recentlyViewed.show,
+    product: product.recentlyViewed.show,
+  })
+);
+
+/**
  * Selects the variant selector settings.
  */
 export const getVariantSelectorSettings = createSelector(

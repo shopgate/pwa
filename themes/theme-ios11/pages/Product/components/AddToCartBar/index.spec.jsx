@@ -51,14 +51,16 @@ jest.mock('@shopgate/engage/product/contexts', () => {
   return { ProductContext: createContext({}) };
 });
 jest.mock('../../../../components/TabBar/hooks', () => ({
-  useFooterBarLayout: variant => ({
-    variant,
+  useFooterBarLayout: (variant, isWide) => ({
+    variant: isWide ? 'floating' : variant,
     gap: 16,
   }),
 }));
-jest.mock('./components/AddToCartButton', () => ({ state, onClick, disabled }) => (
-  <button type="button" data-state={state} disabled={disabled} onClick={onClick}>add</button>
-));
+jest.mock('@shopgate/engage/product/components/AddToCartButton', () => ({
+  AddToCartButton: ({ state, onClick, disabled }) => (
+    <button type="button" data-state={state} disabled={disabled} onClick={onClick}>add</button>
+  ),
+}));
 
 /* eslint-enable react/prop-types */
 
@@ -224,5 +226,20 @@ describe('<AddToCartBar />', () => {
     renderBar({});
 
     expect(screen.getByTestId('bar')).toHaveAttribute('data-variant', 'floating');
+  });
+
+  it('always floats in the wide layout', () => {
+    const { matchMedia } = window;
+    window.matchMedia = () => ({
+      matches: true,
+      addListener: jest.fn(),
+      removeListener: jest.fn(),
+      addEventListener: jest.fn(),
+      removeEventListener: jest.fn(),
+    });
+    renderBar({});
+
+    expect(screen.getByTestId('bar')).toHaveAttribute('data-variant', 'floating');
+    window.matchMedia = matchMedia;
   });
 });

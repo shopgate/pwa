@@ -1,5 +1,6 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
+import { scrollViewToTop } from '../../../scrollToTop';
 import Content from '../index';
 
 jest.mock('@shopgate/pwa-common/helpers/config', () => ({
@@ -48,5 +49,18 @@ describe('engage > components > view > components > content', () => {
 
     expect(container.querySelector('article')).not.toBeNull();
     expect(screen.getByText('Page #1')).toBeTruthy();
+  });
+
+  it('should scroll to the top on request', () => {
+    const { container } = render(<Content setContentRef={jest.fn()} />);
+    const article = container.querySelector('article');
+    article.scrollTo = jest.fn();
+
+    scrollViewToTop();
+
+    expect(article.scrollTo).toHaveBeenCalledWith({
+      top: 0,
+      behavior: 'smooth',
+    });
   });
 });

@@ -59,6 +59,62 @@ release pushes to) and develop extensions in `extensions/*/frontend`.
   (`engines`, warning only). Raising a requirement affects external developers with the next theme
   release; mention it in the release notes.
 
+## Portals of the recently viewed products
+
+The core shows the products that were viewed last (`@shopgate/engage/recently-viewed-products`).
+Every place has its own portals, each also with `.before` and `.after`. They render even when the
+place has no products or the merchant switched it off:
+
+| Portal | Place |
+|---|---|
+| `cart.recently-viewed-products` | Empty cart, between `cart.empty` and `cart.empty.after` |
+| `favorites.recently-viewed-products` | Empty favorites, after `favorites.empty.after` |
+| `search.recently-viewed-products` | Opened search with an empty field, below the recent searches; search without results, after `search.overlay.no-results.after` or `no-results.content.after` |
+| `product.recently-viewed-products` | Product page, after the properties and before the reviews |
+
+They get the prop `productIds`, last viewed first and without the product that is open. While a shop
+has the extension `@shopgate/recently-viewed-products`, the core leaves the cart and the product
+page to it.
+
+## Portals of the cart and favorites cards
+
+The cart and the favorites show their products in the same card (`EntryCard` and `EntryList` from
+`@shopgate/engage/components`). Its parts have the classes `engage__entry-card__image`, `__info`,
+`__action`, `__quantity`, `__price` and `__button`. Quantity, price and button are ordered with the
+CSS property `order` (1, 2, 3), so custom CSS can swap them.
+
+New portals, each also with `.before` and `.after`:
+
+| Portal | Place | Props |
+|---|---|---|
+| `cart.summary` | Content of the summary card: headline, coupon field, totals and tax note | |
+| `cart.summary-button` | Button of the checkout bar while the total of the summary is out of view | `showSummary`, scrolls to the summary |
+| `favorites.list-tabs` | Tabs of the favorites lists, only in shops that support several lists | `lists`, `activeId`, `onSelect` |
+
+Changed portals:
+
+| Portal | Change |
+|---|---|
+| `cart.payment-bar` | Only contains the button; the totals are in `cart.summary`. Next to the products it is part of the summary card |
+| `cart.checkout-button` | Only renders while the button leads to the checkout, see `cart.summary-button` |
+| `cart.coupon-field` | Is inside the summary card on all screen sizes |
+| `cart.item.link` | Only wraps the name instead of the name and the properties |
+| `cart.item.context-menu` | Contains the delete button; there is no menu for store and delivery method anymore |
+| `favorites.list` | Only renders for the list of the active tab |
+| `favorites.list-add-button` | Is the plus next to the tabs and only renders in shops that support several lists; gets `onAdd` |
+| `favorites.list-context-menu` | Sits in the active tab |
+| `favorites.availability-text` | Also renders in shops with store stock. The store stock and its portal `product.item.location-stock-info` are no longer part of the favorites |
+| `favorites.notes` | Is the row at the bottom of the card |
+
+## Portals of the button that scrolls to the top
+
+Categories and search results show a button that scrolls to the top once the first screen is
+scrolled out. Its portal is `product-list.scroll-to-top`, with `.before` and `.after`. The portals
+sit in the bar above the tab bar and the footer bars, which is hidden at the top of the list.
+
+They get the props `visible`, whether the bar shows, and `scrollToTop`, a function that scrolls the
+page to the top. The bar lets taps through, so an own button needs `pointer-events: auto`.
+
 ## Deprecated APIs
 
 Kept only so that existing extensions keep working. Don't use them in new code; when you touch an

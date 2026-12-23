@@ -1,6 +1,11 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom';
+import { scrollViewToTop } from '@shopgate/engage/components/View/scrollToTop';
 import AppBarHeadline from './index';
+
+jest.mock('@shopgate/engage/components/View/scrollToTop', () => ({
+  scrollViewToTop: jest.fn(),
+}));
 
 jest.mock('@shopgate/engage/components', () => {
   const { forwardRef } = jest.requireActual('react');
@@ -22,6 +27,14 @@ describe('AppBarHeadline', () => {
     const heading = screen.getByRole('heading', { level: 1 });
     expect(heading).toHaveTextContent('Jackets & Coats');
     expect(heading).toHaveAttribute('aria-live', 'polite');
+  });
+
+  it('scrolls the page to the top on a tap', () => {
+    render(<AppBarHeadline title="Jackets" />);
+
+    fireEvent.click(screen.getByRole('heading', { level: 1 }));
+
+    expect(scrollViewToTop).toHaveBeenCalledTimes(1);
   });
 
   it('renders nothing without a title', () => {

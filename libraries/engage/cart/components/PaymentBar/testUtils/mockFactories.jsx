@@ -35,6 +35,7 @@ const createButtonMock = () => function Button(props) {
       type="button"
       className={props.className}
       disabled={props.disabled}
+      onClick={props.onClick}
       data-color={props.color}
       data-href={props.href}
     >

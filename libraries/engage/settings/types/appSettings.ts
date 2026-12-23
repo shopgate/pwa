@@ -132,11 +132,29 @@ export interface CartCouponSettings {
 }
 
 /**
+ * Settings for the recently viewed products in one place of the app.
+ */
+export interface RecentlyViewedProductsSettings {
+  /** Whether the place shows the products that were viewed last. */
+  show: boolean;
+}
+
+/**
  * Settings for the cart page.
  */
 export interface CartSettings {
   paymentBar: CartPaymentBarSettings;
   coupon: CartCouponSettings;
+  /** For the empty cart. */
+  recentlyViewed: RecentlyViewedProductsSettings;
+}
+
+/**
+ * Settings for the favorites page.
+ */
+export interface FavoritesSettings {
+  /** For the empty favorites. */
+  recentlyViewed: RecentlyViewedProductsSettings;
 }
 
 /**
@@ -251,6 +269,8 @@ export interface ProductSettings {
   filterBar: ProductFilterBarSettings;
   gallery: ProductGallerySettings;
   addToCartBar: ProductAddToCartBarSettings;
+  /** For the product page. */
+  recentlyViewed: RecentlyViewedProductsSettings;
 }
 
 /**
@@ -537,12 +557,18 @@ export interface SearchSettings {
   persistentBar: PersistentSearchBarSettings;
   /** Whether the search field offers the scanner, in apps that support it. */
   showScannerIcon: boolean;
+  /** For the opened search and the search without results. */
+  recentlyViewed: RecentlyViewedProductsSettings;
 }
 
 export interface AppSettings {
   navigation: {
     appBar: AppBarSettings;
     tabBar: {
+      /**
+       * Whether the tab bar follows the settings below or the look of the operating system.
+       */
+      style: 'individual' | 'system';
       variant: 'fixed' | 'floating'
       transition: 'fade' | 'slide';
       showLabels: boolean;
@@ -566,6 +592,7 @@ export interface AppSettings {
   category: CategorySettings;
   search: SearchSettings;
   cart: CartSettings;
+  favorites: FavoritesSettings;
   /**
    * Settings for images that are served through the image service.
    */

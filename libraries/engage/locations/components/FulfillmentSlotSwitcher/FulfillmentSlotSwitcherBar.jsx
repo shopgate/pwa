@@ -44,7 +44,7 @@ const FulfillmentSlotSwitcherBar = ({
   const { classes, cx } = useStyles();
   const displayTime = useMemo(() => getTimeSlotDisplayText(fulfillmentSlot), [fulfillmentSlot]);
   return (
-    <div className={classes.wrapper}>
+    <div className={cx(classes.wrapper, 'engage__locations__fulfillment-slot-switcher-bar')}>
       <div className={cx(classes.inner, { [classes.innerStandalone]: standalone })}>
         <Typography variant="body2" component="span" className={classes.heading}>
           {i18n.text('locations.your_current_timeslot.heading')}

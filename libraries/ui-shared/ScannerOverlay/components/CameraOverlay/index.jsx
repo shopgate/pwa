@@ -22,22 +22,22 @@ const useStyles = makeStyles()(theme => ({
     },
     ':before': {
       top: theme.spacing(8),
-      left: theme.spacing(4),
+      left: `calc(${theme.spacing(4)}px + ${theme.layout.safeArea.left})`,
       borderWidth: `${edgeBorderWidth}px 0 0 ${edgeBorderWidth}px`,
     },
     ':after': {
       top: theme.spacing(8),
-      right: theme.spacing(4),
+      right: `calc(${theme.spacing(4)}px + ${theme.layout.safeArea.right})`,
       borderWidth: `${edgeBorderWidth}px ${edgeBorderWidth}px 0 0`,
     },
     '>:before': {
       bottom: theme.spacing(8),
-      left: theme.spacing(4),
+      left: `calc(${theme.spacing(4)}px + ${theme.layout.safeArea.left})`,
       borderWidth: `0 0 ${edgeBorderWidth}px ${edgeBorderWidth}px`,
     },
     '>:after': {
       bottom: theme.spacing(8),
-      right: theme.spacing(4),
+      right: `calc(${theme.spacing(4)}px + ${theme.layout.safeArea.right})`,
       borderWidth: `0 ${edgeBorderWidth}px ${edgeBorderWidth}px 0`,
     },
   },

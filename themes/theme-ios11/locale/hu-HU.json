@@ -5,12 +5,13 @@
     "cancel": "Mégsem",
     "apply": "Alkalmaz",
     "submit": "Elküldés",
-    "undo": "Éso",
+    "undo": "Visszavonás",
     "required": "Kötelező *",
     "please_choose": "Kérjük, válasszon",
     "show_products": "Termékek megjelenítése",
     "back": "Vissza",
     "close": "Bezárás",
+    "scroll_to_top": "Vissza a tetejére",
     "products": "Termékek",
     "error": "Váratlan hiba történt. Kérjük, próbálja meg újra.",
     "errors": {
@@ -158,7 +159,6 @@
     },
     "comments": {
       "add": "Megjegyzés hozzáadása",
-      "notes": "Megjegyzés",
       "edit": "Szerkesztés",
       "delete": "Törlés",
       "added": "Megjegyzés hozzáadva",
@@ -235,6 +235,7 @@
       "insufficientstock": "Sajnos ez a termék jelenleg nem elérhető."
     },
     "description_heading": "Leírás",
+    "recently_viewed": "Legutóbb megtekintett",
     "share": "Termék megosztása",
     "media_viewer": "A termék képei és videói",
     "media_thumbnail_image": "{index}. kép megjelenítése",
@@ -459,6 +460,10 @@
     "login": "Bejelentkezés"
   },
   "cart": {
+    "go_to_summary": "Ugrás az összesítőhöz",
+    "item_removed": "Termék eltávolítva",
+    "coupon_removed": "Kupon eltávolítva",
+    "undo_failed": "Nem sikerült visszaállítani. Kérjük, adja hozzá újra.",
     "grand_total": "Összeg",
     "current_total": "Jelenlegi összeg",
     "items": "Termékek",

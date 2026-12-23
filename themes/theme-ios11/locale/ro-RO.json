@@ -5,12 +5,13 @@
     "cancel": "Anulează",
     "apply": "Aplică",
     "submit": "Trimite",
-    "undo": "Undo",
+    "undo": "Anulează",
     "required": "Obligatoriu *",
     "please_choose": "Vă rugăm să alegeți",
     "show_products": "Arată produsele",
     "back": "Înapoi",
     "close": "Închide",
+    "scroll_to_top": "Înapoi sus",
     "products": "Produse",
     "error": "A apărut o eroare neașteptată. Vă rugăm să încercați din nou.",
     "errors": {
@@ -158,7 +159,6 @@
     },
     "comments": {
       "add": "Adăugați un comentariu",
-      "notes": "Comentariu",
       "edit": "Editați",
       "delete": "Ștergeți",
       "added": "Comentariu adăugat",
@@ -235,6 +235,7 @@
       "insufficientstock": "Din păcate, acest produs nu mai este disponibil."
     },
     "description_heading": "Descriere",
+    "recently_viewed": "Vizualizate recent",
     "share": "Distribuiți produsul",
     "media_viewer": "Imagini și videoclipuri ale produsului",
     "media_thumbnail_image": "Afișează imaginea {index}",
@@ -459,6 +460,10 @@
     "login": "Autentificare"
   },
   "cart": {
+    "go_to_summary": "Mergi la sumar",
+    "item_removed": "Articol eliminat",
+    "coupon_removed": "Cupon eliminat",
+    "undo_failed": "Nu a putut fi restaurat. Adăugați din nou.",
     "grand_total": "Total general",
     "current_total": "Total actual",
     "items": "Produse",

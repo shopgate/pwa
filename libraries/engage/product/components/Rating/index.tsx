@@ -1,5 +1,6 @@
 import { memo } from 'react';
 import { shallowEqual, useSelector } from 'react-redux';
+import { useReduceMotion } from '@shopgate/engage/a11y/hooks';
 import { REVIEW_FEATURE_RATING_SUMMARY } from '@shopgate/engage/reviews/constants';
 import {
   getReviewSummary,
@@ -37,8 +38,9 @@ const useStyles = makeStyles()(theme => ({
 
 /**
  * Scrolls page to reviews excerpt.
+ * @param behavior The scroll behavior.
  */
-const scrollToRating = () => {
+const scrollToRating = (behavior: ScrollBehavior) => {
   const reviewsExcerpt = document.getElementById('reviewsExcerpt');
 
   if (
@@ -56,7 +58,10 @@ const scrollToRating = () => {
     return;
   }
 
-  article.scroll(0, reviewsExcerpt.offsetTop - 30);
+  article.scroll({
+    top: reviewsExcerpt.offsetTop - 30,
+    behavior,
+  });
 };
 
 interface RatingProps {
@@ -70,6 +75,7 @@ interface RatingProps {
  */
 const Rating = ({ productId = null }: RatingProps) => {
   const { classes, cx } = useStyles();
+  const reduceMotion = useReduceMotion();
   const summary = useSelector(
     (state: RatingState) => getReviewSummary(state, { productId }),
     shallowEqual
@@ -87,7 +93,7 @@ const Rating = ({ productId = null }: RatingProps) => {
       {showRatings && summary &&
       <div
         className={classes.container}
-        onClick={scrollToRating}
+        onClick={() => scrollToRating(reduceMotion ? 'auto' : 'smooth')}
         role="presentation"
       >
         <RatingStars value={summary.average ?? 0} display="big" />

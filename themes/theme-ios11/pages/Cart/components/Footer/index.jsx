@@ -18,14 +18,18 @@ const useStyles = makeStyles()(theme => ({
  * @return {JSX}
  */
 const Footer = ({ showTaxDisclaimer, showCouponsHint }) => {
-  const { classes } = useStyles();
+  const { classes, cx } = useStyles();
   const { flags } = useContext(CartContext);
 
   return (
     <>
       {!flags[FLAG_MULTI_LINE_RESERVE] && showCouponsHint && <CouponsHint />}
       {flags[FLAG_MULTI_LINE_RESERVE]
-      && <SupplementalContent className={classes.supplementalContent} />}
+      && (
+        <SupplementalContent
+          className={cx(classes.supplementalContent, 'theme__cart__supplemental-content')}
+        />
+      )}
       {showTaxDisclaimer && <TaxDisclaimer />}
     </>
   );

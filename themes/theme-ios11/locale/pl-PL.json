@@ -5,12 +5,13 @@
     "cancel": "Anuluj",
     "apply": "Zastosuj",
     "submit": "Wyślij",
-    "undo": "Undo",
+    "undo": "Cofnij",
     "required": "Wymagane*",
     "please_choose": "Proszę wybrać",
     "show_products": "Pokaż produkty",
     "back": "Powrót",
     "close": "Zamknij",
+    "scroll_to_top": "Do góry",
     "products": "Produkty",
     "error": "Wystąpił nieoczekiwany błąd. Proszę spróbować ponownie.",
     "errors": {
@@ -158,7 +159,6 @@
     },
     "comments": {
       "add": "Dodaj komentarz",
-      "notes": "Komentarz",
       "edit": "Edytuj",
       "delete": "Usuń",
       "added": "Komentarz dodany",
@@ -235,6 +235,7 @@
       "insufficientstock": "Niestety, ten produkt nie jest obecnie dostępny."
     },
     "description_heading": "Opis",
+    "recently_viewed": "Ostatnio oglądane",
     "share": "Udostępnij produkt",
     "media_viewer": "Zdjęcia i filmy produktu",
     "media_thumbnail_image": "Pokaż zdjęcie {index}",
@@ -458,6 +459,10 @@
     "login": "Zaloguj się"
   },
   "cart": {
+    "go_to_summary": "Przejdź do podsumowania",
+    "item_removed": "Produkt usunięty",
+    "coupon_removed": "Kupon usunięty",
+    "undo_failed": "Nie udało się przywrócić. Dodaj ponownie.",
     "grand_total": "Suma",
     "current_total": "Suma",
     "items": "Produkty",

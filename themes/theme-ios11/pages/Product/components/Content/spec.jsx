@@ -1,7 +1,11 @@
-import { render, act } from '@testing-library/react';
+import { render, act, screen } from '@testing-library/react';
 import { ProductContext } from '@shopgate/engage/product/contexts';
 import Content from './index';
 
+jest.mock('react-redux', () => ({
+  ...jest.requireActual('react-redux'),
+  useSelector: selector => selector({}),
+}));
 jest.mock('@shopgate/engage/a11y', () => ({
   Section: ({ children }) => children,
 }));
@@ -23,6 +27,10 @@ jest.mock('@shopgate/engage/product/contexts', () => ({
   },
 }));
 jest.mock('@shopgate/engage/product');
+jest.mock('@shopgate/engage/recently-viewed-products', () => ({
+  // eslint-disable-next-line react/prop-types
+  RecentlyViewedProducts: ({ area, excludedProductId }) => <p>{`${area} without ${excludedProductId}`}</p>,
+}));
 jest.mock('@shopgate/engage/locations', () => ({
   FulfillmentSelector: () => null,
   FulfillmentSheet: () => null,
@@ -60,6 +68,12 @@ describe('Product / Content', () => {
     render(<Content productId="SG100" />);
 
     expect(getContextValue()).toEqual(expect.objectContaining(expectedContext));
+  });
+
+  it('should show the recently viewed products without the base product', () => {
+    render(<Content productId="SG100-1" baseProductId="SG100" variantId="SG100-1" />);
+
+    expect(screen.getByText('product without SG100')).toBeInTheDocument();
   });
 
   it('should reset options on product update', () => {

@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
+import { logger } from '@shopgate/engage/core/helpers';
 import { registerNavigationAction } from '@shopgate/engage/navigation/registry';
 import type { ResolvedNavigationAction } from '@shopgate/engage/navigation/types';
 import ActionButton from './index';
@@ -119,14 +120,6 @@ registerNavigationAction('@shopgate/test/both-card', useTestAction, {
   tabBar: {
     label: 'Tab card',
     icon: '',
-  },
-});
-registerNavigationAction('@shopgate/test/icon-only-card', useTestAction, {
-  appBar: { icon: 'gift' },
-  tabBar: {
-    label: 'Loyalty tab',
-    icon: '',
-    adminLabel: { 'en-us': 'Loyalty' },
   },
 });
 registerNavigationAction('@shopgate/test/admin-header-card', useTestAction, {
@@ -272,6 +265,17 @@ describe('<ActionButton />', () => {
     });
 
     it('is named by the tab label while the appBar details have no text', () => {
+      const warn = jest.spyOn(logger, 'warn').mockImplementation(() => undefined);
+      registerNavigationAction('@shopgate/test/icon-only-card', useTestAction, {
+        appBar: { icon: 'gift' },
+        tabBar: {
+          label: 'Loyalty tab',
+          icon: '',
+          adminLabel: { 'en-us': 'Loyalty' },
+        },
+      });
+      warn.mockRestore();
+
       expect(renderExtensionButton({ label: '' }, '@shopgate/test/icon-only-card'))
         .toHaveAccessibleName('Loyalty tab');
     });

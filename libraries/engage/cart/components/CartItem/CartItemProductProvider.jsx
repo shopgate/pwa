@@ -52,14 +52,27 @@ const CartItemProductProvider = ({
   } = cartItem;
   const [editMode, setEditMode] = useState(false);
   const cartItemRef = useRef();
+  const cardRef = useRef(null);
+
+  const handleDeleted = useCallback(() => deleteProduct(id), [deleteProduct, id]);
 
   const handleRemove = useCallback(() => {
-    deleteProduct(id);
-  }, [deleteProduct, id]);
+    if (cardRef.current) {
+      cardRef.current.remove();
+      return;
+    }
+
+    handleDeleted();
+  }, [handleDeleted]);
 
   const handleUpdate = useCallback((updatedQuantity) => {
+    if (updatedQuantity === 0) {
+      handleRemove();
+      return;
+    }
+
     updateProduct(id, updatedQuantity);
-  }, [id, updateProduct]);
+  }, [handleRemove, id, updateProduct]);
 
   const toggleEditMode = useCallback((isEnabled) => {
     // Give the keyboard some time to slide out after blur, before further actions are taken.
@@ -83,8 +96,10 @@ const CartItemProductProvider = ({
         product,
         messages,
         handleRemove,
+        handleDeleted,
         handleUpdate,
         cartItemRef,
+        cardRef,
         toggleEditMode,
         editMode,
         isEditable,
@@ -114,6 +129,7 @@ const CartItemProductProvider = ({
       currencyOverride,
       editMode,
       fulfillment,
+      handleDeleted,
       handleRemove,
       handleUpdate,
       id,

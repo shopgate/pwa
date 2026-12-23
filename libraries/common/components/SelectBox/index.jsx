@@ -174,7 +174,7 @@ SelectBox.propTypes = {
 SelectBox.defaultProps = {
   className: '',
   classNames: {},
-  duration: 225,
+  duration: 300,
   defaultText: 'filter.sort.default',
   handleSelectionUpdate: () => {},
   initialValue: null,

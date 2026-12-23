@@ -11,6 +11,7 @@
     "show_products": "Näytä tuotteet",
     "back": "Takaisin",
     "close": "Sulje",
+    "scroll_to_top": "Takaisin ylös",
     "products": "Tuotteet",
     "error": "Tapahtui odottamaton virhe. Yritä uudelleen.",
     "errors": {
@@ -158,7 +159,6 @@
     },
     "comments": {
       "add": "Lisää kommentti",
-      "notes": "Kommentti",
       "edit": "Muokkaa",
       "delete": "Poista",
       "added": "Kommentti lisätty",
@@ -235,6 +235,7 @@
       "insufficientstock": "Valitettavasti tämä tuote ei ole tällä hetkellä saatavilla."
     },
     "description_heading": "Kuvaus",
+    "recently_viewed": "Viimeksi katsotut",
     "share": "Jaa tuote",
     "media_viewer": "Tuotteen kuvat ja videot",
     "media_thumbnail_image": "Näytä kuva {index}",
@@ -459,6 +460,10 @@
     "login": "Kirjaudu sisään"
   },
   "cart": {
+    "go_to_summary": "Siirry yhteenvetoon",
+    "item_removed": "Tuote poistettu",
+    "coupon_removed": "Kuponki poistettu",
+    "undo_failed": "Palauttaminen epäonnistui. Lisää se uudelleen.",
     "grand_total": "Yhteensä",
     "current_total": "Yhteensä",
     "items": "Tuotteet",

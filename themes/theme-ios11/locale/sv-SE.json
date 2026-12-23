@@ -11,6 +11,7 @@
     "show_products": "Visa produkter",
     "back": "Tillbaka",
     "close": "Stäng",
+    "scroll_to_top": "Till toppen",
     "products": "Produkter",
     "error": "Ett oväntat fel har inträffat. Vänligen försök igen.",
     "errors": {
@@ -158,7 +159,6 @@
     },
     "comments": {
       "add": "Lägg till kommentar",
-      "notes": "Kommentar",
       "edit": "Redigera",
       "delete": "Ta bort",
       "added": "Kommentar tillagd",
@@ -235,6 +235,7 @@
       "insufficientstock": "Tyvärr är denna produkt för tillfället inte tillgänglig."
     },
     "description_heading": "Beskrivning",
+    "recently_viewed": "Senast visade",
     "share": "Dela produkt",
     "media_viewer": "Produktbilder och videor",
     "media_thumbnail_image": "Visa bild {index}",
@@ -458,6 +459,10 @@
     "login": "Logga in"
   },
   "cart": {
+    "go_to_summary": "Gå till sammanfattningen",
+    "item_removed": "Artikeln har tagits bort",
+    "coupon_removed": "Kupongen har tagits bort",
+    "undo_failed": "Det gick inte att återställa. Lägg till igen.",
     "grand_total": "Totalsumma",
     "current_total": "Aktuell summa",
     "items": "Produkter",

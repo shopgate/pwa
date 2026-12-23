@@ -11,6 +11,7 @@
     "show_products": "Mostrar productos",
     "back": "Volver",
     "close": "Cerrar",
+    "scroll_to_top": "Volver arriba",
     "products": "Productos",
     "error": "Se ha producido un error inesperado. Por favor, inténtelo de nuevo.",
     "errors": {
@@ -158,7 +159,6 @@
     },
     "comments": {
       "add": "Añadir comentario",
-      "notes": "Comentario",
       "edit": "Editar",
       "delete": "Eliminar",
       "added": "Comentario añadido",
@@ -235,6 +235,7 @@
       "insufficientstock": "Lamentablemente este producto no está disponible en este momento."
     },
     "description_heading": "Descripción",
+    "recently_viewed": "Vistos recientemente",
     "share": "Compartir producto",
     "media_viewer": "Imágenes y vídeos del producto",
     "media_thumbnail_image": "Mostrar imagen {index}",
@@ -459,6 +460,10 @@
     "login": "Iniciar sesión"
   },
   "cart": {
+    "go_to_summary": "Ir al resumen",
+    "item_removed": "Artículo eliminado",
+    "coupon_removed": "Cupón eliminado",
+    "undo_failed": "No se ha podido restaurar. Vuelve a añadirlo.",
     "grand_total": "Total",
     "current_total": "Total",
     "items": "Productos",

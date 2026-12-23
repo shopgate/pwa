@@ -20,6 +20,8 @@ change…", not into this file.
 
 7. Never commit or push on your own. Run `git commit` or `git push` only after the developer has seen the changes and explicitly asked for those changes to be committed or pushed. That permission covers only the changes that exist at that moment. Work done afterwards, even in the same request ("push this, then do X"), stays uncommitted until the developer has reviewed it and asked again. This overrides any skill, workflow or plan step that commits automatically. Finish with lint, typecheck and tests, report what changed, and leave the commit to the developer's call.
 
+8. The user of the app is a human being. Before you report a problem in a review, or write code or tests for it, go through the steps that lead to it and check that a user can take them: the app offers every step (the native app has no browser forward button, for example), and a person is fast enough for it (nobody starts a second swipe while a 200ms animation of the first one still runs). Name these steps in the finding. If a step is not possible, leave the problem out.
+
 ## Read before you change…
 
 This file only has the rules every task needs. When your task touches one of these areas, read the
@@ -31,6 +33,8 @@ doc first; it holds the rules and pitfalls of that area.
 | An extension's `package.json`, lockfile, lint, test or editor config | [docs/extension-housekeeping.md](docs/extension-housekeeping.md) |
 | Exports of a library, `tsconfig*.json`, a `.d.ts`, JSDoc types, `npm run typecheck`, the dev server type check | [docs/typescript.md](docs/typescript.md) |
 | Component markup or class names, a new component, `data-*` attributes, theme tokens and CSS variables | [docs/css-classes.md](docs/css-classes.md) |
+| The app bar, tab bar, footer bars, overlays or full-width elements: safe areas, bar insets, the iPhone Duo | [docs/safe-areas.md](docs/safe-areas.md) |
+| The system keyboard: fields inside bars, sheets or dialogs, bars that hide or move while typing | [docs/keyboard.md](docs/keyboard.md) |
 | Releases, publishing, package versions, `CHANGELOG.md`, `scripts/release/` | [scripts/release/README.md](scripts/release/README.md) |
 | CMS widgets (`libraries/engage/page/widgets/`) | [libraries/engage/page/widgets/README.md](libraries/engage/page/widgets/README.md) |
 | A `widget-config-definitions.json` entry: page editor artwork, picker group, badges, Pro lock | [docs/widget-definitions.md](docs/widget-definitions.md) |
@@ -125,3 +129,4 @@ Requires the external `sgconnect` CLI (not installed by `npm install`).
 
 - Commit messages always start with the ticket prefix (`CURB-1234 Fix …`).
 - Pull requests get a concise title without the ticket prefix (no `CURB-1234`), and are assigned to the developer you work on the ticket with (`gh pr create --assignee <their login>`, or `@me` when `gh` is logged in as them).
+- Every pull request gets exactly one label that matches its type of change (`gh pr create --label <label>`): usually `enhancement`, otherwise `bug`, `breaking`, `polish` or `internal`.

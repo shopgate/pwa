@@ -73,4 +73,12 @@ describe('<Drawer />', () => {
     fireEvent.animationEnd(screen.getByRole('dialog'));
     expect(onDidClose).toBeCalled();
   });
+
+  it('should stay mounted when an animation of its content ends while it closes', () => {
+    const { rerender } = render(<Drawer isOpen><button type="button">Content</button></Drawer>);
+    rerender(<Drawer isOpen={false}><button type="button">Content</button></Drawer>);
+    fireEvent.animationEnd(screen.getByRole('button', { name: 'Content' }));
+
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+  });
 });

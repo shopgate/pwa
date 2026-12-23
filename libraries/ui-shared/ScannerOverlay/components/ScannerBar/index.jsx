@@ -15,6 +15,8 @@ const useStyles = makeStyles()(theme => ({
     fontSize: theme.typography.body2.fontSize,
     alignItems: 'center',
     paddingBottom: theme.layout.safeArea.bottom,
+    paddingLeft: theme.layout.safeArea.left,
+    paddingRight: theme.layout.safeArea.right,
   },
   column: {
     margin: theme.spacing(2),

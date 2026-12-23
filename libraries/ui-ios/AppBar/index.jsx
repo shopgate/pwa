@@ -1,7 +1,7 @@
 import React, { useMemo, useRef, useLayoutEffect } from 'react';
 import PropTypes from 'prop-types';
 import { getAbsoluteHeight } from '@shopgate/pwa-common/helpers/dom';
-import { makeStyles, setCSSCustomProp } from '@shopgate/engage/styles';
+import { makeStyles, setCSSCustomProp, getBarClearanceBeyondSafeArea } from '@shopgate/engage/styles';
 import { SurroundPortals } from '@shopgate/engage/components';
 import { APP_BAR_CONTENT } from '@shopgate/engage/core/constants';
 import Field from './components/Field';
@@ -12,11 +12,23 @@ import Center from './components/Center';
 import Left from './components/Left';
 import Below from './components/Below';
 
+/**
+ * Builds the height of the status area below the bar region, which the row keeps covering.
+ * @param {Object} theme The theme.
+ * @param {Object} theme.layout The theme layout.
+ * @returns {string} A CSS max() expression.
+ */
+const getStatusAreaBelowBar = ({ layout }) => (
+  `max(0px, calc(${layout.safeArea.top} - ${layout.topBar.insetTop} - ${layout.topBar.height}))`
+);
+
 const useStyles = makeStyles()(theme => ({
   outer: {
     boxSizing: 'content-box',
     minHeight: 44,
-    paddingTop: theme.layout.safeArea.top,
+    paddingTop: theme.layout.topBar.insetTop,
+    paddingLeft: theme.layout.safeArea.left,
+    paddingRight: theme.layout.safeArea.right,
     background: theme.components.appBar.background,
     color: theme.components.appBar.color,
   },
@@ -26,7 +38,13 @@ const useStyles = makeStyles()(theme => ({
     alignItems: 'center',
     position: 'relative',
     zIndex: 1,
-    minHeight: 44,
+    // The row keeps covering the status area below the bar region (inner Duo display), so iOS
+    // doesn't draw its status platter over content scrolled beneath the bar.
+    paddingBottom: getStatusAreaBelowBar(theme),
+    minHeight: `calc(${theme.layout.topBar.height} + ${getStatusAreaBelowBar(theme)})`,
+    // The section already keeps clear of the safe area, so the row only adds what's beyond it.
+    paddingLeft: getBarClearanceBeyondSafeArea(theme.layout, 'topBar', 'left'),
+    paddingRight: getBarClearanceBeyondSafeArea(theme.layout, 'topBar', 'right'),
   },
   side: {
     display: 'flex',

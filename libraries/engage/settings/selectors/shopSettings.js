@@ -123,11 +123,13 @@ export const getRegistrationMode = makeGetShopSettingByKey(
   SHOP_SETTING_REGISTRATION_MODE_EXTENDED
 );
 
+/** @type {(state: RootState) => boolean} */
 export const getWishlistItemQuantityEnabled = makeGetShopSettingByKey(
   SHOP_SETTING_WISHLIST_ITEM_QUANTITY_ENABLED,
   false
 );
 
+/** @type {(state: RootState) => boolean} */
 export const getWishlistItemNotesEnabled = makeGetShopSettingByKey(
   SHOP_SETTING_WISHLIST_ITEM_NOTES_ENABLED,
   false

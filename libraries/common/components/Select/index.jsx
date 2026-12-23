@@ -3,6 +3,7 @@ import React, {
 } from 'react';
 import PropTypes from 'prop-types';
 import { makeStyles } from '@shopgate/engage/styles';
+import { slideIn } from '../Dropdown/slideIn';
 import SelectItem from './components/Item';
 
 const DEFAULT_PLACEHOLDER_TEXT = 'Select ...';
@@ -18,6 +19,7 @@ const useStyles = makeStyles()(() => ({
   items: {
     position: 'absolute',
     width: '100%',
+    ...slideIn,
   },
 }));
 

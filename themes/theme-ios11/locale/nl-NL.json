@@ -11,6 +11,7 @@
     "show_products": "Toon producten",
     "back": "Terug",
     "close": "Sluiten",
+    "scroll_to_top": "Naar boven",
     "products": "Producten",
     "error": "Er is een onverwachte fout opgetreden. Probeer het alstublieft opnieuw.",
     "errors": {
@@ -158,7 +159,6 @@
     },
     "comments": {
       "add": "Opmerking toevoegen",
-      "notes": "Opmerking",
       "edit": "Bewerken",
       "delete": "Verwijderen",
       "added": "Opmerking toegevoegd",
@@ -235,6 +235,7 @@
       "insufficientstock": "Dit product is helaas niet meer beschikbaar."
     },
     "description_heading": "Over",
+    "recently_viewed": "Recent bekeken",
     "share": "Product delen",
     "media_viewer": "Productafbeeldingen en -video’s",
     "media_thumbnail_image": "Afbeelding {index} tonen",
@@ -459,6 +460,10 @@
     "login": "Inloggen"
   },
   "cart": {
+    "go_to_summary": "Naar overzicht",
+    "item_removed": "Artikel verwijderd",
+    "coupon_removed": "Kortingsbon verwijderd",
+    "undo_failed": "Herstellen is niet gelukt. Voeg het opnieuw toe.",
     "grand_total": "Totaal",
     "current_total": "Totaal",
     "items": "Producten",

@@ -276,4 +276,31 @@ describe('<SnackBar />', () => {
     act(() => { jest.advanceTimersByTime(500 + 600); });
     expect(removeToast).toHaveBeenCalledTimes(1);
   });
+
+  it('should show a replaced toast for its whole duration', () => {
+    const removeToast = jest.fn();
+    const toast = {
+      id: 'cart.undo',
+      message: 'cart.item_removed',
+      actionLabel: 'common.undo',
+      action: jest.fn(),
+      duration: 2500,
+    };
+    const { rerender } = render(<SnackBar removeToast={removeToast} toasts={[toast]} />);
+    act(() => { jest.advanceTimersByTime(2600); });
+
+    const action = jest.fn();
+    rerender(<SnackBar
+      removeToast={removeToast}
+      toasts={[{
+        ...toast,
+        action,
+      }]}
+    />);
+    act(() => { jest.advanceTimersByTime(2400); });
+    expect(removeToast).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'common.undo' }));
+    expect(action).toHaveBeenCalledTimes(1);
+  });
 });
