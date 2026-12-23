@@ -4,8 +4,8 @@ import {
 } from '@testing-library/react';
 import { useSummaryButton } from './useSummaryButton';
 
-const mockScrollTo = jest.fn();
-const mockContainer = Object.assign(document.createElement('div'), { scrollTo: mockScrollTo });
+const scrollIntoView = jest.fn();
+const mockContainer = document.createElement('div');
 
 jest.mock('@shopgate/engage/components', () => ({
   ViewContext: jest.requireActual('react').createContext({
@@ -56,6 +56,7 @@ describe('useSummaryButton', () => {
     jest.clearAllMocks();
     jest.useFakeTimers();
     checkoutHeight = 60;
+    Element.prototype.scrollIntoView = scrollIntoView;
     jest.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function rect(this: Element) {
       const isTotals = this.getAttribute('data-testid') === 'totals';
       const height = this.textContent === 'checkout' ? checkoutHeight : 60;
@@ -98,13 +99,17 @@ describe('useSummaryButton', () => {
     expect(screen.getByRole('button')).toHaveTextContent('checkout');
   });
 
-  it('should scroll to the summary first and not open the checkout with a second tap', () => {
+  it('should scroll to the totals first and not open the checkout with a second tap', () => {
     totalBottom = 900;
     render(<TestBar />);
     act(() => { jest.advanceTimersByTime(400); });
     fireEvent.click(screen.getByRole('button', { name: 'summary' }));
 
-    expect(mockScrollTo).toHaveBeenCalledWith(expect.objectContaining({ behavior: 'smooth' }));
+    expect(scrollIntoView).toHaveBeenCalledWith({
+      block: 'center',
+      behavior: 'smooth',
+    });
+    expect(scrollIntoView.mock.instances[0]).toBe(screen.getByTestId('totals'));
     expect(screen.getByRole('heading')).toHaveFocus();
 
     totalBottom = 650;

@@ -27,7 +27,7 @@ export interface UseSummaryButtonParams {
  * Decides whether the bar at the bottom leads to the summary or to the checkout. It leads to the
  * checkout as soon as the total in the summary is in view above the bar.
  * @param params The hook parameters.
- * @returns A function that scrolls to the summary, or null when the total is in view.
+ * @returns A function that scrolls to the totals, or null when the total is in view.
  */
 export const useSummaryButton = (params: UseSummaryButtonParams) => {
   const {
@@ -103,24 +103,16 @@ export const useSummaryButton = (params: UseSummaryButtonParams) => {
   }, [cartRef, contentRef, enabled, update]);
 
   const showSummary = useCallback(() => {
-    const scrollContainer = contentRef?.current;
-
-    if (!scrollContainer) {
-      return;
-    }
-
     clearTimeout(lockTimer.current);
     setIsLocked(true);
     lockTimer.current = setTimeout(() => setIsLocked(false), LOCK_DURATION_MS);
 
     headlineRef.current?.focus({ preventScroll: true });
-    scrollContainer.scrollTo({
-      top: scrollContainer instanceof Window
-        ? document.documentElement.scrollHeight
-        : scrollContainer.scrollHeight,
+    totalsRef.current?.scrollIntoView({
+      block: 'center',
       behavior: reduceMotion ? 'auto' : 'smooth',
     });
-  }, [contentRef, headlineRef, reduceMotion]);
+  }, [headlineRef, reduceMotion, totalsRef]);
 
   return isTotalInView && !isLocked ? null : showSummary;
 };
