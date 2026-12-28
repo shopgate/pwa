@@ -80,22 +80,48 @@ describe('Cart subscriptions', () => {
       ]);
     });
 
-    it('should dispatch the addCouponsToCart action when a cart_add_coupon deeplink was opened', () => {
+    it.each([
+      ['a plain code', '/cart_add_coupon/10PERCENTOFF', '10PERCENTOFF'],
+      ['query parameters', '/cart_add_coupon/10PERCENTOFF?get=parameter', '10PERCENTOFF'],
+      ['an encoded slash', '/cart_add_coupon/781%2F287', '781/287'],
+      ['a decoded slash', '/cart_add_coupon/781/287', '781/287'],
+      ['an encoded question mark', '/cart_add_coupon/WHAT%3F', 'WHAT?'],
+      ['a percent sign at the end', '/cart_add_coupon/SAVE10%', 'SAVE10%'],
+      ['a percent sign in front of digits', '/cart_add_coupon/%50OFF', '%50OFF'],
+      ['a percent sign and an encoded slash', '/cart_add_coupon/10%%2FA', '10%/A'],
+      ['a hash', '/cart_add_coupon/VIP#1', 'VIP#1'],
+    ])('should add the coupon of a cart_add_coupon deeplink with %s', (_, link, coupon) => {
       callback();
-      const coupon = '10PERCENTOFF';
-      const action = {
-        params: {
-          pathname: `/cart_add_coupon/${coupon}?get=parameter`,
-        },
-      };
+      const { handler } = redirects.getRedirectExtended(link);
 
-      const handlerResult = redirects.get(DEEPLINK_CART_ADD_COUPON_PATTERN)({
+      const handlerResult = handler({
         dispatch,
-        action,
+        action: { params: { pathname: link } },
       });
 
       expect(handlerResult).toBeNull();
       expect(dispatch).toHaveBeenCalledTimes(1);
+      expect(addCouponsToCart).toHaveBeenCalledTimes(1);
+      expect(addCouponsToCart).toHaveBeenCalledWith([coupon], false);
+    });
+
+    it.each([
+      ['a slash', '/cart_add_coupon/781%2F287', '781/287'],
+      ['a hash at the start', '/cart_add_coupon/%23VIP', '#VIP'],
+      ['a percent sign', '/cart_add_coupon/SAVE10%25', 'SAVE10%'],
+      ['a percent sign in front of digits', '/cart_add_coupon/%2550OFF', '%50OFF'],
+      ['a literal %2F', '/cart_add_coupon/VIP%252FSALE', 'VIP%2FSALE'],
+      ['an umlaut', '/cart_add_coupon/FR%C3%9CHLING', 'FRÜHLING'],
+      ['a percent sign that is not encoded', '/cart_add_coupon/SAVE%2010%', 'SAVE 10%'],
+    ])('should decode the coupon of an app link with %s', (_, link, coupon) => {
+      callback();
+      const { handler } = redirects.getRedirectExtended(link);
+
+      handler({
+        dispatch,
+        action: { params: { pathname: link, state: { isAppLink: true } } },
+      });
+
       expect(addCouponsToCart).toHaveBeenCalledTimes(1);
       expect(addCouponsToCart).toHaveBeenCalledWith([coupon], false);
     });

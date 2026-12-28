@@ -44,6 +44,16 @@ describe('handleLink()', () => {
     });
   });
 
+  describe('handle coupon links', () => {
+    it('should mark coupon links as app links', () => {
+      handleLink({ link: 'shopgate-10006://cart_add_coupon/781%2F287' })(dispatch);
+      expect(historyPush).toHaveBeenCalledWith({
+        pathname: '/cart_add_coupon/781%2F287',
+        state: { isAppLink: true },
+      });
+    });
+  });
+
   describe('handle malicious links', () => {
     it('should remove markup from query parameters of deeplinks', () => {
       handleLink({ link: 'shopgate-10006://search?s=<img src=x onerror=alert(1)>test' })(dispatch);

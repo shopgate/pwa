@@ -1,5 +1,8 @@
 import { logger } from '@shopgate/pwa-core/helpers';
-import { DEEPLINK_CART_ADD_PRODUCT_PATTERN } from '@shopgate/pwa-common-commerce/cart/constants';
+import {
+  DEEPLINK_CART_ADD_COUPON_PATTERN,
+  DEEPLINK_CART_ADD_PRODUCT_PATTERN,
+} from '@shopgate/pwa-common-commerce/cart/constants';
 import fetchProduct from '@shopgate/pwa-common-commerce/product/actions/fetchProduct';
 import { sanitizeLink } from '../../helpers/router';
 import { historyPush, historyReset } from '../router';
@@ -73,8 +76,11 @@ export default function handleLink(payload, allowExternalLinks = false) {
       await dispatch(fetchProduct(decodeURIComponent(productId)));
     }
 
+    const isCouponLink = pathname.startsWith(`/${DEEPLINK_CART_ADD_COUPON_PATTERN.split('/')[1]}/`);
+
     dispatch(historyPush({
       pathname,
+      ...(isCouponLink && { state: { isAppLink: true } }),
     }));
   };
 }

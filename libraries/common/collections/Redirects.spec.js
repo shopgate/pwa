@@ -86,6 +86,21 @@ describe('Redirects', () => {
       });
     });
 
+    it('should get the path params of a pathname with an already decoded percent sign', () => {
+      redirects.set(`${FROM}/:id`, TO);
+      expect(redirects.getRedirectExtended(`${FROM}/10%DEAL`)).toEqual({
+        matcher: `${FROM}/:id`,
+        handler: TO,
+        pathParams: {
+          id: '10%DEAL',
+        },
+        queryParams: {},
+        options: {
+          showLoading: true,
+        },
+      });
+    });
+
     it('should get a redirect with showLoading set to false', () => {
       redirects.set(FROM, TO, { showLoading: false });
       expect(redirects.getRedirectExtended(FROM)).toEqual({
