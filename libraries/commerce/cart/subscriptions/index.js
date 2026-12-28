@@ -57,6 +57,19 @@ import {
 import { getCartProducts } from '../selectors';
 
 /**
+ * Decodes encoded characters. Characters that can't be decoded are returned unchanged.
+ * @param {string} characters The encoded characters.
+ * @returns {string}
+ */
+const decodeCharacters = (characters) => {
+  try {
+    return decodeURIComponent(characters);
+  } catch (e) {
+    return characters;
+  }
+};
+
+/**
  * Cart subscriptions.
  * @param {Function} subscribe The subscribe function.
  */
@@ -95,8 +108,10 @@ export default function cart(subscribe) {
   subscribe(appWillStart$, () => {
     // Use the redirect system to handle coupons from deep links.
     redirects.set(DEEPLINK_CART_ADD_COUPON_PATTERN, ({ dispatch, action }) => {
-      const [, , ...codeParts] = action.params.pathname.split('?')[0].split('/');
-      const coupon = codeParts.join('/').replace(/%2F|%3F/gi, decodeURIComponent);
+      const { pathname, state } = action.params;
+      const [, , ...codeParts] = pathname.split('?')[0].split('/');
+      const encodedCharacters = state?.isAppLink ? /(?:%[\da-f]{2})+/gi : /%2F|%3F/gi;
+      const coupon = codeParts.join('/').replace(encodedCharacters, decodeCharacters);
 
       dispatch(addCouponsToCart([coupon], false));
 

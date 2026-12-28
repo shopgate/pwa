@@ -12,19 +12,6 @@ import {
 } from '../../constants/RoutePaths';
 
 /**
- * Decodes the coupon code of a link. Slashes and question marks stay encoded.
- * @param {string} pathname The pathname of the link.
- * @returns {string}
- */
-const decodeCouponCode = pathname => pathname.replace(/(?:%[\da-f]{2})+/gi, (match) => {
-  try {
-    return decodeURIComponent(match).replace(/[/?]/g, encodeURIComponent);
-  } catch (e) {
-    return match;
-  }
-});
-
-/**
  * @param {Object} payload The link payload.
  * @param {boolean} allowExternalLinks Wether the function should open external links or should try
  * to convert them to internal links
@@ -89,12 +76,11 @@ export default function handleLink(payload, allowExternalLinks = false) {
       await dispatch(fetchProduct(decodeURIComponent(productId)));
     }
 
-    if (pathname.includes(DEEPLINK_CART_ADD_COUPON_PATTERN.split('/')[1])) {
-      pathname = decodeCouponCode(pathname);
-    }
+    const isCouponLink = pathname.startsWith(`/${DEEPLINK_CART_ADD_COUPON_PATTERN.split('/')[1]}/`);
 
     dispatch(historyPush({
       pathname,
+      ...(isCouponLink && { state: { isAppLink: true } }),
     }));
   };
 }

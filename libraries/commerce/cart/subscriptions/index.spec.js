@@ -104,6 +104,27 @@ describe('Cart subscriptions', () => {
       expect(addCouponsToCart).toHaveBeenCalledTimes(1);
       expect(addCouponsToCart).toHaveBeenCalledWith([coupon], false);
     });
+
+    it.each([
+      ['a slash', '/cart_add_coupon/781%2F287', '781/287'],
+      ['a hash at the start', '/cart_add_coupon/%23VIP', '#VIP'],
+      ['a percent sign', '/cart_add_coupon/SAVE10%25', 'SAVE10%'],
+      ['a percent sign in front of digits', '/cart_add_coupon/%2550OFF', '%50OFF'],
+      ['a literal %2F', '/cart_add_coupon/VIP%252FSALE', 'VIP%2FSALE'],
+      ['an umlaut', '/cart_add_coupon/FR%C3%9CHLING', 'FRÜHLING'],
+      ['a percent sign that is not encoded', '/cart_add_coupon/SAVE%2010%', 'SAVE 10%'],
+    ])('should decode the coupon of an app link with %s', (_, link, coupon) => {
+      callback();
+      const { handler } = redirects.getRedirectExtended(link);
+
+      handler({
+        dispatch,
+        action: { params: { pathname: link, state: { isAppLink: true } } },
+      });
+
+      expect(addCouponsToCart).toHaveBeenCalledTimes(1);
+      expect(addCouponsToCart).toHaveBeenCalledWith([coupon], false);
+    });
   });
 
   describe('routeWithCouponWillEnter$', () => {
