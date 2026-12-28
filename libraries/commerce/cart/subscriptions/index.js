@@ -95,11 +95,7 @@ export default function cart(subscribe) {
   subscribe(appWillStart$, () => {
     // Use the redirect system to handle coupons from deep links.
     redirects.set(DEEPLINK_CART_ADD_COUPON_PATTERN, ({ dispatch, action }) => {
-      const [, , coupon] = action.params.pathname.split('/');
-
-      if (coupon) {
-        dispatch(addCouponsToCart([coupon.split('?')[0]], false));
-      }
+      dispatch(addCouponsToCart([action.redirectMeta.pathParams.couponId], false));
 
       return null;
     });

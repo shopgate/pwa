@@ -80,18 +80,20 @@ describe('Cart subscriptions', () => {
       ]);
     });
 
-    it('should dispatch the addCouponsToCart action when a cart_add_coupon deeplink was opened', () => {
+    it.each([
+      ['a plain code', '/cart_add_coupon/10PERCENTOFF', '10PERCENTOFF'],
+      ['query parameters', '/cart_add_coupon/10PERCENTOFF?get=parameter', '10PERCENTOFF'],
+      ['an encoded slash', '/cart_add_coupon/781%2F287', '781/287'],
+      ['a decoded slash', '/cart_add_coupon/781/287', '781/287'],
+      ['an encoded percent sign', '/cart_add_coupon/SAVE10%25', 'SAVE10%'],
+      ['a decoded percent sign', '/cart_add_coupon/SAVE10%', 'SAVE10%'],
+    ])('should add the coupon of a cart_add_coupon deeplink with %s', (_, link, coupon) => {
       callback();
-      const coupon = '10PERCENTOFF';
-      const action = {
-        params: {
-          pathname: `/cart_add_coupon/${coupon}?get=parameter`,
-        },
-      };
+      const { handler, pathParams } = redirects.getRedirectExtended(link);
 
-      const handlerResult = redirects.get(DEEPLINK_CART_ADD_COUPON_PATTERN)({
+      const handlerResult = handler({
         dispatch,
-        action,
+        action: { redirectMeta: { pathParams } },
       });
 
       expect(handlerResult).toBeNull();
