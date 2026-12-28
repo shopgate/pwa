@@ -85,15 +85,18 @@ describe('Cart subscriptions', () => {
       ['query parameters', '/cart_add_coupon/10PERCENTOFF?get=parameter', '10PERCENTOFF'],
       ['an encoded slash', '/cart_add_coupon/781%2F287', '781/287'],
       ['a decoded slash', '/cart_add_coupon/781/287', '781/287'],
-      ['an encoded percent sign', '/cart_add_coupon/SAVE10%25', 'SAVE10%'],
-      ['a decoded percent sign', '/cart_add_coupon/SAVE10%', 'SAVE10%'],
+      ['an encoded question mark', '/cart_add_coupon/WHAT%3F', 'WHAT?'],
+      ['a percent sign at the end', '/cart_add_coupon/SAVE10%', 'SAVE10%'],
+      ['a percent sign in front of digits', '/cart_add_coupon/%50OFF', '%50OFF'],
+      ['a percent sign and an encoded slash', '/cart_add_coupon/10%%2FA', '10%/A'],
+      ['a hash', '/cart_add_coupon/VIP#1', 'VIP#1'],
     ])('should add the coupon of a cart_add_coupon deeplink with %s', (_, link, coupon) => {
       callback();
-      const { handler, pathParams } = redirects.getRedirectExtended(link);
+      const { handler } = redirects.getRedirectExtended(link);
 
       const handlerResult = handler({
         dispatch,
-        action: { redirectMeta: { pathParams } },
+        action: { params: { pathname: link } },
       });
 
       expect(handlerResult).toBeNull();

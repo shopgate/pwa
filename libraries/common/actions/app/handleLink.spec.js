@@ -48,6 +48,19 @@ describe('handleLink()', () => {
     });
   });
 
+  describe('handle coupon links', () => {
+    it.each([
+      ['a slash', '781%2F287', '781%2F287'],
+      ['a percent sign', 'SAVE10%25', 'SAVE10%'],
+      ['a percent sign in front of digits', '%2550OFF', '%50OFF'],
+      ['a space and a percent sign that is not encoded', 'SAVE%2010%', 'SAVE 10%'],
+      ['an umlaut', 'FR%C3%9CHLING', 'FRÜHLING'],
+    ])('should decode a coupon code with %s', (_, code, expected) => {
+      handleLink({ link: `shopgate-10006://cart_add_coupon/${code}` })(dispatch);
+      expect(historyPush).toHaveBeenCalledWith({ pathname: `/cart_add_coupon/${expected}` });
+    });
+  });
+
   describe('handle malicious links', () => {
     it('should remove markup from query parameters of deeplinks', () => {
       handleLink({ link: 'shopgate-10006://search?s=<img src=x onerror=alert(1)>test' })(dispatch);
