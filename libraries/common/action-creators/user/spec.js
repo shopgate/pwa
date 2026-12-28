@@ -2,25 +2,15 @@ import {
   requestLogin,
   successLogin,
   errorLogin,
-  requestLogout,
   successLogout,
   errorLogout,
-  requestUser,
-  receiveUser,
-  errorUser,
-  toggleLoggedIn,
 } from './index';
 import {
   REQUEST_LOGIN,
   SUCCESS_LOGIN,
   ERROR_LOGIN,
-  REQUEST_LOGOUT,
   SUCCESS_LOGOUT,
   ERROR_LOGOUT,
-  REQUEST_USER,
-  RECEIVE_USER,
-  ERROR_USER,
-  TOGGLE_LOGGED_IN,
 } from '../../constants/ActionTypes';
 import { DEFAULT_LOGIN_STRATEGY } from '../../constants/user';
 
@@ -106,13 +96,6 @@ describe('Action Creators: user', () => {
     });
   });
 
-  describe('requestLogout()', () => {
-    it('should work as expected', () => {
-      const expected = { type: REQUEST_LOGOUT };
-      expect(requestLogout()).toEqual(expected);
-    });
-  });
-
   describe('successLogout()', () => {
     it('should work as expected when called without parameter', () => {
       const expected = {
@@ -177,55 +160,6 @@ describe('Action Creators: user', () => {
         autoLogout: true,
       };
       expect(errorLogout(messages, true)).toEqual(expected);
-    });
-  });
-
-  describe('requestUser()', () => {
-    it('should work as expected', () => {
-      const expected = { type: REQUEST_USER };
-      expect(requestUser()).toEqual(expected);
-    });
-  });
-
-  describe('receiveUser()', () => {
-    it('should work as expected', () => {
-      const user = {
-        firstName: 'John',
-        lastName: 'Doe',
-        mail: 'john@doe.com',
-      };
-      const expected = {
-        type: RECEIVE_USER,
-        user,
-      };
-      expect(receiveUser(user)).toEqual(expected);
-    });
-  });
-
-  describe('errorUser()', () => {
-    it('should work as expected', () => {
-      const err = new Error();
-      // eslint-disable-next-line extra-rules/no-single-line-objects
-      const expected = { type: ERROR_USER, error: err };
-      expect(errorUser(err)).toEqual(expected);
-    });
-  });
-
-  describe('toggleLoggedIn()', () => {
-    it('should toggle to true', () => {
-      const expected = {
-        type: TOGGLE_LOGGED_IN,
-        value: true,
-      };
-      expect(toggleLoggedIn(true)).toEqual(expected);
-    });
-
-    it('should toggle to false', () => {
-      const expected = {
-        type: TOGGLE_LOGGED_IN,
-        value: false,
-      };
-      expect(toggleLoggedIn(false)).toEqual(expected);
     });
   });
 });

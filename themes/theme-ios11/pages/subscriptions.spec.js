@@ -58,10 +58,6 @@ describe('Pages Subscriptions', () => {
     subscriptions(subscribe);
   });
 
-  it('should subscribe as expected', async () => {
-    expect(subscribe).toHaveBeenCalledTimes(1);
-  });
-
   describe('appWillStart$', () => {
     let stream;
     let callback;

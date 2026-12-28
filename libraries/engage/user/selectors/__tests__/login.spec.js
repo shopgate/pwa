@@ -20,10 +20,6 @@ describe('engage > user > selectors > login', () => {
       getLoginStrategy = makeGetLoginStrategy();
     });
 
-    it('should return different selector instances', () => {
-      expect(getLoginStrategy).not.toBe(makeGetLoginStrategy());
-    });
-
     it('should return NULL when the store is empty', () => {
       const result = getLoginStrategy({});
       expect(result).toBeNull();

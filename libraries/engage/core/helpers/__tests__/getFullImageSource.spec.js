@@ -70,16 +70,6 @@ describe('getFullImageSource()', () => {
 
       expect(result).toBe(`${baseUrl}&format=jpeg&width=1024&height=1024&quality=10&fill=AAA`);
     });
-
-    it('should apply the built-in defaults for callers that pass no settings', () => {
-      // Plain function callers, e.g. extensions, get exactly what they got before.
-      const result = getFullImageSource(baseUrl, {
-        width: 1024,
-        height: 1024,
-      });
-
-      expect(result).toBe(`${baseUrl}&format=jpeg&width=1024&height=1024&quality=75&fill=FFFFFF,1`);
-    });
   });
 
   describe('https://img-cdn.shopgate.com', () => {

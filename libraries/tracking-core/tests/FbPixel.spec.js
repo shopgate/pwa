@@ -67,13 +67,6 @@ describe('FbPixel', () => {
     expect(logger.warn).toHaveBeenCalledWith('SgFbPixelTracking: no native SDK support for this plugin');
   });
 
-  it.skip('should load the fb sdk', () => {
-    const scripts = Array.from(document.querySelectorAll('script'));
-    const fbScript = scripts.find(s => s.src.includes('connect.facebook.net/en_US/fbevents.js'));
-    expect(fbScript).toBeTruthy();
-    expect(fbScript.async).toBe(true);
-  });
-
   it('should send init events', () => {
     const { calls } = spyFbq.mock;
     const n = calls.length;

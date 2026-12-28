@@ -31,7 +31,9 @@ jest.mock('@shopgate/engage/styles', () => ({
 jest.mock('../../../../components', () => ({
   SurroundPortals: ({ children }) => children,
 }));
-jest.mock('@shopgate/engage/product');
+jest.mock('@shopgate/engage/product', () => ({
+  ProductImage: ({ src }) => `Image ${src}`,
+}));
 jest.mock('../StoreListProductName', () => function StoreListProductName() { return null; });
 jest.mock('../StoreListProductInfo', () => function StoreListProductInfo() { return null; });
 
@@ -60,8 +62,8 @@ describe('<StoreListProduct />', () => {
     expect(container.querySelectorAll('[role="text"]')).toHaveLength(0);
   });
 
-  it('should render a product without selected variants.', () => {
+  it('should render the image of the selected product', () => {
     renderWithFulfillment({ product });
-    expect(screen.getByRole('text')).toBeTruthy();
+    expect(screen.getByText('Image http://www.some.com')).toBeInTheDocument();
   });
 });

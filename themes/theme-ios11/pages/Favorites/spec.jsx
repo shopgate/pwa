@@ -8,7 +8,6 @@ import {
   getHasMultipleFavoritesListsSupport,
 } from '@shopgate/pwa-common-commerce/favorites/selectors';
 import Favorites from './index';
-import { FAVORITES_SHOW_TOAST_DELAY } from './constants';
 
 jest.mock('@shopgate/pwa-common-commerce/favorites/selectors', () => ({
   getFavoritesCount: jest.fn(),
@@ -96,12 +95,6 @@ describe('<Favorites> page', () => {
       expect(screen.getByText('RecentlyViewedProducts')).toBeInTheDocument();
       expect(screen.queryByText('EmptyFavorites')).not.toBeInTheDocument();
       expect(getHasMultipleFavoritesListsSupport).toHaveBeenCalledWith(state);
-    });
-  });
-
-  describe('Constants', () => {
-    it('should export FAVORITES_SHOW_TOAST_DELAY', () => {
-      expect(typeof FAVORITES_SHOW_TOAST_DELAY).toBe('number');
     });
   });
 });

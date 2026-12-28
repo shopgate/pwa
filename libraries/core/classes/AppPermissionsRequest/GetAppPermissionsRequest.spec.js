@@ -85,18 +85,18 @@ describe('GetAppPermissionsRequest', () => {
   });
 
   describe('.dispatch()', () => {
-    it('should resolve when command param validation is successful', () => {
+    it('should resolve when command param validation is successful', async () => {
       const mockedResponse = { mocked: 'response' };
       instance.setMockedResponse(mockedResponse);
       instance.setPermissionIds(permissionIds);
-      expect(instance.dispatch()).resolves.toEqual(mockedResponse);
+      await expect(instance.dispatch()).resolves.toEqual(mockedResponse);
     });
 
-    it('should reject when command param validation is not successful', () => {
+    it('should reject when command param validation is not successful', async () => {
       const mockedResponse = { mocked: 'response' };
       instance.setMockedResponse(mockedResponse);
       instance.setPermissionIds({});
-      expect(instance.dispatch()).rejects.toThrow(`${GET_PERMISSIONS_COMMAND_NAME} - invalid command parameters passed`);
+      await expect(instance.dispatch()).rejects.toThrow(`${GET_PERMISSIONS_COMMAND_NAME} - invalid command parameters passed`);
     });
   });
 });

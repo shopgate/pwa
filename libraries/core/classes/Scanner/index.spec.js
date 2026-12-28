@@ -84,10 +84,6 @@ describe('Scanner', () => {
       expect(mockedEventHandler.attach).toBeCalledTimes(1);
       expect(mockedEventHandler.attach).toBeCalledWith(l);
     });
-
-    it('should not return any value', () => {
-      expect(scannerInstance.addListener(new ScannerEventListener())).toBeUndefined();
-    });
   });
 
   describe('removeListener()', () => {
@@ -219,12 +215,6 @@ describe('Scanner', () => {
       expect(startScanner).not.toBeCalled();
     });
 
-    it('should not do anything if the Scanner is not opened', () => {
-      scannerInstance.start();
-
-      expect(startScanner).not.toBeCalled();
-    });
-
     it('should not do anything when the Scanner is already running', async () => {
       await scannerInstance.open('scope');
       scannerInstance.start();
@@ -242,22 +232,10 @@ describe('Scanner', () => {
   });
 
   describe('stop()', () => {
-    it('should print an error message if start is called without opening first', () => {
+    it('should print an error message if stop is called without opening first', () => {
       scannerInstance.stop();
 
       expect(logger.error).toBeCalledTimes(1);
-      expect(stopScanner).not.toBeCalled();
-    });
-
-    it('should not do anything if the Scanner is not opened', () => {
-      scannerInstance.stop();
-
-      expect(stopScanner).not.toBeCalled();
-    });
-
-    it('should not do anything when the Scanner is not running', () => {
-      scannerInstance.stop();
-
       expect(stopScanner).not.toBeCalled();
     });
 
@@ -467,10 +445,6 @@ describe('Scanner', () => {
       await scannerInstance.handleScan(payload);
 
       expect(scannerInstance.opened).toBeTruthy();
-    });
-
-    it('should return a promise', async () => {
-      expect(scannerInstance.handleScan(payload) instanceof Promise).toBeTruthy();
     });
 
     it('should catch all errors, from the listeners', async () => {

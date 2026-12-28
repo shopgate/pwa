@@ -8,18 +8,8 @@ describe('<Toggle />', () => {
     expect(wrapper.asFragment()).toMatchSnapshot();
   });
 
-  it('should render without selected as open', () => {
-    const wrapper = render(<Toggle label="somelabel" open />);
-    expect(wrapper.asFragment()).toMatchSnapshot();
-  });
-
   it('should render with selected', () => {
     const wrapper = render(<Toggle label="somelabel" selected="Some, Thing, Selected" />);
-    expect(wrapper.asFragment()).toMatchSnapshot();
-  });
-
-  it('should render with selected as open', () => {
-    const wrapper = render(<Toggle label="somelabel" selected="Some, Thing, Selected" open />);
     expect(wrapper.asFragment()).toMatchSnapshot();
   });
 });

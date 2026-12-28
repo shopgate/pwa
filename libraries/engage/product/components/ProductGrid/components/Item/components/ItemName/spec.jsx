@@ -1,5 +1,5 @@
 import React from 'react';
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { ProductName } from '@shopgate/engage/product';
 import ItemName from './index';
 
@@ -10,8 +10,8 @@ jest.mock('react-redux', () => ({
 }));
 
 jest.mock('@shopgate/engage/product', () => ({
-  ProductName: jest.fn(() => null),
-  ProductRatingStars: () => null,
+  ProductName: jest.fn(({ name }) => name),
+  ProductRatingStars: () => 'Rating',
 }));
 
 jest.mock('@shopgate/engage/components');
@@ -26,9 +26,16 @@ describe('<ItemName />', () => {
     jest.clearAllMocks();
   });
 
-  it('should render with minimal props', () => {
-    const wrapper = render(<ItemName {...props} />);
-    expect(wrapper.asFragment()).toMatchSnapshot();
+  it('should render the name and the rating of the product', () => {
+    render(<ItemName {...props} />);
+    expect(screen.getByText(/Foo/)).toBeInTheDocument();
+    expect(screen.getByText(/Rating/)).toBeInTheDocument();
+  });
+
+  it('should only hide the name when it is switched off', () => {
+    render(<ItemName {...props} display={{ name: false }} />);
+    expect(screen.queryByText(/Foo/)).not.toBeInTheDocument();
+    expect(screen.getByText(/Rating/)).toBeInTheDocument();
   });
 
   it('should clamp the name to the configured tile line count', () => {

@@ -1,4 +1,4 @@
-import instance, { GeolocationRequestBrowser } from '../GeolocationRequestBrowser';
+import instance from '../GeolocationRequestBrowser';
 import {
   GEOLOCATION_ERROR_UNKNOWN,
   GEOLOCATION_ERROR_DENIED,
@@ -41,10 +41,6 @@ describe('GeolocationRequestBrowser', () => {
     };
 
     errorPayload = null;
-  });
-
-  it('should initialize as expected', () => {
-    expect(instance).toBeInstanceOf(GeolocationRequestBrowser);
   });
 
   describe('.dispatch()', () => {

@@ -51,7 +51,7 @@ describe('<NavDrawerSection />', () => {
     expect(screen.getByTestId('passed-child')).toHaveAttribute('data-label', itemLabel);
   });
 
-  it('should render without a title and one divider at the top', () => {
+  it('should render without a title and one divider at the bottom', () => {
     const itemLabel = 'Item Label';
     render((
       <NavDrawerSection dividerTop={false} dividerBottom>
@@ -60,6 +60,8 @@ describe('<NavDrawerSection />', () => {
     ));
 
     expect(screen.getAllByTestId('nav-drawer-divider')).toHaveLength(1);
+    expect(screen.getByTestId('passed-child').nextElementSibling)
+      .toHaveAttribute('data-testid', 'nav-drawer-divider');
     expect(mockNavDrawerTitle).toHaveBeenCalledWith(expect.objectContaining({ text: '' }));
     expect(screen.getByTestId('passed-child')).toHaveAttribute('data-label', itemLabel);
   });

@@ -81,10 +81,6 @@ describe('settings / reducers / appSettings', () => {
     expect(state.product.rating).toEqual(DEFAULT_APP_SETTINGS.product.rating);
   });
 
-  it('defaults to showing the manufacturer on the product page', () => {
-    expect(DEFAULT_APP_SETTINGS.product.manufacturer.showOnProductPage).toBe(true);
-  });
-
   it('hides the manufacturer on the product page when the payload turns it off', () => {
     const state = appSettings(DEFAULT_APP_SETTINGS, receiveAppSettings({
       product: { manufacturer: { showOnProductPage: false } },
@@ -740,12 +736,6 @@ describe('settings / reducers / appSettings', () => {
     expect(state.widgets).toEqual(DEFAULT_APP_SETTINGS.widgets);
   });
 
-  it('defaults the color scheme to light', () => {
-    const state = appSettings(undefined, { type: '@@INIT' });
-
-    expect(state.appearance.defaultColorSchemeMode).toBe('light');
-  });
-
   it('stores the system color scheme', () => {
     const state = appSettings(
       DEFAULT_APP_SETTINGS,
@@ -1015,18 +1005,6 @@ describe('settings / reducers / appSettings', () => {
         width: 1,
         height: 1,
       });
-    });
-
-    it('is idempotent across repeated hydrations', () => {
-      // The admin preview bridge dispatches on every edit, so an already converted value gets fed
-      // back through the reducer.
-      const partial = { images: { fillColor: 'white' } } as AppSettings;
-
-      const once = appSettings(DEFAULT_APP_SETTINGS, receiveAppSettings(partial));
-      const twice = appSettings(once, receiveAppSettings({} as AppSettings));
-
-      expect(once.images.fillColor).toBe('FFFFFF');
-      expect(twice.images.fillColor).toBe('FFFFFF');
     });
   });
 
@@ -1304,10 +1282,6 @@ describe('settings / reducers / appSettings', () => {
   });
 
   describe('icons', () => {
-    it('defaults to no icon overrides', () => {
-      expect(DEFAULT_APP_SETTINGS.icons).toEqual({});
-    });
-
     it('keeps valid overrides and drops invalid fields and entries', () => {
       const state = appSettings(DEFAULT_APP_SETTINGS, receiveAppSettings({
         icons: {

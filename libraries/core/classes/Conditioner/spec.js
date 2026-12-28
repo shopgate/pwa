@@ -41,7 +41,7 @@ describe('Conditioner', () => {
 
     conditioner.addConditioner(1, cond1);
     conditioner.addConditioner(2, cond2, -1);
-    conditioner.addConditioner(2, cond3, -2);
+    conditioner.addConditioner(3, cond3, -2);
 
     expect(await conditioner.check()).toBeFalsy();
     expect(cond3).toBeCalledTimes(1);
@@ -56,12 +56,12 @@ describe('Conditioner', () => {
 
     conditioner.addConditioner(1, cond1);
     conditioner.addConditioner(2, cond2, -10);
-    conditioner.addConditioner(2, cond3, -2);
+    conditioner.addConditioner(3, cond3, -2);
 
     expect(await conditioner.check()).toBeFalsy();
+    expect(cond2).toBeCalledTimes(1);
     expect(cond3).toBeCalledTimes(1);
     expect(cond1).toBeCalledTimes(0);
-    expect(cond2).toBeCalledTimes(0);
     expect(logger.warn).toBeCalledTimes(1);
   });
 

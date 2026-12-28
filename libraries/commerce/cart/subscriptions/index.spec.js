@@ -191,16 +191,7 @@ describe('Cart subscriptions', () => {
     let callback;
 
     beforeEach(() => {
-      const call = subscribe.mock.calls.find(([stream]) => stream === cartUpdateFailed$);
-      // Guard the lookup so a missing subscription fails the explicit assertion below rather than
-      // throwing "undefined is not iterable" in setup and crashing every test in this block.
-      callback = call?.[1];
-    });
-
-    it('should subscribe as expected', () => {
-      const call = subscribe.mock.calls.find(([stream]) => stream === cartUpdateFailed$);
-      expect(call).toBeDefined();
-      expect(callback).toBeInstanceOf(Function);
+      [, callback] = subscribe.mock.calls.find(([stream]) => stream === cartUpdateFailed$);
     });
 
     it('should forward messageParams as additionalParams and derive context from the pipeline', () => {

@@ -125,14 +125,16 @@ jest.mock('../../hooks', () => ({
 const renderPreview = (props: Partial<ReviewsPreviewProps> = {}) => {
   const store = createStore(() => ({}));
   const dispatchSpy = jest.spyOn(store, 'dispatch');
-  const result = render(
+  const createPreview = () => (
     <Provider store={store}>
       <ReviewsPreview productId="variant" {...props} />
     </Provider>
   );
+  const result = render(createPreview());
 
   return {
     ...result,
+    rerenderPreview: () => result.rerender(createPreview()),
     getActions: () => dispatchSpy.mock.calls.map(([action]) => action),
   };
 };
@@ -333,12 +335,8 @@ describe('<ReviewsPreview />', () => {
     mockPreview.missing = true;
     mockPreview.loading = true;
 
-    const { rerender, getActions } = renderPreview();
-    rerender(
-      <Provider store={createStore(() => ({}))}>
-        <ReviewsPreview productId="variant" />
-      </Provider>
-    );
+    const { rerenderPreview, getActions } = renderPreview();
+    rerenderPreview();
 
     expect(getActions()).toHaveLength(1);
   });

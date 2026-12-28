@@ -181,7 +181,7 @@ describe('Product selectors', () => {
     });
 
     it('should return null when the expected product is not available', () => {
-      expect(getProductById({}, { productId: 'unavailable' })).toBeNull();
+      expect(getProductById(mockedState, { productId: 'unavailable' })).toBeNull();
     });
 
     it('should return a product', () => {
@@ -710,11 +710,6 @@ describe('Product selectors', () => {
       expect(getBaseProductId(mockedState, { productId })).toBe(productId);
     });
 
-    it('should return the id of a simple product', () => {
-      const productId = 'product_5';
-      expect(getBaseProductId(mockedState, { productId })).toBe(productId);
-    });
-
     it('should return the id of a base product when no variantId is in props', () => {
       const productId = 'product_1';
       expect(getBaseProductId(mockedState, { productId })).toBe(productId);
@@ -729,7 +724,7 @@ describe('Product selectors', () => {
     it('should return the id of a base product when a variantId is in props even if there is no variant product in the store', () => {
       const productId = 'product_1';
       const variantId = 'product_2';
-      delete mockedState.product.variantsByProductId[variantId];
+      delete mockedState.product.productsById[variantId];
       expect(getBaseProductId(mockedState, { productId, variantId })).toBe(productId);
     });
   });
@@ -882,7 +877,7 @@ describe('Product selectors', () => {
     });
     it('should return true for options', () => {
       mockedState.product.productsById.product_5.productData.flags.hasOptions = true;
-      expect(hasProductVariety(mockedState, { productId: 'product_1' })).toBeTruthy();
+      expect(hasProductVariety(mockedState, { productId: 'product_5' })).toBeTruthy();
     });
   });
 });

@@ -1,100 +1,94 @@
-import configureStore from 'redux-mock-store';
-import { thunk } from 'redux-thunk';
-import {
-  SET_VIEW_TITLE,
-  REQUEST_PAGE_CONFIG,
-} from '@shopgate/pwa-common/constants/ActionTypes';
-import { mockedPipelineRequestFactory } from '@shopgate/pwa-core/classes/PipelineRequest/mock';
-import {
-  pageWillEnter$,
-  receivedVisiblePageConfig$,
-} from './streams';
-import {
-  widgetsInitialState,
-  widgetsState,
-  widgetsPageRoute,
-} from './mock';
+/* eslint-disable extra-rules/no-single-line-objects */
+import { ACTION_POP, ACTION_PUSH } from '@virtuous/conductor';
+import { ROUTE_WILL_ENTER } from '@shopgate/pwa-common/constants/ActionTypes';
+import { mainSubject } from '@shopgate/pwa-common/store/middelwares/streams';
+import { fetchPageConfig } from '@shopgate/pwa-common/actions/page';
+import expireProductsByHash from '@shopgate/pwa-common-commerce/product/action-creators/expireProductsByHash';
+import { getProductsResult } from '../../widgets/selectors';
 import subscribe from './subscriptions';
 
-const mockedStore = configureStore([thunk]);
-
-const mockedResolver = jest.fn();
-
-jest.unmock('@shopgate/pwa-core');
-jest.mock('@shopgate/pwa-core/classes/PipelineRequest', () => mockedPipelineRequestFactory((mockInstance, resolve, reject) => {
-  mockedResolver(mockInstance, resolve, reject);
+jest.mock('@shopgate/pwa-common/actions/page', () => ({
+  fetchPageConfig: jest.fn(pageId => ({ type: 'FETCH_PAGE', pageId })),
+}));
+jest.mock('@shopgate/pwa-common-commerce/product/action-creators/expireProductsByHash', () => (
+  jest.fn(hash => ({ type: 'EXPIRE_PRODUCTS', hash }))
+));
+jest.mock('../../widgets/selectors', () => ({
+  getProductsResult: jest.fn(),
 }));
 
+const state = {
+  page: {
+    summer_sale: {
+      widgets: [
+        { id: 'html', settings: { html: 'Sale' } },
+        { id: 'products', settings: { queryType: 5, queryParams: 'shoes', sortOrder: 'relevance' } },
+      ],
+    },
+  },
+};
+
+const dispatch = jest.fn();
+
 /**
- * Creates the dispatched REQUEST_PAGE_CONFIG action object.
- * @param {Object} pageId The page to get the widgets for.
- * @returns {Object} The dispatched action object.
+ * @param {string} historyAction The way the page was reached.
  */
-const results = [
-  {
-    type: REQUEST_PAGE_CONFIG,
-    pageId: widgetsPageRoute.params.pageId,
-  },
-  {
-    type: SET_VIEW_TITLE,
-    title: widgetsState.page.cms_test.title,
-  },
-];
+const enterPage = (historyAction) => {
+  mainSubject.next({
+    action: {
+      type: ROUTE_WILL_ENTER,
+      historyAction,
+      route: {
+        pathname: '/page/summer_sale',
+        params: { pageId: 'summer_sale' },
+      },
+    },
+    dispatch,
+    getState: () => state,
+  });
+};
 
-describe.skip('Page subscriptions', () => {
-  let subscribeMock;
-  let first;
-  let second;
-  let store = mockedStore();
-
+describe('Page subscriptions', () => {
   beforeAll(() => {
-    jest.resetAllMocks();
-    store.clearActions();
-    subscribeMock = jest.fn();
+    subscribe((stream$, callback) => stream$.subscribe(callback));
   });
 
-  it('should subscribe', () => {
-    subscribe(subscribeMock);
-    expect(subscribeMock.mock.calls.length).toBe(2);
-    [first, second] = subscribeMock.mock.calls;
-    expect(first[0]).toBe(pageWillEnter$);
-    expect(second[0]).toBe(receivedVisiblePageConfig$);
+  beforeEach(() => {
+    jest.clearAllMocks();
+    getProductsResult.mockReturnValue({
+      hash: 'products-hash',
+      expired: true,
+    });
   });
 
-  describe('pageWillEnter$', () => {
-    it('should fetch page config', () => {
-      const action = {
-        route: widgetsPageRoute,
-      };
-      const mockedState = {
-        ...widgetsInitialState,
-      };
+  it('should load the page and expire outdated widget products when a page is opened', () => {
+    enterPage(ACTION_PUSH);
 
-      store = mockedStore(mockedState);
-      first[1]({
-        action,
-        dispatch: store.dispatch,
-      });
-      const actions = store.getActions();
-      expect(actions[0]).toEqual(results[0]);
+    expect(dispatch.mock.calls).toEqual([
+      [fetchPageConfig('summer_sale')],
+      [expireProductsByHash('products-hash')],
+    ]);
+    expect(getProductsResult).toHaveBeenCalledWith(state, 5, {
+      sort: 'relevance',
+      value: 'shoes',
+    }, 'products');
+  });
+
+  it('should keep widget products that are still valid', () => {
+    getProductsResult.mockReturnValue({
+      hash: 'products-hash',
+      expired: false,
     });
 
-    it('should fetch page config', () => {
-      const action = {
-        config: widgetsState.page.cms_test,
-      };
-      const mockedState = {
-        ...widgetsState,
-      };
+    enterPage(ACTION_PUSH);
 
-      store = mockedStore(mockedState);
-      second[1]({
-        action,
-        dispatch: store.dispatch,
-      });
+    expect(expireProductsByHash).not.toHaveBeenCalled();
+  });
 
-      const actions = store.getActions();
-      expect(actions[0]).toEqual(results[1]);
-    });
+  it('should keep outdated widget products when the user goes back to the page', () => {
+    enterPage(ACTION_POP);
+
+    expect(expireProductsByHash).not.toHaveBeenCalled();
   });
 });
+/* eslint-enable extra-rules/no-single-line-objects */

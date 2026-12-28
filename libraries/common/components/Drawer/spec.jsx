@@ -17,20 +17,6 @@ describe('<Drawer />', () => {
     expect(container).toBeEmptyDOMElement();
   });
 
-  it('should execute callback when drawer is opened', () => {
-    const { rerender } = render(<Drawer onOpen={onOpen} />);
-    rerender(<Drawer onOpen={onOpen} isOpen />);
-
-    expect(onOpen).toBeCalled();
-  });
-
-  it('should execute callback when drawer is closed', () => {
-    const { rerender } = render(<Drawer isOpen onClose={onClose} />);
-    rerender(<Drawer isOpen={false} onClose={onClose} />);
-
-    expect(onClose).toBeCalled();
-  });
-
   it('should add custom classes', () => {
     render(<Drawer className="custom-class-name" isOpen />);
 

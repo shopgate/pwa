@@ -75,7 +75,9 @@ describe('Builder/helpers/buildFormElements', () => {
       id: 'country',
       type: ELEMENT_TYPE_COUNTRY,
     };
-    const { handleChange: ignore, ...restElement } = buildFormElements(config)[0];
+    const elements = buildFormElements(config);
+    const { handleChange: ignore, ...restElement } = elements[0];
+    expect(elements).toHaveLength(1);
     expect(restElement).toEqual(expected);
   });
 

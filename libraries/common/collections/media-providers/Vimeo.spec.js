@@ -53,6 +53,7 @@ describe('Vimeo media provider', () => {
           /** */
           pause = () => {
             pauseMock();
+            return Promise.resolve();
           };
         },
       };
@@ -148,17 +149,17 @@ describe('Vimeo media provider', () => {
     });
   });
 
-  describe.skip('.stop()', () => {
-    it('should stop the videos within multiple containers', () => {
-      const containerOne = createContainer(videos);
-      const containerTwo = createContainer([videos[1]]);
-
-      instance.add(containerOne);
-      instance.add(containerTwo);
+  describe('.stop()', () => {
+    it('should pause all Vimeo videos of the current page', () => {
+      document.body.innerHTML = `
+        <iframe src="${videos[0]}"></iframe>
+        <iframe src="${videos[1]}"></iframe>
+        <iframe src="https://example.com/map"></iframe>
+      `;
 
       instance.stop();
 
-      expect(pauseMock).toHaveBeenCalledTimes(3);
+      expect(pauseMock).toHaveBeenCalledTimes(2);
     });
   });
 
@@ -208,13 +209,13 @@ describe('Vimeo media provider', () => {
     it('should optimize multiple containers', () => {
       const doc = createMockedDocument(videos);
 
-      const iframesOne = doc.querySelectorAll('iframe');
-      const iframesTwo = doc.querySelectorAll('iframe');
+      const iframes = doc.querySelectorAll('iframe');
 
       instance.applyIframeOptimizations(doc);
 
-      expect(instance.responsify).toHaveBeenCalledWith(iframesOne[0]);
-      expect(instance.responsify).toHaveBeenCalledWith(iframesTwo[0]);
+      expect(instance.responsify).toHaveBeenCalledTimes(2);
+      expect(instance.responsify).toHaveBeenNthCalledWith(1, iframes[0]);
+      expect(instance.responsify).toHaveBeenNthCalledWith(2, iframes[1]);
     });
   });
 });

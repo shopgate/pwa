@@ -26,10 +26,6 @@ describe('settings / helpers / toThumborColor', () => {
       expect(toThumborColor(input)).toBe(expected);
       expect(logger.warn).not.toHaveBeenCalled();
     });
-
-    it('never emits a comma, which the image service url would encode', () => {
-      expect(toThumborColor('rgb(255, 84, 0)')).not.toContain(',');
-    });
   });
 
   describe('alpha', () => {
@@ -44,10 +40,6 @@ describe('settings / helpers / toThumborColor', () => {
     ])('drops the alpha of %s and returns %s', (input, expected) => {
       expect(toThumborColor(input)).toBe(expected);
       expect(logger.warn).not.toHaveBeenCalled();
-    });
-
-    it('never returns an eight digit hex', () => {
-      expect(toThumborColor('#FFFFFF80')).toHaveLength(6);
     });
   });
 

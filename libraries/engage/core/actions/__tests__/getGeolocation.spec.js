@@ -79,18 +79,12 @@ describe('engage > core > actions > getGeolocation', () => {
     }
   });
 
-  it('should reject with an error when permissions are not granted', async () => {
-    hasSGJavaScriptBridge.mockResolvedValueOnce(false);
-    mockedGeolocationRequestDispatch.mockRejectedValueOnce(new Error());
-    expect.assertions(4);
+  it('should request the position from the browser outside of the app and pass its error on', async () => {
+    const error = new Error('Position unavailable');
+    hasSGJavaScriptBridge.mockReturnValueOnce(false);
+    mockedGeolocationRequestDispatch.mockRejectedValueOnce(error);
 
-    try {
-      await getGeolocation()(dispatch);
-    } catch (error) {
-      expect(error).toBeInstanceOf(Error);
-      expect(grantGeolocationPermissions).toHaveBeenCalledTimes(1);
-      expect(mockedGeolocationRequestDispatch).toHaveBeenCalledTimes(1);
-      expect(mockedGeolocationRequestConstructor).toHaveBeenCalledWith(!hasSGJavaScriptBridge());
-    }
+    await expect(getGeolocation()(dispatch)).rejects.toBe(error);
+    expect(mockedGeolocationRequestConstructor).toHaveBeenCalledWith(true);
   });
 });

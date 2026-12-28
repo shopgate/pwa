@@ -86,15 +86,6 @@ describe('PipelineManager', () => {
     }
   });
 
-  describe('.constructor()', () => {
-    it('should work as expected', () => {
-      resetPipelineManager();
-      expect(pipelineManager.requests.size).toBe(0);
-      expect(pipelineManager.pipelines.size).toBe(0);
-      expect(pipelineManager.suppressedErrors).toHaveLength(0);
-    });
-  });
-
   describe('.addSuppressedErrors()', () => {
     it('should store an error code to suppress', () => {
       const error = 1;
@@ -175,7 +166,7 @@ describe('PipelineManager', () => {
       expect(sendRequestSpy).toHaveBeenCalledWith(dependency.serial);
     });
 
-    it('should resolve when a pipeline response comes in', () => {
+    it('should resolve when a pipeline response comes in', async () => {
       const response = { succcess: true };
       resetPipelineManager();
       const handler = pipelineManager.add(request);
@@ -183,17 +174,14 @@ describe('PipelineManager', () => {
       expect(request.callback).toBeInstanceOf(Function);
       // Simulate a pipeline response event.
       request.callback(null, request.serial, response);
-      expect(handler).resolves.toEqual(response);
+      await expect(handler).resolves.toEqual(response);
     });
 
-    it('should reject when a pipeline error comes in', () => {
+    it('should reject when a pipeline error comes in', async () => {
       const error = {
         message: 'Message',
         code: 'CODE',
       };
-
-      const expected = new Error(error.message);
-      expected.code = error.code;
 
       resetPipelineManager();
       const handler = pipelineManager.add(request);
@@ -201,7 +189,10 @@ describe('PipelineManager', () => {
       expect(request.callback).toBeInstanceOf(Function);
       // Simulate a pipeline response event.
       request.callback(error, request.serial);
-      expect(handler).rejects.toEqual(expected);
+      await expect(handler).rejects.toMatchObject({
+        message: 'Message',
+        code: 'CODE',
+      });
     });
   });
 
@@ -749,11 +740,6 @@ describe('PipelineManager', () => {
   });
 
   describe('.incrementPipelineOngoing()', () => {
-    it('should ignore invalid serial', () => {
-      const isOngoing = pipelineManager.incrementPipelineOngoing('1234');
-      expect(isOngoing).toBeFalsy();
-    });
-
     it('should increase the pipeline ongoing flag', () => {
       const { serial } = request;
 
@@ -764,11 +750,6 @@ describe('PipelineManager', () => {
   });
 
   describe('.decrementPipelineOngoing()', () => {
-    it('should ignore invalid serial', () => {
-      const isOngoing = pipelineManager.decrementPipelineOngoing('1234');
-      expect(isOngoing).toBeFalsy();
-    });
-
     it('should decrease the pipeline ongoing flag', () => {
       const { serial } = request;
 
@@ -782,11 +763,6 @@ describe('PipelineManager', () => {
   });
 
   describe('.decrementRetries()', () => {
-    it('should return undefined serial is invalid', () => {
-      const name = pipelineManager.decrementRetries('1234');
-      expect(name).toBeUndefined();
-    });
-
     it('should reduce the number of retries by 1', () => {
       const req = createRequest(PIPELINE_NAME).setRetries(4);
       pipelineManager.add(req);

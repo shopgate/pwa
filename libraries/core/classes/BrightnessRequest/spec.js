@@ -48,18 +48,18 @@ describe('BrightnessRequest', () => {
   });
 
   it('should dispatch a command and prepare a handler for response', async () => {
-    brightnessRequest.dispatch()
-      .then((result) => {
-        expect(mockedSetCommandName).toHaveBeenCalled();
-        expect(mockedSetCommandName).toHaveBeenLastCalledWith('getCurrentBrightness');
-        expect(mockedSetLibVersion).toHaveBeenCalledTimes(1);
-        expect(mockedSetLibVersion).toHaveBeenLastCalledWith('17.0');
-        expect(mockedDispatch).toHaveBeenCalledTimes(1);
-        expect(brightnessRequest.responseQueue).toHaveLength(0);
-        expect(result).toBe(100);
-      });
+    const request = brightnessRequest.dispatch();
 
-    await brightnessRequest.handleResponse({ brightness: 100 });
+    expect(mockedSetCommandName).toHaveBeenCalled();
+    expect(mockedSetCommandName).toHaveBeenLastCalledWith('getCurrentBrightness');
+    expect(mockedSetLibVersion).toHaveBeenCalledTimes(1);
+    expect(mockedSetLibVersion).toHaveBeenLastCalledWith('17.0');
+    expect(mockedDispatch).toHaveBeenCalledTimes(1);
+
+    brightnessRequest.handleResponse({ brightness: 100 });
+
+    await expect(request).resolves.toBe(100);
+    expect(brightnessRequest.responseQueue).toHaveLength(0);
   });
 
   it('should handle two parallel requests as expected', async () => {
@@ -70,21 +70,14 @@ describe('BrightnessRequest', () => {
     // Check if the queue looks like expected
     expect(brightnessRequest.responseQueue).toHaveLength(2);
 
-    requestOne
-      .then((result) => {
-        expect(brightnessRequest.responseQueue).toHaveLength(1);
-        expect(result).toBe(100);
-      });
-
-    requestTwo
-      .then((result) => {
-        expect(brightnessRequest.responseQueue).toHaveLength(0);
-        expect(result).toBe(80);
-      });
-
     // Simulate incoming of the first event
-    await brightnessRequest.handleResponse({ brightness: 100 });
-    await brightnessRequest.handleResponse({ brightness: 80 });
+    brightnessRequest.handleResponse({ brightness: 100 });
+    await expect(requestOne).resolves.toBe(100);
+    expect(brightnessRequest.responseQueue).toHaveLength(1);
+
+    brightnessRequest.handleResponse({ brightness: 80 });
+    await expect(requestTwo).resolves.toBe(80);
+    expect(brightnessRequest.responseQueue).toHaveLength(0);
   });
 
   it('should reject a promise when response is not valid', (done) => {
@@ -105,14 +98,9 @@ describe('BrightnessRequest', () => {
     // Configure the AppCommand mock to respolve with an error.
     triggerDispatchError();
 
-    try {
-      await brightnessRequest.dispatch();
-    } catch (e) {
-      expect(e).toBeInstanceOf(Error);
-      expect(e.message).toContain('getCurrentBrightness');
-      expect(brightnessRequest.responseQueue).toHaveLength(0);
-      expect(mockedDispatch).toHaveBeenCalledTimes(1);
-    }
+    await expect(brightnessRequest.dispatch()).rejects.toThrow('getCurrentBrightness');
+    expect(brightnessRequest.responseQueue).toHaveLength(0);
+    expect(mockedDispatch).toHaveBeenCalledTimes(1);
   });
 
   it('should handle incoming events which did not have a dispatch', () => {

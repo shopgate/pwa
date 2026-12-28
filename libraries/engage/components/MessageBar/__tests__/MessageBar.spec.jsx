@@ -1,14 +1,17 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
+import { i18n } from '@shopgate/engage/core/helpers';
 import { MessageBar } from '../index';
+
+jest.unmock('@shopgate/engage/core/helpers/i18n');
 
 const MESSAGE1 = 'This is some information';
 const MESSAGE2 = 'This is an error that happened here.';
 const MESSAGE3 = 'This is just a warning. Nothing to freak out about.';
 const MESSAGE4 = 'Normal pre-translated message.';
 const MESSAGE5 = 'Normal pre-translated message two.';
-const MESSAGE6 = 'some.translation.string';
-const MESSAGE7 = 'Message with messageParams';
+const MESSAGE6 = 'cart.errors.unavailable';
+const MESSAGE7 = 'cart.errors.limit';
 
 jest.mock('@shopgate/engage/styles/helpers', () => {
   const originalModule = jest.requireActual('@shopgate/engage/styles/helpers');
@@ -26,6 +29,20 @@ jest.mock('@shopgate/engage/styles/helpers', () => {
 });
 
 describe('<MessageBar />', () => {
+  beforeAll(() => {
+    i18n.init({
+      locales: {
+        cart: {
+          errors: {
+            unavailable: 'No longer available',
+            limit: 'Only {count} of {product} left',
+          },
+        },
+      },
+      lang: 'en-US',
+    });
+  });
+
   describe('General rendering', () => {
     it('should be empty if no messages have been set', () => {
       render(<MessageBar messages={[]} />);
@@ -88,16 +105,16 @@ describe('<MessageBar />', () => {
           {
             message: MESSAGE7,
             messageParams: {
-              myCustomParam1: '-> TEST-VALUE #1 <-',
-              myCustomParam2: '-> TEST-VALUE #2 <-',
+              count: 3,
+              product: 'Blue shirt',
             },
             translated: false,
           },
         ]}
       />);
 
-      expect(screen.getByRole('alert')).toBeTruthy();
-      expect(document.querySelectorAll('[aria-live="assertive"]')).toHaveLength(2);
+      expect(screen.getByText('No longer available')).toBeInTheDocument();
+      expect(screen.getByText('Only 3 of Blue shirt left')).toBeInTheDocument();
     });
   });
 

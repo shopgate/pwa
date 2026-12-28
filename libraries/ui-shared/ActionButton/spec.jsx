@@ -56,20 +56,13 @@ describe('<ActionButton />', () => {
     });
 
     describe('Given the component gets clicked', () => {
-      let timeoutSpy;
-
       beforeEach(() => {
-        timeoutSpy = jest.spyOn(global, 'setTimeout');
         fireEvent.click(screen.getByRole('button'));
       });
 
-      afterEach(() => {
-        timeoutSpy.mockRestore();
-      });
-
-      it('should use setTimeout for delaying the onClick handler', () => {
-        expect(timeoutSpy).toHaveBeenCalledTimes(1);
-        expect(timeoutSpy.mock.calls[0][1]).toBe(ActionButton.clickDelay);
+      it('should not call the onClick handler before the click delay is over', () => {
+        jest.advanceTimersByTime(ActionButton.clickDelay - 1);
+        expect(mockOnClick).not.toHaveBeenCalled();
       });
 
       it('should eventually call the onClick handler', () => {
