@@ -98,9 +98,6 @@ const useStyles = makeStyles({ name: 'EntryCard' })(theme => ({
     display: 'flex',
     flexDirection: 'column',
     touchAction: 'pan-y',
-    '[data-flat]:not([data-state="idle"]) > &': {
-      background: theme.palette.background.default,
-    },
   },
   messages: {
     margin: 0,
@@ -117,7 +114,7 @@ const useStyles = makeStyles({ name: 'EntryCard' })(theme => ({
     columnGap: 14,
     padding: theme.spacing(1.5),
     '[data-flat] > * > &': {
-      padding: '14px 0',
+      padding: theme.spacing(1.75, 1.5),
     },
   },
   content: {

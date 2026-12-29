@@ -495,6 +495,8 @@
     "coupons_not_supported": "Lösen Sie Gutscheine und Geschenkkarten im nächsten Schritt ein",
     "coupons_redeemable_at_checkout": "Gutscheine können im Checkout eingelöst werden.",
     "free_shipping": "Kostenloser Versand",
+    "free_shipping_missing": "Noch {amount} bis zum Gratis-Versand",
+    "free_shipping_reached": "Gratis-Versand erreicht",
     "allow_substitution_all": "Ersatzartikel für alle Produkte erlauben?",
     "allow_substitution": "Ersatzartikel erlauben",
     "message_type_info": "Info",

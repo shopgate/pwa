@@ -495,6 +495,8 @@
     "coupons_not_supported": "Kuponok és ajándékkártyák beváltása a következő lépésben",
     "coupons_redeemable_at_checkout": "A kuponok a pénztárnál válthatók be.",
     "free_shipping": "Ingyenes szállítás",
+    "free_shipping_missing": "Még {amount} az ingyenes szállításig",
+    "free_shipping_reached": "Ingyenes szállítást kap",
     "allow_substitution_all": "Engedélyezi a helyettesítést minden termékre?",
     "allow_substitution": "Helyettesítés engedélyezése",
     "message_type_info": "Info",

@@ -1,11 +1,9 @@
 import type { ComponentType, Ref } from 'react';
-import { useSelector } from 'react-redux';
 import { Card, SurroundPortals, Typography } from '@shopgate/engage/components';
 import {
   CART_COUPON_FIELD, CART_SUMMARY, PaymentBarContent, PaymentBarTotals,
 } from '@shopgate/engage/cart';
 import { i18n } from '@shopgate/engage/core/helpers';
-import { getCardSettings } from '@shopgate/engage/settings/selectors/appSettings';
 import { makeStyles } from '@shopgate/engage/styles';
 import CouponField from '../CouponField';
 import UntypedFooter from '../Footer';
@@ -48,10 +46,6 @@ const useStyles = makeStyles()(theme => ({
       minHeight: 0,
       overflowY: 'auto',
     },
-    '[data-flat] &': {
-      paddingLeft: 0,
-      paddingRight: 0,
-    },
     '& .ui-shared__tax-disclaimer': {
       padding: 0,
     },
@@ -80,13 +74,11 @@ const Summary = ({
   sidebar = false, headlineRef, totalsRef, onCouponFocus,
 }: SummaryProps) => {
   const { classes, cx } = useStyles();
-  const isFlat = useSelector(getCardSettings).style === 'flat';
 
   return (
     <aside
       className={cx(classes.root, 'theme__cart__summary')}
       data-sidebar={sidebar || undefined}
-      data-flat={isFlat || undefined}
     >
       <Card className={classes.card}>
         <div className={classes.body}>

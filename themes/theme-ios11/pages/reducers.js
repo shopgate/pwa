@@ -30,6 +30,7 @@ import search from '@shopgate/pwa-common-commerce/search/reducers';
 import reviews from '@shopgate/pwa-common-commerce/reviews/reducers';
 import ownReviewVotes from '@shopgate/pwa-common-commerce/reviews/reducers/ownReviewVotes';
 import recentlyViewedProducts from '@shopgate/engage/recently-viewed-products/reducers';
+import freeShippingBar from '@shopgate/engage/cart/freeShippingBar/reducer';
 import account from '@shopgate/engage/account/reducers';
 import extensions from 'Extensions/reducers';
 import tabBar from 'Components/TabBar/reducer';
@@ -54,6 +55,7 @@ persistedReducers.set([
   'development.settings',
   'ownReviewVotes',
   'recentlyViewedProducts',
+  'freeShippingBar',
 ]);
 
 configuration.set(RESET_APP_REDUCERS, [
@@ -90,6 +92,7 @@ const reducers = combineReducers({
   reviews,
   ownReviewVotes,
   recentlyViewedProducts,
+  freeShippingBar,
   search,
   ui: combineReducers({
     tabBar,

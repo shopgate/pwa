@@ -300,6 +300,10 @@ describe('settings / reducers / appSettings', () => {
         coupon: {
           hideInput: true,
         },
+        freeShippingBar: {
+          show: true,
+          threshold: 49.9,
+        },
         recentlyViewed: { show: false },
       },
       favorites: {
@@ -711,6 +715,10 @@ describe('settings / reducers / appSettings', () => {
       cart: {
         paymentBar: { variant: null },
         coupon: { hideInput: 'yes' },
+        freeShippingBar: {
+          show: 'yes',
+          threshold: null,
+        },
       },
     } as unknown as AppSettingsPayload));
 

@@ -494,6 +494,8 @@
     "coupons_not_supported": "Realizacja bonów i kart podarunkowych w następnym kroku",
     "coupons_redeemable_at_checkout": "Kupony można zrealizować przy kasie.",
     "free_shipping": "Darmowa wysyłka",
+    "free_shipping_missing": "Do darmowej wysyłki brakuje {amount}",
+    "free_shipping_reached": "Masz darmową wysyłkę",
     "allow_substitution_all": "Zezwolić na zamienniki dla wszystkich produktów?",
     "allow_substitution": "Zezwól na zamienniki",
     "message_type_info": "Info",

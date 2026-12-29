@@ -13,6 +13,7 @@ import {
   CartContext,
 } from '@shopgate/engage/cart';
 import { CartCard } from '@shopgate/engage/cart/components/CartCard';
+import { FreeShippingBar } from '@shopgate/engage/cart/components/FreeShippingBar';
 import { EntryList, MessageBar, SurroundPortals } from '@shopgate/engage/components';
 import { BackBar } from 'Components/AppBar/presets';
 import { useElementSize, useEmptyStateFadeIn } from '@shopgate/engage/core/hooks';
@@ -160,6 +161,7 @@ function CartContent(props) {
             data-layout={layout}
           >
             <div className="theme__cart__items">
+              <FreeShippingBar />
               <ProductListTypeProvider type="cart">
                 <SurroundPortals portalName={CART_ITEM_LIST}>
                   <EntryList className="theme__cart__item-list" largeImages={layout !== 'narrow'}>

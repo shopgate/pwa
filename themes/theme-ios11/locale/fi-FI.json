@@ -495,6 +495,8 @@
     "coupons_not_supported": "Kuponkien ja lahjakorttien lunastaminen seuraavassa vaiheessa",
     "coupons_redeemable_at_checkout": "Kupongit voi lunastaa kassalla.",
     "free_shipping": "Ilmainen toimitus",
+    "free_shipping_missing": "Vielä {amount} ilmaiseen toimitukseen",
+    "free_shipping_reached": "Saat ilmaisen toimituksen",
     "allow_substitution_all": "Sallitko korvaavat tuotteet kaikille?",
     "allow_substitution": "Salli korvaavat tuotteet",
     "message_type_info": "Info",

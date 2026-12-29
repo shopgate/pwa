@@ -495,6 +495,8 @@
     "coupons_not_supported": "Adicione cupons e vales presente durante o checkout",
     "coupons_redeemable_at_checkout": "Os cupons podem ser utilizados durante o checkout.",
     "free_shipping": "Envio Grátis",
+    "free_shipping_missing": "Faltam {amount} para o envio grátis",
+    "free_shipping_reached": "Tem envio grátis",
     "allow_substitution_all": "Permitir substituições para todos os produtos?",
     "allow_substitution": "Permitir substituições",
     "message_type_info": "Informação",

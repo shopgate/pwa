@@ -25,6 +25,7 @@ import engageTracking from '@shopgate/engage/tracking/subscriptions';
 import development from '@shopgate/engage/development/subscriptions';
 import engagePage from '@shopgate/engage/page/subscriptions';
 import recentlyViewedProducts from '@shopgate/engage/recently-viewed-products/subscriptions';
+import freeShippingBar from '@shopgate/engage/cart/freeShippingBar/subscriptions';
 // PWA Tracking
 import trackingSetup from '@shopgate/pwa-tracking/subscriptions/setup';
 import trackingPages from '@shopgate/pwa-tracking/subscriptions/pages';
@@ -98,6 +99,7 @@ const subscriptions = [
   engageTracking,
   engagePage,
   recentlyViewedProducts,
+  freeShippingBar,
   development,
   // App rating subscribers
   appRating,

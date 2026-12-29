@@ -33,10 +33,6 @@ const useStyles = makeStyles()(theme => ({
       color: theme.palette.primary.main,
       fontWeight: theme.typography.fontWeightMedium,
     },
-    '[data-flat] &': {
-      paddingLeft: 0,
-      paddingRight: 0,
-    },
   },
   text: {
     flexGrow: 1,
