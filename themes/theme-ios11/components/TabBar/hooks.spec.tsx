@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import type { FooterBarVariant, NavigationActionSettings } from '@shopgate/engage/settings/types/appSettings';
 import { registerNavigationAction } from '@shopgate/engage/navigation/registry';
@@ -7,17 +7,25 @@ import { useScrollDirectionChange } from '@shopgate/engage/core/hooks';
 import {
   resolveTabBarItems,
   useFooterBarLayout,
+  useIsAndroidStyle,
+  useIsShrunkByKeyboard,
+  useSideBar,
   useTabBarItems,
   useTabBarScrollObserver,
+  useTabBarSettings,
 } from './hooks';
 
 let mockTabBarVariant = 'fixed';
+let mockTabBarStyle: string | undefined = 'individual';
+let mockIsHydrated = true;
+let mockIsAndroidOs = false;
 let mockTabBarItems: NavigationActionSettings[] | undefined;
 
 jest.mock('react-redux', () => ({ useSelector: (selector: () => unknown) => selector() }));
 jest.mock('@shopgate/engage/settings/selectors/appSettings', () => ({
-  getAreAppSettingsHydrated: () => true,
+  getAreAppSettingsHydrated: () => mockIsHydrated,
   getTabBarSettings: () => ({
+    style: mockTabBarStyle,
     variant: mockTabBarVariant,
     transition: 'fade',
     hideOnScroll: false,
@@ -32,6 +40,11 @@ jest.mock('@shopgate/engage/navigation/actions', () => ({
     cart: () => null,
   },
 }));
+jest.mock('@shopgate/engage/core/helpers', () => ({
+  get isAndroidOs() {
+    return mockIsAndroidOs;
+  },
+}));
 jest.mock('@shopgate/engage/core/hooks', () => ({
   useWidgetSettings: () => ({}),
   useScrollDirectionChange: jest.fn(),
@@ -42,10 +55,11 @@ jest.mock('@shopgate/engage', () => ({ themeConfig: { variables: {} } }));
  * Renders the resolved layout as text.
  * @param props The component props.
  * @param props.variant The configured variant of the bar.
+ * @param props.isWide Whether the page has its wide layout.
  * @returns The layout.
  */
-const Layout = ({ variant }: { variant: FooterBarVariant }) => {
-  const layout = useFooterBarLayout(variant);
+const Layout = ({ variant, isWide }: { variant: FooterBarVariant; isWide?: boolean }) => {
+  const layout = useFooterBarLayout(variant, isWide);
   return <span>{`${layout.variant} ${layout.gap}`}</span>;
 };
 
@@ -58,6 +72,74 @@ const ScrollObserver = () => {
   return null;
 };
 
+/**
+ * Renders the edge of the status column as text.
+ * @returns The edge.
+ */
+const SideBar = () => <span>{useSideBar() ?? 'none'}</span>;
+
+/**
+ * Renders the platform look of the tab bar as text.
+ * @returns The look.
+ */
+const AndroidStyle = () => <span>{useIsAndroidStyle() ? 'android' : 'ios'}</span>;
+
+describe('useSideBar()', () => {
+  afterEach(() => {
+    document.documentElement.removeAttribute('data-side-bar');
+  });
+
+  it('follows the data-side-bar attribute of the document element', () => {
+    document.documentElement.setAttribute('data-side-bar', 'right');
+    render(<SideBar />);
+
+    const [[onMutation]] = (global as unknown as {
+      mutationConstructorSpy: jest.Mock;
+    }).mutationConstructorSpy.mock.calls.slice(-1);
+
+    expect(screen.getByText('right')).toBeInTheDocument();
+
+    act(() => {
+      document.documentElement.removeAttribute('data-side-bar');
+      onMutation();
+    });
+    expect(screen.getByText('none')).toBeInTheDocument();
+
+    act(() => {
+      document.documentElement.setAttribute('data-side-bar', 'right');
+      onMutation();
+    });
+    expect(screen.getByText('right')).toBeInTheDocument();
+  });
+});
+
+describe('useIsAndroidStyle()', () => {
+  afterEach(() => {
+    document.documentElement.removeAttribute('data-preview-platform');
+    mockIsAndroidOs = false;
+  });
+
+  it.each([
+    [false, 'ios', 'android'],
+    [true, 'android', 'ios'],
+  ])('follows the previewed platform over Android %j', (isAndroid, own, previewed) => {
+    mockIsAndroidOs = isAndroid;
+    render(<AndroidStyle />);
+
+    const [[onMutation]] = (global as unknown as {
+      mutationConstructorSpy: jest.Mock;
+    }).mutationConstructorSpy.mock.calls.slice(-1);
+
+    expect(screen.getByText(own)).toBeInTheDocument();
+
+    act(() => {
+      document.documentElement.setAttribute('data-preview-platform', previewed);
+      onMutation();
+    });
+    expect(screen.getByText(previewed)).toBeInTheDocument();
+  });
+});
+
 describe('useTabBarScrollObserver()', () => {
   it('reports every scroll past the offset, since a route change shows the tab bar again', () => {
     render(<ScrollObserver />);
@@ -65,6 +147,79 @@ describe('useTabBarScrollObserver()', () => {
     expect(useScrollDirectionChange).toHaveBeenCalledWith(expect.objectContaining({
       onlyFireOnDirectionChange: false,
     }));
+  });
+});
+
+describe('useTabBarSettings()', () => {
+  /**
+   * Renders the resolved settings as text.
+   * @returns The settings.
+   */
+  const Settings = () => {
+    const {
+      style, variant, showLabels, fixed,
+    } = useTabBarSettings();
+    return <span>{[style, variant, showLabels, fixed.borderEnabled].join(' ')}</span>;
+  };
+
+  beforeEach(() => {
+    mockTabBarVariant = 'fixed';
+  });
+
+  afterEach(() => {
+    mockTabBarStyle = 'individual';
+    mockIsAndroidOs = false;
+    mockIsHydrated = true;
+  });
+
+  it.each([
+    ['individual', false, 'individual fixed true true'],
+    ['individual', true, 'individual fixed true true'],
+    ['unknown', false, 'individual fixed true true'],
+    [undefined, true, 'individual fixed true true'],
+    ['system', false, 'ios floating true false'],
+    ['system', true, 'android fixed true false'],
+  ])('resolves the style %j with Android %j to "%s"', (style, isAndroid, expected) => {
+    mockTabBarStyle = style;
+    mockIsAndroidOs = isAndroid;
+    render(<Settings />);
+
+    expect(screen.getByText(expected)).toBeInTheDocument();
+  });
+
+  it.each([
+    [false, 'ios floating true false', 'android', 'android fixed true false'],
+    [true, 'android fixed true false', 'ios', 'ios floating true false'],
+  ])('lets the preview platform win over Android %j', (isAndroid, own, platform, previewed) => {
+    mockTabBarStyle = 'system';
+    mockIsAndroidOs = isAndroid;
+    render(<Settings />);
+
+    const [[onMutation]] = (global as unknown as {
+      mutationConstructorSpy: jest.Mock;
+    }).mutationConstructorSpy.mock.calls.slice(-1);
+
+    expect(screen.getByText(own)).toBeInTheDocument();
+
+    act(() => {
+      document.documentElement.setAttribute('data-preview-platform', platform);
+      onMutation();
+    });
+    expect(screen.getByText(previewed)).toBeInTheDocument();
+
+    act(() => {
+      document.documentElement.removeAttribute('data-preview-platform');
+      onMutation();
+    });
+    expect(screen.getByText(own)).toBeInTheDocument();
+  });
+
+  it('is individual until the app settings are hydrated', () => {
+    mockTabBarStyle = 'system';
+    mockIsHydrated = false;
+    render(<Settings />);
+
+    expect(screen.getByText('individual fixed true true')).toBeInTheDocument();
   });
 });
 
@@ -83,6 +238,34 @@ describe('useFooterBarLayout()', () => {
     render(<Layout variant="fixed" />);
 
     expect(screen.getByText('floating 8')).toBeInTheDocument();
+  });
+
+  it.each([
+    [false, 'fixed', 'floating 8'],
+    [true, 'floating', 'fixed 16'],
+  ])('follows the system standard with Android %j instead of the variant "%s"', (isAndroid, tabBarVariant, expected) => {
+    mockTabBarStyle = 'system';
+    mockTabBarVariant = tabBarVariant;
+    mockIsAndroidOs = isAndroid;
+    render(<Layout variant="fixed" />);
+    mockTabBarStyle = 'individual';
+    mockIsAndroidOs = false;
+
+    expect(screen.getByText(expected)).toBeInTheDocument();
+  });
+
+  it('ignores a configured floating variant on Android, except in the wide layout', () => {
+    mockTabBarStyle = 'system';
+    mockIsAndroidOs = true;
+    const { rerender } = render(<Layout variant="floating" />);
+    const narrow = screen.queryByText('fixed 16');
+
+    rerender(<Layout variant="fixed" isWide />);
+    mockTabBarStyle = 'individual';
+    mockIsAndroidOs = false;
+
+    expect(narrow).not.toBeNull();
+    expect(screen.getByText('floating 16')).toBeInTheDocument();
   });
 });
 
@@ -278,5 +461,106 @@ describe('useTabBarItems()', () => {
 
     expect(results).toHaveLength(2);
     expect(results[1]).toBe(results[0]);
+  });
+});
+
+describe('useIsShrunkByKeyboard()', () => {
+  let visualViewport: EventTarget & { height: number };
+
+  /**
+   * Renders a field and whether the keyboard shrinks the visible page.
+   * @returns The component.
+   */
+  const Page = () => (
+    <>
+      <input />
+      <span>{useIsShrunkByKeyboard() ? 'shrunk' : 'full'}</span>
+    </>
+  );
+
+  /**
+   * Resizes the visible part of the page.
+   * @param height The new visible height.
+   */
+  const resizePage = (height: number) => {
+    visualViewport.height = height;
+    act(() => {
+      visualViewport.dispatchEvent(new Event('resize'));
+    });
+  };
+
+  beforeEach(() => {
+    mockIsAndroidOs = true;
+    jest.spyOn(window.screen, 'height', 'get').mockReturnValue(924);
+    visualViewport = Object.assign(new EventTarget(), { height: 876 });
+    Object.defineProperty(window, 'visualViewport', {
+      value: visualViewport,
+      configurable: true,
+    });
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+    Reflect.deleteProperty(window, 'visualViewport');
+  });
+
+  it('is true while the keyboard of a focused field shrinks the visible page', () => {
+    render(<Page />);
+    act(() => screen.getByRole('textbox').focus());
+    expect(screen.getByText('full')).toBeInTheDocument();
+
+    resizePage(564);
+    expect(screen.getByText('shrunk')).toBeInTheDocument();
+
+    resizePage(876);
+    expect(screen.getByText('full')).toBeInTheDocument();
+  });
+
+  it('ignores a small page without a focused field', () => {
+    render(<Page />);
+    resizePage(400);
+    expect(screen.getByText('full')).toBeInTheDocument();
+  });
+
+  it('is false again when the keyboard closes in split screen and the field keeps the focus', () => {
+    render(<Page />);
+    resizePage(433);
+    act(() => screen.getByRole('textbox').focus());
+
+    resizePage(250);
+    expect(screen.getByText('shrunk')).toBeInTheDocument();
+
+    resizePage(433);
+    expect(screen.getByRole('textbox')).toHaveFocus();
+    expect(screen.getByText('full')).toBeInTheDocument();
+  });
+
+  it('is true for a reopened keyboard after leaving split screen with a focused field', () => {
+    render(<Page />);
+    resizePage(433);
+    act(() => screen.getByRole('textbox').focus());
+
+    resizePage(876);
+    expect(screen.getByText('full')).toBeInTheDocument();
+
+    resizePage(564);
+    expect(screen.getByText('shrunk')).toBeInTheDocument();
+  });
+
+  it('stays false when the device rotates to landscape with a focused field', () => {
+    render(<Page />);
+    act(() => screen.getByRole('textbox').focus());
+
+    jest.spyOn(window.screen, 'height', 'get').mockReturnValue(411);
+    resizePage(363);
+    expect(screen.getByText('full')).toBeInTheDocument();
+  });
+
+  it('does nothing on iOS', () => {
+    mockIsAndroidOs = false;
+    render(<Page />);
+    act(() => screen.getByRole('textbox').focus());
+    resizePage(564);
+    expect(screen.getByText('full')).toBeInTheDocument();
   });
 });

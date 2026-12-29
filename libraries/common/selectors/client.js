@@ -4,7 +4,6 @@ import { hasSGJavaScriptBridge } from '@shopgate/pwa-core/helpers';
 import { isVersionAtLeast } from '@shopgate/pwa-core/helpers/version';
 import { SCANNER_MIN_APP_LIB_VERSION } from '@shopgate/pwa-core/constants/Scanner';
 import { hasWebBridge } from '@shopgate/engage/core/helpers/bridge';
-import { getAreSimulatedInsetsInjected } from '@shopgate/engage/development/selectors';
 import {
   OS_ANDROID,
   OS_IOS,
@@ -223,13 +222,7 @@ export const hasScannerSupport = createSelector(
 export const getPageInsets = createSelector(
   getDeviceModel,
   isIos,
-  getAreSimulatedInsetsInjected,
-  (model, iOS, injectSimulatedInsets) => {
-    if (injectSimulatedInsets) {
-      // Simulate safe area insets in development when user agent is set to iOS device
-      return PAGE_INSETS_IPHONE_X;
-    }
-
+  (model, iOS) => {
     if (iOS) {
       if (!hasSGJavaScriptBridge()) {
         return PAGE_INSETS_ANDROID;

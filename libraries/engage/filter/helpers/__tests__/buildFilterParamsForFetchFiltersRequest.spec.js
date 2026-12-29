@@ -90,7 +90,7 @@ describe('buildFilterParamsForFetchFiltersRequest()', () => {
     const filter = cloneDeep(mockedFilter);
 
     filter.manufacturer.value[0].useForFetchFilters = true;
-    filter.manufacturer.value[1].useForFetchFilters = false;
+    filter.manufacturer.value[1].useForFetchFilters = true;
 
     expect(buildFilterParamsForFetchFiltersRequest(filter)).toEqual({
       manufacturer: {
@@ -100,6 +100,9 @@ describe('buildFilterParamsForFetchFiltersRequest()', () => {
         value: [{
           id: 'wayland_corp',
           label: 'Weyland Corp',
+        }, {
+          id: 'tyrell_corp',
+          label: 'Tyrell Corporation',
         }],
       },
     });

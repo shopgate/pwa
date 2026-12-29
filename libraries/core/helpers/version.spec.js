@@ -235,13 +235,13 @@ describe('Version helper', () => {
   });
 
   describe('isLibVersionAtMost()', () => {
-    it('should return true for a value lower than the lib version', async () => {
+    it('should return true for a value greater than the lib version', async () => {
       const result = await isLibVersionAtMost('15.1.2');
       expect(result).toBe(true);
       expect(getWebStorageEntry).toHaveBeenCalledTimes(1);
     });
 
-    it('should return false for a value greater than the lib version', async () => {
+    it('should return false for a value lower than the lib version', async () => {
       const result = await isLibVersionAtMost('14.1.2');
       expect(result).toBe(false);
       expect(getWebStorageEntry).toHaveBeenCalledTimes(1);
@@ -287,6 +287,7 @@ describe('Version helper', () => {
       isLibVersion('15.0.0');
       const result = await isLibVersion('15.0.0');
       expect(result).toBe(true);
+      expect(mockedWebStorageResponse).toHaveBeenCalledTimes(1);
     });
   });
 });

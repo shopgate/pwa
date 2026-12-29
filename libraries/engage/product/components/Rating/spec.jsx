@@ -155,23 +155,23 @@ describe('Rating (product header)', () => {
 
       fireEvent.click(component.container.querySelector('[role="presentation"]'));
 
-      expect(scrollSpy.mock.calls[0][0]).toBe(0);
-      expect(scrollSpy.mock.calls[0][1]).toBe(70);
-      expect(scrollSpy).toHaveBeenCalled();
+      expect(scrollSpy).toHaveBeenCalledTimes(1);
+      expect(scrollSpy).toHaveBeenCalledWith({
+        top: 70,
+        behavior: 'smooth',
+      });
       document.getElementById.mockReset();
       document.getElementById.mockRestore();
     });
 
-    it('should do nothing when clicked but no reviews excerpt element', () => {
-      const scrollSpy = jest.fn();
-      jest.spyOn(document, 'getElementById').mockImplementation(() => null);
+    it('should not fail when clicked without a reviews excerpt element', () => {
+      const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
       const component = getComponent(mockedStateWithTwoReviews);
 
       fireEvent.click(component.container.querySelector('[role="presentation"]'));
 
-      expect(scrollSpy).not.toHaveBeenCalled();
-      document.getElementById.mockReset();
-      document.getElementById.mockRestore();
+      expect(errorSpy).not.toHaveBeenCalled();
+      errorSpy.mockRestore();
     });
   });
 });

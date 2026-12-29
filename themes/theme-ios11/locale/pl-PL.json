@@ -5,12 +5,13 @@
     "cancel": "Anuluj",
     "apply": "Zastosuj",
     "submit": "Wyślij",
-    "undo": "Undo",
+    "undo": "Cofnij",
     "required": "Wymagane*",
     "please_choose": "Proszę wybrać",
     "show_products": "Pokaż produkty",
     "back": "Powrót",
     "close": "Zamknij",
+    "scroll_to_top": "Do góry",
     "products": "Produkty",
     "error": "Wystąpił nieoczekiwany błąd. Proszę spróbować ponownie.",
     "errors": {
@@ -158,7 +159,6 @@
     },
     "comments": {
       "add": "Dodaj komentarz",
-      "notes": "Komentarz",
       "edit": "Edytuj",
       "delete": "Usuń",
       "added": "Komentarz dodany",
@@ -235,6 +235,7 @@
       "insufficientstock": "Niestety, ten produkt nie jest obecnie dostępny."
     },
     "description_heading": "Opis",
+    "recently_viewed": "Ostatnio oglądane",
     "share": "Udostępnij produkt",
     "media_viewer": "Zdjęcia i filmy produktu",
     "media_thumbnail_image": "Pokaż zdjęcie {index}",
@@ -458,6 +459,10 @@
     "login": "Zaloguj się"
   },
   "cart": {
+    "go_to_summary": "Przejdź do podsumowania",
+    "item_removed": "Produkt usunięty",
+    "coupon_removed": "Kupon usunięty",
+    "undo_failed": "Nie udało się przywrócić. Dodaj ponownie.",
     "grand_total": "Suma",
     "current_total": "Suma",
     "items": "Produkty",
@@ -489,6 +494,8 @@
     "coupons_not_supported": "Realizacja bonów i kart podarunkowych w następnym kroku",
     "coupons_redeemable_at_checkout": "Kupony można zrealizować przy kasie.",
     "free_shipping": "Darmowa wysyłka",
+    "free_shipping_missing": "Do darmowej wysyłki brakuje {amount}",
+    "free_shipping_reached": "Masz darmową wysyłkę",
     "allow_substitution_all": "Zezwolić na zamienniki dla wszystkich produktów?",
     "allow_substitution": "Zezwól na zamienniki",
     "message_type_info": "Info",
@@ -668,6 +675,27 @@
       "off": "Lampa błyskowa jest wyłączona",
       "switchOn": "Włącz lampę błyskową",
       "switchOff": "Wyłącz lampę błyskową"
+    }
+  },
+  "appSettings": {
+    "title": "Ustawienia aplikacji",
+    "changeInDeviceSettings": "To uprawnienie można zmienić w ustawieniach urządzenia.",
+    "changeLocationInDeviceSettings": "To uprawnienie można zmienić w ustawieniach urządzenia.\n\nBrak pozycji „Położenie”? Najpierw włącz usługi lokalizacji: Ustawienia > Prywatność i ochrona > Usługi lokalizacji.",
+    "push": {
+      "title": "Powiadomienia push",
+      "description": "Oferty i nowości"
+    },
+    "location": {
+      "title": "Lokalizacja",
+      "description": "Sklepy w pobliżu"
+    },
+    "camera": {
+      "title": "Aparat",
+      "description": "Skanowanie kodów kreskowych"
+    },
+    "tracking": {
+      "title": "Śledzenie",
+      "description": "Aktywność w innych aplikacjach i na stronach internetowych"
     }
   },
   "permissions": {

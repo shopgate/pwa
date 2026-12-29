@@ -1,4 +1,5 @@
 import Color from 'color';
+import type { BaseTheme } from '../createTheme';
 
 type ColorType = 'hex' | 'rgb' | 'hsl' | 'array' | 'object';
 
@@ -146,3 +147,12 @@ export const darken = (
   totalOffset: number,
   type: ColorType = 'hsl'
 ) => createReturnValue(Color(color).darken(totalOffset), type);
+
+/**
+ * Derives a component token from the primary color of the theme.
+ * @param channels The oklch channels, `l`, `c` and `h` are those of the primary color.
+ * @returns The token.
+ */
+export const fromPrimary = (channels: string) => ({ palette }: Pick<BaseTheme, 'palette'>) => (
+  `oklch(from ${palette.primary.main} ${channels})`
+);

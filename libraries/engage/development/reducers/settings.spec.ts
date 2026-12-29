@@ -47,6 +47,7 @@ describe('development / reducers / settings', () => {
 
     expect(reducer(undefined, { type: 'INIT' })).toEqual(initialState);
     expect(initialState.showInsets).toBeNull();
+    expect(initialState.simulatedDeviceId).toBe('iphone-17');
   });
 
   it('should leave the state untouched for an unrelated action', () => {
@@ -59,6 +60,10 @@ describe('development / reducers / settings', () => {
     it.each([
       ['the simulated insets on', toggleInsets(true), { showInsets: true }],
       ['the simulated insets off', toggleInsets(false), { showInsets: false }],
+      ['a simulated device on', toggleInsets(true, 'duo-outer'), {
+        showInsets: true,
+        simulatedDeviceId: 'duo-outer',
+      }],
       ['the inset highlight', toggleInsetHighlight(true), { showInsetHighlight: true }],
       ['the color scheme selection', toggleColorSchemeSelection(true), {
         colorSchemeSelectionEnabled: true,
@@ -70,6 +75,13 @@ describe('development / reducers / settings', () => {
         ...initialState,
         ...expected,
       });
+    });
+
+    it('should keep the simulated device when none is given', () => {
+      const { reducer } = loadReducer(true);
+      const state = reducer(undefined, toggleInsets(true, 'duo-inner'));
+
+      expect(reducer(state, toggleInsets(false)).simulatedDeviceId).toBe('duo-inner');
     });
   });
 

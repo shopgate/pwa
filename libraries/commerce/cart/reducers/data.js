@@ -1,6 +1,7 @@
 import remove from 'lodash/remove';
 import {
   ADD_PRODUCTS_TO_CART,
+  DELETE_COUPONS_FROM_CART,
   DELETE_PRODUCTS_FROM_CART,
   UPDATE_PRODUCTS_IN_CART,
   ERROR_ADD_PRODUCTS_TO_CART,
@@ -36,6 +37,12 @@ export default (state = defaultState, action = {}) => {
       return {
         ...state,
         items: remove(state.items, item => !action.cartItemIds.includes(item.id)),
+      };
+    }
+    case DELETE_COUPONS_FROM_CART: {
+      return {
+        ...state,
+        items: state.items.filter(item => !action.couponIds.includes(item.id)),
       };
     }
     case UPDATE_PRODUCTS_IN_CART: {

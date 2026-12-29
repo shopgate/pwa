@@ -190,6 +190,7 @@ export { default as Toggle } from './Toggle';
 export { Form } from './Form';
 export { FormBuilder } from './Form';
 export { Footer } from './Footer';
+export { ScrollToTopButton } from './ScrollToTopButton';
 export { FooterBar } from './FooterBar';
 export type { FooterBarProps } from './FooterBar';
 export { SideNavigation } from './SideNavigation';
@@ -210,6 +211,8 @@ export { default as Paper } from './Paper';
 export type { PaperProps, PaperVariant } from './Paper';
 export { default as Card } from './Card';
 export type { CardProps, CardVariant } from './Card';
+export { EntryCard, EntryList } from './EntryCard';
+export type { EntryCardHandle, EntryCardProps, EntryListProps } from './EntryCard';
 export { default as SafeHtml } from './SafeHtml';
 export type { SafeHtmlProps } from './SafeHtml';
 

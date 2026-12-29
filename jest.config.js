@@ -31,6 +31,7 @@ const testedExtensions = [
 
 module.exports = {
   ...jestConfig,
+  workerIdleMemoryLimit: '512MB',
   // Ensure Jest recognizes and loads .mjs and TypeScript files
   moduleFileExtensions: [
     ...(jestConfig.moduleFileExtensions || []),

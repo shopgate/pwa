@@ -13,7 +13,6 @@ jest.mock('@shopgate/engage/components', () => ({
   /* eslint-disable react/prop-types */
   SurroundPortals: ({ children }) => children,
   Typography: ({ children, role }) => <span role={role}>{children}</span>,
-  NoResults: ({ searchPhrase }) => <span>{`no results for ${searchPhrase}`}</span>,
   /* eslint-enable react/prop-types */
 }));
 jest.mock('@shopgate/engage/components/v2', () => ({
@@ -27,6 +26,13 @@ jest.mock('@shopgate/engage/product/components', () => ({
     // eslint-disable-next-line react/prop-types
     <ul>{products.map(product => <li key={product.id}>{product.name}</li>)}</ul>
   ),
+}));
+jest.mock('@shopgate/engage/recently-viewed-products', () => ({
+  RecentlyViewedProducts: () => <span>recently viewed</span>,
+}));
+jest.mock('../NoSearchResults', () => ({
+  __esModule: true,
+  default: ({ searchPhrase }) => <span>{`no results for ${searchPhrase}`}</span>,
 }));
 jest.mock('../hooks', () => ({
   useSearchSuggestions: () => mockSuggestions,
@@ -58,6 +64,15 @@ describe('<SearchOverlay /> content', () => {
 
     expect(props.onSelect).toHaveBeenCalledWith('Beanie');
     expect(props.onClearHistory).toHaveBeenCalled();
+  });
+
+  it('shows the recently viewed products only while nothing is typed', () => {
+    const props = handlers();
+    const { rerender } = render(<Content query="" searchPhrase="" preview={EMPTY} history={[]} {...props} />);
+    expect(screen.getByText('recently viewed')).toBeInTheDocument();
+
+    rerender(<Content query="j" searchPhrase="" preview={EMPTY} history={[]} {...props} />);
+    expect(screen.queryByText('recently viewed')).not.toBeInTheDocument();
   });
 
   it('filters the history below the minimum length', () => {

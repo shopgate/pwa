@@ -11,6 +11,7 @@
     "show_products": "Näytä tuotteet",
     "back": "Takaisin",
     "close": "Sulje",
+    "scroll_to_top": "Takaisin ylös",
     "products": "Tuotteet",
     "error": "Tapahtui odottamaton virhe. Yritä uudelleen.",
     "errors": {
@@ -158,7 +159,6 @@
     },
     "comments": {
       "add": "Lisää kommentti",
-      "notes": "Kommentti",
       "edit": "Muokkaa",
       "delete": "Poista",
       "added": "Kommentti lisätty",
@@ -235,6 +235,7 @@
       "insufficientstock": "Valitettavasti tämä tuote ei ole tällä hetkellä saatavilla."
     },
     "description_heading": "Kuvaus",
+    "recently_viewed": "Viimeksi katsotut",
     "share": "Jaa tuote",
     "media_viewer": "Tuotteen kuvat ja videot",
     "media_thumbnail_image": "Näytä kuva {index}",
@@ -459,6 +460,10 @@
     "login": "Kirjaudu sisään"
   },
   "cart": {
+    "go_to_summary": "Siirry yhteenvetoon",
+    "item_removed": "Tuote poistettu",
+    "coupon_removed": "Kuponki poistettu",
+    "undo_failed": "Palauttaminen epäonnistui. Lisää se uudelleen.",
     "grand_total": "Yhteensä",
     "current_total": "Yhteensä",
     "items": "Tuotteet",
@@ -490,6 +495,8 @@
     "coupons_not_supported": "Kuponkien ja lahjakorttien lunastaminen seuraavassa vaiheessa",
     "coupons_redeemable_at_checkout": "Kupongit voi lunastaa kassalla.",
     "free_shipping": "Ilmainen toimitus",
+    "free_shipping_missing": "Vielä {amount} ilmaiseen toimitukseen",
+    "free_shipping_reached": "Saat ilmaisen toimituksen",
     "allow_substitution_all": "Sallitko korvaavat tuotteet kaikille?",
     "allow_substitution": "Salli korvaavat tuotteet",
     "message_type_info": "Info",
@@ -669,6 +676,27 @@
     "noResult": {
       "qrCode": "Emme löytäneet tulosta tälle QR-koodille.",
       "barCode": "Tuotetta ei löytynyt."
+    }
+  },
+  "appSettings": {
+    "title": "Sovelluksen asetukset",
+    "changeInDeviceSettings": "Voit muuttaa tätä käyttöoikeutta laitteesi asetuksissa.",
+    "changeLocationInDeviceSettings": "Voit muuttaa tätä käyttöoikeutta laitteesi asetuksissa.\n\nEikö kohtaa ”Sijainti” näy? Ota ensin sijaintipalvelut käyttöön: Asetukset > Tietosuoja ja suojaus > Sijaintipalvelut.",
+    "push": {
+      "title": "Push-ilmoitukset",
+      "description": "Tarjoukset ja uutiset"
+    },
+    "location": {
+      "title": "Sijainti",
+      "description": "Lähellä olevat kaupat"
+    },
+    "camera": {
+      "title": "Kamera",
+      "description": "Viivakoodien skannaus"
+    },
+    "tracking": {
+      "title": "Seuranta",
+      "description": "Toiminta muissa sovelluksissa ja verkkosivustoilla"
     }
   },
   "permissions": {

@@ -1,5 +1,9 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import {
+  act, fireEvent, render, screen,
+} from '@testing-library/react';
 import UIEvents from '@shopgate/pwa-core/emitters/ui';
+import { useKeyboardState } from '@shopgate/engage/core/hooks/events/useKeyboardState';
+import { useBackHandler } from '@shopgate/pwa-common/components/Router/backHandler';
 import Sheet, { SHEET_EVENTS } from './index';
 
 window.requestAnimationFrame = () => {};
@@ -9,6 +13,13 @@ jest.mock('@shopgate/pwa-core/emitters/ui', () => ({
 }));
 
 jest.mock('@shopgate/engage/a11y/components');
+jest.mock('@shopgate/engage/core/hooks/events/useKeyboardState', () => ({
+  useKeyboardState: jest.fn(() => ({ open: false, overlap: 0, duration: 0 })),
+}));
+
+jest.mock('@shopgate/pwa-common/components/Router/backHandler', () => ({
+  useBackHandler: jest.fn(),
+}));
 
 describe('<Sheet />', () => {
   beforeEach(() => {
@@ -50,6 +61,22 @@ describe('<Sheet />', () => {
     expect(dialog).toContainElement(screen.getByRole('button', { name: 'common.close' }));
     expect(dialog).toContainElement(screen.getByText('Test'));
     expect(screen.queryByRole('searchbox')).not.toBeInTheDocument();
+  });
+
+  it('should keep space for the keyboard below the content', () => {
+    useKeyboardState.mockReturnValueOnce({
+      open: true,
+      overlap: 336,
+      duration: 0.25,
+    });
+
+    render((
+      <Sheet isOpen>
+        <div>Test</div>
+      </Sheet>
+    ));
+
+    expect(screen.getByText('Test').parentElement).toHaveStyle({ paddingBottom: '336px' });
   });
 
   it('should call onDidOpen callback when the Sheet was opened', () => {
@@ -125,6 +152,29 @@ describe('<Sheet />', () => {
     fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
 
     expect(onCloseSpy).not.toHaveBeenCalled();
+  });
+
+  it('should close instead of navigating back', () => {
+    const onCloseSpy = jest.fn();
+
+    render((
+      <Sheet isOpen title="Test-Title" onClose={onCloseSpy}>
+        <div>Test</div>
+      </Sheet>
+    ));
+
+    const [enabled, onBack] = useBackHandler.mock.calls[0];
+    act(() => { onBack(); });
+
+    expect(enabled).toBe(true);
+    expect(onCloseSpy).toHaveBeenCalled();
+    expect(screen.getByRole('dialog').className).toContain('drawerAnimOut');
+  });
+
+  it('should leave the back navigation alone when it may not be closed', () => {
+    render(<Sheet isOpen allowClose={false} />);
+
+    expect(useBackHandler).toHaveBeenLastCalledWith(false, expect.any(Function));
   });
 
   it('should open', () => {

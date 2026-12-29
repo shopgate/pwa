@@ -2043,7 +2043,9 @@
         "required": true,
         "type": "products",
         "localizable": true,
-        "typeSpecificSettings": null
+        "typeSpecificSettings": {
+          "recentlyViewed": true
+        }
       },
       {
         "code": "productCount",
@@ -2069,6 +2071,11 @@
         "label": {
           "en-us": "Sorting",
           "de-de": "Sortierung"
+        },
+        "visibilityConditions": {
+          "products": {
+            "$ne": "recentlyViewed"
+          }
         },
         "required": true,
         "type": "select",
@@ -2271,7 +2278,9 @@
         "required": true,
         "type": "products",
         "localizable": true,
-        "typeSpecificSettings": null,
+        "typeSpecificSettings": {
+          "recentlyViewed": true
+        },
         "defaultValue": null,
         "description": {
           "en-us": "",
@@ -2302,6 +2311,11 @@
         "label": {
           "en-us": "Sorting",
           "de-de": "Sortierung"
+        },
+        "visibilityConditions": {
+          "products": {
+            "$ne": "recentlyViewed"
+          }
         },
         "required": true,
         "type": "select",

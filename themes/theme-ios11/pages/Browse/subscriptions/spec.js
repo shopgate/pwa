@@ -1,5 +1,7 @@
 import configureStore from 'redux-mock-store';
 import { thunk } from 'redux-thunk';
+import { createMockStore } from '@shopgate/pwa-common/store';
+import { routeWillEnter } from '@shopgate/pwa-common/action-creators/router';
 import { REQUEST_ROOT_CATEGORIES } from '@shopgate/pwa-common-commerce/category/constants';
 import { mockedPipelineRequestFactory } from '@shopgate/pwa-core/classes/PipelineRequest/mock';
 import {
@@ -71,6 +73,18 @@ describe('RootCategory subscriptions', () => {
         action,
         dispatch: store.dispatch,
       });
+      expect(store.getActions()).toEqual([]);
+    });
+
+    it('should only fetch categories when the browse page is entered', () => {
+      mockedResolver.mockClear();
+      const streamStore = createMockStore(() => initialCategoryState, subscribe);
+
+      streamStore.dispatch(routeWillEnter({ pattern: '/category' }));
+      expect(mockedResolver).not.toHaveBeenCalled();
+
+      streamStore.dispatch(routeWillEnter({ pattern: '/browse' }));
+      expect(mockedResolver).toHaveBeenCalledTimes(1);
     });
   });
 });

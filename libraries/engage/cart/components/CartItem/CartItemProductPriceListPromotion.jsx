@@ -3,8 +3,8 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { makeStyles, responsiveMediaQuery } from '@shopgate/engage/styles';
 import { showModal } from '@shopgate/engage/core';
-import { deleteCouponsFromCart } from '@shopgate/engage/cart';
 import { I18n, CrossIcon, InfoIcon } from '@shopgate/engage/components';
+import { removeCartCoupon } from '../../actions/removeWithUndo';
 import { CartContext } from '../../cart.context';
 import { useCartItem } from './CartItem.hooks';
 
@@ -53,7 +53,7 @@ const useStyles = makeStyles()(theme => ({
  * @return {Object} The extended component props.
  */
 const mapDispatchToProps = dispatch => ({
-  deleteCoupon: couponCode => dispatch(deleteCouponsFromCart([couponCode])),
+  deleteCoupon: couponCode => dispatch(removeCartCoupon(couponCode)),
   showTextModal: text => dispatch(showModal({
     message: text,
     title: null,

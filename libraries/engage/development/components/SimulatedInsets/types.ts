@@ -1,15 +1,13 @@
-import type { HTMLAttributes } from 'react';
-
 /**
- * Props shared by the simulated top and bottom insets.
+ * Props shared by the clickable elements of the simulated device.
  */
-export interface SimulatedInsetProps extends HTMLAttributes<HTMLDivElement> {
+export interface SimulatedInsetProps {
   /**
-   * Whether the inset is highlighted.
+   * Tooltip of the element.
    */
-  highlightInset: boolean;
+  title: string;
   /**
-   * The function to call when the inset is clicked.
+   * The function to call when the element is clicked.
    */
   onClick: () => void;
 }

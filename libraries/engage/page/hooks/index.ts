@@ -6,6 +6,7 @@ import { WidgetContext, type WidgetContextType } from '@shopgate/engage/page/com
 import { ITEMS_PER_LOAD } from '@shopgate/engage/core/constants';
 import { transformDisplayOptions } from '@shopgate/engage/core/helpers';
 import { fetchProductsByQuery } from '@shopgate/engage/product';
+import { useRecentlyViewedProducts } from '@shopgate/engage/recently-viewed-products/hooks';
 import { makeGetWidgetProducts } from '../selectors';
 
 /**
@@ -61,20 +62,20 @@ interface ProductQueryResult {
  */
 export interface UseWidgetProductsOptions {
   /**
-   * The search value to use for the product search.
+   * The search value to use for the product search. Not used for the recently viewed products.
    */
   value: string;
   /**
    * The type of product search to perform.
    */
-  type: 'searchTerm' | 'productIds' | 'brand' | 'category' | 'highlights';
+  type: 'searchTerm' | 'productIds' | 'brand' | 'category' | 'highlights' | 'recentlyViewed';
   /**
    * The number of products to return per page.
    * @default 32
    */
   limit?: number;
   /**
-   * Sort order for the products.
+   * Sort order for the products. The recently viewed products always start with the last one.
    * @default 'relevance'
    */
   sort?: 'relevance' | 'priceAsc' | 'priceDesc' | 'nameAsc' | 'nameDesc';
@@ -110,14 +111,16 @@ export interface UseWidgetProductsResult {
   results: unknown[];
 }
 
+type QueryOptions = UseWidgetProductsOptions & {
+  type: keyof typeof REQUEST_TYPE_MAPPING;
+};
+
 /**
- * Retrieves the products for the current widget.
- * @param options Hook options.
+ * Requests the products for the current widget.
+ * @param options Hook options. Without a value nothing is requested.
  * @returns The products and a function to fetch more products.
  */
-export const useWidgetProducts = (
-  options: UseWidgetProductsOptions = {} as UseWidgetProductsOptions
-): UseWidgetProductsResult => {
+const useQueriedProducts = (options: QueryOptions): UseWidgetProductsResult => {
   const {
     type,
     value,
@@ -263,4 +266,51 @@ export const useWidgetProducts = (
     results,
     totalResultCount: widgetProducts.totalProductCount,
   };
+};
+
+/**
+ * Retrieves the recently viewed products for the current widget. The preview shows placeholders
+ * when no products were viewed in it.
+ * @param limit The number of products to show at once.
+ * @param enabled Whether the widget shows the recently viewed products.
+ * @returns The products and a function to show more products.
+ */
+const useRecentlyViewedWidgetProducts = (
+  limit: number,
+  enabled: boolean
+): UseWidgetProductsResult => {
+  const { isPreview } = useWidget();
+  const { productIds, products, isLoading } = useRecentlyViewedProducts({ enabled });
+  const [pages, setPages] = useState(1);
+  const fetchNext = useCallback(() => setPages(count => count + 1), []);
+
+  return {
+    fetchNext,
+    hasNext: products.length > pages * limit,
+    isFetching: isLoading,
+    isLoading: isLoading || (isPreview && !products.length),
+    results: products.slice(0, pages * limit),
+    totalResultCount: isLoading ? productIds.length : products.length,
+  };
+};
+
+/**
+ * Retrieves the products for the current widget.
+ * @param options Hook options.
+ * @returns The products and a function to fetch more products.
+ */
+export const useWidgetProducts = (
+  options: UseWidgetProductsOptions = {} as UseWidgetProductsOptions
+): UseWidgetProductsResult => {
+  const { type, limit = ITEMS_PER_LOAD } = options;
+  const isRecentlyViewed = type === 'recentlyViewed';
+
+  const recentlyViewedProducts = useRecentlyViewedWidgetProducts(limit, isRecentlyViewed);
+  const queriedProducts = useQueriedProducts({
+    ...options,
+    ...isRecentlyViewed && { value: '' },
+    type: isRecentlyViewed ? 'productIds' : type,
+  });
+
+  return isRecentlyViewed ? recentlyViewedProducts : queriedProducts;
 };

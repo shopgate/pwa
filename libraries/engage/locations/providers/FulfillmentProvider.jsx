@@ -213,11 +213,11 @@ const FulfillmentProvider = (props) => {
         setStage(STAGE_RESPONSE_ERROR);
         setOrderNumbers(null);
         setErrors(response.errors);
+      } else {
+        setStage(STAGE_RESPONSE_SUCCESS);
+        setOrderNumbers(response.orderNumbers);
+        setErrors(null);
       }
-
-      setStage(STAGE_RESPONSE_SUCCESS);
-      setOrderNumbers(response.orderNumbers);
-      setErrors(null);
     } catch (error) {
       logger.error(error);
       setStage(STAGE_RESPONSE_ERROR);

@@ -29,6 +29,7 @@ const isSettingsAction = (action: SettingsAction): action is DevelopmentSettings
  */
 export const DEFAULT_DEVELOPMENT_SETTINGS: DevelopmentSettingsState = {
   showInsets: null,
+  simulatedDeviceId: 'iphone-17',
   showInsetHighlight: false,
   cms2PreviewEnabled: false,
   colorSchemeSelectionEnabled: false,
@@ -52,6 +53,10 @@ const settingsReducer: Reducer<DevelopmentSettingsState, SettingsAction> = (
     case DEVELOPMENT_TOOLS_TOGGLE_INSETS: {
       if (isDev) {
         draft.showInsets = action.visible;
+
+        if (action.deviceId) {
+          draft.simulatedDeviceId = action.deviceId;
+        }
       }
       break;
     }

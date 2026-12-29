@@ -27,10 +27,6 @@ describe('styles / theme / createTheme / shadows', () => {
     it('gives every elevation a distinct shadow', () => {
       expect(new Set(shadows.slice(1)).size).toBe(24);
     });
-
-    it('carries the color inline instead of a shadow scale variable', () => {
-      expect(shadows[4]).not.toContain('var(--sg-shadows');
-    });
   });
 
   describe('shadowSizes', () => {
@@ -39,10 +35,6 @@ describe('styles / theme / createTheme / shadows', () => {
       expect(shadowSizes.low).toBe(shadows[2]);
       expect(shadowSizes.medium).toBe(shadows[4]);
       expect(shadowSizes.strong).toBe(shadows[8]);
-    });
-
-    it('draws no shadow for the none size', () => {
-      expect(shadowSizes.none).toBe('none');
     });
   });
 

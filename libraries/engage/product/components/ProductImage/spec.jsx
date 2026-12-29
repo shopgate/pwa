@@ -127,6 +127,13 @@ describe('<ProductImage />', () => {
     });
   });
 
+  it('should render the image without portals when they are turned off', () => {
+    const { container } = render(<ProductImage src={src} noPortals />);
+
+    expect(container.querySelector('.engage__product__product-image img')).toHaveAttribute('src', src);
+    expect(SurroundPortals).not.toHaveBeenCalled();
+  });
+
   // Most callers are untyped .jsx, and extensions are not type checked at all.
   it('should fall back to the default context for an unknown one', () => {
     render(<ProductImage src={src} context="somethingElse" />);

@@ -68,8 +68,9 @@ describe('<ReviewForm />', () => {
     expect(getAuthor()).toHaveValue('');
     expect(getTitle()).toHaveValue('');
     expect(getReview()).toHaveValue('');
-    expect(screen.getByRole('button', { name: 'common.cancel' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'common.cancel' })).toHaveAttribute('type', 'button');
     expect(screen.getByRole('button', { name: 'common.submit' })).toHaveAttribute('type', 'submit');
+    expect(screen.getByRole('button', { name: 'common.submit' })).toBeEnabled();
   });
 
   it('should render empty', () => {

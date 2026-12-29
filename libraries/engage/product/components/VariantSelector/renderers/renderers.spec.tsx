@@ -185,6 +185,20 @@ describe('<VariantInlineDropdown />', () => {
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
   });
 
+  it('hides the values while collapsed and moves the focus on every toggle', () => {
+    render(<VariantInlineDropdown {...renderProps()} />);
+
+    const field = screen.getByRole('button', { name: /Size/ });
+    expect(screen.queryByRole('radio')).not.toBeInTheDocument();
+
+    fireEvent.click(field);
+    expect(screen.getByRole('radio', { name: 'S' })).toHaveFocus();
+
+    fireEvent.keyDown(screen.getByRole('radio', { name: 'S' }), { key: 'Escape' });
+    expect(screen.queryByRole('radio')).not.toBeInTheDocument();
+    expect(field).toHaveFocus();
+  });
+
   it('strikes a selected sold out value in the closed field', () => {
     render(<VariantInlineDropdown {...renderProps({
       selected: 'm',

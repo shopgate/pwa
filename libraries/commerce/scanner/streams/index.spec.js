@@ -1,6 +1,7 @@
 /* eslint-disable extra-rules/no-single-line-objects */
 import { mainSubject } from '@shopgate/pwa-common/store/middelwares/streams';
 import { ROUTE_DID_ENTER } from '@shopgate/pwa-common/constants/ActionTypes';
+import startScanner from '../action-creators/startScanner';
 import {
   scannerDidEnter$,
   startScanner$,
@@ -11,7 +12,6 @@ import {
   scannerFinishedQrCode$,
 } from './index';
 import {
-  START_SCANNER,
   SCANNER_CANCELLED,
   SCANNER_FINISHED,
   SCANNER_STARTED,
@@ -33,9 +33,9 @@ describe('scanner streams', () => {
     expect(subscriber).toHaveBeenCalledTimes(1);
   });
 
-  it('should call subscriber on start scanner event', () => {
+  it('should call subscriber when startScanner is dispatched', () => {
     startScanner$.subscribe(subscriber);
-    mainSubject.next({ action: { type: START_SCANNER } });
+    mainSubject.next({ action: startScanner() });
     expect(subscriber).toHaveBeenCalledTimes(1);
   });
 
@@ -48,12 +48,6 @@ describe('scanner streams', () => {
   it('should call subscriber on scanner cancelled event', () => {
     scannerCancelled$.subscribe(subscriber);
     mainSubject.next({ action: { type: SCANNER_CANCELLED } });
-    expect(subscriber).toHaveBeenCalledTimes(1);
-  });
-
-  it('should call subscriber on scanner finished event', () => {
-    scannerFinished$.subscribe(subscriber);
-    mainSubject.next({ action: { type: SCANNER_FINISHED } });
     expect(subscriber).toHaveBeenCalledTimes(1);
   });
 

@@ -13,6 +13,7 @@ const stateWith = (settings: Partial<DevelopmentSettingsState>): DevelopmentStat
   development: {
     settings: {
       showInsets: null,
+      simulatedDeviceId: 'iphone-17',
       showInsetHighlight: false,
       cms2PreviewEnabled: false,
       colorSchemeSelectionEnabled: false,
@@ -31,6 +32,10 @@ interface LoadOptions {
    */
   hasSGJavaScriptBridge?: boolean;
   /**
+   * Whether the app runs in the theme editor of the admin.
+   */
+  isFrontendSettingsPreview?: boolean;
+  /**
    * The operating system `mobile-detect` reports.
    */
   os?: string | null;
@@ -43,13 +48,18 @@ interface LoadOptions {
  * @returns The freshly imported selectors.
  */
 const loadSelectors = (options: LoadOptions) => {
-  const { isDev, hasSGJavaScriptBridge = false, os = null } = options;
+  const {
+    isDev, hasSGJavaScriptBridge = false, isFrontendSettingsPreview = false, os = null,
+  } = options;
   let selectors: SettingsSelectors | undefined;
 
   jest.isolateModules(() => {
     jest.doMock('@shopgate/engage/core/helpers', () => ({
       isDev,
       hasSGJavaScriptBridge: () => hasSGJavaScriptBridge,
+    }));
+    jest.doMock('@shopgate/engage/admin-preview/helpers', () => ({
+      isFrontendSettingsAdminPreviewActive: () => isFrontendSettingsPreview,
     }));
     jest.doMock('mobile-detect', () => class {
       /**
@@ -136,6 +146,16 @@ describe('development / selectors / settings', () => {
       expect(getAreSimulatedInsetsInjected(stateWith({ showInsets: true }))).toBe(false);
     });
 
+    it('should report false in the theme editor of the admin', () => {
+      const { getAreSimulatedInsetsInjected } = loadSelectors({
+        isDev: true,
+        isFrontendSettingsPreview: true,
+        os: 'iOS',
+      });
+
+      expect(getAreSimulatedInsetsInjected(stateWith({ showInsets: true }))).toBe(false);
+    });
+
     it('should report false outside a development build', () => {
       const { getAreSimulatedInsetsInjected } = loadSelectors({
         isDev: false,
@@ -143,6 +163,21 @@ describe('development / selectors / settings', () => {
       });
 
       expect(getAreSimulatedInsetsInjected(stateWith({ showInsets: true }))).toBe(false);
+    });
+  });
+
+  describe('getSimulatedDevice', () => {
+    it.each([
+      ['the stored device', 'duo-outer', 'duo-outer'],
+      ['the iPhone 17 without a stored device', undefined, 'iphone-17'],
+      ['the iPhone 17 for an unknown device', 'unknown', 'iphone-17'],
+    ])('should return %s', (_, simulatedDeviceId, expected) => {
+      const { getSimulatedDevice } = loadSelectors({ isDev: true });
+      const state = stateWith({
+        simulatedDeviceId: simulatedDeviceId as DevelopmentSettingsState['simulatedDeviceId'],
+      });
+
+      expect(getSimulatedDevice(state).id).toBe(expected);
     });
   });
 

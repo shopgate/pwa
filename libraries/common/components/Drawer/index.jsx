@@ -109,7 +109,10 @@ const Drawer = ({
       ref={sheetRef}
       className={combinedClassName}
       style={style}
-      onAnimationEnd={() => {
+      onAnimationEnd={(event) => {
+        if (event.target !== event.currentTarget) {
+          return;
+        }
         handleAnimationEnd();
         if (sheetRef?.current?.style) {
           sheetRef.current.style.animation = '';

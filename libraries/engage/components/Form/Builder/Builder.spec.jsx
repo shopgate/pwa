@@ -296,11 +296,11 @@ describe('<Builder />', () => {
     });
     it('should sort elements', () => {
       const fields = [{ ...field1, sortOrder: 2 }, { ...field2, sortOrder: 1 }];
-      expect(fields.sort(builder.elementSortFunc)).toEqual(fields.reverse());
+      expect(fields.sort(builder.elementSortFunc).map(({ id }) => id)).toEqual(['foo2', 'foo']);
     });
     it('should keep sortOrder', () => {
       const fields = [{ ...field2, sortOrder: 1 }, { ...field1, sortOrder: 2 }];
-      expect(fields.sort(builder.elementSortFunc)).toEqual([...fields]);
+      expect(fields.sort(builder.elementSortFunc).map(({ id }) => id)).toEqual(['foo2', 'foo']);
     });
   });
 });

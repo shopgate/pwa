@@ -6,7 +6,6 @@ import {
   onload,
 } from '@shopgate/pwa-core';
 import {
-  EVENT_KEYBOARD_WILL_CHANGE,
   APP_EVENT_VIEW_WILL_APPEAR,
   APP_EVENT_VIEW_DID_APPEAR,
   APP_EVENT_VIEW_WILL_DISAPPEAR,
@@ -123,7 +122,6 @@ export default function app(subscribe) {
   subscribe(appDidStart$, ({ dispatch, getState }) => {
     // Register for custom events
     registerEvents([
-      EVENT_KEYBOARD_WILL_CHANGE,
       'showPreviousTab',
       'closeInAppBrowser',
       // TODO The iOS apps don't emit the event to the webviews without registration till Lib 15.2.

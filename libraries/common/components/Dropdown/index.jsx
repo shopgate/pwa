@@ -7,6 +7,12 @@ import transitions from './transitions';
 const useStyles = makeStyles()(() => ({
   container: {
     overflow: 'hidden',
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'flex-end',
+    '& > *': {
+      flexShrink: 0,
+    },
   },
 }));
 
@@ -72,7 +78,7 @@ Dropdown.propTypes = {
 Dropdown.defaultProps = {
   className: '',
   children: null,
-  duration: 150,
+  duration: 300,
   easing: null,
   isOpen: false,
   onComplete: () => {},

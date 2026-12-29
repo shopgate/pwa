@@ -30,6 +30,16 @@ jest.mock('@shopgate/engage/core/classes', () => {
         this.trusted = true;
         return this;
       }
+
+      /**
+       * Sets the response behavior.
+       * @param {Object} behavior The behavior.
+       * @returns {MockedPipelineRequest}
+       */
+      setResponseBehavior(behavior) {
+        this.responseBehavior = behavior;
+        return this;
+      }
     },
   };
 });
@@ -65,6 +75,14 @@ describe('User - actions - login', () => {
       strategy: 'basic',
       parameters,
     });
+  });
+
+  it('should let the caller show the error', async () => {
+    const errorBehavior = jest.fn();
+
+    await login(parameters, redirect, 'basic', errorBehavior)(dispatch);
+
+    expect(mockedRequest.responseBehavior).toEqual({ error: errorBehavior });
   });
 
   it('should add a reCAPTCHA token without waiting for the script', async () => {

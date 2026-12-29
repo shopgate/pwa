@@ -4,7 +4,7 @@ import {
 import type { ChangeEvent, FocusEvent, KeyboardEvent } from 'react';
 import { ButtonBase } from '@shopgate/engage/components/v2';
 import { i18n } from '@shopgate/engage/core/helpers/i18n';
-import { broadcastLiveMessage as broadcast } from '@shopgate/engage/a11y';
+import { broadcastLiveMessage } from '@shopgate/engage/a11y';
 import { makeStyles } from '@shopgate/engage/styles';
 
 const DEFAULT_MAX = 99;
@@ -15,13 +15,10 @@ export interface QuantityStepperProps {
   min?: number;
   max?: number;
   disabled?: boolean;
+  /** Reports a typed quantity on blur instead of with every digit. Enter leaves the field. */
+  commitOnBlur?: boolean;
   className?: string;
 }
-
-const broadcastLiveMessage = broadcast as unknown as (
-  message: string,
-  options: { params: Record<string, number> }
-) => void;
 
 /**
  * Keeps a quantity within its limits.
@@ -51,7 +48,7 @@ const TOUCH_TARGET = 44;
  * @param props.plus Whether to draw a plus instead of a minus.
  * @returns The icon.
  */
-const SignIcon = ({ plus = false }: { plus?: boolean }) => (
+export const SignIcon = ({ plus = false }: { plus?: boolean }) => (
   <svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden focusable="false">
     <path
       d={plus ? 'M12 5v14M5 12h14' : 'M5 12h14'}
@@ -132,6 +129,7 @@ const QuantityStepper = ({
   min = 1,
   max = DEFAULT_MAX,
   disabled = false,
+  commitOnBlur = false,
   className,
 }: QuantityStepperProps) => {
   const { classes, cx } = useStyles();
@@ -191,10 +189,10 @@ const QuantityStepper = ({
 
     setInput(String(next));
 
-    if (next >= min) {
+    if (!commitOnBlur && next >= min) {
       change(next, true);
     }
-  }, [change, max, maxDigits, min]);
+  }, [change, commitOnBlur, max, maxDigits, min]);
 
   const commit = useCallback(() => {
     const parsed = parseInt(input, 10);
@@ -214,11 +212,18 @@ const QuantityStepper = ({
   }, [commit]);
 
   const handleKeyDown = useCallback((event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === 'Enter') {
-      commit();
-      event.currentTarget.select();
+    if (event.key !== 'Enter') {
+      return;
     }
-  }, [commit]);
+
+    if (commitOnBlur) {
+      event.currentTarget.blur();
+      return;
+    }
+
+    commit();
+    event.currentTarget.select();
+  }, [commit, commitOnBlur]);
 
   const canDecrease = !disabled && value > min;
   const canIncrease = !disabled && value < max;

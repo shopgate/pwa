@@ -21,6 +21,7 @@ import { hasWebBridge } from '@shopgate/engage/core';
 import { sanitizeLink } from '../../subscriptions/helpers/handleLinks';
 import authRoutes from '../../collections/AuthRoutes';
 import { EVENT_USER_INITIALIZED } from '../../constants/user';
+import { interceptBack } from './backHandler';
 import connect from './connector';
 
 /**
@@ -35,6 +36,10 @@ const createBrowserListeners = () => {
 
   // Add new one which injects an intermediate function which intercepts history events
   router.historyListener = history.listen((location, action) => {
+    if (interceptBack(location, action)) {
+      return;
+    }
+
     const {
       pathname: locationPathname, search, hash, state,
     } = location;

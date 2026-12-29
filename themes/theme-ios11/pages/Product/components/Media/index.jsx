@@ -25,11 +25,11 @@ import { BELOW_FLOATING_HEADER } from 'Components/AppBar/constants';
 import ProductImageSlider from './components/ProductImageSlider';
 import ProductMediaSlider from './components/ProductMediaSlider';
 import CTAButtons from '../Header/components/CTAButtons';
-import { MEDIA_COLUMN_HEIGHT } from '../Layout';
+import { getMediaColumnHeight } from '../Layout';
 
 const SWIPER_FRACTION_MARGIN = 4;
 
-const useStyles = makeStyles()((theme) => {
+const useStyles = makeStyles()((theme, { headerFloats }) => {
   const { margin, borderRadius } = theme.components.productMedia;
   const fractionOffset = theme.spacing(2) - SWIPER_FRACTION_MARGIN;
   const rounded = {
@@ -92,7 +92,7 @@ const useStyles = makeStyles()((theme) => {
       },
       '&[data-stacked] > *, &[data-stacked] .common__image__container': rounded,
       '&[data-stacked] .common__image': {
-        maxHeight: MEDIA_COLUMN_HEIGHT,
+        maxHeight: getMediaColumnHeight(headerFloats),
       },
     },
   };
@@ -103,12 +103,12 @@ const useStyles = makeStyles()((theme) => {
  * @returns {JSX}
  */
 const Media = ({ 'aria-hidden': ariaHidden, className }) => {
-  const { classes, cx } = useStyles();
   const { pagination, thumbnails } = useProductGallerySettings();
   const [thumbnailsContainer, setThumbnailsContainer] = useState(null);
   const { position: actionButtonsPosition } = useSelector(getProductActionButtons);
   const { variant: headerVariant, floating: floatingHeader } = useSelector(getAppBarSettings);
   const headerFloats = headerVariant === 'floating' && floatingHeader.product;
+  const { classes, cx } = useStyles({ headerFloats });
   const sliderClassName = cx(classes.slider, className);
   const stacked = useMediaQuery(theme => theme.breakpoints.up('md'));
 

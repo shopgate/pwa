@@ -1,112 +1,99 @@
-import configureStore from 'redux-mock-store';
-import { thunk } from 'redux-thunk';
-import { REQUEST_CATEGORY } from '@shopgate/pwa-common-commerce/category/constants';
-import { mockedPipelineRequestFactory } from '@shopgate/pwa-core/classes/PipelineRequest/mock';
-import {
-  routerState,
-  childCategoryRouteMock,
-  uiState,
-  categoryState,
-  initialCategoryState,
-} from '@shopgate/pwa-common-commerce/category/mock';
-import { categoryError$ } from '@shopgate/pwa-common-commerce/category/streams';
-import { receivedVisibleCategory$ } from '../streams';
+import { ACTION_POP, ACTION_PUSH } from '@virtuous/conductor';
+import { ROUTE_WILL_ENTER } from '@shopgate/pwa-common/constants/ActionTypes';
+import { mainSubject } from '@shopgate/pwa-common/store/middelwares/streams';
+import { bin2hex } from '@shopgate/pwa-common/helpers/data';
+import { CATEGORY_PATTERN, ERROR_CATEGORY } from '../constants';
 import subscribe from './index';
 
-const mockedStore = configureStore([thunk]);
-const mockedResolver = jest.fn();
-jest.mock('@shopgate/pwa-core/classes/PipelineRequest', () => mockedPipelineRequestFactory((mockInstance, resolve, reject) => {
-  mockedResolver(mockInstance, resolve, reject);
+const mockHistoryPop = jest.fn();
+const mockFetchCategory = jest.fn();
+const mockFetchCategoryProducts = jest.fn();
+
+jest.mock('@shopgate/engage/product', () => ({
+  buildFetchCategoryProductsParams: () => ({ params: {} }),
+  getProductsResult: () => ({}),
 }));
+jest.mock('@shopgate/engage/category/streams', () => {
+  const { Observable } = jest.requireActual('rxjs');
+  return { categoryProductsNeedUpdate$: Observable.never() };
+});
+jest.mock('@shopgate/pwa-common/actions/router', () => ({
+  historyPop: () => () => mockHistoryPop(),
+}));
+jest.mock('../actions/fetchCategory', () => (...args) => () => mockFetchCategory(...args));
+jest.mock('../actions/fetchCategoryProducts', () => (
+  (...args) => () => mockFetchCategoryProducts(...args)
+));
 
-describe.skip('Category subscriptions', () => {
-  let subscribeMock;
-  let categoryWillEnter;
-  let receive;
-  let categoryErr;
-  let store = mockedStore();
+const route = {
+  id: 'route-1',
+  pattern: CATEGORY_PATTERN,
+  params: { categoryId: bin2hex('women') },
+  state: { filters: { color: ['red'] } },
+};
+
+/**
+ * @param {Object} action The action to send through the streams.
+ */
+const emit = (action) => {
+  mainSubject.next({
+    action,
+    dispatch: thunk => thunk(),
+    getState: () => ({ router: { currentRoute: route } }),
+  });
+};
+
+describe('Category subscriptions', () => {
   beforeAll(() => {
-    jest.resetAllMocks();
-    store.clearActions();
-    subscribeMock = jest.fn();
-  });
-  it('should subscribe', () => {
-    subscribe(subscribeMock);
-    expect(subscribeMock.mock.calls.length).toBe(5);
-
-    [categoryWillEnter, , receive, categoryErr] = subscribeMock.mock.calls;
-    expect(receive[0]).toBe(receivedVisibleCategory$);
-    expect(categoryErr[0]).toBe(categoryError$);
+    subscribe((stream$, callback) => stream$.subscribe(callback));
   });
 
-  describe.skip('categoryWillEnter$', () => {
-    it('should fetch category when page is entered', () => {
-      const action = {
-        route: childCategoryRouteMock,
-      };
-      const mockedState = {
-        ...routerState,
-        ...initialCategoryState,
-        ...uiState,
-      };
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
 
-      store = mockedStore(mockedState);
-      categoryWillEnter[1]({
-        action,
-        dispatch: store.dispatch,
-      });
-
-      const actions = store.getActions();
-      expect(actions[0].type).toBe(REQUEST_CATEGORY);
-      expect(actions[0].categoryId).toBe(categoryState.category.categoriesById.women.id);
+  it('should load the category and its filtered products when a category is opened', () => {
+    emit({
+      type: ROUTE_WILL_ENTER,
+      historyAction: ACTION_PUSH,
+      route,
     });
 
-    it('should not fetch category again when page is entered', () => {
-      const action = {
-        route: childCategoryRouteMock,
-      };
-      const mockedState = {
-        ...routerState,
-        category: {
-          ...categoryState.category,
-          currentCategoryId: 'women',
-        },
-        ...uiState,
-      };
-
-      store = mockedStore(mockedState);
-      categoryWillEnter[1]({
-        action,
-        dispatch: store.dispatch,
-      });
-
-      const actions = store.getActions();
-      expect(actions[0].title).toBe(categoryState.category.categoriesById.women.name);
+    expect(mockFetchCategory).toHaveBeenCalledWith('women');
+    expect(mockFetchCategoryProducts).toHaveBeenCalledWith({
+      categoryId: 'women',
+      filters: { color: ['red'] },
+      offset: 0,
+      params: {},
     });
   });
 
-  describe('receivedVisibleCategory$', () => {
-    it('should not fetch category again when page is entered', () => {
-      const action = {
-        categoryData: categoryState.category.categoriesById.women,
-      };
-      const mockedState = {
-        ...routerState,
-        category: {
-          ...categoryState.category,
-          currentCategoryId: 'women',
-        },
-        ...uiState,
-      };
-
-      store = mockedStore(mockedState);
-      receive[1]({
-        action,
-        dispatch: store.dispatch,
-      });
-
-      const actions = store.getActions();
-      expect(actions[0].title).toBe(categoryState.category.categoriesById.women.name);
+  it('should not load the category again when the user goes back to it', () => {
+    emit({
+      type: ROUTE_WILL_ENTER,
+      historyAction: ACTION_POP,
+      route,
     });
+
+    expect(mockFetchCategory).not.toHaveBeenCalled();
+    expect(mockFetchCategoryProducts).not.toHaveBeenCalled();
+  });
+
+  it('should leave the page when the opened category can not be loaded', () => {
+    emit({
+      type: ERROR_CATEGORY,
+      categoryId: 'women',
+    });
+
+    expect(mockHistoryPop).toHaveBeenCalledTimes(1);
+  });
+
+  it('should stay on the page when another category can not be loaded', () => {
+    emit({
+      type: ERROR_CATEGORY,
+      categoryId: 'men',
+    });
+
+    expect(mockHistoryPop).not.toHaveBeenCalled();
   });
 });

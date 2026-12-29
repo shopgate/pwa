@@ -1,13 +1,14 @@
 import { useLayoutEffect, useMemo } from 'react';
 import type { ComponentType, ReactNode } from 'react';
 import { AppBarIOS as UntypedAppBar, Logo, SurroundPortals } from '@shopgate/engage/components';
-import { makeStyles } from '@shopgate/engage/styles';
+import { makeStyles, getBarClearanceBeyondSafeArea } from '@shopgate/engage/styles';
 import {
   APP_BAR_ACTIONS_LEFT,
   APP_BAR_ACTIONS_RIGHT,
   APP_BAR_LOGO,
 } from '@shopgate/engage/core/constants';
 import { useViewScroll } from '@shopgate/engage/core/hooks';
+import { scrollViewToTop } from '@shopgate/engage/components/View/scrollToTop';
 import type {
   AppBarButtonSlot,
   AppBarSettings,
@@ -71,7 +72,8 @@ const useStyles = makeStyles<{
       },
     },
     floatingInner: {
-      padding: theme.spacing(0, 1.5),
+      paddingLeft: `calc(${theme.spacing(1.5)}px + ${getBarClearanceBeyondSafeArea(theme.layout, 'topBar', 'left')})`,
+      paddingRight: `calc(${theme.spacing(1.5)}px + ${getBarClearanceBeyondSafeArea(theme.layout, 'topBar', 'right')})`,
       '--app-bar-title-inset': `${inset + theme.spacing(1.5)}px`,
     },
     logo: {
@@ -339,6 +341,7 @@ const ConfiguredBar = ({
           sideLogo && floating && classes.logoSideFloating,
           logoPosition === 'right' && classes.logoRight
         )}
+        onClick={scrollViewToTop}
       />
     </SurroundPortals>
   ) : null;

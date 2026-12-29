@@ -50,3 +50,13 @@ export const SHOW_TAB_BAR = 'SHOW_TAB_BAR';
 export const HIDE_TAB_BAR = 'HIDE_TAB_BAR';
 
 export const SET_TAB_LAST_ROUTE = 'SET_TAB_LAST_ROUTE';
+
+export const TAB_BAR_WIDE_MIN_WIDTH = 600;
+
+/**
+ * Whether the iOS tab bar keeps its glass look with the border while it stands in the status column
+ * of the iPhone Duo. Without it only the icons and the highlight show.
+ */
+export const TAB_BAR_COLUMN_GLASS = false;
+
+export const NO_RELATIVE_COLOR = '@supports not (color: oklch(from red l c h))';

@@ -14,9 +14,6 @@ const mockedStore = configureStore();
 const dispatcher = jest.fn();
 
 jest.mock('@shopgate/pwa-common/helpers/config');
-jest.mock('@shopgate/pwa-common-commerce/favorites/selectors/index', () => ({
-  isFetching: () => false,
-}));
 jest.mock('../icons/HeartIcon', () => () => 'heart-icon');
 jest.mock('../icons/HeartOutlineIcon', () => () => 'heart-outline-icon');
 

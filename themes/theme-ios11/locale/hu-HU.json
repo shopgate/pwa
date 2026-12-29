@@ -5,12 +5,13 @@
     "cancel": "Mégsem",
     "apply": "Alkalmaz",
     "submit": "Elküldés",
-    "undo": "Éso",
+    "undo": "Visszavonás",
     "required": "Kötelező *",
     "please_choose": "Kérjük, válasszon",
     "show_products": "Termékek megjelenítése",
     "back": "Vissza",
     "close": "Bezárás",
+    "scroll_to_top": "Vissza a tetejére",
     "products": "Termékek",
     "error": "Váratlan hiba történt. Kérjük, próbálja meg újra.",
     "errors": {
@@ -158,7 +159,6 @@
     },
     "comments": {
       "add": "Megjegyzés hozzáadása",
-      "notes": "Megjegyzés",
       "edit": "Szerkesztés",
       "delete": "Törlés",
       "added": "Megjegyzés hozzáadva",
@@ -235,6 +235,7 @@
       "insufficientstock": "Sajnos ez a termék jelenleg nem elérhető."
     },
     "description_heading": "Leírás",
+    "recently_viewed": "Legutóbb megtekintett",
     "share": "Termék megosztása",
     "media_viewer": "A termék képei és videói",
     "media_thumbnail_image": "{index}. kép megjelenítése",
@@ -459,6 +460,10 @@
     "login": "Bejelentkezés"
   },
   "cart": {
+    "go_to_summary": "Ugrás az összesítőhöz",
+    "item_removed": "Termék eltávolítva",
+    "coupon_removed": "Kupon eltávolítva",
+    "undo_failed": "Nem sikerült visszaállítani. Kérjük, adja hozzá újra.",
     "grand_total": "Összeg",
     "current_total": "Jelenlegi összeg",
     "items": "Termékek",
@@ -490,6 +495,8 @@
     "coupons_not_supported": "Kuponok és ajándékkártyák beváltása a következő lépésben",
     "coupons_redeemable_at_checkout": "A kuponok a pénztárnál válthatók be.",
     "free_shipping": "Ingyenes szállítás",
+    "free_shipping_missing": "Még {amount} az ingyenes szállításig",
+    "free_shipping_reached": "Ingyenes szállítást kap",
     "allow_substitution_all": "Engedélyezi a helyettesítést minden termékre?",
     "allow_substitution": "Helyettesítés engedélyezése",
     "message_type_info": "Info",
@@ -669,6 +676,27 @@
       "off": "A zseblámpa ki van kapcsolva",
       "switchOn": "Kapcsold be a zseblámpát",
       "switchOff": "Kapcsold ki a zseblámpát"
+    }
+  },
+  "appSettings": {
+    "title": "Alkalmazásbeállítások",
+    "changeInDeviceSettings": "Ezt az engedélyt a készülék beállításaiban módosíthatja.",
+    "changeLocationInDeviceSettings": "Ezt az engedélyt a készülék beállításaiban módosíthatja.\n\nNem látja a „Helyzet” lehetőséget? Először kapcsolja be a helymeghatározást: Beállítások > Adatvédelem és biztonság > Helymeghatározás.",
+    "push": {
+      "title": "Push értesítések",
+      "description": "Ajánlatok és újdonságok"
+    },
+    "location": {
+      "title": "Helymeghatározás",
+      "description": "Üzletek a közelben"
+    },
+    "camera": {
+      "title": "Kamera",
+      "description": "Vonalkódok beolvasása"
+    },
+    "tracking": {
+      "title": "Követés",
+      "description": "Tevékenység más alkalmazásokban és webhelyeken"
     }
   },
   "permissions": {

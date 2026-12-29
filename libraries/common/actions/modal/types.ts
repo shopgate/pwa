@@ -31,6 +31,10 @@ export interface ModalOptions {
    */
   dismissDisabled?: boolean;
   /**
+   * Whether the confirm button comes before the dismiss button.
+   */
+  confirmFirst?: boolean;
+  /**
    * The type of the dialog. It decides which component renders it.
    */
   type?: string | null;

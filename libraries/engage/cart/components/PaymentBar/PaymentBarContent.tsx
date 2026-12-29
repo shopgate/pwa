@@ -1,4 +1,5 @@
-import { makeStyles } from '@shopgate/engage/styles';
+import { forwardRef } from 'react';
+import { makeStyles, getBarClearance } from '@shopgate/engage/styles';
 import { SurroundPortals } from '@shopgate/engage/components';
 import { CART_PAYMENT_BAR } from '@shopgate/pwa-common-commerce/cart/constants/Portals';
 import PaymentBarTotals from './PaymentBarTotals';
@@ -9,8 +10,12 @@ export interface PaymentBarContentProps {
   showSeparator?: boolean;
   /** Whether a surrounding footer bar provides background, shadow and the bottom inset. */
   embedded?: boolean;
-  /** Whether only the checkout button is rendered, with the grand total in its label. */
+  /** Whether only the button is rendered. */
   checkoutOnly?: boolean;
+  /** Whether the label of the button carries the grand total. */
+  showTotal?: boolean;
+  /** Scrolls to the summary. While it is set, the button does this instead of the checkout. */
+  onShowSummary?: (() => void) | null;
 }
 
 const useStyles = makeStyles()(theme => ({
@@ -20,6 +25,8 @@ const useStyles = makeStyles()(theme => ({
     position: 'relative',
     zIndex: 2,
     paddingBottom: theme.layout.safeArea.bottom,
+    paddingLeft: getBarClearance(theme.layout, 'bottomBar', 'left'),
+    paddingRight: getBarClearance(theme.layout, 'bottomBar', 'right'),
   },
   checkoutButton: {
     display: 'flex',
@@ -42,12 +49,16 @@ const useStyles = makeStyles()(theme => ({
  * The PaymentBarContent component.
  * @returns The payment bar content.
  */
-function PaymentBarContent({
-  showSeparator = true, embedded = false, checkoutOnly = false,
-}: PaymentBarContentProps) {
+const PaymentBarContent = forwardRef<HTMLDivElement, PaymentBarContentProps>(({
+  showSeparator = true,
+  embedded = false,
+  checkoutOnly = false,
+  showTotal = checkoutOnly,
+  onShowSummary = null,
+}, ref) => {
   const { classes, cx } = useStyles();
   return (
-    <div className={cx({ [classes.wrapper]: !embedded }, 'theme__cart__payment-bar')}>
+    <div ref={ref} className={cx({ [classes.wrapper]: !embedded }, 'theme__cart__payment-bar')}>
       <SurroundPortals portalName={CART_PAYMENT_BAR}>
         {!checkoutOnly && <PaymentBarTotals showSeparator={showSeparator} />}
         <div
@@ -56,12 +67,14 @@ function PaymentBarContent({
           })}
         >
           <div className={classes.checkoutButton}>
-            <PaymentBarCheckoutButton showTotal={checkoutOnly} />
+            <PaymentBarCheckoutButton showTotal={showTotal} onShowSummary={onShowSummary} />
           </div>
         </div>
       </SurroundPortals>
     </div>
   );
-}
+});
+
+PaymentBarContent.displayName = 'PaymentBarContent';
 
 export default PaymentBarContent;

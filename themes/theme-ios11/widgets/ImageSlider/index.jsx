@@ -2,13 +2,10 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { Swiper, Link } from '@shopgate/engage/components';
 import { makeStyles } from '@shopgate/engage/styles';
+import WidgetImage from '../../components/WidgetImage';
 
 const useStyles = makeStyles()({
   link: {
-    width: '100%',
-  },
-  image: {
-    display: 'block',
     width: '100%',
   },
 });
@@ -24,7 +21,7 @@ const ImageSliderWidget = ({ settings, className }) => {
   // If only one image, don't show a swiper.
   if (settings.images.length === 1) {
     const image = settings.images[0];
-    const img = <img src={image.image} alt={image.alt} className={classes.image} data-test-id={`link : ${settings.link}`} />;
+    const img = <WidgetImage src={image.image} alt={image.alt} data-test-id={`link : ${settings.link}`} />;
 
     if (image.link) {
       return (
@@ -55,7 +52,7 @@ const ImageSliderWidget = ({ settings, className }) => {
       loop={settings.loop}
     >
       {settings.images.map(({ image, alt, link }) => {
-        const img = <img src={image} alt={alt} className={classes.image} data-test-id={`link : ${settings.link}`} />;
+        const img = <WidgetImage src={image} alt={alt} data-test-id={`link : ${settings.link}`} />;
 
         if (link) {
           return (

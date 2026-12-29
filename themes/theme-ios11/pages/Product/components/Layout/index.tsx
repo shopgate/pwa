@@ -1,13 +1,22 @@
 import { useRef } from 'react';
 import type { ReactNode } from 'react';
+import { useSelector } from 'react-redux';
 import { useElementSize } from '@shopgate/engage/core/hooks';
 import { makeStyles, useActiveBreakpoint, useMediaQuery } from '@shopgate/engage/styles';
 import { ActiveBreakpointContext } from '@shopgate/engage/styles/theme/providers/ActiveBreakpointProvider';
+import { getAppBarSettings } from '@shopgate/engage/settings/selectors/appSettings';
 import { useStopPageMomentum } from './useStopPageMomentum';
 
 export const MEDIA_COLUMN_WIDTH = '50%';
 
-export const MEDIA_COLUMN_HEIGHT = 'calc(var(--vh-100) - var(--app-bar-height, 0px) - var(--tabbar-height, 0px))';
+/**
+ * Builds the maximum height of the media column.
+ * @param headerFloats Whether the product page shows the floating header.
+ * @returns A CSS `calc()` expression.
+ */
+export const getMediaColumnHeight = (headerFloats: boolean) => (
+  `calc(var(--vh-100) - ${headerFloats ? '0px' : 'var(--app-bar-height, 0px)'} - var(--tabbar-height, 0px))`
+);
 
 const PAGE_BOTTOM_SPACE = 'calc(var(--page-content-offset-bottom, 0px) + var(--keyboard-height, 0px))';
 
@@ -17,7 +26,7 @@ export interface ProductLayoutProps {
   children: ReactNode;
 }
 
-const useStyles = makeStyles()(theme => ({
+const useStyles = makeStyles<{ headerFloats: boolean }>()((theme, { headerFloats }) => ({
   root: {
     [theme.breakpoints.up('md')]: {
       display: 'grid',
@@ -31,7 +40,7 @@ const useStyles = makeStyles()(theme => ({
       top: 0,
       display: 'flex',
       flexDirection: 'column',
-      maxHeight: MEDIA_COLUMN_HEIGHT,
+      maxHeight: getMediaColumnHeight(headerFloats),
       marginBottom: `calc(-1 * ${PAGE_BOTTOM_SPACE})`,
     },
   },
@@ -46,7 +55,9 @@ const useStyles = makeStyles()(theme => ({
  * @returns The layout.
  */
 const ProductLayout = ({ media, children }: ProductLayoutProps) => {
-  const { classes, cx, theme } = useStyles();
+  const { variant: headerVariant, floating: floatingHeader } = useSelector(getAppBarSettings);
+  const headerFloats = headerVariant === 'floating' && floatingHeader.product;
+  const { classes, cx, theme } = useStyles({ headerFloats });
   const mediaRef = useRef<HTMLDivElement>(null);
   const infoRef = useRef<HTMLDivElement>(null);
   const sideBySide = useMediaQuery(({ breakpoints }) => breakpoints.up('md'));

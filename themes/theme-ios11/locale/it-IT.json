@@ -11,6 +11,7 @@
     "show_products": "Mostra i prodotti",
     "back": "Indietro",
     "close": "Chiudi",
+    "scroll_to_top": "Torna su",
     "products": "Prodotti",
     "error": "Si è verificato un errore inaspettato. Per favore, riprova.",
     "errors": {
@@ -158,7 +159,6 @@
     },
     "comments": {
       "add": "Aggiungi commento",
-      "notes": "Commento",
       "edit": "Modifica",
       "delete": "Elimina",
       "added": "Commento aggiunto",
@@ -235,6 +235,7 @@
       "insufficientstock": "Sfortunatamente, questo prodotto non è più disponibile."
     },
     "description_heading": "A riguardo",
+    "recently_viewed": "Visti di recente",
     "share": "Condividi prodotto",
     "media_viewer": "Immagini e video del prodotto",
     "media_thumbnail_image": "Mostra immagine {index}",
@@ -459,6 +460,10 @@
     "login": "Accedi"
   },
   "cart": {
+    "go_to_summary": "Vai al riepilogo",
+    "item_removed": "Articolo rimosso",
+    "coupon_removed": "Buono rimosso",
+    "undo_failed": "Ripristino non riuscito. Aggiungilo di nuovo.",
     "grand_total": "Totale",
     "current_total": "Totale",
     "items": "Prodotti",
@@ -490,6 +495,8 @@
     "coupons_not_supported": "Aggiungi i coupon e buoni regalo alla cassa",
     "coupons_redeemable_at_checkout": "I coupon possono essere riscattati alla cassa.",
     "free_shipping": "Spedizione Gratuita",
+    "free_shipping_missing": "Mancano {amount} alla spedizione gratuita",
+    "free_shipping_reached": "Hai la spedizione gratuita",
     "allow_substitution_all": "Consentire sostituzioni per tutti i prodotti?",
     "allow_substitution": "Consenti sostituzioni",
     "message_type_info": "Informazioni",
@@ -669,6 +676,27 @@
       "off": "Il flash è spento",
       "switchOn": "Accendi il flash",
       "switchOff": "Spegni il flash"
+    }
+  },
+  "appSettings": {
+    "title": "Impostazioni dell'app",
+    "changeInDeviceSettings": "Può modificare questa autorizzazione nelle impostazioni del Suo dispositivo.",
+    "changeLocationInDeviceSettings": "Può modificare questa autorizzazione nelle impostazioni del Suo dispositivo.\n\nNon trova la voce «Posizione»? Attivi prima la localizzazione: Impostazioni > Privacy e sicurezza > Localizzazione.",
+    "push": {
+      "title": "Notifiche push",
+      "description": "Offerte e novità"
+    },
+    "location": {
+      "title": "Posizione",
+      "description": "Negozi nelle vicinanze"
+    },
+    "camera": {
+      "title": "Fotocamera",
+      "description": "Scansione di codici a barre"
+    },
+    "tracking": {
+      "title": "Tracciamento",
+      "description": "Attività in altre app e su siti web"
     }
   },
   "permissions": {

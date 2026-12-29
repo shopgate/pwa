@@ -18,13 +18,16 @@ const useStyles = makeStyles()(theme => ({
 /**
  * @param {Object} props Props
  * @param {'add_list'|'rename_list'} [props.type] The modal type
+ * @param {string} [props.initialName] The name the field starts with
  * @param {Function} props.onConfirm The confirm handler
  * @param {Function} props.onDismiss The dismiss handler
  * @returns {JSX.Element}
  */
-const ListsModal = ({ type, onConfirm, onDismiss }) => {
+const ListsModal = ({
+  type, initialName, onConfirm, onDismiss,
+}) => {
   const { classes } = useStyles();
-  const [input, setInput] = useState('');
+  const [input, setInput] = useState(initialName);
   const [error, setError] = useState(null);
 
   const onConfirmWrapped = useCallback(() => {
@@ -73,10 +76,12 @@ const ListsModal = ({ type, onConfirm, onDismiss }) => {
 ListsModal.propTypes = {
   onConfirm: PropTypes.func.isRequired,
   onDismiss: PropTypes.func.isRequired,
+  initialName: PropTypes.string,
   type: PropTypes.string,
 };
 
 ListsModal.defaultProps = {
+  initialName: '',
   type: 'add_list',
 };
 

@@ -1,3 +1,4 @@
+import 'rxjs/add/operator/groupBy';
 import { routeWillEnter$ } from '@shopgate/pwa-common/streams/router';
 import { main$ } from '@shopgate/pwa-common/streams/main';
 import { appDidStart$ } from '@shopgate/pwa-common/streams/app';
@@ -70,12 +71,13 @@ export const updateProductInFavoritesDebounced$ = main$
   .debounceTime(FAVORITE_QUANTITY_DEBOUNCE_TIME);
 
 /**
- * Gets triggered when the debounce time of `removeProductFromFavorites` passes.
+ * Gets triggered for each product when the debounce time of `removeProductFromFavorites` passes.
  * @type {Observable}
  */
 export const removeProductFromFavoritesDebounced$ = main$
   .filter(({ action }) => action.type === REMOVE_PRODUCT_FROM_FAVORITES)
-  .debounceTime(FAVORITE_BUTTON_DEBOUNCE_TIME);
+  .groupBy(({ action }) => `${action.listId}_${action.productId}`)
+  .mergeMap(product$ => product$.debounceTime(FAVORITE_BUTTON_DEBOUNCE_TIME));
 
 /**
  * Gets triggered when any errors related to the favorite list occur.

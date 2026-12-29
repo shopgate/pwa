@@ -11,6 +11,7 @@
     "show_products": "Afficher les produits",
     "back": "Retour",
     "close": "Fermer",
+    "scroll_to_top": "Haut de page",
     "products": "Produits",
     "error": "Une erreur inattendue s'est produite. Veuillez réessayer.",
     "errors": {
@@ -158,7 +159,6 @@
     },
     "comments": {
       "add": "Ajouter un commentaire",
-      "notes": "Commentaire",
       "edit": "Éditer",
       "delete": "Supprimer",
       "added": "Commentaire ajouté",
@@ -235,6 +235,7 @@
       "insufficientstock": "Désolé, ce produit est actuellement en rupture de stock."
     },
     "description_heading": "à propos",
+    "recently_viewed": "Vus récemment",
     "share": "Partager le produit",
     "media_viewer": "Images et vidéos du produit",
     "media_thumbnail_image": "Afficher l’image {index}",
@@ -459,6 +460,10 @@
     "login": "Connexion"
   },
   "cart": {
+    "go_to_summary": "Aller au récapitulatif",
+    "item_removed": "Article supprimé",
+    "coupon_removed": "Bon de réduction supprimé",
+    "undo_failed": "La restauration a échoué. Veuillez l'ajouter à nouveau.",
     "grand_total": "Total",
     "current_total": "Total",
     "items": "Produits",
@@ -490,6 +495,8 @@
     "coupons_not_supported": "Utilisez vos bons et cartes-cadeaux à l'étape suivante",
     "coupons_redeemable_at_checkout": "Les bons peuvent être utilisés lors du paiement.",
     "free_shipping": "Livraison gratuite",
+    "free_shipping_missing": "Plus que {amount} pour la livraison gratuite",
+    "free_shipping_reached": "Vous bénéficiez de la livraison gratuite",
     "allow_substitution_all": "Autoriser les produits de substitution pour tous les articles ?",
     "allow_substitution": "Autoriser les produits de substitution",
     "message_type_info": "Information",
@@ -669,6 +676,27 @@
       "off": "Le flash est éteint",
       "switchOn": "Allumer le flash",
       "switchOff": "Éteindre le flash"
+    }
+  },
+  "appSettings": {
+    "title": "Paramètres de l'application",
+    "changeInDeviceSettings": "Vous pouvez modifier cette autorisation dans les paramètres de votre appareil.",
+    "changeLocationInDeviceSettings": "Vous pouvez modifier cette autorisation dans les paramètres de votre appareil.\n\n« Position » n'apparaît pas ? Activez d'abord le service de localisation : Réglages > Confidentialité et sécurité > Service de localisation.",
+    "push": {
+      "title": "Notifications push",
+      "description": "Offres et nouveautés"
+    },
+    "location": {
+      "title": "Position",
+      "description": "Magasins près de chez vous"
+    },
+    "camera": {
+      "title": "Appareil photo",
+      "description": "Scanner des codes-barres"
+    },
+    "tracking": {
+      "title": "Suivi",
+      "description": "Activité dans d'autres applications et sur des sites web"
     }
   },
   "permissions": {

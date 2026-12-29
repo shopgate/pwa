@@ -11,6 +11,7 @@
     "show_products": "Zobrazit produkty",
     "back": "Zpět",
     "close": "Zavřít",
+    "scroll_to_top": "Zpět nahoru",
     "products": "Produkty",
     "error": "Došlo k neočekávané chybě. Zkuste to prosím znovu.",
     "errors": {
@@ -158,7 +159,6 @@
     },
     "comments": {
       "add": "Přidat komentář",
-      "notes": "Komentář",
       "edit": "Upravit",
       "delete": "Smazat",
       "added": "Komentář byl přidán",
@@ -235,6 +235,7 @@
       "insufficientstock": "Bohužel tento produkt již není k dispozici."
     },
     "description_heading": "Popis",
+    "recently_viewed": "Naposledy zobrazené",
     "share": "Sdílet produkt",
     "media_viewer": "Obrázky a videa produktu",
     "media_thumbnail_image": "Zobrazit obrázek {index}",
@@ -459,6 +460,10 @@
     "login": "Přihlásit se"
   },
   "cart": {
+    "go_to_summary": "Přejít na souhrn",
+    "item_removed": "Položka odebrána",
+    "coupon_removed": "Kupón odebrán",
+    "undo_failed": "Obnovení se nezdařilo. Přidejte položku znovu.",
     "grand_total": "Celková suma",
     "current_total": "Celková suma",
     "items": "Produkty",
@@ -490,6 +495,8 @@
     "coupons_not_supported": "Uplatnění kupónů a dárkových karet v dalším kroku",
     "coupons_redeemable_at_checkout": "Kupóny lze uplatnit v pokladně.",
     "free_shipping": "Doprava zdarma",
+    "free_shipping_missing": "Do dopravy zdarma zbývá {amount}",
+    "free_shipping_reached": "Máte dopravu zdarma",
     "allow_substitution_all": "Povolit náhradu za všechny produkty?",
     "allow_substitution": "Povolit náhradu",
     "message_type_info": "Informace",
@@ -669,6 +676,27 @@
       "off": "Blesk je vypnutý",
       "switchOn": "Zapni blesk",
       "switchOff": "Vypni blesk"
+    }
+  },
+  "appSettings": {
+    "title": "Nastavení aplikace",
+    "changeInDeviceSettings": "Toto oprávnění můžete změnit v nastavení svého zařízení.",
+    "changeLocationInDeviceSettings": "Toto oprávnění můžete změnit v nastavení svého zařízení.\n\nChybí tam položka „Poloha“? Nejprve zapněte polohové služby: Nastavení > Soukromí a zabezpečení > Polohové služby.",
+    "push": {
+      "title": "Push oznámení",
+      "description": "Nabídky a novinky"
+    },
+    "location": {
+      "title": "Poloha",
+      "description": "Prodejny ve vašem okolí"
+    },
+    "camera": {
+      "title": "Fotoaparát",
+      "description": "Skenování čárových kódů"
+    },
+    "tracking": {
+      "title": "Sledování",
+      "description": "Aktivita v jiných aplikacích a na webových stránkách"
     }
   },
   "permissions": {

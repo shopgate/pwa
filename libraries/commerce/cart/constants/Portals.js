@@ -23,7 +23,10 @@ const PROPERTIES = 'properties';
 const PRICE = 'price';
 const PRICE_STRIKED = 'price-striked';
 const COUPON_CODE = 'coupon-code';
+const SUMMARY = 'summary';
+const SUMMARY_BUTTON = 'summary-button';
 const EMPTY = 'empty';
+const FREE_SHIPPING_BAR = 'free-shipping-bar';
 
 const BEFORE = 'before';
 const AFTER = 'after';
@@ -31,6 +34,10 @@ const AFTER = 'after';
 export const CART_COUPON_FIELD_BEFORE = `${CART}.${COUPON_FIELD}.${BEFORE}`;
 export const CART_COUPON_FIELD = `${CART}.${COUPON_FIELD}`;
 export const CART_COUPON_FIELD_AFTER = `${CART}.${COUPON_FIELD}.${AFTER}`;
+
+export const CART_FREE_SHIPPING_BAR_BEFORE = `${CART}.${FREE_SHIPPING_BAR}.${BEFORE}`;
+export const CART_FREE_SHIPPING_BAR = `${CART}.${FREE_SHIPPING_BAR}`;
+export const CART_FREE_SHIPPING_BAR_AFTER = `${CART}.${FREE_SHIPPING_BAR}.${AFTER}`;
 
 export const CART_ITEM_LIST_BEFORE = `${CART}.${ITEM_LIST}.${BEFORE}`;
 export const CART_ITEM_LIST = `${CART}.${ITEM_LIST}`;
@@ -108,3 +115,11 @@ export const NAV_MENU_CART_AFTER = `${NAV_MENU}.${CART}.${AFTER}`;
 export const CART_CHECKOUT_BUTTON = `${CART}.${CHECKOUT_BUTTON}`;
 export const CART_CHECKOUT_BUTTON_BEFORE = `${CART}.${CHECKOUT_BUTTON}.${BEFORE}`;
 export const CART_CHECKOUT_BUTTON_AFTER = `${CART}.${CHECKOUT_BUTTON}.${AFTER}`;
+
+export const CART_SUMMARY_BEFORE = `${CART}.${SUMMARY}.${BEFORE}`;
+export const CART_SUMMARY = `${CART}.${SUMMARY}`;
+export const CART_SUMMARY_AFTER = `${CART}.${SUMMARY}.${AFTER}`;
+
+export const CART_SUMMARY_BUTTON_BEFORE = `${CART}.${SUMMARY_BUTTON}.${BEFORE}`;
+export const CART_SUMMARY_BUTTON = `${CART}.${SUMMARY_BUTTON}`;
+export const CART_SUMMARY_BUTTON_AFTER = `${CART}.${SUMMARY_BUTTON}.${AFTER}`;

@@ -11,6 +11,7 @@
     "show_products": "Show products",
     "back": "Back",
     "close": "Close",
+    "scroll_to_top": "Back to top",
     "products": "Products",
     "error": "An unexpected error occurred. Please try again.",
     "errors": {
@@ -158,7 +159,6 @@
     },
     "comments": {
       "add": "Add Comment",
-      "notes": "Comment",
       "edit": "Edit",
       "delete": "Delete",
       "added": "Comment added",
@@ -235,6 +235,7 @@
       "insufficientstock": "Sorry, this product is currently out of stock."
     },
     "description_heading": "About",
+    "recently_viewed": "Recently viewed",
     "share": "Share product",
     "media_viewer": "Product images and videos",
     "media_thumbnail_image": "Show image {index}",
@@ -459,6 +460,10 @@
     "login": "Login"
   },
   "cart": {
+    "go_to_summary": "Go to summary",
+    "item_removed": "Item removed",
+    "coupon_removed": "Coupon removed",
+    "undo_failed": "This could not be restored. Please add it again.",
     "grand_total": "Grand Total",
     "current_total": "Current Total",
     "items": "Items",
@@ -490,6 +495,8 @@
     "coupons_not_supported": "Add coupons and gift certificates during checkout",
     "coupons_redeemable_at_checkout": "Coupons can be redeemed at checkout.",
     "free_shipping": "Free Shipping",
+    "free_shipping_missing": "{amount} to go until free shipping",
+    "free_shipping_reached": "You get free shipping",
     "allow_substitution_all": "Allow Substitutions on All Products?",
     "allow_substitution": "Allow Substitutions?",
     "message_type_info": "Info",
@@ -669,6 +676,27 @@
       "off": "Flashlight is off",
       "switchOn": "Turn on flashlight",
       "switchOff": "Turn off flashlight"
+    }
+  },
+  "appSettings": {
+    "title": "App settings",
+    "changeInDeviceSettings": "You can change this permission in the settings of your device.",
+    "changeLocationInDeviceSettings": "You can change this permission in the settings of your device.\n\nNo “Location” entry? Turn on Location Services first: Settings > Privacy & Security > Location Services.",
+    "push": {
+      "title": "Push notifications",
+      "description": "Offers and news"
+    },
+    "location": {
+      "title": "Location",
+      "description": "Stores near you"
+    },
+    "camera": {
+      "title": "Camera",
+      "description": "Scan barcodes"
+    },
+    "tracking": {
+      "title": "Tracking",
+      "description": "Activity in other apps and on websites"
     }
   },
   "permissions": {

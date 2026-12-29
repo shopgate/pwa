@@ -6,7 +6,11 @@ export { default as grantPermissions } from './grantPermissions';
 export { default as grantPushPermissions } from './grantPushPermissions';
 export { default as requestAppPermission } from './requestAppPermission';
 export { default as requestAppPermissionStatus } from './requestAppPermissionStatus';
-export { default as updateStatusBarBackground } from './updateStatusBarBackground';
+export {
+  default as updateStatusBarBackground,
+  coverStatusColumn,
+  updateStatusColumnBackground,
+} from './updateStatusBarBackground';
 
 // --------------- APP --------------- //
 export { default as handleDeepLink } from '@shopgate/pwa-common/actions/app/handleDeepLink';

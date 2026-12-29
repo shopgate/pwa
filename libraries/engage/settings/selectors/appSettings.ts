@@ -50,6 +50,14 @@ export const getAppBarSettings = createSelector(
 );
 
 /**
+ * Selects whether the merchant switched the app settings page on.
+ */
+export const getShowAppSettings = createSelector(
+  getAppSettingsState,
+  appSettings => appSettings.navigation.moreMenu.showAppSettings
+);
+
+/**
  * Selects the page types that show the search bar below the header.
  */
 export const getPersistentSearchBarSettings = createSelector(
@@ -191,6 +199,29 @@ export const getCartPaymentBarSettings = createSelector(
 export const getHideCartCouponInput = createSelector(
   getAppSettingsState,
   appSettings => appSettings.cart.coupon.hideInput
+);
+
+/**
+ * Selects the free shipping bar settings of the cart.
+ */
+export const getCartFreeShippingBarSettings = createSelector(
+  getAppSettingsState,
+  appSettings => appSettings.cart.freeShippingBar
+);
+
+/**
+ * Selects whether each place of the app shows the recently viewed products.
+ */
+export const getShowRecentlyViewedProducts = createSelector(
+  getAppSettingsState,
+  ({
+    cart, favorites, search, product,
+  }) => ({
+    cart: cart.recentlyViewed.show,
+    favorites: favorites.recentlyViewed.show,
+    search: search.recentlyViewed.show,
+    product: product.recentlyViewed.show,
+  })
 );
 
 /**

@@ -1,6 +1,7 @@
 {
   "extends": "@shopgate/engage/tsconfig.extension.json",
   "compilerOptions": {
+    "types": ["@shopgate/engage/untyped-modules", "jest", "node"],
     "paths": {
       "Components/*": ["./components/*"],
       "Config/*": ["./config/*"],

@@ -13,9 +13,8 @@ jest.mock('@shopgate/pwa-core/classes/Scanner', () => ({
   addListener: jest.fn(),
   start: jest.fn(),
 }));
-jest.mock('../action-creators/scannerFinished', () => jest.fn());
-jest.mock('../actions/handleBarCode');
-jest.mock('../actions/handleQrCode');
+jest.mock('../actions/handleBarCode', () => jest.fn(() => 'handleBarCode'));
+jest.mock('../actions/handleQrCode', () => jest.fn(() => 'handleQrCode'));
 jest.mock('@shopgate/engage/product', () => ({
   fetchProductsById: jest.fn(),
 }));
@@ -59,10 +58,6 @@ describe('scanner subscriptions', () => {
     ] = subscribe.mock.calls;
   });
 
-  it('should init 4 subscriptions', () => {
-    expect(subscribe).toHaveBeenCalledTimes(4);
-  });
-
   describe('appDidStart subscription', () => {
     it('should init appDidStart subscription', () => {
       expect(appDidStartStream$).toEqual(appDidStart$);
@@ -78,7 +73,8 @@ describe('scanner subscriptions', () => {
 
       await listenerActual.notify(createMockedEvent());
       // Expect event to be mapped to stream
-      expect(scannerFinished).toBeCalledWith(SCANNER_SCOPE_DEFAULT, 'EAN_13', '0000000000000');
+      expect(dispatch)
+        .toHaveBeenCalledWith(scannerFinished(SCANNER_SCOPE_DEFAULT, 'EAN_13', '0000000000000'));
     });
 
     it('should dispatch mapped ScannerEvent action for every supported format', async () => {
@@ -90,7 +86,7 @@ describe('scanner subscriptions', () => {
 
       await Promise.all(events);
 
-      expect(scannerFinished).toHaveBeenCalledTimes(handledFormats.length);
+      expect(dispatch).toHaveBeenCalledTimes(handledFormats.length);
     });
 
     it('should not dispatch mapped ScannerEvent action for an unsupported format', async () => {
@@ -98,7 +94,7 @@ describe('scanner subscriptions', () => {
       const [[listenerActual]] = Scanner.addListener.mock.calls;
       await listenerActual.notify(createMockedEvent('unknown'));
 
-      expect(scannerFinished).not.toHaveBeenCalled();
+      expect(dispatch).not.toHaveBeenCalled();
     });
   });
 
@@ -115,10 +111,6 @@ describe('scanner subscriptions', () => {
   });
 
   describe('scanFinishedBarCode subscription', () => {
-    it('should init scanFinishedBarCode subscription', () => {
-      expect(scanFinishedBarCodeCallback).toBeInstanceOf(Function);
-    });
-
     it('should call bar code handler with bar code payload', async () => {
       const scope = SCANNER_SCOPE_DEFAULT;
       const format = 'EAN_13';
@@ -126,24 +118,20 @@ describe('scanner subscriptions', () => {
 
       scanFinishedBarCodeCallback({ dispatch, action: { scope, format, payload } });
 
-      expect(handleBarCode).toHaveBeenCalledTimes(1);
       expect(handleBarCode).toHaveBeenCalledWith({ scope, format, payload });
+      expect(dispatch).toHaveBeenCalledWith('handleBarCode');
     });
   });
 
   describe('scanFinishedQrCode subscription', () => {
-    it('should init scanFinishedQrCode subscription', () => {
-      expect(scanFinishedQrCodeCallback).toBeInstanceOf(Function);
-    });
-
     it('should call qr code handler with qr code payload', async () => {
       const scope = SCANNER_SCOPE_DEFAULT;
       const format = 'QR_CODE';
       const payload = 'https://2d.is/7/30289';
       scanFinishedQrCodeCallback({ dispatch, action: { scope, format, payload } });
 
-      expect(handleQrCode).toHaveBeenCalledTimes(1);
       expect(handleQrCode).toHaveBeenCalledWith({ scope, format, payload });
+      expect(dispatch).toHaveBeenCalledWith('handleQrCode');
     });
   });
 });

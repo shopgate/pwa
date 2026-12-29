@@ -41,11 +41,17 @@ describe('<Image />', () => {
     expect(container.querySelectorAll('img')).toHaveLength(0);
   });
 
-  it('should render placeholders if src is null', () => {
+  it('should render an empty container with neither a src nor a placeholder', () => {
+    const { container } = renderWithStore(<Image src={null} />);
+
+    expect(container.firstChild).toHaveClass('common__image__container');
+    expect(container.querySelectorAll('img')).toHaveLength(0);
+  });
+
+  it('should render the image of the given src', () => {
     const { container } = renderWithStore(<Image src="foo/bar" />);
 
-    expect(container.firstChild).toMatchSnapshot();
-    expect(container.querySelectorAll('img')).toHaveLength(1);
+    expect(container.querySelector('img')).toHaveAttribute('src', 'foo/bar');
   });
 
   describe('malformed aspect ratios', () => {

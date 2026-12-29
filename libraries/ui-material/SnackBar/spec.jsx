@@ -186,27 +186,28 @@ describe('<SnackBar />', () => {
     });
     fireEvent.mouseUp(message);
     act(() => {
-      jest.advanceTimersByTime(500);
+      jest.advanceTimersByTime(4000);
     });
 
     expect(onLongPress).not.toHaveBeenCalled();
   });
 
   it('should not attach long-press handlers when the toast has no onLongPress', () => {
+    const removeToast = jest.fn();
     const toasts = [{
       id: 'pipeline.error',
       message: 'error.general',
-      duration: 5000,
+      duration: 2500,
     }];
 
-    render(<SnackBar removeToast={jest.fn()} toasts={toasts} />);
+    render(<SnackBar removeToast={removeToast} toasts={toasts} />);
 
-    // A long press must be a no-op (and must not throw) when no handler is provided.
-    const message = screen.getByText('error.general');
-    fireEvent.mouseDown(message);
-    expect(() => act(() => {
-      jest.advanceTimersByTime(500);
-    })).not.toThrow();
+    fireEvent.mouseDown(screen.getByText('error.general'));
+    act(() => {
+      jest.advanceTimersByTime(3100);
+    });
+
+    expect(removeToast).toHaveBeenCalledTimes(1);
   });
 
   it('should play each queued toast in turn — the second is not skipped or instantly removed', () => {
@@ -275,5 +276,32 @@ describe('<SnackBar />', () => {
     // Removed shortly after its duration (dwell + exit animation), despite the periodic re-renders.
     act(() => { jest.advanceTimersByTime(500 + 600); });
     expect(removeToast).toHaveBeenCalledTimes(1);
+  });
+
+  it('should show a replaced toast for its whole duration', () => {
+    const removeToast = jest.fn();
+    const toast = {
+      id: 'cart.undo',
+      message: 'cart.item_removed',
+      actionLabel: 'common.undo',
+      action: jest.fn(),
+      duration: 2500,
+    };
+    const { rerender } = render(<SnackBar removeToast={removeToast} toasts={[toast]} />);
+    act(() => { jest.advanceTimersByTime(2600); });
+
+    const action = jest.fn();
+    rerender(<SnackBar
+      removeToast={removeToast}
+      toasts={[{
+        ...toast,
+        action,
+      }]}
+    />);
+    act(() => { jest.advanceTimersByTime(2400); });
+    expect(removeToast).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'common.undo' }));
+    expect(action).toHaveBeenCalledTimes(1);
   });
 });

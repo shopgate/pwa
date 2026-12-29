@@ -2,6 +2,20 @@ import pathMatch from 'path-match';
 import queryString from 'query-string';
 
 /**
+ * Returns a pathname that can be decoded. Percent signs of an already decoded one are encoded.
+ * @param {string} pathname The pathname.
+ * @returns {string}
+ */
+const ensureDecodable = (pathname) => {
+  try {
+    decodeURIComponent(pathname);
+    return pathname;
+  } catch (e) {
+    return pathname.split('%').join('%25');
+  }
+};
+
+/**
  * The Redirects class.
  */
 class Redirects {
@@ -11,11 +25,12 @@ class Redirects {
   constructor() {
     this.redirects = new Map();
     this.redirectOptions = new Map();
-    this.matcher = pathMatch({
+    const matcher = pathMatch({
       sensitive: false,
       strict: false,
       end: true,
     });
+    this.matcher = pattern => pathname => matcher(pattern)(ensureDecodable(pathname));
   }
 
   /**

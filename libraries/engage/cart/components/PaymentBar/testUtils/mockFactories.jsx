@@ -10,16 +10,16 @@ const createCartTotalLineMock = () => {
     return <div data-testid="cart-total-line" className={props.className}>{props.children}</div>;
   }
 
-  CartTotalLine.Label = function Label() {
-    return <div data-testid="cart-total-line-label" />;
+  CartTotalLine.Label = function Label(props) {
+    return <div data-testid="cart-total-line-label">{props.label}</div>;
   };
 
-  CartTotalLine.Amount = function Amount() {
-    return <div data-testid="cart-total-line-amount" />;
+  CartTotalLine.Amount = function Amount(props) {
+    return <div data-testid="cart-total-line-amount">{`${props.amount} ${props.currency}`}</div>;
   };
 
-  CartTotalLine.Hint = function Hint() {
-    return <div data-testid="cart-total-line-hint" />;
+  CartTotalLine.Hint = function Hint(props) {
+    return <div data-testid="cart-total-line-hint">{props.hint}</div>;
   };
 
   CartTotalLine.Spacer = function Spacer(props) {
@@ -35,6 +35,7 @@ const createButtonMock = () => function Button(props) {
       type="button"
       className={props.className}
       disabled={props.disabled}
+      onClick={props.onClick}
       data-color={props.color}
       data-href={props.href}
     >

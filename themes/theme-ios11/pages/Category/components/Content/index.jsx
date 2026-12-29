@@ -2,7 +2,7 @@ import React, { Fragment } from 'react';
 import PropTypes from 'prop-types';
 import { ProductFilters } from '@shopgate/engage/product/components';
 import { VIEW_CONTENT } from '@shopgate/engage/core';
-import { SurroundPortals } from '@shopgate/engage/components';
+import { ScrollToTopButton, SurroundPortals } from '@shopgate/engage/components';
 import { hasNewServices } from '@shopgate/engage/core/helpers';
 import { useCategorySettings } from '@shopgate/engage/category/hooks';
 import { useFilterBarSettings } from '@shopgate/engage/product/hooks';
@@ -60,6 +60,7 @@ const CategoryContent = ({ categoryId, hasChildren, hasProducts }) => {
           bodyText="category.no_result.body"
         />
       </SurroundPortals>
+      {hasProducts && <ScrollToTopButton />}
     </>
   );
 };

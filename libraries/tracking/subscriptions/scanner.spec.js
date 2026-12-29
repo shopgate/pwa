@@ -25,15 +25,11 @@ describe('Scanner subscriptions', () => {
     subscription(subscribe);
   });
 
-  it('should call subscribe as expected', () => {
-    expect(subscribe).toHaveBeenCalledTimes(4);
-  });
-
   describe('scanActivated$', () => {
     let stream;
     let callback;
 
-    beforeAll(() => {
+    beforeEach(() => {
       [[stream, callback]] = subscribe.mock.calls;
     });
 
@@ -55,7 +51,7 @@ describe('Scanner subscriptions', () => {
     let stream;
     let callback;
 
-    beforeAll(() => {
+    beforeEach(() => {
       [, [stream, callback]] = subscribe.mock.calls;
     });
 
@@ -77,7 +73,7 @@ describe('Scanner subscriptions', () => {
     let stream;
     let callback;
 
-    beforeAll(() => {
+    beforeEach(() => {
       [,, [stream, callback]] = subscribe.mock.calls;
     });
 
@@ -112,7 +108,7 @@ describe('Scanner subscriptions', () => {
     let afterScan$;
     let callback;
 
-    beforeAll(() => {
+    beforeEach(() => {
       [,,, [afterScan$, callback]] = subscribe.mock.calls;
     });
 

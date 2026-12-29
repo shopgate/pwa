@@ -11,6 +11,7 @@
     "show_products": "Mostrar productos",
     "back": "Volver",
     "close": "Cerrar",
+    "scroll_to_top": "Volver arriba",
     "products": "Productos",
     "error": "Se ha producido un error inesperado. Por favor, inténtelo de nuevo.",
     "errors": {
@@ -158,7 +159,6 @@
     },
     "comments": {
       "add": "Añadir comentario",
-      "notes": "Comentario",
       "edit": "Editar",
       "delete": "Eliminar",
       "added": "Comentario añadido",
@@ -235,6 +235,7 @@
       "insufficientstock": "Lamentablemente este producto no está disponible en este momento."
     },
     "description_heading": "Descripción",
+    "recently_viewed": "Vistos recientemente",
     "share": "Compartir producto",
     "media_viewer": "Imágenes y vídeos del producto",
     "media_thumbnail_image": "Mostrar imagen {index}",
@@ -459,6 +460,10 @@
     "login": "Iniciar sesión"
   },
   "cart": {
+    "go_to_summary": "Ir al resumen",
+    "item_removed": "Artículo eliminado",
+    "coupon_removed": "Cupón eliminado",
+    "undo_failed": "No se ha podido restaurar. Vuelve a añadirlo.",
     "grand_total": "Total",
     "current_total": "Total",
     "items": "Productos",
@@ -490,6 +495,8 @@
     "coupons_not_supported": "Agregue los cupones y vales de regalo mientras realiza el pago",
     "coupons_redeemable_at_checkout": "Los cupones se pueden canjear al realizar el pago.",
     "free_shipping": "Envío gratis",
+    "free_shipping_missing": "Te faltan {amount} para el envío gratis",
+    "free_shipping_reached": "Tienes envío gratis",
     "allow_substitution_all": "¿Permitir sustituciones para todos los productos?",
     "allow_substitution": "Permitir sustituciones",
     "message_type_info": "Información",
@@ -669,6 +676,27 @@
       "off": "El flash está apagado",
       "switchOn": "Encender el flash",
       "switchOff": "Apagar el flash"
+    }
+  },
+  "appSettings": {
+    "title": "Ajustes de la aplicación",
+    "changeInDeviceSettings": "Puede cambiar este permiso en los ajustes de su dispositivo.",
+    "changeLocationInDeviceSettings": "Puede cambiar este permiso en los ajustes de su dispositivo.\n\n¿No aparece «Ubicación»? Active primero la localización: Ajustes > Privacidad y seguridad > Localización.",
+    "push": {
+      "title": "Notificaciones push",
+      "description": "Ofertas y novedades"
+    },
+    "location": {
+      "title": "Ubicación",
+      "description": "Tiendas cerca de usted"
+    },
+    "camera": {
+      "title": "Cámara",
+      "description": "Escanear códigos de barras"
+    },
+    "tracking": {
+      "title": "Seguimiento",
+      "description": "Actividad en otras aplicaciones y sitios web"
     }
   },
   "permissions": {

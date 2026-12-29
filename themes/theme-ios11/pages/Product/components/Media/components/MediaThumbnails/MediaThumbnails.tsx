@@ -159,7 +159,13 @@ const MediaThumbnails = ({ media, swiper, 'aria-hidden': ariaHidden }: MediaThum
               {item.type === 'video' ? (
                 <VideoPreview url={item.url} />
               ) : (
-                <ProductImage src={item.url} context="list" noBackground className={classes.image} />
+                <ProductImage
+                  src={item.url}
+                  context="list"
+                  noBackground
+                  noPortals
+                  className={classes.image}
+                />
               )}
             </button>
           </Swiper.Item>

@@ -44,6 +44,7 @@ const QuantityInput = forwardRef(({
     // If invalid switch to old value.
     if (Number.isNaN(parseFloat(inputValue))) {
       setInputValue(formatFloat(value, maxDecimals));
+      customOnBlur(event, value);
       return;
     }
 

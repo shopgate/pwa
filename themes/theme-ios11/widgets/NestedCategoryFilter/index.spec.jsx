@@ -35,6 +35,7 @@ jest.mock('@shopgate/engage/components/v2', () => ({
 jest.mock('@virtuous/conductor', () => ({
   router: {
     update: jest.fn(),
+    getCurrentRoute: () => ({ id: 'route' }),
   },
 }));
 

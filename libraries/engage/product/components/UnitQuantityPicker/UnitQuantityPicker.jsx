@@ -3,7 +3,6 @@ import React, {
 } from 'react';
 import PropTypes from 'prop-types';
 import { i18n, hasNewServices } from '@shopgate/engage/core/helpers';
-import { UIEvents } from '@shopgate/engage/core';
 import { useWidgetSettings } from '@shopgate/engage/core/hooks';
 import { makeStyles, useTheme } from '@shopgate/engage/styles';
 import { QuantityInput } from '@shopgate/engage/components';
@@ -111,7 +110,6 @@ const UnitQuantityPicker = ({
   minValue,
   maxValue,
   size,
-  toggleTabBarOnFocus,
   quantityLabel,
 }) => {
   const theme = useTheme();
@@ -155,18 +153,11 @@ const UnitQuantityPicker = ({
 
   const handleOnFocus = useCallback(() => {
     setIsFocused(true);
-    if (toggleTabBarOnFocus) {
-      UIEvents.emit('HIDE_TAB_BAR');
-    }
-  }, [toggleTabBarOnFocus]);
+  }, []);
 
   const handleOnBlur = useCallback(() => {
     setIsFocused(false);
-
-    if (toggleTabBarOnFocus) {
-      UIEvents.emit('SHOW_TAB_BAR');
-    }
-  }, [toggleTabBarOnFocus]);
+  }, []);
 
   const handleManualChange = useCallback((newValue) => {
     onChange(newValue);
@@ -308,7 +299,6 @@ UnitQuantityPicker.propTypes = {
   minValue: PropTypes.number,
   quantityLabel: PropTypes.oneOfType([PropTypes.element, PropTypes.string]),
   size: PropTypes.oneOf(['default', 'large']),
-  toggleTabBarOnFocus: PropTypes.bool,
   unit: PropTypes.string,
 };
 
@@ -326,7 +316,6 @@ UnitQuantityPicker.defaultProps = {
   size: 'default',
   maxValue: null,
   quantityLabel: null,
-  toggleTabBarOnFocus: false,
 };
 
 export default UnitQuantityPicker;

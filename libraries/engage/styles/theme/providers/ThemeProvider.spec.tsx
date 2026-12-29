@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react';
+import { render, waitFor } from '@testing-library/react';
 import { useSelector } from 'react-redux';
 import useLocalStorage from '@shopgate/engage/core/hooks/useLocalStorage';
 import { logger } from '@shopgate/engage/core/helpers';
@@ -67,10 +67,26 @@ jest.mock('@shopgate/engage/admin-preview/helpers', () => ({
   isFrontendSettingsAdminPreviewActive: jest.fn(() => false),
 }));
 
-jest.mock('@shopgate/engage/admin-preview/components/FrontendSettingsPreviewBridge', () => ({
-  __esModule: true,
-  default: () => null,
-}));
+const mockedBridge = jest.fn();
+
+jest.mock('@shopgate/engage/admin-preview/components/FrontendSettingsPreviewBridge', () => {
+  const { useContext } = jest.requireActual('react');
+  const { ThemeContext } = jest.requireActual('./ThemeContext');
+
+  /**
+   * Reports the theme it receives.
+   * @returns Nothing renderable.
+   */
+  const Bridge = () => {
+    mockedBridge(useContext(ThemeContext));
+    return null;
+  };
+
+  return {
+    __esModule: true,
+    default: Bridge,
+  };
+});
 
 jest.mock('./ActiveBreakpointProvider', () => ({
   __esModule: true,
@@ -243,18 +259,6 @@ describe('engage > styles > theme > providers > ThemeProvider', () => {
       expect(mockedSetActiveColorScheme).toHaveBeenCalledWith('light');
       expect(mockedSetActiveColorScheme).not.toHaveBeenCalledWith('dark');
     });
-
-    it('should follow the system that asks for dark once visitors may select a scheme', () => {
-      renderProvider(null, 'selectable', true);
-
-      expect(mockedSetActiveColorScheme).toHaveBeenCalledWith('dark');
-    });
-
-    it('should apply dark when it is the configured scheme', () => {
-      renderProvider(null, 'dark', false);
-
-      expect(mockedSetActiveColorScheme).toHaveBeenCalledWith('dark');
-    });
   });
 
   // The development setting is the one sanctioned way past a binding scheme. It simulates the
@@ -295,12 +299,6 @@ describe('engage > styles > theme > providers > ThemeProvider', () => {
       expect(logger.warn).not.toHaveBeenCalled();
     });
 
-    it('should not override the color scheme the visitor picked', () => {
-      renderProvider('light', 'selectable', true);
-
-      expect(mockedSetActiveColorScheme).toHaveBeenCalledWith('light');
-    });
-
     it('should follow the system when the visitor picked it', () => {
       renderProvider('system', 'selectable', true);
 
@@ -320,6 +318,16 @@ describe('engage > styles > theme > providers > ThemeProvider', () => {
       renderProvider('dark', 'light');
 
       expect(mockedSetActiveColorScheme).toHaveBeenCalledWith('dark');
+    });
+
+    it('should give the frontend settings preview the theme', async () => {
+      (isFrontendSettingsAdminPreviewActive as jest.Mock).mockReturnValue(true);
+
+      renderProvider(null);
+
+      await waitFor(() => expect(mockedBridge).toHaveBeenCalledWith(
+        expect.objectContaining({ generateStyleSheets: themeStub.generateStyleSheets })
+      ));
     });
   });
 

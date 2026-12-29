@@ -22,10 +22,6 @@ describe('handleLink()', () => {
     jest.clearAllMocks();
   });
 
-  it('should return a redux thunk', () => {
-    expect(handleLink()).toBeInstanceOf(Function);
-  });
-
   it('should do nothing when the link is empty', () => {
     handleLink({})(dispatch);
     expect(dispatch).not.toHaveBeenCalled();
@@ -45,6 +41,16 @@ describe('handleLink()', () => {
       expect(dispatch).toHaveBeenCalledTimes(1);
       expect(historyPush).toHaveBeenCalledTimes(1);
       expect(historyPush).toHaveBeenCalledWith({ pathname: link });
+    });
+  });
+
+  describe('handle coupon links', () => {
+    it('should mark coupon links as app links', () => {
+      handleLink({ link: 'shopgate-10006://cart_add_coupon/781%2F287' })(dispatch);
+      expect(historyPush).toHaveBeenCalledWith({
+        pathname: '/cart_add_coupon/781%2F287',
+        state: { isAppLink: true },
+      });
     });
   });
 

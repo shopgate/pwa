@@ -4,6 +4,11 @@ import {
 } from '@testing-library/react';
 import VideoPreview from './VideoPreview';
 
+Object.defineProperty(window.HTMLMediaElement.prototype, 'muted', {
+  value: false,
+  writable: true,
+});
+
 /**
  * Renders a preview and lets it come near the viewport.
  * @param ui The preview.

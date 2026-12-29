@@ -1,9 +1,11 @@
-import React, { useState, useCallback, useRef } from 'react';
+import React, {
+  useState, useCallback, useContext, useRef,
+} from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { SurroundPortals } from '@shopgate/engage/components';
-import { Button } from '@shopgate/engage/components/v2';
-import { hasNewServices, i18n } from '@shopgate/engage/core/helpers';
+import { SurroundPortals, ViewContext } from '@shopgate/engage/components';
+import { showModal } from '@shopgate/engage/core/actions';
+import { hasNewServices } from '@shopgate/engage/core/helpers';
 import {
   getFavoritesLists,
   isInitialLoading,
@@ -18,21 +20,20 @@ import {
   FulfillmentSheet, MULTI_LINE_RESERVE, STAGE_SELECT_STORE, DIRECT_SHIP,
 } from '@shopgate/engage/locations';
 import { openSheet } from '@shopgate/engage/locations/providers/FulfillmentProvider';
-import { getWishlistMode } from '@shopgate/engage/settings/selectors/shopSettings';
-import { WISHLIST_MODE_PERSIST_ON_ADD } from '@shopgate/engage/settings/constants/shopSettings';
 import { getPreferredLocation, getPreferredFulfillmentMethod, getUserSearch } from '@shopgate/engage/locations/selectors';
-import { makeStyles, responsiveMediaQuery } from '@shopgate/engage/styles';
 import { makeGetEnabledFulfillmentMethods } from '@shopgate/engage/core/config';
 import { fetchProductLocations } from '@shopgate/engage/locations/actions';
 
 import List from '../List';
 import ListsModal from './ListsModal';
+import ListTabs from './ListTabs';
 import CommentDialog from '../CommentDialog';
 import ItemFulfillmentMethod from '../ItemFulfillmentMethod';
-import {
-  FAVORITES_LIST_ADD_BUTTON,
-  FAVORITES_LIST,
-} from '../../constants/Portals';
+import { FAVORITES_LIST } from '../../constants/Portals';
+
+const PANEL_ID = 'favorites-list-panel';
+
+let lastListId = null;
 
 /**
  * @returns {Object}
@@ -45,7 +46,6 @@ const makeMapStateToProps = () => {
     preferredLocation: getPreferredLocation(state, props),
     preferredFulfillmentMethod: getPreferredFulfillmentMethod(state, props),
     shopFulfillmentMethods: getFulfillmentMethods(state, props),
-    wishlistMode: getWishlistMode(state),
     userSearch: getUserSearch(state),
     hasMultipleFavoritesListsSupport: getHasMultipleFavoritesListsSupport(state),
   });
@@ -58,26 +58,20 @@ const makeMapStateToProps = () => {
 const mapDispatchToProps = dispatch => ({
   addList: name => dispatch(addFavoritesList(name)),
   updateList: (id, name) => dispatch(updateFavoritesList(id, name)),
-  removeList: id => dispatch(removeFavoritesList(id)),
+  removeList: async ({ id, name }) => {
+    const confirmed = await dispatch(showModal({
+      message: 'favorites.delete_list_modal.message',
+      title: 'favorites.delete_list_modal.title',
+      params: { name },
+    }));
+
+    if (confirmed) {
+      dispatch(removeFavoritesList(id));
+    }
+  },
   removeItem: (listId, productId) => dispatch(removeFavorites(productId, false, listId)),
   addToCart: (...params) => dispatch(addProductsToCart(...params)),
   fetchLocations: (productId, params) => dispatch(fetchProductLocations(productId, params)),
-});
-
-const useStyles = makeStyles()({
-  root: {
-    [responsiveMediaQuery('>=md', { webOnly: true })]: {
-      margin: 8,
-    },
-  },
-  addButton: {
-    width: 'calc(100% - 32px)',
-    margin: 16,
-    [responsiveMediaQuery('>=md', { webOnly: true })]: {
-      width: 240,
-      float: 'right',
-    },
-  },
 });
 
 /**
@@ -92,7 +86,6 @@ const FavoriteLists = ({
   addToCart,
   preferredFulfillmentMethod,
   preferredLocation,
-  wishlistMode,
   lists,
   isInitializing,
   shopFulfillmentMethods,
@@ -100,7 +93,9 @@ const FavoriteLists = ({
   fetchLocations,
   hasMultipleFavoritesListsSupport,
 }) => {
-  const { classes } = useStyles();
+  const { scrollTop } = useContext(ViewContext);
+  const [selectedListId, setSelectedListId] = useState(lastListId);
+  const selectedList = lists.find(({ id }) => id === selectedListId) || lists[0];
   // Add to cart state.
   const promiseRef = useRef(null);
   const [activeProductId, setActiveProductId] = useState(null);
@@ -117,57 +112,54 @@ const FavoriteLists = ({
       return;
     }
 
+    const {
+      productId, quantity, resolve, reject,
+    } = promiseRef.current;
     setFulfillmentMethod(method);
 
     // Direct ship.
     if (method === 'directShip') {
-      addToCart([{
-        productId: activeProductId,
-        quantity: 1,
-      }]);
-      promiseRef.current.resolve();
+      resolve(addToCart([{
+        productId,
+        quantity,
+      }]));
       return;
     }
 
     // Open the sheet
-    fetchLocations(activeProductId, userSearch);
+    fetchLocations(productId, userSearch);
     setTimeout(() => {
       openSheet({
-        callback: (state) => {
-          if (state) {
-            return promiseRef.current?.resolve();
+        callback: (location) => {
+          if (!location) {
+            reject();
+            return;
           }
 
-          return promiseRef.current?.reject();
+          resolve(addToCart([{
+            productId,
+            quantity,
+            fulfillment: {
+              method,
+              location: {
+                code: location.code,
+                name: location.name || '',
+              },
+            },
+          }]));
         },
         fulfillmentPath: MULTI_LINE_RESERVE,
         stage: STAGE_SELECT_STORE,
       });
     }, 10);
-  }, [activeProductId, addToCart, fetchLocations, userSearch]);
+  }, [addToCart, fetchLocations, userSearch]);
 
-  const handleAddToCart = useCallback((listId, product, quantity = 1, listItemId = product.id) => {
-    // Create promise to inform add to cart button when ready.
-    const promise = new Promise((resolve, reject) => {
-      promiseRef.current = {
-        resolve: () => {
-          // Remove item from wishlist after adding to cart.
-          if (wishlistMode !== WISHLIST_MODE_PERSIST_ON_ADD) {
-            removeItem(listId, listItemId);
-          }
-          resolve();
-        },
-        reject,
-      };
-    });
-
+  const handleAddToCart = useCallback((product, quantity = 1) => {
     if (!hasNewServices()) {
-      addToCart([{
+      return addToCart([{
         productId: product.id,
         quantity,
       }]);
-      promiseRef.current.resolve();
-      return promise;
     }
 
     // Get location.
@@ -193,17 +185,15 @@ const FavoriteLists = ({
       && availableFulfillmentMethods.length === 1
       && availableFulfillmentMethods[0] === DIRECT_SHIP
     ) {
-      addToCart([{
+      return addToCart([{
         productId: product.id,
         quantity,
       }]);
-      promiseRef.current.resolve();
-      return promise;
     }
 
     // If all options are already configured immediately add it to the cart.
     if (activeFulfillmentMethod && activeLocation) {
-      addToCart([{
+      return addToCart([{
         productId: product.id,
         quantity,
         fulfillment: {
@@ -214,9 +204,17 @@ const FavoriteLists = ({
           },
         },
       }]);
-      promiseRef.current.resolve();
-      return promise;
     }
+
+    // Create promise to inform add to cart button when ready.
+    const promise = new Promise((resolve, reject) => {
+      promiseRef.current = {
+        resolve,
+        reject,
+        productId: product.id,
+        quantity,
+      };
+    });
 
     // Location not set but FO method is set.
     setActiveProductId(product.id);
@@ -239,72 +237,82 @@ const FavoriteLists = ({
     handleAddToCartWithMethod,
     preferredFulfillmentMethod,
     preferredLocation,
-    removeItem,
     shopFulfillmentMethods,
-    wishlistMode,
   ]);
 
   const handleMethodClose = useCallback(() => {
-    setFOMethodChooser(false);
-    promiseRef.current.reject();
-  }, []);
+    if (foMethodChooser) {
+      setFOMethodChooser(false);
+      promiseRef.current.reject();
+    }
+  }, [foMethodChooser]);
 
   // Modal for renaming and adding.
-  const [modalOpen, setModalOpen] = useState(false);
-  const [modalType, setModalType] = useState(null);
-  const [modalTarget, setModalTarget] = useState(null);
+  const [modal, setModal] = useState(null);
 
-  const openAddModal = useCallback(() => {
-    setModalOpen(true);
-    setModalType('add_list');
-    setModalTarget(null);
-  }, []);
+  const openAddModal = useCallback(() => setModal({ type: 'add_list' }), []);
 
-  const openRenameModal = useCallback((code) => {
-    setModalOpen(true);
-    setModalType('rename_list');
-    setModalTarget(code);
-  }, []);
+  const openRenameModal = useCallback(list => setModal({
+    type: 'rename_list',
+    list,
+  }), []);
 
-  const closeModal = useCallback(() => {
-    setModalOpen(false);
-    setModalType(null);
-    setModalTarget(null);
-  }, []);
+  const selectList = useCallback((id) => {
+    lastListId = id;
+    setSelectedListId(id);
+    scrollTop?.();
+  }, [scrollTop]);
+
+  const closeModal = useCallback(() => setModal(null), []);
 
   const confirmModal = useCallback((name) => {
-    if (modalType === 'add_list') {
-      addList(name);
-    } else if (modalType === 'rename_list') {
-      updateList(modalTarget, name);
+    if (modal.type === 'add_list') {
+      addList(name).then(id => id && selectList(id));
+    } else {
+      updateList(modal.list.id, name);
     }
     closeModal();
-  }, [addList, closeModal, modalTarget, modalType, updateList]);
+  }, [addList, closeModal, modal, selectList, updateList]);
 
   if (isInitializing) {
     return null;
   }
 
+  const visibleLists = hasMultipleFavoritesListsSupport && selectedList ? [selectedList] : lists;
+  const panelProps = hasMultipleFavoritesListsSupport && {
+    id: PANEL_ID,
+    role: 'tabpanel',
+    'aria-label': selectedList?.name,
+  };
+
   return (
-    <div className={classes.root}>
-      {lists.map(list => (
-        <SurroundPortals key={list.id} portalName={FAVORITES_LIST} portalProps={list}>
-          <List
-            id={list.id}
-            name={list.name}
-            rename={openRenameModal}
-            remove={() => removeList(list.id)}
-            removeItem={productId => removeItem(list.id, productId)}
-            addToCart={(product, quantity, listItemId) => (
-              handleAddToCart(list.id, product, quantity, listItemId)
-            )}
-            hasMultipleFavoritesListsSupport={hasMultipleFavoritesListsSupport}
-          />
-        </SurroundPortals>
-      ))}
-      {modalOpen ? (
+    <div>
+      {hasMultipleFavoritesListsSupport && selectedList && (
+        <ListTabs
+          lists={lists}
+          activeId={selectedList.id}
+          panelId={PANEL_ID}
+          onSelect={selectList}
+          onAdd={openAddModal}
+          onRename={openRenameModal}
+          onRemove={removeList}
+        />
+      )}
+      <div {...panelProps}>
+        {visibleLists.map(list => (
+          <SurroundPortals key={list.id} portalName={FAVORITES_LIST} portalProps={list}>
+            <List
+              id={list.id}
+              removeItem={removeItem}
+              addToCart={handleAddToCart}
+            />
+          </SurroundPortals>
+        ))}
+      </div>
+      {modal ? (
         <ListsModal
-          type={modalType}
+          type={modal.type}
+          initialName={modal.list?.name}
           onDismiss={closeModal}
           onConfirm={confirmModal}
         />
@@ -322,17 +330,6 @@ const FavoriteLists = ({
         onSelect={handleAddToCartWithMethod}
         onClose={handleMethodClose}
       />
-      <SurroundPortals portalName={FAVORITES_LIST_ADD_BUTTON}>
-        {hasMultipleFavoritesListsSupport ? (
-          <Button
-            color="secondary"
-            className={classes.addButton}
-            onClick={openAddModal}
-          >
-            {i18n.text('favorites.add_list')}
-          </Button>
-        ) : null}
-      </SurroundPortals>
     </div>
   );
 };
@@ -345,7 +342,6 @@ FavoriteLists.propTypes = {
   removeItem: PropTypes.func.isRequired,
   removeList: PropTypes.func.isRequired,
   updateList: PropTypes.func.isRequired,
-  wishlistMode: PropTypes.string.isRequired,
   isInitializing: PropTypes.bool,
   lists: PropTypes.arrayOf(PropTypes.shape()),
   preferredFulfillmentMethod: PropTypes.string,

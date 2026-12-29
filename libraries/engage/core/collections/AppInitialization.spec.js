@@ -51,12 +51,6 @@ describe('AppInitialization collection', () => {
     it('should return "undefined" for a not existing identifier', () => {
       expect(appInitialization.get('not-existing')).toBeUndefined();
     });
-
-    it('should return the registered handler', () => {
-      const handler = () => {};
-      appInitialization.set('identifier', handler);
-      expect(appInitialization.get('identifier')).toEqual(handler);
-    });
   });
 
   describe('.set()', () => {

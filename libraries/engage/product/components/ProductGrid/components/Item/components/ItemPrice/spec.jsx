@@ -1,9 +1,9 @@
 import React from 'react';
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import ItemPrice from './index';
 
 jest.mock('@shopgate/engage/product', () => ({
-  ProductGridPrice: () => null,
+  ProductGridPrice: ({ product }) => product.price.unitPrice,
 }));
 jest.mock('@shopgate/engage/components');
 jest.mock('@shopgate/engage/category', () => ({
@@ -15,7 +15,7 @@ jest.mock('@shopgate/engage/category', () => ({
 const props = {
   product: {
     id: '1234',
-    price: {},
+    price: { unitPrice: 19.99 },
   },
 };
 
@@ -24,13 +24,13 @@ const display = {
 };
 
 describe('<ItemPrice />', () => {
-  it('should render with minimal props', () => {
-    const wrapper = render(<ItemPrice {...props} />);
-    expect(wrapper.asFragment()).toMatchSnapshot();
+  it('should render the price of the product', () => {
+    render(<ItemPrice {...props} />);
+    expect(screen.getByText('19.99')).toBeInTheDocument();
   });
 
-  it('should not render with display props set', () => {
-    const wrapper = render(<ItemPrice {...props} display={display} />);
-    expect(wrapper.container).toBeEmptyDOMElement();
+  it('should not render the price when it is switched off', () => {
+    render(<ItemPrice {...props} display={display} />);
+    expect(screen.queryByText('19.99')).not.toBeInTheDocument();
   });
 });

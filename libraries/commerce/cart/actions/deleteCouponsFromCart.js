@@ -12,7 +12,7 @@ import { messagesHaveErrors, createErrorMessageList } from '../helpers';
 /**
  * Deletes coupons from the cart.
  * @param {string[]} couponIds The IDs of the coupons that shall be deleted from the cart.
- * @return {Function} A redux thunk.
+ * @return {function(Function): Promise<{messages: (Array|undefined)}>} A redux thunk.
  */
 function deleteCouponsFromCart(couponIds) {
   return (dispatch) => {

@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { I18n, ResponsiveContainer, Typography } from '@shopgate/engage/components';
-import { makeStyles, responsiveMediaQuery } from '@shopgate/engage/styles';
+import { makeStyles, responsiveMediaQuery, getSafeAreaBleed } from '@shopgate/engage/styles';
 import { i18n, useRoute } from '@shopgate/engage/core';
 import OrderHistory from '../../../orders/components/OrderHistory';
 import OrderHistoryProvider from '../../../orders/providers/OrderHistoryProvider';
@@ -16,7 +16,7 @@ const useStyles = makeStyles()(theme => ({
     padding: theme.spacing(2),
   },
   tabs: {
-    width: '100%',
+    ...getSafeAreaBleed(theme.layout),
     top: 0,
     [responsiveMediaQuery('>xs', { webOnly: true })]: {
       top: 64,

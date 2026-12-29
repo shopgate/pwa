@@ -19,6 +19,7 @@ import {
 } from '@shopgate/engage/locations';
 import { ReviewsPreview } from '@shopgate/engage/reviews';
 import { ProductContext } from '@shopgate/engage/product/contexts';
+import { RecentlyViewedProducts } from '@shopgate/engage/recently-viewed-products';
 import Media from '../Media';
 import ProductLayout from '../Layout';
 import Header from '../Header';
@@ -238,6 +239,7 @@ class ProductContent extends PureComponent {
                 It should only be used for approved BETA Client Projects
               */}
             <RelationsSlider desiredPosition="properties" />
+            <RecentlyViewedProducts area="product" excludedProductId={productId} />
             <Section title="product.sections.ratings">
               <ReviewsPreview productId={productId} showTitle />
             </Section>

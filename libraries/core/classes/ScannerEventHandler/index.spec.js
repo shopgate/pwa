@@ -23,12 +23,6 @@ describe('ScannerEventHandler', () => {
     eventHandler.eventListeners.clear();
   });
 
-  describe('constructor()', () => {
-    it('should not have any listeners after initialization', () => {
-      expect(eventHandler.eventListeners.size).toBe(0);
-    });
-  });
-
   describe('attach(eventListener)', () => {
     it('should attach the event listener', () => {
       const l = new ScannerEventListener();

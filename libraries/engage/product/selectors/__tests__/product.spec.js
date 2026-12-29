@@ -77,7 +77,7 @@ describe('engage > product > selectors', () => {
     });
   });
 
-  describe.skip('getProductEffectivityDates()', () => {
+  describe('getProductEffectivityDates()', () => {
     let getProductEffectivityDates;
     beforeEach(() => {
       getProductEffectivityDates = wrapMemoizedSelector(makeGetProductEffectivityDates());

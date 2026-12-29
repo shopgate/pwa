@@ -1,3 +1,5 @@
+import { forwardRef } from 'react';
+import type { ForwardedRef } from 'react';
 import { makeStyles } from '@shopgate/engage/styles';
 import { Typography } from '../Typography';
 
@@ -52,7 +54,7 @@ const Badge = ({
   style,
   showCount = true,
   ...restProps
-}: BadgeProps) => {
+}: BadgeProps, ref: ForwardedRef<HTMLDivElement>) => {
   const { classes, cx } = useStyles();
 
   if (!count) {
@@ -63,6 +65,7 @@ const Badge = ({
 
   return (
     <Typography
+      ref={ref}
       variant="caption"
       component="div"
       fontWeight="bold"
@@ -75,4 +78,4 @@ const Badge = ({
   );
 };
 
-export default Badge;
+export default forwardRef(Badge);

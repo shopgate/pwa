@@ -9,6 +9,7 @@ export const ViewContext = React.createContext({
   setTop: noop,
   setBottom: noop,
   setContentRef: noop,
+  contentRef: /** @type {{ current: HTMLElement | Window | null } | undefined} */ (undefined),
   getContentRef: () => ({ current: null }),
   scrollTop: noop,
   setAriaHidden: noop,

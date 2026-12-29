@@ -19,7 +19,7 @@ jest.mock('@shopgate/engage/locations', () => ({
 const mockOrder = {
   currencyCode: 'USD',
   subTotal: 20.5,
-  tax: 0.5,
+  taxAmount: 0.5,
   total: 21,
   appliedPromotions: [{
     code: 'coupon-promotion-code',
@@ -204,10 +204,10 @@ describe('Checkout helpers', () => {
           currencyCode: 'USD',
         },
         {
-          visible: false,
+          visible: true,
           type: 'tax',
           label: null,
-          value: 0,
+          value: 0.5,
           currencyCode: 'USD',
         },
         {

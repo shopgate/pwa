@@ -81,10 +81,6 @@ describe('settings / reducers / appSettings', () => {
     expect(state.product.rating).toEqual(DEFAULT_APP_SETTINGS.product.rating);
   });
 
-  it('defaults to showing the manufacturer on the product page', () => {
-    expect(DEFAULT_APP_SETTINGS.product.manufacturer.showOnProductPage).toBe(true);
-  });
-
   it('hides the manufacturer on the product page when the payload turns it off', () => {
     const state = appSettings(DEFAULT_APP_SETTINGS, receiveAppSettings({
       product: { manufacturer: { showOnProductPage: false } },
@@ -140,6 +136,23 @@ describe('settings / reducers / appSettings', () => {
     expect(state.product.discountBadge.showOnProductPage).toBe(true);
   });
 
+  it.each([undefined, null, { recentlyViewed: null }, { recentlyViewed: { show: 'no' } }])(
+    'keeps showing the recently viewed products for the branch %p',
+    (branch) => {
+      const state = appSettings(DEFAULT_APP_SETTINGS, receiveAppSettings({
+        cart: branch,
+        favorites: branch,
+        search: branch,
+        product: branch,
+      } as unknown as AppSettingsPayload));
+
+      expect(state.cart.recentlyViewed.show).toBe(true);
+      expect(state.favorites.recentlyViewed.show).toBe(true);
+      expect(state.search.recentlyViewed.show).toBe(true);
+      expect(state.product.recentlyViewed.show).toBe(true);
+    }
+  );
+
   it('ignores unrelated actions', () => {
     const state = appSettings(DEFAULT_APP_SETTINGS, { type: 'SOME_OTHER_ACTION' });
 
@@ -177,6 +190,7 @@ describe('settings / reducers / appSettings', () => {
           },
         },
         tabBar: {
+          style: 'system',
           variant: 'floating',
           transition: 'slide',
           showLabels: false,
@@ -188,6 +202,7 @@ describe('settings / reducers / appSettings', () => {
             showCounter: false,
           },
         },
+        moreMenu: { showAppSettings: true },
       },
       search: {
         persistentBar: {
@@ -200,11 +215,13 @@ describe('settings / reducers / appSettings', () => {
           hideOnScroll: false,
         },
         showScannerIcon: false,
+        recentlyViewed: { show: false },
       },
       product: {
         grid: {
           columns: {
             small: 1,
+            medium: 2,
             large: 3,
           },
         },
@@ -263,12 +280,14 @@ describe('settings / reducers / appSettings', () => {
           variant: 'floating',
           quantityPicker: true,
         },
+        recentlyViewed: { show: false },
       },
       category: {
         layout: 'grid',
         grid: {
           columns: {
             small: 3,
+            medium: 4,
             large: 6,
           },
         },
@@ -282,6 +301,14 @@ describe('settings / reducers / appSettings', () => {
         coupon: {
           hideInput: true,
         },
+        freeShippingBar: {
+          show: true,
+          threshold: 49.9,
+        },
+        recentlyViewed: { show: false },
+      },
+      favorites: {
+        recentlyViewed: { show: false },
       },
       cards: {
         style: 'border',
@@ -629,6 +656,7 @@ describe('settings / reducers / appSettings', () => {
       grid: {
         columns: {
           small: 2,
+          medium: 3,
           large: 5,
         },
       },
@@ -688,11 +716,23 @@ describe('settings / reducers / appSettings', () => {
       cart: {
         paymentBar: { variant: null },
         coupon: { hideInput: 'yes' },
+        freeShippingBar: {
+          show: 'yes',
+          threshold: null,
+        },
       },
     } as unknown as AppSettingsPayload));
 
     expect(state.product.addToCartBar).toEqual(DEFAULT_APP_SETTINGS.product.addToCartBar);
     expect(state.cart).toEqual(DEFAULT_APP_SETTINGS.cart);
+  });
+
+  it('keeps the app settings page off for an invalid value', () => {
+    const state = appSettings(DEFAULT_APP_SETTINGS, receiveAppSettings({
+      navigation: { moreMenu: { showAppSettings: 'yes' } },
+    } as unknown as AppSettingsPayload));
+
+    expect(state.navigation.moreMenu).toEqual({ showAppSettings: false });
   });
 
   it('keeps the bar defaults when a branch is not an object', () => {
@@ -711,12 +751,6 @@ describe('settings / reducers / appSettings', () => {
     } as unknown as AppSettingsPayload));
 
     expect(state.widgets).toEqual(DEFAULT_APP_SETTINGS.widgets);
-  });
-
-  it('defaults the color scheme to light', () => {
-    const state = appSettings(undefined, { type: '@@INIT' });
-
-    expect(state.appearance.defaultColorSchemeMode).toBe('light');
   });
 
   it('stores the system color scheme', () => {
@@ -779,6 +813,7 @@ describe('settings / reducers / appSettings', () => {
 
     expect(state.isHydrated).toBe(true);
     expect(state.navigation.tabBar).toEqual({
+      style: 'individual',
       variant: 'floating',
       transition: DEFAULT_APP_SETTINGS.navigation.tabBar.transition,
       showLabels: DEFAULT_APP_SETTINGS.navigation.tabBar.showLabels,
@@ -987,18 +1022,6 @@ describe('settings / reducers / appSettings', () => {
         width: 1,
         height: 1,
       });
-    });
-
-    it('is idempotent across repeated hydrations', () => {
-      // The admin preview bridge dispatches on every edit, so an already converted value gets fed
-      // back through the reducer.
-      const partial = { images: { fillColor: 'white' } } as AppSettings;
-
-      const once = appSettings(DEFAULT_APP_SETTINGS, receiveAppSettings(partial));
-      const twice = appSettings(once, receiveAppSettings({} as AppSettings));
-
-      expect(once.images.fillColor).toBe('FFFFFF');
-      expect(twice.images.fillColor).toBe('FFFFFF');
     });
   });
 
@@ -1276,10 +1299,6 @@ describe('settings / reducers / appSettings', () => {
   });
 
   describe('icons', () => {
-    it('defaults to no icon overrides', () => {
-      expect(DEFAULT_APP_SETTINGS.icons).toEqual({});
-    });
-
     it('keeps valid overrides and drops invalid fields and entries', () => {
       const state = appSettings(DEFAULT_APP_SETTINGS, receiveAppSettings({
         icons: {

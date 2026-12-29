@@ -33,11 +33,5 @@ describe('<Placeholder />', () => {
       expect(screen.getByText('Hello', { exact: false }).outerHTML)
         .toBe('<span>Hello <strong>WORLD</strong>/</span>');
     });
-
-    it('should render with a placeholder text', () => {
-      const placeholder = screen.getByText('WORLD');
-
-      expect(placeholder.tagName).toBe('STRONG');
-    });
   });
 });

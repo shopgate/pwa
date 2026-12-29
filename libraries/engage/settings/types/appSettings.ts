@@ -132,11 +132,39 @@ export interface CartCouponSettings {
 }
 
 /**
+ * Settings for the free shipping bar of the cart.
+ */
+export interface CartFreeShippingBarSettings {
+  show: boolean;
+  /** Cart value from which shipping is free. The bar stays hidden while it is 0. */
+  threshold: number;
+}
+
+/**
+ * Settings for the recently viewed products in one place of the app.
+ */
+export interface RecentlyViewedProductsSettings {
+  /** Whether the place shows the products that were viewed last. */
+  show: boolean;
+}
+
+/**
  * Settings for the cart page.
  */
 export interface CartSettings {
   paymentBar: CartPaymentBarSettings;
   coupon: CartCouponSettings;
+  freeShippingBar: CartFreeShippingBarSettings;
+  /** For the empty cart. */
+  recentlyViewed: RecentlyViewedProductsSettings;
+}
+
+/**
+ * Settings for the favorites page.
+ */
+export interface FavoritesSettings {
+  /** For the empty favorites. */
+  recentlyViewed: RecentlyViewedProductsSettings;
 }
 
 /**
@@ -251,6 +279,8 @@ export interface ProductSettings {
   filterBar: ProductFilterBarSettings;
   gallery: ProductGallerySettings;
   addToCartBar: ProductAddToCartBarSettings;
+  /** For the product page. */
+  recentlyViewed: RecentlyViewedProductsSettings;
 }
 
 /**
@@ -523,6 +553,14 @@ export interface AppBarSettings {
 export type SearchBarPage = 'home' | 'category' | 'search' | 'product' | 'page' | 'favorites';
 
 /**
+ * Settings for the More page.
+ */
+export interface MoreMenuSettings {
+  /** Whether the More page links to the page with the app permissions. */
+  showAppSettings: boolean;
+}
+
+/**
  * Settings for the search bar below the header.
  */
 export type PersistentSearchBarSettings = Record<SearchBarPage, boolean> & {
@@ -537,12 +575,18 @@ export interface SearchSettings {
   persistentBar: PersistentSearchBarSettings;
   /** Whether the search field offers the scanner, in apps that support it. */
   showScannerIcon: boolean;
+  /** For the opened search and the search without results. */
+  recentlyViewed: RecentlyViewedProductsSettings;
 }
 
 export interface AppSettings {
   navigation: {
     appBar: AppBarSettings;
     tabBar: {
+      /**
+       * Whether the tab bar follows the settings below or the look of the operating system.
+       */
+      style: 'individual' | 'system';
       variant: 'fixed' | 'floating'
       transition: 'fade' | 'slide';
       showLabels: boolean;
@@ -561,11 +605,13 @@ export interface AppSettings {
        */
       items?: NavigationActionSettings[];
     }
+    moreMenu: MoreMenuSettings;
   }
   product: ProductSettings;
   category: CategorySettings;
   search: SearchSettings;
   cart: CartSettings;
+  favorites: FavoritesSettings;
   /**
    * Settings for images that are served through the image service.
    */

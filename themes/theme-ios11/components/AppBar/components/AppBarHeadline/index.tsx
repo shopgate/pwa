@@ -3,6 +3,7 @@ import { SurroundPortals } from '@shopgate/engage/components';
 import { AppBar } from '@shopgate/pwa-ui-ios';
 import { htmlToText } from '@shopgate/engage/core/helpers';
 import { APP_BAR_HEADLINE } from '@shopgate/engage/core/constants';
+import { scrollViewToTop } from '@shopgate/engage/components/View/scrollToTop';
 import { focusElement } from '../../../../helpers/focus';
 
 interface Props {
@@ -12,7 +13,7 @@ interface Props {
 }
 
 /**
- * The page title in the center of the header.
+ * The page title in the center of the header. A tap on it scrolls the page to the top.
  * @param props The component props.
  * @param props.title The title.
  * @param props.focus Whether the title takes the focus when it appears.
@@ -34,7 +35,7 @@ const AppBarHeadline = ({ title = '', focus = false }: Props) => {
 
   return (
     <SurroundPortals portalName={APP_BAR_HEADLINE} portalProps={{ title: text }}>
-      <AppBar.Title ref={ref} title={title} />
+      <AppBar.Title ref={ref} title={title} onClick={scrollViewToTop} />
     </SurroundPortals>
   );
 };

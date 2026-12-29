@@ -73,33 +73,15 @@ describe('AppPermissionsRequest', () => {
       expect(response).toEqual(expected);
     });
 
-    it('should mock the response for a getAppPermissions request when no SGJavaScriptBridge is present', async () => {
+    it('should call the dispatch mock with the command name and params when one is set', async () => {
       const mock = jest.fn().mockResolvedValue(expected);
-      instance.hasSGJavaScriptBridgeMock.mockReturnValueOnce(false);
-
       const params = { permissionIds: [PERMISSION_ID_CAMERA, PERMISSION_ID_LOCATION] };
       instance.setCommandParams(params);
       instance.setDispatchMock(mock);
 
       const response = await instance.dispatch();
-      expect(response).toEqual(expected);
-    });
-
-    it('should mock the response for a requestAppPermissions request when no SGJavaScriptBridge is present', async () => {
-      const mock = jest.fn().mockResolvedValue(expected);
-      instance.hasSGJavaScriptBridgeMock.mockReturnValueOnce(false);
-
-      const params = {
-        permissions: [{
-          permissionId: PERMISSION_ID_CAMERA,
-        }, {
-          permissionId: PERMISSION_ID_LOCATION,
-        }],
-      };
-      instance.setCommandParams(params);
-      instance.setDispatchMock(mock);
-
-      const response = await instance.dispatch();
+      expect(mock).toHaveBeenCalledTimes(1);
+      expect(mock).toHaveBeenCalledWith(commandName, params);
       expect(response).toEqual(expected);
     });
   });

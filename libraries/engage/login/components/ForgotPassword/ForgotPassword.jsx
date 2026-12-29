@@ -9,6 +9,7 @@ import { Button } from '@shopgate/engage/components/v2';
 import { StylePresets } from '@shopgate/engage/components/Form';
 import TextField from '@shopgate/pwa-ui-shared/TextField';
 import { i18n, EUSERNOTFOUND } from '@shopgate/engage/core';
+import { useRoute } from '@shopgate/engage/core/hooks';
 import connect from './ForgotPassword.connector';
 
 const useStyles = makeStyles()(theme => ({
@@ -80,7 +81,8 @@ const useStyles = makeStyles()(theme => ({
 const ForgotPassword = ({ resetPassword, goBack }) => {
   const { classes } = useStyles();
   const [showSuccess, setShowSuccess] = useState(false);
-  const [email, setEmail] = useState('');
+  const { state } = useRoute();
+  const [email, setEmail] = useState(state.email || '');
   const [validationError, setValidationError] = useState('');
   const [loading, setLoading] = useState(false);
 

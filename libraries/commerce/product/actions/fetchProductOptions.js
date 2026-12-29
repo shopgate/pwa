@@ -8,7 +8,7 @@ import errorProductOptions from '../action-creators/errorProductOptions';
 /**
  * Retrieves product options from store.
  * @param {string} productId The product ID for which the product options are requested.
- * @return {Function} A Redux Thunk
+ * @return {function(Function, Function): Promise} A Redux Thunk
  */
 function fetchProductOptions(productId) {
   return (dispatch, getState) => {

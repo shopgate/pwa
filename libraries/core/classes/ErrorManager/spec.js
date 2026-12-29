@@ -136,16 +136,12 @@ describe('ErrorManager', () => {
     });
 
     it('should ignore setting a message with missing error object', () => {
-      const code = 'EUNKNOWN';
-      const source = 'pipeline';
-
       errorManager.setMessage();
 
-      expect(errorManager.messages[`${source}-${DEFAULT_CONTEXT}-${code}`]).toBeUndefined();
+      expect(errorManager.messages).toStrictEqual({});
     });
 
     it('should ignore setting a message with missing mandatory fields', () => {
-      const code = 'EUNKNOWN';
       const message = 'Something went horribly wrong!';
       const source = 'pipeline';
 
@@ -154,7 +150,7 @@ describe('ErrorManager', () => {
         source,
       });
 
-      expect(errorManager.messages[`${source}-${DEFAULT_CONTEXT}-${code}`]).toBeUndefined();
+      expect(errorManager.messages).toStrictEqual({});
     });
 
     it('should ignore setting a message with invalid input', () => {
@@ -174,12 +170,9 @@ describe('ErrorManager', () => {
 
   describe('errorManager.queue', () => {
     it('should not queue a missing error', () => {
-      const code = 'EUNKNOWN';
-      const source = 'pipeline';
-
       errorManager.queue();
 
-      expect(errorManager.messages[`${source}-${DEFAULT_CONTEXT}-${code}`]).toBeUndefined();
+      expect(errorManager.errorQueue.size).toBe(0);
     });
 
     it('should not queue an invalid error', () => {

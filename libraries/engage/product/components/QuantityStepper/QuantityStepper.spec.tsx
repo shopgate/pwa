@@ -49,6 +49,18 @@ describe('<QuantityStepper />', () => {
     onChangeSpy.mockClear();
   });
 
+  it('reports a typed quantity only on blur when it should', () => {
+    render(<QuantityStepper value={3} onChange={onChangeSpy} commitOnBlur />);
+    input().focus();
+    fireEvent.change(input(), { target: { value: '1' } });
+    fireEvent.change(input(), { target: { value: '12' } });
+    expect(onChangeSpy).not.toHaveBeenCalled();
+
+    fireEvent.keyDown(input(), { key: 'Enter' });
+    expect(input()).not.toHaveFocus();
+    expect(onChangeSpy.mock.calls).toEqual([[12]]);
+  });
+
   it('steps up and down within the limits', () => {
     render(<Harness min={2} max={3} initial={2} />);
     const decrease = screen.getByRole('button', { name: 'product.decrease_quantity' });

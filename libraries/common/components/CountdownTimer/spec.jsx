@@ -1,6 +1,6 @@
 import { render, act } from '@testing-library/react';
 import I18n from '../I18n';
-import CountdownTimer, { getFormattedTimeString } from './index';
+import CountdownTimer from './index';
 
 jest.mock('../I18n', () => ({
   __esModule: true,
@@ -10,15 +10,8 @@ jest.mock('../I18n', () => ({
 describe('<CountdownTimer>', () => {
   jest.useFakeTimers();
 
-  let intervalSpy;
-
   beforeEach(() => {
     jest.clearAllMocks();
-    intervalSpy = jest.spyOn(global, 'setInterval');
-  });
-
-  afterEach(() => {
-    intervalSpy.mockRestore();
   });
 
   /**
@@ -57,79 +50,90 @@ describe('<CountdownTimer>', () => {
     };
   };
 
-  /**
-   * Performs a time format check for a specific remaining time.
-   * @param {number} remainingDays The remaining days.
-   * @param {number} remainingHours The remaining hours.
-   * @param {number} remainingMinutes The remaining minutes.
-   * @param {number} remainingSeconds The remaining seconds.
-   */
-  const performFormatCheck = (
-    remainingDays,
-    remainingHours,
-    remainingMinutes,
-    remainingSeconds
-  ) => {
-    jest.clearAllTimers();
-
-    createTimerElement(
-      remainingDays,
-      remainingHours,
-      remainingMinutes,
-      remainingSeconds,
-      null
-    );
-
-    const expectedTimeFormat = getFormattedTimeString(
-      remainingDays,
-      remainingHours,
-      remainingMinutes,
-      remainingSeconds - 1
-    );
-
-    expect(intervalSpy).toHaveBeenCalledTimes(1);
+  it('should render the correct time for < 24h', () => {
+    createTimerElement(0, 0, 0, 5, null);
 
     act(() => {
       jest.advanceTimersByTime(1000);
     });
 
-    expect(getRenderedTime()).toEqual(expectedTimeFormat);
-  };
+    expect(getRenderedTime()).toEqual({
+      string: 'common.countdown',
+      params: {
+        days: 0,
+        time: '00:00:04',
+      },
+    });
+  });
 
-  it('should render the correct time for < 24h', () => performFormatCheck(0, 0, 0, 5));
+  it('should render the correct time for 24h - 48h', () => {
+    createTimerElement(1, 12, 6, 5, null);
 
-  it('should render the correct time for 24h - 48h', () => performFormatCheck(1, 12, 6, 5));
+    act(() => {
+      jest.advanceTimersByTime(1000);
+    });
 
-  it('should render the correct time for > 2d', () => performFormatCheck(30, 1, 2, 3));
+    expect(getRenderedTime()).toEqual({
+      string: 'common.countdown',
+      params: {
+        days: 1,
+        time: '12:06:04',
+      },
+    });
+  });
+
+  it('should render the correct time for > 2d', () => {
+    createTimerElement(30, 1, 2, 3, null);
+
+    act(() => {
+      jest.advanceTimersByTime(1000);
+    });
+
+    expect(getRenderedTime()).toEqual({
+      string: 'common.countdown',
+      params: {
+        days: 30,
+        time: '01:02:02',
+      },
+    });
+  });
 
   it('should not render negative durations', () => {
-    jest.clearAllTimers();
-
     createTimerElement(-1, -2, -3, -5, null);
-    const expectedTimeFormat = getFormattedTimeString(0, 0, 0, 0);
 
-    expect(getRenderedTime()).toEqual(expectedTimeFormat);
+    expect(getRenderedTime().params).toEqual({
+      days: 0,
+      time: '00:00:00',
+    });
 
     act(() => {
       jest.advanceTimersByTime(1000);
     });
 
-    expect(getRenderedTime()).toEqual(expectedTimeFormat);
+    expect(getRenderedTime().params).toEqual({
+      days: 0,
+      time: '00:00:00',
+    });
   });
 
   it('should stop at 00:00:00 when the timer expires', () => {
     createTimerElement(0, 0, 0, 1, null);
-    const expectedTimeFormat = getFormattedTimeString(0, 0, 0, 0);
 
     act(() => {
       jest.advanceTimersByTime(1000);
     });
-    expect(getRenderedTime()).toEqual(expectedTimeFormat);
+    expect(getRenderedTime().params).toEqual({
+      days: 0,
+      time: '00:00:00',
+    });
 
     act(() => {
       jest.advanceTimersByTime(1000);
     });
-    expect(getRenderedTime()).toEqual(expectedTimeFormat);
+    expect(getRenderedTime().params).toEqual({
+      days: 0,
+      time: '00:00:00',
+    });
   });
 
   it('should invoke the callback when the timer expires', () => {

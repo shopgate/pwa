@@ -15,11 +15,42 @@ import { MESSAGE_TYPE_ERROR } from '../constants';
  * Adds coupons to the cart. Returns a Promise because a component waits for this action to finish.
  * @param {string[]} couponIds The IDs of the coupons that shall be added to the cart.
  * @param {boolean} [userInteracted=true] Was the action dispatched due to a user interaction
- * @return {Function} A redux thunk.
+ * @param {boolean} [showErrorInField=false] Whether the coupon field shows errors, instead
+ *   of a toast or a modal.
+ * @return {function(Function): Promise<{messages: (Array|undefined)}>} A redux thunk.
  */
-function addCouponsToCart(couponIds, userInteracted = true) {
+function addCouponsToCart(
+  couponIds,
+  userInteracted = true,
+  showErrorInField = false
+) {
   return (dispatch) => {
     dispatch(addCoupons(couponIds));
+
+    /**
+     * Dispatches the error action. Errors that aren't handled yet go to the coupon field.
+     * @param {Object} error The pipeline error.
+     */
+    const handleError = (error) => {
+      const errors = createPipelineErrorList(SHOPGATE_CART_ADD_COUPONS, error);
+      const unhandled = errors.find(({ handled }) => !handled);
+
+      if (!showErrorInField || !unhandled) {
+        dispatch(errorAddCouponsToCart(couponIds, errors));
+        return;
+      }
+
+      const { message, messageParams, translated } = unhandled;
+      dispatch(setCouponFieldError(
+        translated
+          ? message
+          : errorBehavior.getErrorMessage(message, messageParams, SHOPGATE_CART_ADD_COUPONS)
+      ));
+      dispatch(errorAddCouponsToCart(couponIds, errors.map(entry => ({
+        ...entry,
+        handled: true,
+      }))));
+    };
 
     const request = new PipelineRequest(SHOPGATE_CART_ADD_COUPONS)
       .setInput({ couponCodes: couponIds })
@@ -27,7 +58,7 @@ function addCouponsToCart(couponIds, userInteracted = true) {
       .setRetries(0)
       .setErrorBlacklist(ECART)
       .setResponseBehavior({
-        error: userInteracted
+        error: showErrorInField
           ? errorBehavior.dispatchAction(message => setCouponFieldError(message))
           : errorBehavior.toast(),
       })
@@ -49,21 +80,13 @@ function addCouponsToCart(couponIds, userInteracted = true) {
             message: '', // Irrelevant in this case
             errors,
           };
-          dispatch(errorAddCouponsToCart(
-            couponIds,
-            createPipelineErrorList(SHOPGATE_CART_ADD_COUPONS, error)
-          ));
+          handleError(error);
           return;
         }
 
         dispatch(successAddCouponsToCart(couponIds, userInteracted));
       })
-      .catch((error) => {
-        dispatch(errorAddCouponsToCart(
-          couponIds,
-          createPipelineErrorList(SHOPGATE_CART_ADD_COUPONS, error)
-        ));
-      });
+      .catch(handleError);
 
     return request;
   };

@@ -246,6 +246,23 @@ export const makeIsProductOnFavoriteList = getProductCode => createSelector(
       itemProductId === productId))
 
 );
+
+/**
+ * Creates a selector that sums up the quantity of a product on all favorites lists.
+ * @template [P=undefined]
+ * @param {PropsGetter<string|null|undefined, P>} getProductCode Reads the product id.
+ * @return {PropsSelector<number, P>} A selector.
+ */
+export const makeGetProductQuantityOnFavorites = getProductCode => createSelector(
+  getProductCode,
+  getFavoritesProducts,
+  (productId, products) => Object
+    .values(products?.byList ?? {})
+    .flatMap(({ items }) => items)
+    .filter(item => item.productId === productId)
+    .reduce((sum, { quantity = 1 }) => sum + quantity, 0)
+);
+
 /**
  * @param {Object} state The global state.
  * @return {boolean}

@@ -3,6 +3,9 @@ import {
   toggleFavoriteWithListChooser,
 } from '@shopgate/pwa-common-commerce/favorites/actions/toggleFavorites';
 import {
+  makeGetProductQuantityOnFavorites,
+} from '@shopgate/pwa-common-commerce/favorites/selectors';
+import {
   getLoadWishlistOnAppStartEnabled,
   getWishlistItemQuantityEnabled,
 } from '@shopgate/engage/settings/selectors/shopSettings';
@@ -11,10 +14,15 @@ import {
  * Creates the mapStateToProps connector function.
  * @returns {Function}
  */
-const makeMapStateToProps = () => state => ({
-  wishlistItemQuantityEnabled: getWishlistItemQuantityEnabled(state),
-  loadWishlistOnAppStartEnabled: getLoadWishlistOnAppStartEnabled(state),
-});
+const makeMapStateToProps = () => {
+  const getSavedQuantity = makeGetProductQuantityOnFavorites((_, { productId }) => productId);
+
+  return (state, props) => ({
+    savedQuantity: getSavedQuantity(state, props),
+    wishlistItemQuantityEnabled: getWishlistItemQuantityEnabled(state),
+    loadWishlistOnAppStartEnabled: getLoadWishlistOnAppStartEnabled(state),
+  });
+};
 
 /**
  * Connects the dispatch function to a callable function in the props.

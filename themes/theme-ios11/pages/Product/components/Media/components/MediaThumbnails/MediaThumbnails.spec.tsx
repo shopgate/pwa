@@ -2,13 +2,14 @@ import {
   render, screen, fireEvent, act,
 } from '@testing-library/react';
 import type { SwiperClass } from 'swiper/react';
+import { ProductImage } from '@shopgate/engage/product/components';
 import MediaThumbnails from './MediaThumbnails';
 import type { ProductMediaItem } from '../../types';
 
 jest.mock('@shopgate/pwa-common/components/Swiper');
 jest.mock('../VideoPreview', () => () => <span>preview</span>);
 jest.mock('@shopgate/engage/product/components', () => ({
-  ProductImage: ({ src }: { src: string }) => <img src={src} alt="" />,
+  ProductImage: jest.fn(({ src }: { src: string }) => <img src={src} alt="" />),
 }));
 
 const media: ProductMediaItem[] = [
@@ -70,5 +71,15 @@ describe('<MediaThumbnails />', () => {
     fireEvent.click(image);
 
     expect(swiper.slideToLoop).toHaveBeenCalledWith(0);
+  });
+
+  it('renders the images without portals, so extensions can not change them', () => {
+    const { swiper } = createSwiper();
+    render(<MediaThumbnails media={media} swiper={swiper as unknown as SwiperClass} />);
+
+    expect(ProductImage).toHaveBeenCalledWith(
+      expect.objectContaining({ noPortals: true }),
+      expect.anything()
+    );
   });
 });

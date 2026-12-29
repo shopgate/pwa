@@ -2,12 +2,13 @@ import React, { Component, Fragment } from 'react';
 import PropTypes from 'prop-types';
 import { DEFAULT_SORT } from '@shopgate/pwa-common/constants/DisplayOptions';
 import { RouteContext } from '@shopgate/pwa-common/context';
-import { SurroundPortals, NoResults } from '@shopgate/engage/components';
+import { ScrollToTopButton, SurroundPortals, NoResults } from '@shopgate/engage/components';
 import { NO_RESULTS_CONTENT } from '@shopgate/pwa-common/constants/Portals';
 import { CATEGORY_ALL_PATTERN } from '@shopgate/engage/category/constants';
 import { BackBar } from 'Components/AppBar/presets';
 import { ProductFilters } from '@shopgate/engage/product/components';
 import { VIEW_CONTENT } from '@shopgate/engage/core';
+import NoSearchResults from '../../../../components/Search/NoSearchResults';
 import Products from '../Products';
 import connect from './connector';
 
@@ -66,23 +67,19 @@ class SearchContent extends Component {
                   routeId={routeId}
                 />
               )}
-              {showNoResults && (
-              <SurroundPortals portalName={NO_RESULTS_CONTENT}>
-                <NoResults
-                  headlineText="search.no_result.heading"
-                  bodyText="search.no_result.body"
-                  {...pattern !== CATEGORY_ALL_PATTERN ? {
-                    headlineText: 'search.no_result.heading',
-                    bodyText: 'search.no_result.body',
-                    searchPhrase,
-                  } : {
-                    headlineText: 'category.no_result.heading',
-                    bodyText: 'category.no_result.body',
-                  }}
-                />
-              </SurroundPortals>
+              {showNoResults && pattern === CATEGORY_ALL_PATTERN && (
+                <SurroundPortals portalName={NO_RESULTS_CONTENT}>
+                  <NoResults
+                    headlineText="category.no_result.heading"
+                    bodyText="category.no_result.body"
+                  />
+                </SurroundPortals>
+              )}
+              {showNoResults && pattern !== CATEGORY_ALL_PATTERN && (
+                <NoSearchResults portalName={NO_RESULTS_CONTENT} searchPhrase={searchPhrase} />
               )}
             </SurroundPortals>
+            {!showNoResults && <ScrollToTopButton />}
           </>
         )}
       </RouteContext.Consumer>

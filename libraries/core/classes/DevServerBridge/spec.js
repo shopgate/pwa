@@ -95,7 +95,7 @@ describe('DevServerBridge', () => {
       expect(dispatchCommandSpy.mock.calls[1][1]).toBe(libVersion);
     });
 
-    it('should call dispatchCommand when no commands where passed', () => {
+    it('should not call dispatchCommand when no commands where passed', () => {
       const result = instance.dispatchCommandsForVersion(null, libVersion);
       expect(result).toEqual(instance);
       expect(dispatchCommandSpy).toHaveBeenCalledTimes(0);

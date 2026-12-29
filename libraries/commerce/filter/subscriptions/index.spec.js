@@ -14,10 +14,6 @@ describe('Filter subscriptions', () => {
     subscriptions(subscribe);
   });
 
-  it('should subscribe as expected', () => {
-    expect(subscribe).toHaveBeenCalledTimes(1);
-  });
-
   describe('filterDidEnter$', () => {
     let stream;
     let callback;

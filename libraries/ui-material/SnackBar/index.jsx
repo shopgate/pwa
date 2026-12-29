@@ -35,6 +35,8 @@ const useStyles = makeStyles()(theme => ({
     left: 0,
     position: 'absolute',
     width: '100%',
+    paddingLeft: theme.layout.safeArea.left,
+    paddingRight: theme.layout.safeArea.right,
     zIndex: 6,
   },
   box: {
@@ -103,12 +105,6 @@ const SnackBar = ({ removeToast, toasts: toastsProp }) => {
   const removeToastRef = useRef(removeToast);
   removeToastRef.current = removeToast;
 
-  // Show whenever there is a toast to display; hide when the queue drains. Reacting to the queue
-  // length is what slides the next toast in after the current one has been removed.
-  useEffect(() => {
-    setVisible(toasts.length > 0);
-  }, [toasts.length]);
-
   useEffect(() => () => {
     clearTimeout(autoHideTimer.current);
     clearTimeout(exitTimer.current);
@@ -140,16 +136,20 @@ const SnackBar = ({ removeToast, toasts: toastsProp }) => {
     autoHideTimer.current = setTimeout(hide, durationRef.current);
   }, [hide]);
 
-  // Start the countdown once per shown toast, keyed on its id — NOT on the spring's onRest. With
-  // `force`, onRest fires on every re-render, so scheduling the auto-hide there restarted the
-  // countdown on each render and could keep a toast on screen far longer than its duration.
+  // Slide in and start the countdown once per shown toast; hide when the queue drains. Keyed on the
+  // toast's id and action — NOT on the spring's onRest. With `force`, onRest fires on every
+  // re-render, so scheduling the auto-hide there restarted the countdown on each render and could
+  // keep a toast on screen far longer than its duration.
+  const isShown = !!current;
   useEffect(() => {
+    setVisible(isShown);
     if (!currentId) {
       return undefined;
     }
+    clearTimeout(exitTimer.current);
     scheduleAutoHide();
     return () => clearTimeout(autoHideTimer.current);
-  }, [currentId, scheduleAutoHide]);
+  }, [isShown, currentId, current?.action, scheduleAutoHide]);
 
   const handleAction = useCallback(() => {
     current?.action?.();
@@ -235,7 +235,6 @@ const SnackBar = ({ removeToast, toasts: toastsProp }) => {
                   size="small"
                   color="secondary"
                   onClick={handleAction}
-                  aria-hidden
                 >
                   {actionLabel}
                 </Button>

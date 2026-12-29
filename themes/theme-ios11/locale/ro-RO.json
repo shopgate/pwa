@@ -5,12 +5,13 @@
     "cancel": "Anulează",
     "apply": "Aplică",
     "submit": "Trimite",
-    "undo": "Undo",
+    "undo": "Anulează",
     "required": "Obligatoriu *",
     "please_choose": "Vă rugăm să alegeți",
     "show_products": "Arată produsele",
     "back": "Înapoi",
     "close": "Închide",
+    "scroll_to_top": "Înapoi sus",
     "products": "Produse",
     "error": "A apărut o eroare neașteptată. Vă rugăm să încercați din nou.",
     "errors": {
@@ -158,7 +159,6 @@
     },
     "comments": {
       "add": "Adăugați un comentariu",
-      "notes": "Comentariu",
       "edit": "Editați",
       "delete": "Ștergeți",
       "added": "Comentariu adăugat",
@@ -235,6 +235,7 @@
       "insufficientstock": "Din păcate, acest produs nu mai este disponibil."
     },
     "description_heading": "Descriere",
+    "recently_viewed": "Vizualizate recent",
     "share": "Distribuiți produsul",
     "media_viewer": "Imagini și videoclipuri ale produsului",
     "media_thumbnail_image": "Afișează imaginea {index}",
@@ -459,6 +460,10 @@
     "login": "Autentificare"
   },
   "cart": {
+    "go_to_summary": "Mergi la sumar",
+    "item_removed": "Articol eliminat",
+    "coupon_removed": "Cupon eliminat",
+    "undo_failed": "Nu a putut fi restaurat. Adăugați din nou.",
     "grand_total": "Total general",
     "current_total": "Total actual",
     "items": "Produse",
@@ -490,6 +495,8 @@
     "coupons_not_supported": "Răscumpărați cupoanele și cardurile cadou în etapa următoare",
     "coupons_redeemable_at_checkout": "Cupoanele pot fi utilizate la finalizarea comenzii.",
     "free_shipping": "Livrare gratuită",
+    "free_shipping_missing": "Mai sunt {amount} până la livrarea gratuită",
+    "free_shipping_reached": "Beneficiați de livrare gratuită",
     "allow_substitution_all": "Permiteți substituirea tuturor produselor?",
     "allow_substitution": "Permiteți substituirea",
     "message_type_info": "Informații",
@@ -669,6 +676,27 @@
       "off": "Lanterna este stinsă",
       "switchOn": "Pornește lanterna",
       "switchOff": "Oprește lanterna"
+    }
+  },
+  "appSettings": {
+    "title": "Setările aplicației",
+    "changeInDeviceSettings": "Puteți modifica această permisiune în setările dispozitivului dvs.",
+    "changeLocationInDeviceSettings": "Puteți modifica această permisiune în setările dispozitivului dvs.\n\nNu apare opțiunea „Localizare”? Activați mai întâi serviciile de localizare: Configurări > Intimitate și securitate > Servicii de localizare.",
+    "push": {
+      "title": "Notificări push",
+      "description": "Oferte și noutăți"
+    },
+    "location": {
+      "title": "Locație",
+      "description": "Magazine din apropiere"
+    },
+    "camera": {
+      "title": "Cameră",
+      "description": "Scanarea codurilor de bare"
+    },
+    "tracking": {
+      "title": "Urmărire",
+      "description": "Activitatea în alte aplicații și pe site-uri web"
     }
   },
   "permissions": {

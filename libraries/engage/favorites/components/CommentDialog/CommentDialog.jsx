@@ -12,6 +12,7 @@ import {
   I18n,
   Typography,
 } from '@shopgate/engage/components';
+import { ButtonBase } from '@shopgate/engage/components/v2';
 import { broadcastLiveMessage } from '@shopgate/engage/a11y';
 import {
   closeFavoritesCommentDialog,
@@ -46,8 +47,18 @@ const useStyles = makeStyles()(theme => ({
     textAlign: 'left',
     fontSize: theme.typography.body1.fontSize,
   },
-  characterCount: {
+  footer: {
+    display: 'flex',
+    alignItems: 'flex-start',
+    justifyContent: 'space-between',
     marginTop: -16,
+  },
+  deleteButton: {
+    fontSize: theme.typography.body2.fontSize,
+    color: theme.palette.error.main,
+  },
+  characterCount: {
+    marginLeft: 'auto',
     // Right now we don't have a special styling for dialogs in dark mode. To get a better contrast
     // we use the secondary text color from the light theme for better contrast in dark mode.
     ...theme.applyStyles('dark', {
@@ -65,7 +76,7 @@ const MAX_CHARACTER_COUNT = 250;
 const CommentDialog = ({
   settings, close, updateFavoriteItem,
 }) => {
-  const { classes } = useStyles();
+  const { classes, cx } = useStyles();
   const isVisible = !!settings;
   const { productId, listId, item } = settings || {};
   const prevProdId = usePrevious(productId);
@@ -85,32 +96,47 @@ const CommentDialog = ({
     }
   }, [isVisible]);
 
-  const handleClose = useCallback(() => {
+  const closeWithMessage = useCallback((message) => {
     setTimeout(() => {
       if (triggerRef?.current) {
         // Focus the element that triggered the dialog after dialog (a11y improvement)
         triggerRef.current.focus();
       }
 
-      if (!item?.notes && !!value) {
-        broadcastLiveMessage('favorites.comments.added');
-      }
-
-      if (item?.notes && value !== item.notes) {
-        broadcastLiveMessage('favorites.comments.updated');
+      if (message) {
+        broadcastLiveMessage(message);
       }
     }, 300);
 
     close();
-  }, [close, item, value]);
+  }, [close]);
+
+  const handleClose = useCallback(() => closeWithMessage(), [closeWithMessage]);
+
+  const handleDelete = useCallback(() => {
+    updateFavoriteItem(productId, listId, undefined, '');
+    closeWithMessage('favorites.comments.removed');
+  }, [closeWithMessage, listId, productId, updateFavoriteItem]);
 
   const handleSubmit = useCallback(() => {
-    if (item?.notes !== value) {
-      updateFavoriteItem(productId, listId, undefined, value);
+    const previous = item?.notes || '';
+    const next = value || '';
+
+    if (previous === next) {
+      handleClose();
+      return;
     }
 
-    handleClose();
-  }, [handleClose, item, listId, productId, updateFavoriteItem, value]);
+    if (!next) {
+      handleDelete();
+      return;
+    }
+
+    updateFavoriteItem(productId, listId, undefined, next);
+    closeWithMessage(previous ? 'favorites.comments.updated' : 'favorites.comments.added');
+  }, [
+    closeWithMessage, handleClose, handleDelete, item, listId, productId, updateFavoriteItem, value,
+  ]);
 
   const handleChange = useCallback((newValue) => {
     setValue(newValue);
@@ -149,16 +175,26 @@ const CommentDialog = ({
           multiLine
           tabIndex={0}
         />
-        <Typography variant="body2" color="textSecondary" align="right" className={classes.characterCount}>
-          <I18n.Text
-            string="favorites.comment_modal.characterCount"
-            aria-hidden
-            params={{
-              maxCount: MAX_CHARACTER_COUNT,
-              count: value?.length || 0,
-            }}
-          />
-        </Typography>
+        <div className={classes.footer}>
+          {!!item?.notes && (
+            <ButtonBase
+              onClick={handleDelete}
+              className={cx(classes.deleteButton, 'engage__favorites__item__notes__delete-button')}
+            >
+              {i18n.text('favorites.comments.delete')}
+            </ButtonBase>
+          )}
+          <Typography variant="body2" color="textSecondary" align="right" className={classes.characterCount}>
+            <I18n.Text
+              string="favorites.comment_modal.characterCount"
+              aria-hidden
+              params={{
+                maxCount: MAX_CHARACTER_COUNT,
+                count: value?.length || 0,
+              }}
+            />
+          </Typography>
+        </div>
       </div>
     </Dialog>
   );
