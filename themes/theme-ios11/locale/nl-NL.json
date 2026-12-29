@@ -495,6 +495,8 @@
     "coupons_not_supported": "Wissel uw vouchers en cadeaubonnen in bij de volgende stap",
     "coupons_redeemable_at_checkout": "Vouchers kunnen bij het afrekenen worden ingewisseld.",
     "free_shipping": "Gratis verzending",
+    "free_shipping_missing": "Nog {amount} tot gratis verzending",
+    "free_shipping_reached": "U krijgt gratis verzending",
     "allow_substitution_all": "Vervangende artikelen toestaan voor alle producten?",
     "allow_substitution": "Vervangende artikelen toestaan",
     "message_type_info": "Informatie",

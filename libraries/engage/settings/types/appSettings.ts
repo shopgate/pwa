@@ -132,6 +132,15 @@ export interface CartCouponSettings {
 }
 
 /**
+ * Settings for the free shipping bar of the cart.
+ */
+export interface CartFreeShippingBarSettings {
+  show: boolean;
+  /** Cart value from which shipping is free. The bar stays hidden while it is 0. */
+  threshold: number;
+}
+
+/**
  * Settings for the recently viewed products in one place of the app.
  */
 export interface RecentlyViewedProductsSettings {
@@ -145,6 +154,7 @@ export interface RecentlyViewedProductsSettings {
 export interface CartSettings {
   paymentBar: CartPaymentBarSettings;
   coupon: CartCouponSettings;
+  freeShippingBar: CartFreeShippingBarSettings;
   /** For the empty cart. */
   recentlyViewed: RecentlyViewedProductsSettings;
 }

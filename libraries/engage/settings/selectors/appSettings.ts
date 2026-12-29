@@ -194,6 +194,14 @@ export const getHideCartCouponInput = createSelector(
 );
 
 /**
+ * Selects the free shipping bar settings of the cart.
+ */
+export const getCartFreeShippingBarSettings = createSelector(
+  getAppSettingsState,
+  appSettings => appSettings.cart.freeShippingBar
+);
+
+/**
  * Selects whether each place of the app shows the recently viewed products.
  */
 export const getShowRecentlyViewedProducts = createSelector(

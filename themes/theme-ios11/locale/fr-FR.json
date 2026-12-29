@@ -495,6 +495,8 @@
     "coupons_not_supported": "Utilisez vos bons et cartes-cadeaux à l'étape suivante",
     "coupons_redeemable_at_checkout": "Les bons peuvent être utilisés lors du paiement.",
     "free_shipping": "Livraison gratuite",
+    "free_shipping_missing": "Plus que {amount} pour la livraison gratuite",
+    "free_shipping_reached": "Vous bénéficiez de la livraison gratuite",
     "allow_substitution_all": "Autoriser les produits de substitution pour tous les articles ?",
     "allow_substitution": "Autoriser les produits de substitution",
     "message_type_info": "Information",

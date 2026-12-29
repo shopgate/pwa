@@ -319,6 +319,10 @@ export const DEFAULT_APP_SETTINGS: AppSettingsSlice = {
     coupon: {
       hideInput: false,
     },
+    freeShippingBar: {
+      show: false,
+      threshold: 0,
+    },
     recentlyViewed: {
       show: true,
     },
@@ -514,6 +518,10 @@ const appSettings: Reducer<AppSettingsSlice, AppSettingsAction> = (
           PAYMENT_BAR_OPTIONS
         ),
         coupon: pickValidSettings(cart?.coupon, DEFAULT_APP_SETTINGS.cart.coupon),
+        freeShippingBar: pickValidSettings(
+          cart?.freeShippingBar,
+          DEFAULT_APP_SETTINGS.cart.freeShippingBar
+        ),
         recentlyViewed: pickValidSettings(
           cart?.recentlyViewed,
           DEFAULT_APP_SETTINGS.cart.recentlyViewed

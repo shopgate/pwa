@@ -8469,6 +8469,75 @@
           ]
         },
         {
+          "code": "cartFreeShippingBar",
+          "marker": {
+            "variant": "new",
+            "version": "7.36.0",
+            "until": "2027-04-01"
+          },
+          "name": {
+            "de-de": "Gratis-Versand-Balken",
+            "en-us": "Free shipping bar"
+          },
+          "description": {
+            "de-de": "Balken über den Produkten im Warenkorb, der zeigt, wie viel bis zum Gratis-Versand fehlt.",
+            "en-us": "Bar above the products in the cart that shows how much is missing until free shipping."
+          },
+          "configInputs": [
+            {
+              "code": "cart.freeShippingBar.show",
+              "label": {
+                "de-de": "Gratis-Versand-Balken anzeigen",
+                "en-us": "Show free shipping bar"
+              },
+              "required": false,
+              "type": "boolean",
+              "description": {
+                "de-de": "Zeigt den fehlenden Betrag und den Fortschritt. Sobald der Betrag erreicht ist, steht dort, dass der Versand gratis ist.",
+                "en-us": "Shows the missing amount and the progress. Once the amount is reached, it says that shipping is free."
+              },
+              "visibilityConditions": null,
+              "typeSpecificSettings": {},
+              "defaultValue": false,
+              "destination": {
+                "type": "appSetting",
+                "path": "cart.freeShippingBar.show",
+                "property": null
+              },
+              "permissions": [],
+              "themed": false
+            },
+            {
+              "code": "cart.freeShippingBar.threshold",
+              "label": {
+                "de-de": "Gratis Versand ab",
+                "en-us": "Free shipping from"
+              },
+              "required": true,
+              "type": "number",
+              "description": {
+                "de-de": "Warenkorbwert nach Rabatten und ohne Versandkosten, in der Währung des Shops. Gilt für den ganzen Shop und muss zu den Versandregeln des Shopsystems passen.",
+                "en-us": "Cart value after discounts and without shipping costs, in the currency of the shop. Applies to the whole shop and has to match the shipping rules of the shop system."
+              },
+              "visibilityConditions": {
+                "cart.freeShippingBar.show": true
+              },
+              "typeSpecificSettings": {
+                "validationMinValue": 0.01,
+                "maxNumberOfDecimals": 2
+              },
+              "defaultValue": null,
+              "destination": {
+                "type": "appSetting",
+                "path": "cart.freeShippingBar.threshold",
+                "property": null
+              },
+              "permissions": [],
+              "themed": false
+            }
+          ]
+        },
+        {
           "code": "cartEmpty",
           "marker": {
             "variant": "new",

@@ -106,6 +106,15 @@ Changed portals:
 | `favorites.availability-text` | Also renders in shops with store stock. The store stock and its portal `product.item.location-stock-info` are no longer part of the favorites |
 | `favorites.notes` | Is the row at the bottom of the card |
 
+## Portals of the free shipping bar
+
+The cart shows above the products how much is missing until free shipping. The portal of the bar is
+`cart.free-shipping-bar`, with `.before` and `.after`. They render even when the merchant switched
+the bar off.
+
+While the bar shows, they get the props `threshold`, the amount for free shipping, `missingAmount`,
+which is 0 once it is reached or a coupon makes shipping free, and `progress` in percent.
+
 ## Portals of the button that scrolls to the top
 
 Categories and search results show a button that scrolls to the top once the first screen is

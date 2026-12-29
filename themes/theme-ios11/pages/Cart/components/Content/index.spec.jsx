@@ -29,6 +29,9 @@ jest.mock('@shopgate/engage/cart/components/CartCard', () => ({
     return <li>{item.id}</li>;
   },
 }));
+jest.mock('@shopgate/engage/cart/components/FreeShippingBar', () => ({
+  FreeShippingBar: () => null,
+}));
 jest.mock('@shopgate/engage/components', () => ({
   EntryList: ({ children }) => <ul>{children}</ul>,
   MessageBar: () => null,

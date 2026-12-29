@@ -495,6 +495,8 @@
     "coupons_not_supported": "Răscumpărați cupoanele și cardurile cadou în etapa următoare",
     "coupons_redeemable_at_checkout": "Cupoanele pot fi utilizate la finalizarea comenzii.",
     "free_shipping": "Livrare gratuită",
+    "free_shipping_missing": "Mai sunt {amount} până la livrarea gratuită",
+    "free_shipping_reached": "Beneficiați de livrare gratuită",
     "allow_substitution_all": "Permiteți substituirea tuturor produselor?",
     "allow_substitution": "Permiteți substituirea",
     "message_type_info": "Informații",

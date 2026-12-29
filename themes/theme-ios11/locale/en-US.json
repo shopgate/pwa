@@ -495,6 +495,8 @@
     "coupons_not_supported": "Add coupons and gift certificates during checkout",
     "coupons_redeemable_at_checkout": "Coupons can be redeemed at checkout.",
     "free_shipping": "Free Shipping",
+    "free_shipping_missing": "{amount} to go until free shipping",
+    "free_shipping_reached": "You get free shipping",
     "allow_substitution_all": "Allow Substitutions on All Products?",
     "allow_substitution": "Allow Substitutions?",
     "message_type_info": "Info",

@@ -495,6 +495,8 @@
     "coupons_not_supported": "Uplatnění kupónů a dárkových karet v dalším kroku",
     "coupons_redeemable_at_checkout": "Kupóny lze uplatnit v pokladně.",
     "free_shipping": "Doprava zdarma",
+    "free_shipping_missing": "Do dopravy zdarma zbývá {amount}",
+    "free_shipping_reached": "Máte dopravu zdarma",
     "allow_substitution_all": "Povolit náhradu za všechny produkty?",
     "allow_substitution": "Povolit náhradu",
     "message_type_info": "Informace",
