@@ -12,6 +12,7 @@ import {
   USER_MENU_CONTAINER,
   USER_MENU_CONTAINER_BEFORE,
 } from '@shopgate/pwa-common/constants/Portals';
+import { useIsAppSettingsVisible } from 'Pages/AppSettings/useIsAppSettingsVisible';
 import More from './index';
 
 jest.mock('@shopgate/engage/components');
@@ -25,6 +26,9 @@ jest.mock('@shopgate/pwa-common/selectors/user', () => ({
   isUserLoginDisabled: jest.fn().mockReturnValue(false),
   isUserLoggedIn: jest.fn().mockReturnValue(false),
   getUserData: jest.fn().mockReturnValue({}),
+}));
+jest.mock('Pages/AppSettings/useIsAppSettingsVisible', () => ({
+  useIsAppSettingsVisible: jest.fn(),
 }));
 jest.mock('./components/StoreInfo/components/LegalPages', () => function LegalPages() {
   return null;
@@ -49,6 +53,21 @@ describe('<More />', () => {
     jest.clearAllMocks();
     isUserLoggedIn.mockReturnValue(false);
     getUserData.mockReturnValue({});
+    useIsAppSettingsVisible.mockReturnValue(false);
+  });
+
+  it.each([false, true])('should link to the app settings (logged in: %s)', (isLoggedIn) => {
+    isUserLoggedIn.mockReturnValue(isLoggedIn);
+    useIsAppSettingsVisible.mockReturnValue(true);
+    render(<Provider store={store}><More /></Provider>);
+
+    expect(screen.getByRole('button', { name: 'appSettings.title' })).toBeInTheDocument();
+  });
+
+  it('should not link to the app settings while they are not available', () => {
+    render(<Provider store={store}><More /></Provider>);
+
+    expect(screen.queryByRole('button', { name: 'appSettings.title' })).not.toBeInTheDocument();
   });
 
   it('should render as expected when the user is not logged in', () => {
@@ -60,7 +79,8 @@ describe('<More />', () => {
     const headline = screen.getByRole('heading', { level: 1 });
 
     expect(headline).toHaveTextContent('login.headline');
-    expect(headline.nextElementSibling).toBe(getPortals(container, USER_MENU_CONTAINER_BEFORE)[0]);
+    expect(headline.parentElement.nextElementSibling)
+      .toBe(getPortals(container, USER_MENU_CONTAINER_BEFORE)[0]);
     expect(getPortals(container, USER_MENU_CONTAINER)).toHaveLength(1);
     expect(screen.getByRole('button', { name: 'login.button' })).toBeInTheDocument();
   });
@@ -81,7 +101,8 @@ describe('<More />', () => {
     const headline = screen.getByRole('heading', { level: 1 });
 
     expect(headline).toHaveTextContent('navigation.welcome_message');
-    expect(headline.nextElementSibling).toBe(getPortals(container, NAV_MENU_CONTENT_BEFORE)[0]);
+    expect(headline.parentElement.nextElementSibling)
+      .toBe(getPortals(container, NAV_MENU_CONTENT_BEFORE)[0]);
     expect(getPortals(container, USER_MENU_CONTAINER)).toHaveLength(1);
     expect(screen.getByText('navigation.logout')).toBeInTheDocument();
   });

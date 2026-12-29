@@ -50,6 +50,7 @@ import { CART_PATH } from '@shopgate/pwa-common-commerce/cart/constants';
 import { transformRoute as transformItemRoute } from '@shopgate/engage/product/helpers';
 import { FAVORITES_PATH } from '@shopgate/pwa-common-commerce/favorites/constants';
 import { MORE_PATH } from 'Pages/More/constants';
+import { APP_SETTINGS_PATH } from 'Pages/AppSettings/constants';
 import { SEARCH_PATTERN, SEARCH_FILTER_PATTERN } from '@shopgate/pwa-common-commerce/search/constants';
 import { SCANNER_PATH } from '@shopgate/pwa-common-commerce/scanner/constants';
 import { NavigationHandler, SnackBarContainer } from '@shopgate/engage/components';
@@ -225,6 +226,10 @@ const Pages = ({ store }) => {
                             pattern={MORE_PATH}
                             component={routes.More}
                             transform={routesTransforms[MORE_PATH]}
+                          />
+                          <Route
+                            pattern={APP_SETTINGS_PATH}
+                            component={routes.AppSettings}
                           />
                           <Route
                             pattern={FAVORITES_PATH}

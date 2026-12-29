@@ -678,6 +678,27 @@
       "switchOff": "Turn off flashlight"
     }
   },
+  "appSettings": {
+    "title": "App settings",
+    "changeInDeviceSettings": "You can change this permission in the settings of your device.",
+    "changeLocationInDeviceSettings": "You can change this permission in the settings of your device.\n\nNo “Location” entry? Turn on Location Services first: Settings > Privacy & Security > Location Services.",
+    "push": {
+      "title": "Push notifications",
+      "description": "Offers and news"
+    },
+    "location": {
+      "title": "Location",
+      "description": "Stores near you"
+    },
+    "camera": {
+      "title": "Camera",
+      "description": "Scan barcodes"
+    },
+    "tracking": {
+      "title": "Tracking",
+      "description": "Activity in other apps and on websites"
+    }
+  },
   "permissions": {
     "access_denied": {
       "settings_button": "Open settings",

@@ -50,6 +50,14 @@ export const getAppBarSettings = createSelector(
 );
 
 /**
+ * Selects whether the merchant switched the app settings page on.
+ */
+export const getShowAppSettings = createSelector(
+  getAppSettingsState,
+  appSettings => appSettings.navigation.moreMenu.showAppSettings
+);
+
+/**
  * Selects the page types that show the search bar below the header.
  */
 export const getPersistentSearchBarSettings = createSelector(

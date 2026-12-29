@@ -217,6 +217,9 @@ export const DEFAULT_APP_SETTINGS: AppSettingsSlice = {
         showCounter: true,
       },
     },
+    moreMenu: {
+      showAppSettings: false,
+    },
   },
   product: {
     grid: {
@@ -450,6 +453,10 @@ const appSettings: Reducer<AppSettingsSlice, AppSettingsAction> = (
             ? omitBy(navigation.tabBar.favorites, isNil)
             : undefined,
         } : undefined,
+        moreMenu: pickValidSettings(
+          navigation?.moreMenu,
+          DEFAULT_APP_SETTINGS.navigation.moreMenu
+        ),
       },
       product: product === null ? undefined : {
         ...product,

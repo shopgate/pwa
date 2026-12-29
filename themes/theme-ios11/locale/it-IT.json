@@ -678,6 +678,27 @@
       "switchOff": "Spegni il flash"
     }
   },
+  "appSettings": {
+    "title": "Impostazioni dell'app",
+    "changeInDeviceSettings": "Può modificare questa autorizzazione nelle impostazioni del Suo dispositivo.",
+    "changeLocationInDeviceSettings": "Può modificare questa autorizzazione nelle impostazioni del Suo dispositivo.\n\nNon trova la voce «Posizione»? Attivi prima la localizzazione: Impostazioni > Privacy e sicurezza > Localizzazione.",
+    "push": {
+      "title": "Notifiche push",
+      "description": "Offerte e novità"
+    },
+    "location": {
+      "title": "Posizione",
+      "description": "Negozi nelle vicinanze"
+    },
+    "camera": {
+      "title": "Fotocamera",
+      "description": "Scansione di codici a barre"
+    },
+    "tracking": {
+      "title": "Tracciamento",
+      "description": "Attività in altre app e su siti web"
+    }
+  },
   "permissions": {
     "access_denied": {
       "settings_button": "Impostazioni aperte",

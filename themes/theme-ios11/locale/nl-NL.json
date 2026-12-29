@@ -678,6 +678,27 @@
       "switchOff": "Zet het flitslicht uit"
     }
   },
+  "appSettings": {
+    "title": "App-instellingen",
+    "changeInDeviceSettings": "U kunt deze toestemming wijzigen in de instellingen van uw apparaat.",
+    "changeLocationInDeviceSettings": "U kunt deze toestemming wijzigen in de instellingen van uw apparaat.\n\nStaat ‘Locatie’ er niet bij? Schakel dan eerst de locatievoorzieningen in: Instellingen > Privacy en beveiliging > Locatievoorzieningen.",
+    "push": {
+      "title": "Pushmeldingen",
+      "description": "Aanbiedingen en nieuws"
+    },
+    "location": {
+      "title": "Locatie",
+      "description": "Winkels bij u in de buurt"
+    },
+    "camera": {
+      "title": "Camera",
+      "description": "Barcodes scannen"
+    },
+    "tracking": {
+      "title": "Tracking",
+      "description": "Activiteit in andere apps en op websites"
+    }
+  },
   "permissions": {
     "access_denied": {
       "settings_button": "Ga naar instellingen",

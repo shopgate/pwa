@@ -678,6 +678,27 @@
       "switchOff": "Desligar o flash"
     }
   },
+  "appSettings": {
+    "title": "Definições da aplicação",
+    "changeInDeviceSettings": "Pode alterar esta permissão nas definições do seu dispositivo.",
+    "changeLocationInDeviceSettings": "Pode alterar esta permissão nas definições do seu dispositivo.\n\nNão encontra a opção «Localização»? Ative primeiro os serviços de localização: Definições > Privacidade e segurança > Serviços de localização.",
+    "push": {
+      "title": "Notificações push",
+      "description": "Ofertas e novidades"
+    },
+    "location": {
+      "title": "Localização",
+      "description": "Lojas perto de si"
+    },
+    "camera": {
+      "title": "Câmara",
+      "description": "Ler códigos de barras"
+    },
+    "tracking": {
+      "title": "Rastreamento",
+      "description": "Atividade noutras aplicações e em sites"
+    }
+  },
   "permissions": {
     "access_denied": {
       "settings_button": "Acesse configurações",

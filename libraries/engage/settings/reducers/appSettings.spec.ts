@@ -202,6 +202,7 @@ describe('settings / reducers / appSettings', () => {
             showCounter: false,
           },
         },
+        moreMenu: { showAppSettings: true },
       },
       search: {
         persistentBar: {
@@ -724,6 +725,14 @@ describe('settings / reducers / appSettings', () => {
 
     expect(state.product.addToCartBar).toEqual(DEFAULT_APP_SETTINGS.product.addToCartBar);
     expect(state.cart).toEqual(DEFAULT_APP_SETTINGS.cart);
+  });
+
+  it('keeps the app settings page off for an invalid value', () => {
+    const state = appSettings(DEFAULT_APP_SETTINGS, receiveAppSettings({
+      navigation: { moreMenu: { showAppSettings: 'yes' } },
+    } as unknown as AppSettingsPayload));
+
+    expect(state.navigation.moreMenu).toEqual({ showAppSettings: false });
   });
 
   it('keeps the bar defaults when a branch is not an object', () => {

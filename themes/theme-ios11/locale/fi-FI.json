@@ -678,6 +678,27 @@
       "barCode": "Tuotetta ei löytynyt."
     }
   },
+  "appSettings": {
+    "title": "Sovelluksen asetukset",
+    "changeInDeviceSettings": "Voit muuttaa tätä käyttöoikeutta laitteesi asetuksissa.",
+    "changeLocationInDeviceSettings": "Voit muuttaa tätä käyttöoikeutta laitteesi asetuksissa.\n\nEikö kohtaa ”Sijainti” näy? Ota ensin sijaintipalvelut käyttöön: Asetukset > Tietosuoja ja suojaus > Sijaintipalvelut.",
+    "push": {
+      "title": "Push-ilmoitukset",
+      "description": "Tarjoukset ja uutiset"
+    },
+    "location": {
+      "title": "Sijainti",
+      "description": "Lähellä olevat kaupat"
+    },
+    "camera": {
+      "title": "Kamera",
+      "description": "Viivakoodien skannaus"
+    },
+    "tracking": {
+      "title": "Seuranta",
+      "description": "Toiminta muissa sovelluksissa ja verkkosivustoilla"
+    }
+  },
   "permissions": {
     "access_denied": {
       "settings_button": "Avaa asetukset",

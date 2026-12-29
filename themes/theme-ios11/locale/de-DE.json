@@ -678,6 +678,27 @@
       "switchOff": "Taschenlampe ausschalten"
     }
   },
+  "appSettings": {
+    "title": "App-Einstellungen",
+    "changeInDeviceSettings": "Sie können diese Berechtigung in den Einstellungen Ihres Geräts ändern.",
+    "changeLocationInDeviceSettings": "Sie können diese Berechtigung in den Einstellungen Ihres Geräts ändern.\n\nKein Eintrag „Standort“? Dann schalten Sie zuerst die Ortungsdienste ein: Einstellungen > Datenschutz & Sicherheit > Ortungsdienste.",
+    "push": {
+      "title": "Push-Benachrichtigungen",
+      "description": "Angebote und Neuigkeiten"
+    },
+    "location": {
+      "title": "Standort",
+      "description": "Filialen in Ihrer Nähe"
+    },
+    "camera": {
+      "title": "Kamera",
+      "description": "Barcodes scannen"
+    },
+    "tracking": {
+      "title": "Tracking",
+      "description": "Aktivitäten in anderen Apps und auf Webseiten"
+    }
+  },
   "permissions": {
     "access_denied": {
       "settings_button": "Einstellungen öffnen",

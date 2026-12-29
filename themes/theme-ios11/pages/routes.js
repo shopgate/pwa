@@ -14,6 +14,7 @@ export const Login = lazy(() => import('./Login'));
 export const WriteReview = lazy(() => import('./WriteReview'));
 export const Browse = lazy(() => import('./Browse'));
 export const More = lazy(() => import('./More'));
+export const AppSettings = lazy(() => import('./AppSettings'));
 export const Scanner = lazy(() => import('./Scanner'));
 export const BackInStock = lazy(() => import('./BackInStock'));
 export const PrivacySettings = lazy(() => import('./PrivacySettings'));

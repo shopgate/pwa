@@ -553,6 +553,14 @@ export interface AppBarSettings {
 export type SearchBarPage = 'home' | 'category' | 'search' | 'product' | 'page' | 'favorites';
 
 /**
+ * Settings for the More page.
+ */
+export interface MoreMenuSettings {
+  /** Whether the More page links to the page with the app permissions. */
+  showAppSettings: boolean;
+}
+
+/**
  * Settings for the search bar below the header.
  */
 export type PersistentSearchBarSettings = Record<SearchBarPage, boolean> & {
@@ -597,6 +605,7 @@ export interface AppSettings {
        */
       items?: NavigationActionSettings[];
     }
+    moreMenu: MoreMenuSettings;
   }
   product: ProductSettings;
   category: CategorySettings;

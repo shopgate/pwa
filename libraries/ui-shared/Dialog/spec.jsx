@@ -118,6 +118,37 @@ describe('<Dialog />', () => {
     }));
   });
 
+  it('should show the dismiss button before the confirm button', () => {
+    render(<Dialog
+      modal={{
+        message: 'msg',
+        confirm: 'confirm',
+        dismiss: 'dismiss',
+      }}
+    />);
+
+    expect(TextMessageDialog.mock.lastCall[0].actions).toEqual([
+      expect.objectContaining({ label: 'dismiss' }),
+      expect.objectContaining({ label: 'confirm' }),
+    ]);
+  });
+
+  it('should show the confirm button first when requested', () => {
+    render(<Dialog
+      modal={{
+        message: 'msg',
+        confirm: 'confirm',
+        dismiss: 'dismiss',
+        confirmFirst: true,
+      }}
+    />);
+
+    expect(TextMessageDialog.mock.lastCall[0].actions).toEqual([
+      expect.objectContaining({ label: 'confirm' }),
+      expect.objectContaining({ label: 'dismiss' }),
+    ]);
+  });
+
   it('should convert title into translatable element', () => {
     const title = 'translate.me';
     const titleParams = {

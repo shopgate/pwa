@@ -6345,6 +6345,47 @@
               "themed": false
             }
           ]
+        },
+        {
+          "code": "moreMenu",
+          "marker": {
+            "variant": "new",
+            "version": "7.36.0",
+            "until": "2027-04-01"
+          },
+          "name": {
+            "de-de": "Mehr-Menü",
+            "en-us": "More menu"
+          },
+          "description": {
+            "de-de": "Inhalte der Seite „Mehr“.",
+            "en-us": "Content of the \"More\" page."
+          },
+          "configInputs": [
+            {
+              "code": "navigation.moreMenu.showAppSettings",
+              "label": {
+                "de-de": "App-Einstellungen anzeigen",
+                "en-us": "Show app settings"
+              },
+              "required": false,
+              "type": "boolean",
+              "description": {
+                "de-de": "Zeigt neben der Begrüßung ein Zahnrad. Es öffnet eine Seite, auf der Nutzer sehen und ändern, worauf die App zugreifen darf, z. B. Standort und Kamera.",
+                "en-us": "Shows a gear icon next to the greeting. It opens a page where shoppers see and change what the app may access, e.g. location and camera."
+              },
+              "visibilityConditions": null,
+              "typeSpecificSettings": {},
+              "defaultValue": false,
+              "destination": {
+                "type": "appSetting",
+                "path": "navigation.moreMenu.showAppSettings",
+                "property": null
+              },
+              "permissions": [],
+              "themed": false
+            }
+          ]
         }
       ]
     },
