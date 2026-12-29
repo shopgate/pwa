@@ -115,6 +115,28 @@ the bar off.
 While the bar shows, they get the props `threshold`, the amount for free shipping, `missingAmount`,
 which is 0 once it is reached or a coupon makes shipping free, and `progress` in percent.
 
+## Portals of the app settings
+
+The More page has a gear icon next to the greeting that opens the page `/app-settings`, where
+shoppers see and change what the app may access. Each portal also has `.before` and `.after`:
+
+| Portal | Place |
+|---|---|
+| `nav-menu.app-settings` | Gear icon on the More page |
+| `app-settings.content` | Content of the app settings page |
+| `app-settings.push` | Entry for push notifications |
+| `app-settings.location` | Entry for the location |
+| `app-settings.camera` | Entry for the camera |
+| `app-settings.tracking` | Entry for tracking, only in the iOS app |
+
+The portals of the gear icon also render when the merchant switched the app settings off, those of
+the page don't, since the page is not available then. The portals of the entries also render when
+the device doesn't support the permission.
+
+The portals of the gear icon get the same props as the other portals of the More page. Those of the
+entries get `permissionId`, `status`, which is undefined until the app has reported it, and
+`changePermission`, a function that opens the question of the system or offers the device settings.
+
 ## Portals of the button that scrolls to the top
 
 Categories and search results show a button that scrolls to the top once the first screen is

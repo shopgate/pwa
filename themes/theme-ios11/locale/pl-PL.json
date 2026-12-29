@@ -677,6 +677,27 @@
       "switchOff": "Wyłącz lampę błyskową"
     }
   },
+  "appSettings": {
+    "title": "Ustawienia aplikacji",
+    "changeInDeviceSettings": "To uprawnienie można zmienić w ustawieniach urządzenia.",
+    "changeLocationInDeviceSettings": "To uprawnienie można zmienić w ustawieniach urządzenia.\n\nBrak pozycji „Położenie”? Najpierw włącz usługi lokalizacji: Ustawienia > Prywatność i ochrona > Usługi lokalizacji.",
+    "push": {
+      "title": "Powiadomienia push",
+      "description": "Oferty i nowości"
+    },
+    "location": {
+      "title": "Lokalizacja",
+      "description": "Sklepy w pobliżu"
+    },
+    "camera": {
+      "title": "Aparat",
+      "description": "Skanowanie kodów kreskowych"
+    },
+    "tracking": {
+      "title": "Śledzenie",
+      "description": "Aktywność w innych aplikacjach i na stronach internetowych"
+    }
+  },
   "permissions": {
     "access_denied": {
       "settings_button": "Przejdź do ustawień",

@@ -44,6 +44,7 @@ const Dialog = ({
   const actions = [];
   const {
     confirm, dismiss, title, titleParams, message, params, type, confirmDisabled, dismissDisabled,
+    confirmFirst,
   } = modal;
 
   // Push dismiss action first so the button is rendered first
@@ -65,6 +66,10 @@ const Dialog = ({
       type: MODAL_ACTION_TYPE_NORMAL,
       disabled: confirmDisabled,
     });
+  }
+
+  if (confirmFirst) {
+    actions.reverse();
   }
 
   let dialogType = type;
@@ -155,6 +160,10 @@ Dialog.propTypes = {
      * Whether the dismiss button is disabled when visible
      */
     dismissDisabled: PropTypes.bool,
+    /**
+     * Whether the confirm button comes before the dismiss button
+     */
+    confirmFirst: PropTypes.bool,
   }).isRequired,
   // eslint-disable-next-line react/forbid-prop-types
   children: PropTypes.any,

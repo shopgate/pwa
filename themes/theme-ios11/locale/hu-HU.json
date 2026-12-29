@@ -678,6 +678,27 @@
       "switchOff": "Kapcsold ki a zseblámpát"
     }
   },
+  "appSettings": {
+    "title": "Alkalmazásbeállítások",
+    "changeInDeviceSettings": "Ezt az engedélyt a készülék beállításaiban módosíthatja.",
+    "changeLocationInDeviceSettings": "Ezt az engedélyt a készülék beállításaiban módosíthatja.\n\nNem látja a „Helyzet” lehetőséget? Először kapcsolja be a helymeghatározást: Beállítások > Adatvédelem és biztonság > Helymeghatározás.",
+    "push": {
+      "title": "Push értesítések",
+      "description": "Ajánlatok és újdonságok"
+    },
+    "location": {
+      "title": "Helymeghatározás",
+      "description": "Üzletek a közelben"
+    },
+    "camera": {
+      "title": "Kamera",
+      "description": "Vonalkódok beolvasása"
+    },
+    "tracking": {
+      "title": "Követés",
+      "description": "Tevékenység más alkalmazásokban és webhelyeken"
+    }
+  },
   "permissions": {
     "access_denied": {
       "settings_button": "Beállítások megnyitása",

@@ -678,6 +678,27 @@
       "switchOff": "Apagar el flash"
     }
   },
+  "appSettings": {
+    "title": "Ajustes de la aplicación",
+    "changeInDeviceSettings": "Puede cambiar este permiso en los ajustes de su dispositivo.",
+    "changeLocationInDeviceSettings": "Puede cambiar este permiso en los ajustes de su dispositivo.\n\n¿No aparece «Ubicación»? Active primero la localización: Ajustes > Privacidad y seguridad > Localización.",
+    "push": {
+      "title": "Notificaciones push",
+      "description": "Ofertas y novedades"
+    },
+    "location": {
+      "title": "Ubicación",
+      "description": "Tiendas cerca de usted"
+    },
+    "camera": {
+      "title": "Cámara",
+      "description": "Escanear códigos de barras"
+    },
+    "tracking": {
+      "title": "Seguimiento",
+      "description": "Actividad en otras aplicaciones y sitios web"
+    }
+  },
   "permissions": {
     "access_denied": {
       "settings_button": "Vaya a configuración",

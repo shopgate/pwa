@@ -677,6 +677,27 @@
       "switchOff": "Stäng av blixtljuset"
     }
   },
+  "appSettings": {
+    "title": "Appinställningar",
+    "changeInDeviceSettings": "Du kan ändra den här behörigheten i enhetens inställningar.",
+    "changeLocationInDeviceSettings": "Du kan ändra den här behörigheten i enhetens inställningar.\n\nSaknas ”Plats”? Slå först på platstjänster: Inställningar > Integritet och säkerhet > Platstjänster.",
+    "push": {
+      "title": "Push-meddelanden",
+      "description": "Erbjudanden och nyheter"
+    },
+    "location": {
+      "title": "Plats",
+      "description": "Butiker nära dig"
+    },
+    "camera": {
+      "title": "Kamera",
+      "description": "Skanna streckkoder"
+    },
+    "tracking": {
+      "title": "Spårning",
+      "description": "Aktivitet i andra appar och på webbplatser"
+    }
+  },
   "permissions": {
     "access_denied": {
       "settings_button": "Öppna inställningar",

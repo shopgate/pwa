@@ -678,6 +678,27 @@
       "switchOff": "Oprește lanterna"
     }
   },
+  "appSettings": {
+    "title": "Setările aplicației",
+    "changeInDeviceSettings": "Puteți modifica această permisiune în setările dispozitivului dvs.",
+    "changeLocationInDeviceSettings": "Puteți modifica această permisiune în setările dispozitivului dvs.\n\nNu apare opțiunea „Localizare”? Activați mai întâi serviciile de localizare: Configurări > Intimitate și securitate > Servicii de localizare.",
+    "push": {
+      "title": "Notificări push",
+      "description": "Oferte și noutăți"
+    },
+    "location": {
+      "title": "Locație",
+      "description": "Magazine din apropiere"
+    },
+    "camera": {
+      "title": "Cameră",
+      "description": "Scanarea codurilor de bare"
+    },
+    "tracking": {
+      "title": "Urmărire",
+      "description": "Activitatea în alte aplicații și pe site-uri web"
+    }
+  },
   "permissions": {
     "access_denied": {
       "settings_button": "Deschideți setările",

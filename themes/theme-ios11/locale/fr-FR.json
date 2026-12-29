@@ -678,6 +678,27 @@
       "switchOff": "Éteindre le flash"
     }
   },
+  "appSettings": {
+    "title": "Paramètres de l'application",
+    "changeInDeviceSettings": "Vous pouvez modifier cette autorisation dans les paramètres de votre appareil.",
+    "changeLocationInDeviceSettings": "Vous pouvez modifier cette autorisation dans les paramètres de votre appareil.\n\n« Position » n'apparaît pas ? Activez d'abord le service de localisation : Réglages > Confidentialité et sécurité > Service de localisation.",
+    "push": {
+      "title": "Notifications push",
+      "description": "Offres et nouveautés"
+    },
+    "location": {
+      "title": "Position",
+      "description": "Magasins près de chez vous"
+    },
+    "camera": {
+      "title": "Appareil photo",
+      "description": "Scanner des codes-barres"
+    },
+    "tracking": {
+      "title": "Suivi",
+      "description": "Activité dans d'autres applications et sur des sites web"
+    }
+  },
   "permissions": {
     "access_denied": {
       "settings_button": "Aller dans paramètres",

@@ -678,6 +678,27 @@
       "switchOff": "Vypni blesk"
     }
   },
+  "appSettings": {
+    "title": "Nastavení aplikace",
+    "changeInDeviceSettings": "Toto oprávnění můžete změnit v nastavení svého zařízení.",
+    "changeLocationInDeviceSettings": "Toto oprávnění můžete změnit v nastavení svého zařízení.\n\nChybí tam položka „Poloha“? Nejprve zapněte polohové služby: Nastavení > Soukromí a zabezpečení > Polohové služby.",
+    "push": {
+      "title": "Push oznámení",
+      "description": "Nabídky a novinky"
+    },
+    "location": {
+      "title": "Poloha",
+      "description": "Prodejny ve vašem okolí"
+    },
+    "camera": {
+      "title": "Fotoaparát",
+      "description": "Skenování čárových kódů"
+    },
+    "tracking": {
+      "title": "Sledování",
+      "description": "Aktivita v jiných aplikacích a na webových stránkách"
+    }
+  },
   "permissions": {
     "access_denied": {
       "settings_button": "Otevřít nastavení",
